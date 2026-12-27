@@ -1,12 +1,16 @@
 # Directed feedback sets in Lean 4
 
-[Proof companion (PDF)](output/pdf/DFVS.pdf) · [Lean statements](DFVS/Main.lean) · [Declaration index](paper/DECLARATIONS.md) · [Verification record](verification.txt)
+[Manuscript (PDF)](output/pdf/DFVS.pdf) · [Lean statements](DFVS/Main.lean) · [Declaration index](paper/DECLARATIONS.md) · [Verification record](verification.txt)
 
-This repository formalizes the directed feedback vertex set algorithm in Jongseo Lee's [*A Nearly Single-Exponential Algorithm for Directed Feedback Vertex Set*](https://hexagonmath.org/2612.01896). It includes the reduction to directed feedback arc set. The [companion manuscript](paper/main.tex) follows the Lean proof. Clicking a declaration in the PDF opens its source range on GitHub.
+We used OpenAI's GPT-Astra 6.3 to formalize our preprint [*A Nearly Single-Exponential Algorithm for Directed Feedback Vertex Set*](https://hexagonmath.org/2612.01896) in Lean 4. We also formalized the reduction to directed feedback arc set. The [manuscript](output/pdf/DFVS.pdf) follows the Lean proofs. In its right margin, click a file name or line range under **Statement**, **Proof** or **Definition** to open that part of the Lean source on GitHub.
+
+## Independent work
+
+Daniel Lokshtanov, M. S. Ramanujan and Saket Saurabh independently obtained a $2^{O(k(1+\log^{\ast} k))}(n+m)$-time algorithm for Directed Feedback Vertex Set in [*When Recursion is Better than Permutation: Breaking the Factorial Barrier for Directed Feedback Vertex Set*](https://arxiv.org/abs/2612.23251) (arXiv:2612.23251).
 
 ## What Lean proves
 
-Given a finite graph and a natural number $k$, `DFVS.dfvs` returns a run with fields `out` and `work`. A successful answer is a **minimum** feedback vertex set and has size at most $k$. Failure is equivalent to there being no feasible set within budget. The same guarantees hold for labelled arc deletion via `DFVS.dfas`.
+Given a finite directed graph and a natural number $k$, `DFVS.dfvs` returns a run with fields `out` and `work`. A successful answer is a **minimum** feedback vertex set and has size at most $k$. Failure is equivalent to there being no feasible set within budget. The same guarantees hold for labelled arc deletion via `DFVS.dfas`.
 
 Let $N=n+m$ and let $L(k)$ be the iterated binary logarithm, with $L(0)=L(1)=0$. For vertex deletion $m$ counts adjacent ordered pairs, or all input arcs in the multigraph bound. For arc deletion $m$ counts distinct arc identities.
 
@@ -20,17 +24,17 @@ Let $N=n+m$ and let $L(k)$ be the iterated binary logarithm, with $L(0)=L(1)=0$.
 
 See [`no_answer_iff`](DFVS/Main.lean#L62-L68) for the failure guarantee and [`multigraph`](DFVS/Main.lean#L71-L84) for parallel arcs in vertex deletion. Loops are allowed.
 
-### Proof choices
+### How the proof works
 
-* [Depth layers](DFVS/Depth.lean), [exchange](DFVS/Exchange.lean) and [local recovery](DFVS/Layers.lean) yield a successful sweep. [Finite tickets](DFVS/Choices.lean) encode a search independent of that witness. The [traversal](DFVS/Algorithm.lean) can defer consistency checks to the final state.
-* [Vertex boundaries](DFVS/Boundary.lean) and [integer weights](DFVS/Cut.lean) give the sharp terminal count by finite sums. The [candidate family](DFVS/Candidate.lean) satisfies the binomial bound in Theorem 11. A [binary tree construction](DFVS/Tree.lean) proves that the singleton maximum is exactly $2^d$.
-* The source invokes a recursive compression theorem of [Lokshtanov, Ramanujan and Saurabh](https://arxiv.org/abs/1609.04347). Here a [direct DFVS decomposition](DFVS/Decompose.lean) uses consecutive minimum sides, a quadratic separator allowance and [a median scan](DFVS/Select.lean). [The resulting recurrence](DFVS/Full.lean) proves the needed bound directly. The library does not assert a separate proof of the cited general transformation for arbitrary compression routines.
+* We group the vertices of a known feedback vertex set by [depth](DFVS/Depth.lean). An [exchange argument](DFVS/Exchange.lean) lets us [recover a layer](DFVS/Layers.lean) from earlier choices. We [enumerate the choices](DFVS/Choices.lean) without knowing a solution and [check the resulting set](DFVS/Algorithm.lean) at the end of each branch.
+* To count which terminals can remain reachable after deletions, we sum [integer weights](DFVS/Cut.lean) over [vertex boundaries](DFVS/Boundary.lean). We prove the [binomial bound](DFVS/Candidate.lean) of Theorem 11 and show that the maximum number of singleton sets for deletion budget $d$ is exactly $2^d$ using a [binary tree](DFVS/Tree.lean).
+* In our preprint we apply the general recursive compression theorem of [Lokshtanov, Ramanujan and Saurabh](https://arxiv.org/abs/1609.04347). In Lean we prove the [decomposition for directed feedback vertex set](DFVS/Decompose.lean) directly. We [find two consecutive minimum cuts](DFVS/Select.lean) using one flow computation per round, set aside at most $4(k+1)^2$ vertices over all rounds of a split, and [solve the recurrence](DFVS/Full.lean).
 
-The main theorems take no algorithmic hypotheses. The project proves the graph searches, including [reachability](DFVS/ReachScan.lean), [two-pass SCC labelling](DFVS/SCC.lean), [cycle detection](DFVS/Cycle.lean), [residual augmentation](DFVS/Augment.lean) and [the flow-to-cut reduction](DFVS/Network.lean).
+The main theorems take no algorithmic hypotheses. We verify the graph searches used in the proof, including [reachability](DFVS/ReachScan.lean), [two-pass SCC labelling](DFVS/SCC.lean), [cycle detection](DFVS/Cycle.lean), [residual augmentation](DFVS/Augment.lean) and [the flow-to-cut reduction](DFVS/Network.lean).
 
 ### Meaning of the work bounds
 
-The theorems concern the mathematical work counters defined in the library. The model counts graph visits and allows fixed charges for finite-set operations, searches, enumeration and bookkeeping. It uses indexed adjacency and incidence lists, vertex marks and finite enumerations. See [Accounting](DFVS/Accounting.lean), [Visits](DFVS/Visits.lean), [Measured](DFVS/Measured.lean) and [SplitCost](DFVS/SplitCost.lean).
+The theorems concern the mathematical work counters defined in the library. The model counts graph visits and allows fixed charges for finite-set operations, searches, enumeration and bookkeeping. It uses indexed adjacency and incidence lists, vertex marks and finite enumerations. For example, a network traversal in disjoint compression costs $N$ units in this model and makes at most $12N$ visits. See [Accounting](DFVS/Accounting.lean), [Visits](DFVS/Visits.lean), [Measured](DFVS/Measured.lean) and [SplitCost](DFVS/SplitCost.lean).
 
 The development uses classical finite choices and noncomputable definitions. It does not provide an extracted solver, a machine-level bit-cost proof or a running-time guarantee for Lean's evaluator. In particular, filtering a finite universe can specify an input adjacency list independently of how a concrete runtime stores it.
 
@@ -55,10 +59,10 @@ import DFVS
 #print axioms DFVS.theorem2
 ```
 
-## Rebuild the companion
+## Rebuild the manuscript
 
-Run `./paper/build.sh` with Python 3.9 or later and a TeX Live installation including pdfLaTeX, New TX, xurl, titlesec, microtype and the AMS packages. [Index.lean](paper/Index.lean) reads declaration ranges from the compiled environment. [index.py](paper/index.py) checks manuscript references and generates both the source index and the PDF hyperlinks. Intermediate files go to the ignored `tmp/pdfs/` directory. The final PDF is tracked at [output/pdf/DFVS.pdf](output/pdf/DFVS.pdf).
+Run `./paper/build.sh` with Python 3.9 or later and a TeX Live installation including pdfLaTeX, New TX, marginnote, xurl, titlesec, microtype and the AMS packages. [Index.lean](paper/Index.lean) reads declaration ranges from the compiled environment and uses Lean's parser to locate each theorem statement and proof. [index.py](paper/index.py) checks manuscript references and generates both the source index and the PDF hyperlinks. Intermediate files go to the ignored `tmp/pdfs/` directory. The final PDF is tracked at [output/pdf/DFVS.pdf](output/pdf/DFVS.pdf).
 
 ## License
 
-The original code and the new companion manuscript in this repository are distributed under the [MIT License](LICENSE). The source article is cited separately and is not included. Lean and mathlib are external dependencies and retain their own licenses.
+The original code and the manuscript in this repository are distributed under the [MIT License](LICENSE). The source article is cited separately and is not included. Lean and mathlib are external dependencies and retain their own licenses.

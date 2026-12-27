@@ -1,167 +1,193 @@
 \section{Extremal depths and the separator sweep}\label{sec:layers}
 
-A disjoint compression instance consists of a finite directed graph $G$ on $V$,
-a feedback vertex set $W$, and a budget $b$. The vertices of $W$ are
-\emph{terminals}. We seek a feedback vertex set $Y$ with
-$Y\cap W=\varnothing$ and $\card{Y}\le b$. Put $h=\card{W}$.
-The aim of this section is to obtain a witness that the algorithm can
-reconstruct a few layers at a time. The witness includes a single ranking
-of the terminals that remains valid throughout a sequence of exchanges.
+In \emph{disjoint compression} we are given a finite directed graph $G$
+on $V$, a feedback vertex set $W$, and a budget $b$. We call the vertices
+of $W$ \emph{terminals} and put $h=\card{W}$. A solution is a feedback
+vertex set $Y$ with $Y\cap W=\varnothing$ and $\card{Y}\le b$.
+
+We will partition the terminals into layers and separate them in order
+of decreasing rank. The main difficulty is that replacing part of a
+solution by an important separator can change which terminals reach
+one another. We choose the ranks so that each exchange preserves the
+depth of every terminal. Given the state at entry to an interval, we can
+recover its layers from the first layer and the deletions made in the interval.
 
 \subsection{Positive walks and rankings}
 
-Write $u\leadsto_X^+v$ for a nonempty directed walk from $u$ to $v$
-avoiding $X$. In \lean{Pos} this is the transitive closure of the relation
+For $X\subseteq V$, write $u\leadsto_X^+v$ if a walk of positive length
+from $u$ to $v$ survives in $G-X$. Equivalently, \lean{Pos} is the
+transitive closure of
 \[
-  u\notin X \quad\land\quad G(u,v)\quad\land\quad v\notin X.
+  u\notin X \quad\land\quad G(u,v)\quad\land\quad v\notin X,
 \]
-Thus both endpoints survive deletion. A loop counts as a positive walk.
-The predicate \lean{FVS} on $X$ excludes $u\leadsto_X^+u$ at every vertex.
-The operation \lean{Reach} also allows a walk of length zero, giving
+where $G(u,v)$ means that $G$ has an arc from $u$ to $v$. A loop counts
+as a walk of length one. Thus $X$ is a feedback vertex set (\lean{FVS})
+if and only if $u\leadsto_X^+u$ holds for no vertex $u$. For a source
+set $L$, we also use reachability by walks of length zero or more
+(\lean{Reach}),
 \[
   \Reach_{G-X}(L)=
   \{v\notin X\mid \exists u\in L,\ u=v\text{ or }u\leadsto_X^+v\}.
 \]
-If $X\subseteq Y$, every positive walk avoiding $Y$ avoids $X$
-(\lean{Pos.mono}). Consequently every superset of a feedback vertex set
-is a feedback vertex set.
+If $X\subseteq Y$, every walk in $G-Y$ survives in $G-X$
+(\lean{Pos.mono}). In particular, every superset of a feedback vertex
+set is a feedback vertex set.
 
-One useful way to change the forbidden set is \lean{Pos.hit}. Suppose that
-$u\leadsto_Y^+v$ and $u\notin X$. Either $u\leadsto_X^+v$ or there is
-a vertex $w\in X$ such that
+For arbitrary $X,Y$, suppose $u\leadsto_Y^+v$ and $u\notin X$.
+Then either $u\leadsto_X^+v$ or some $w\in X$ satisfies
 \[
    u\leadsto_Y^+w,\qquad w=v\text{ or }w\leadsto_Y^+v.
 \]
-Indeed, induct on the construction of the walk. If the final vertex is in
-$X$, take it for $w$. Otherwise append the last edge to the surviving walk
-or to the suffix supplied by induction. For a single edge, survival follows
-from the two endpoint conditions.
+Indeed, if the walk meets $X$, split it at such a vertex $w$.
+The prefix has positive length because $u\notin X$. The suffix may be
+empty. We will use this observation in the form \lean{Pos.hit}.
 
 \begin{definition}
-A function $\rho\colon V\to\N$ is \emph{compatible} with $Y$ if
+\leandef{IsDepth}
+A function $\rho\colon V\to\N$ is \emph{compatible} with $Y$ (\lean{Compatible}) if
 \[
    u,v\in W,\quad u\leadsto_Y^+v \quad\Longrightarrow\quad
    \rho(u)<\rho(v).
 \]
-Only values on $W$ matter. A \emph{ranking} is compatible and positive on
-$W$. A ranking is a \emph{depth function} if every $v\in W$ with
-$\rho(v)>1$ has a predecessor $u\in W$ satisfying
-$u\leadsto_Y^+v$ and $\rho(u)+1=\rho(v)$.
-These predicates are \lean{Compatible} and \lean{IsDepth}.
+A \emph{ranking} for $Y$ is a compatible function that is positive on
+$W$. We call $u\in W$ a \emph{predecessor} of $v\in W$ if
+$u\leadsto_Y^+v$. A ranking is a \emph{depth function} for $Y$ if every
+$v\in W$ with $\rho(v)>1$ has a predecessor $u$ of rank $\rho(v)-1$.
 \end{definition}
 
-Compatibility alone implies that $Y$ is a feedback vertex set whenever
-$W$ is one (\lean{Compatible.fvs}). A closed positive walk based at a
-terminal would give a strict inequality from its rank to itself. For a walk
-based outside $W$, apply \lean{Pos.hit} with $X=W$. Survival contradicts
-the hypothesis on $W$. In the other case, concatenate the suffix and prefix
-at the terminal $w$ to obtain the same strict inequality.
+Only the values on $W$ matter. In fact, the existence of a compatible
+function implies that $Y$ is a feedback vertex set
+(\lean{Compatible.fvs}). Any positive closed walk in $G-Y$ must meet
+$W$, since $G-W$ is acyclic. Starting the walk at such a terminal $w$
+gives $\rho(w)<\rho(w)$, a contradiction.
 
-The predecessor condition encodes the maximum in the usual depth recurrence.
-All predecessors have smaller rank, and the maximum predecessor rank is
-attained at $\rho(v)-1$ whenever $\rho(v)>1$. At rank one there is no
-predecessor. In particular a depth function $\rho$ is pointwise least
-among rankings for the same deletion set. For any other ranking $\sigma$,
-induct on $\rho(v)$. Positivity starts the induction, and a predecessor
-attaining equality gives
+The depth of a terminal is one plus the maximum depth of its predecessors,
+with the empty maximum taken to be zero. Indeed, compatibility gives the
+upper bound on predecessor ranks, and the last condition in the definition
+ensures equality whenever $\rho(v)>1$. At rank one there is no predecessor.
+It follows that a depth function $\rho$ is pointwise least on $W$ among
+rankings for $Y$. For any other ranking $\sigma$, induct on $\rho(v)$.
+Positivity gives the claim at rank one. At larger ranks choose a predecessor
+$u$ of rank $\rho(v)-1$ and use
 \[
   \rho(v)=\rho(u)+1\le \sigma(u)+1\le \sigma(v).
 \]
 Applying this comparison in both directions proves uniqueness on $W$
-(\lean{IsDepth.le} and \lean{IsDepth.unique}).
+(\lean{IsDepth.le}, \lean{IsDepth.unique}).
 
 \begin{lemma}[Rigidity of the terminal depths]\label{lem:lean-rigid}
-If the instance has a solution, there exist a solution $X$ and a ranking
-$\rho$ for $X$ such that $\rho$ is the depth function of every compatible
-solution.
+\leanstatement{extremal_exists,Extremal.rigid}
+If the instance has a solution, there is a solution $X$ with a ranking
+$\rho$ that is a depth function for every solution compatible with $\rho$.
 \end{lemma}
 \begin{proof}
-Minimize $\sum_{v\in W}\rho(v)$ jointly over solutions and their rankings.
-To see that the set of attainable sums is nonempty, start with any
-solution $Y$ and put
+\leanproof{extremal_exists,Extremal.rigid}
+First, every solution $Y$ admits a ranking. Put
 \[
    P_Y(v)=\{u\in W\mid u\leadsto_Y^+v\},
    \qquad \sigma(v)=1+\card{P_Y(v)}.
 \]
 If $u,v\in W$ and $u\leadsto_Y^+v$, transitivity gives
-$P_Y(u)\subseteq P_Y(v)$. The inclusion is strict since $u$ belongs
-only to the latter set. Hence $\sigma$ is a ranking. The least attainable
-natural number has a witnessing pair $(X,\rho)$ by \lean{extremal_exists}.
+$P_Y(u)\subseteq P_Y(v)$. The inclusion is strict since $u\in P_Y(v)$
+but acyclicity gives $u\notin P_Y(u)$. Hence $\sigma$ is a ranking.
 
-Let $Y$ be any solution compatible with $\rho$. If a terminal $v$ of rank
-greater than one lacks a predecessor of rank $\rho(v)-1$ in $G-Y$,
-lower its rank by one. Every incoming comparison still holds since each
-predecessor has rank at most $\rho(v)-2$. Outgoing comparisons still hold
-because the left side decreased. Positivity is preserved and the sum
-strictly decreases, contradicting minimality for the pair consisting of
-$Y$ and the new ranking. This proves \lean{Extremal.rigid}.
+Among all pairs consisting of a solution and a ranking for it, choose
+$(X,\rho)$ minimizing $\sum_{v\in W}\rho(v)$. Such a pair exists since
+the set of attainable sums is a nonempty subset of $\N$. We call $\rho$
+\emph{extremal} (\lean{Extremal}).
+
+Let $Y$ be any solution compatible with $\rho$. Suppose a terminal $v$
+of rank greater than one has no predecessor of rank $\rho(v)-1$ in $G-Y$.
+Lower its rank by one. Each predecessor has rank at most $\rho(v)-2$,
+so all comparisons ending at $v$ remain strict. Comparisons starting at
+$v$ remain strict as well. We obtain a positive ranking for $Y$ with a
+smaller sum, contrary to the choice of $(X,\rho)$.
 \end{proof}
 
-Write $L_i=\{v\in W\mid\rho(v)=i\}$ and
-$U_i=\{v\in W\mid\rho(v)\le i\}$. For any depth function and
-$1\le i\le\rho(v)$, some $u\in L_i$ reaches $v$ in the surviving graph.
-Take $u=v$ at equality, and otherwise descend one tight predecessor at a
-time and concatenate the walks. This is \lean{IsDepth.ancestor}. The
-starting vertex can depend on $v$. Taking a terminal of maximum rank $H$
-shows that every layer $1,\ldots,H$ is nonempty. In particular $H\le h$.
-For $W=\varnothing$ take $H=0$, as in \lean{IsDepth.height}.
+Let $Y$ be a solution disjoint from $W$ and $\rho$ a depth function
+for $Y$. Define the \emph{layer} $L_i$ and the set
+$U_i$ of \emph{active terminals} by
+\[
+  L_i=\{v\in W\mid \rho(v)=i\},\qquad
+  U_i=\{v\in W\mid \rho(v)\le i\}.
+\]
+For each terminal $v$ and $1\le i\le\rho(v)$, some $u\in L_i$ reaches
+$v$ in the surviving graph (\lean{IsDepth.ancestor}). Take $u=v$ at
+equality. Otherwise follow predecessors of successively smaller ranks
+down to $i$ and concatenate the corresponding walks in the forward
+direction. Applying this to a terminal of maximum rank $H$ shows that
+$L_1,\ldots,L_H$ are all nonempty. Thus $H\le h$. When $W$ is empty
+we take $H=0$ (\lean{IsDepth.height}).
 
 \subsection{Separating a layer}
 
-Suppose $C$ is the set already deleted and $L\subseteq U\subseteq W$.
-For a further deletion set $Z$ define its positive reachable region by
+Let $C$ be the set of vertices already deleted, disjoint from $W$, and
+fix $L\subseteq U\subseteq W$. For a further deletion set $Z$ write
 \[
   F(Z)=\{v\in V\mid \exists u\in L,\ u\leadsto_{C\cup Z}^{+}v\}.
 \]
-A separator (\lean{Sep}) satisfies $Z\cap(W\cup C)=\varnothing$ and $F(Z)\cap U=\varnothing$.
-The use of positive walks in \lean{front} allows the sources themselves to
-belong to the target set. In particular a return to $L$ violates separation,
-as does a single arc within $L$. A separator $Z$ dominates $Q$ if
-$\card{Z}\le\card{Q}$ and $F(Q)\subseteq F(Z)$. An \emph{important}
-separator (\lean{Important}) is inclusion-minimal and admits no separator of at most its
-size with a strictly larger region under inclusion.
+This is the region \lean{front}. A \emph{separator} for $L,U$ after
+deleting $C$ satisfies
+\[
+  Z\cap(W\cup C)=\varnothing,\qquad F(Z)\cap U=\varnothing .
+\]
+Requiring positive length allows sources to belong to the target set.
+A walk returning to $L$ violates separation, as does a single arc within
+$L$. We say that a separator $Z$ \emph{dominates} a separator $Q$ if
+$\card{Z}\le\card{Q}$ and $F(Q)\subseteq F(Z)$. A separator $Z$ is
+\emph{important} if it is inclusion-minimal and no separator of size at
+most $\card{Z}$ has a region strictly containing $F(Z)$
+(\lean{Sep}, \lean{Important}).
 
 \begin{lemma}[Domination]
+\leanstatement{dominates}
 Every separator is dominated by an important separator.
 \end{lemma}
 \begin{proof}
-Among separators dominating $Q$, maximize the cardinality of the region
-and break ties by minimizing the cardinality of the separator. The family
-is finite and contains $Q$. For the selected $Z$, a proper subset that
-still separates would have a region containing $F(Z)$ by monotonicity
-under fewer deletions. It would contradict one of the two choices.
-A separator of size at most $\card{Z}$ strictly enlarging $F(Z)$ would
-also dominate $Q$, contradicting the first choice. This finite optimization
-is \lean{maximal_region}, specialized in \lean{dominates}.
+\leanproof{dominates,maximal_region}
+The family of separators dominating $Q$ is finite and contains $Q$.
+Among its members choose $Z$ maximizing $\card{F(Z)}$, breaking ties
+by minimizing $\card{Z}$. If a proper subset of $Z$ still separated,
+its region would contain $F(Z)$ since fewer vertices are deleted.
+This would contradict one of the two choices. Likewise, a separator
+$Z'$ with $\card{Z'}\le\card{Z}$ and $F(Z)\subsetneq F(Z')$ would
+dominate $Q$, contradicting maximality.
 \end{proof}
 
-Fix the extremal ranking. Immediately before processing layer $i$, the
-invariant \lean{Processed} is
+Fix an extremal ranking $\rho$. We process layers in decreasing order.
+Immediately before processing $L_i$, the deletions $C$ must satisfy
+the invariant \lean{Processed},
 \begin{equation}\label{eq:lean-processed}
   u,v\in W,\quad \rho(u)>i,\quad u\leadsto_C^+v
   \quad\Longrightarrow\quad \rho(u)<\rho(v).
 \end{equation}
-If $Z$ separates $L_i$ from $U_i$, replacing $C$ by $C\cup Z$ gives the
-invariant at $i-1$. For a source of rank $i$ this follows from separation.
-For higher ranks it follows by monotonicity. This is \lean{Processed.advance}.
+If $Z$ separates $L_i$ from $U_i$ after deleting $C$, then $C\cup Z$
+satisfies the invariant at $i-1$. For a source of rank $i$, separation
+forces every reachable terminal at positive distance to have larger rank.
+For a source of higher rank, the walk already existed in $G-C$
+(\lean{Processed.advance}).
 
 \begin{lemma}[Exchange for a whole layer]\label{lem:lean-exchange}
-Assume \eqref{eq:lean-processed} and let a compatible solution $Y$ contain
-$C$. There exist an important separator $Z$ for $L_i,U_i$ and a compatible
-solution $Y'$ containing $C\cup Z$ with $\card{Y'}\le\card{Y}$.
+\leanstatement{push_layer}
+Assume \eqref{eq:lean-processed} and let $Y$ be a solution containing
+$C$ and compatible with $\rho$. There is an important separator $Z$ for
+$L_i,U_i$ after deleting $C$ and a solution $Y'$ compatible with $\rho$
+such that $C\cup Z\subseteq Y'$ and $\card{Y'}\le\card{Y}$.
 \end{lemma}
 \begin{proof}
-Set $L=L_i$ and $U=U_i$. Consider the candidate separator
+\leanproof{push_layer}
+Put $L=L_i$ and $U=U_i$. Let $B$ consist of the vertices of
+$Y\setminus C$ with an incoming arc from $\Reach_{G-Y}(L)$, so that
 \[
    B=\{v\in Y\setminus C\mid
      \exists u\in\Reach_{G-Y}(L),\ G(u,v)\}.
 \]
-Every positive walk out of $L$ in $G-(C\cup B)$ avoids $Y$. Indeed, its
-start is protected. At a first entry into $Y$, the previous vertex would
-be reachable in $G-Y$, so the entry vertex would belong to $C$ or $B$.
-In Lean this argument is an induction extending the walk by one edge.
-Compatibility of $Y$ now excludes every destination in $U$, so $B$ is
-a separator. Choose an important separator $Z$ dominating $B$ and let
+Every walk from $L$ in $G-(C\cup B)$ avoids $Y$. Its starting vertex
+lies outside $Y$ since $L\subseteq W$. At a first entry into $Y$ the
+preceding vertex would belong to $\Reach_{G-Y}(L)$, so the entry vertex
+would lie in $C$ or $B$. Compatibility now excludes every positive walk
+from $L$ to $U$, proving that $B$ is a separator (\lean{boundary_sep}).
+Choose an important separator $Z$ dominating $B$ and put
 $Y'=(Y\setminus B)\cup Z$. This set avoids $W$, contains $C\cup Z$, and
 satisfies
 \[
@@ -169,75 +195,92 @@ satisfies
        \le\card{Y\setminus B}+\card{B}=\card{Y}.
 \]
 
-Every restored vertex $w\in Y\setminus Y'$ belongs to $F(Z)$.
-Indeed, $w\in B\setminus Z$ has an incoming arc from a vertex $u$ reached
-from $L$ in $G-Y$. If $u\in L$, the arc itself suffices. Otherwise
-$u\in F(B)$ because $C\cup B\subseteq Y$. Domination gives $u\in F(Z)$,
-and the arc can be appended since $w\notin C\cup Z$.
+Every vertex $w$ restored by this exchange, that is, every
+$w\in Y\setminus Y'$, belongs to $F(Z)$ (\lean{restored_mem}).
+Indeed, $w\in B\setminus Z$ has an incoming arc from some
+$u\in\Reach_{G-Y}(L)$. If $u\in L$, this arc suffices. Otherwise
+$u\in F(B)$ since $C\cup B\subseteq Y$. Domination gives $u\in F(Z)$,
+and we can append the arc to $w$ since $w\notin C\cup Z$.
 
-Consider a positive walk between terminals in $G-Y'$, from $u$ to $v$.
-If $v\in U$, apply \lean{Pos.hit} with forbidden set $Y$. The walk either
-gives reachability in $G-Y$ or meets a restored vertex. In the latter
-case the suffix, possibly empty, carries reachability from $F(Z)$ through
-to $v$ in $G-(C\cup Z)$, contradicting separation. Thus the old ranking
-comparison holds. If $v\notin U$, its rank exceeds $i$. A source of rank
-at most $i$ already satisfies the comparison. For a higher source, the
-walk survives in $G-C$ and \eqref{eq:lean-processed} applies. This proves
-compatibility, and \lean{Compatible.fvs} proves acyclicity. The exchange
-is formalized in \lean{push_layer}.
+Now consider a positive walk from a terminal $u$ to a terminal $v$
+in $G-Y'$. If $v\in U$, apply \lean{Pos.hit} with forbidden set $Y$.
+Either $u\leadsto_Y^+v$, giving $\rho(u)<\rho(v)$, or the walk meets
+a restored vertex $w$. In the latter case $w\in F(Z)$, and the suffix
+from $w$ to $v$ survives in $G-(C\cup Z)$ because $C\cup Z\subseteq Y'$.
+Even if the suffix is empty, this puts $v$ in $F(Z)$, contradicting
+separation.
+
+If $v\notin U$, then $\rho(v)>i$. The desired comparison is immediate
+when $\rho(u)\le i$. Otherwise the walk survives in $G-C$ and
+\eqref{eq:lean-processed} applies. Hence $\rho$ is compatible with $Y'$,
+which implies that $Y'$ is a feedback vertex set.
 \end{proof}
 
 \subsection{A complete sweep and local recovery}
 
-\begin{proposition}[Sweep witness]
-Every solvable instance admits an extremal ranking and a decreasing family
-under inclusion
+\begin{proposition}[Existence of a sweep]
+\leanstatement{sweep_exists}
+Every solvable instance admits a ranking $\rho$ of height $H\le h$
+and a sequence
 \[
     C_0\supseteq C_1\supseteq\cdots\supseteq C_H=\varnothing
 \]
-such that $C_0$ is a solution with depth function $\rho$. Each difference
-$Z_i=C_{i-1}\setminus C_i$ is an important separator for $L_i,U_i$ after
-deleting $C_i$.
+such that $C_0$ is a solution with depth function $\rho$. For each
+$1\le i\le H$, the difference $Z_i=C_{i-1}\setminus C_i$ is an important
+separator for $L_i,U_i$ after deleting $C_i$.
 \end{proposition}
 \begin{proof}
-Start with the pair of Lemma~\ref{lem:lean-rigid}. The invariant at $H$
-is vacuous. Descend from $H$ to $1$, applying Lemma~\ref{lem:lean-exchange}
-and setting $C_{i-1}=C_i\cup Z_i$. The new separator avoids all previous
-deletions, so taking the set difference recovers it exactly. The exchanged
-solution contains $C_{i-1}$ and stays within budget. At zero, positivity
-makes the invariant a compatibility statement for $C_0$ itself. Its
-containment in the last exchanged solution gives disjointness and the
-size bound. Compatibility implies acyclicity, and rigidity gives the depth
-function. The Lean proof \lean{sweep_exists} packages these data in
-\lean{Sweep}. In particular \lean{Sweep.no_arc} excludes an arc within
-any layer even in the original graph, since both endpoints survive $C_0$.
+\leanproof{sweep_exists,finish_sweep}
+Start with the pair $(X,\rho)$ from Lemma~\ref{lem:lean-rigid}.
+The invariant \eqref{eq:lean-processed} at $H$ is vacuous. Descend
+from $H$ to $1$, applying Lemma~\ref{lem:lean-exchange} at each step and
+setting $C_{i-1}=C_i\cup Z_i$. The separator $Z_i$ avoids $C_i$, so the
+set difference recovers it exactly. The new solution contains $C_{i-1}$
+and stays within budget. The invariant advances to $i-1$.
+
+At zero, positivity makes the invariant precisely the compatibility of
+$\rho$ with $C_0$. Since $C_0$ is contained in the last solution, it avoids
+$W$ and has size at most $b$. Compatibility implies acyclicity, and
+rigidity makes $\rho$ a depth function for $C_0$.
 \end{proof}
 
-For $1\le a\le c\le H$ let $W_{[a,c]}=\bigcup_{a\le j\le c}L_j$ and
-$Z_{[a,c]}=C_{a-1}\setminus C_c$. The latter is precisely the disjoint union
-of the new deletions in that interval. In particular
-$C_c\cup Z_{[a,c]}=C_{a-1}$ and
-$\card{C_c}+\card{Z_{[a,c]}}=\card{C_{a-1}}$
+We call these data a \emph{sweep} (\lean{Sweep}). No arc of $G$ can
+have both endpoints in one layer, since the endpoints survive deletion
+of $C_0$ and have equal rank (\lean{Sweep.no_arc}).
+
+For $1\le a\le c\le H$, put
+\[
+  W_{[a,c]}=\bigcup_{a\le j\le c} L_j,\qquad
+  Z_{[a,c]}=C_{a-1}\setminus C_c .
+\]
+Thus $Z_{[a,c]}$ is the disjoint union of the sets $Z_j$ added while
+processing the interval. In particular,
+\[
+  C_c\cup Z_{[a,c]}=C_{a-1},\qquad
+  \card{C_c}+\card{Z_{[a,c]}}=\card{C_{a-1}}
+\]
 by \lean{Sweep.deleted} and \lean{Sweep.deleted_card}.
 
 \begin{lemma}[Recovery inside an arbitrary mask]\label{lem:lean-recover}
-For every $P\subseteq V$ a sweep satisfies
+\leanstatement{Sweep.recover}
+Let $P\subseteq V$ be any set of vertices, called a \emph{mask}.
+For every sweep and every $1\le a\le c\le H$,
 \[
    \Reach_{G-(C_c\cup Z_{[a,c]})}(L_a)\cap U_c\cap P
        =W_{[a,c]}\cap P .
 \]
 \end{lemma}
 \begin{proof}
-Every terminal of rank at least $a$ is reached from $L_a$ after deleting
-$C_0$, hence also after deleting $C_{a-1}\subseteq C_0$. A terminal of
-rank below $a$ would require a positive walk out of $L_a$. The separator
-at step $a$ excludes such a walk to any vertex of $U_a$ after deleting
-$C_a\cup Z_a=C_{a-1}$. Intersecting with $U_c$ supplies the upper rank
-bound and intersecting with $P$ gives the equality. This is
-\lean{Sweep.recover}.
+\leanproof{Sweep.recover}
+Every terminal of rank at least $a$ is reachable from $L_a$ in $G-C_0$
+by the predecessor condition. The same walk survives after deleting
+only $C_{a-1}\subseteq C_0$. Reaching a terminal of rank below $a$
+would require a positive walk from $L_a$ to $U_a$. The separator $Z_a$
+excludes such a walk after deletion of $C_a\cup Z_a=C_{a-1}$.
+Thus among the terminals of $U_c$ we reach precisely those of ranks
+$a$ through $c$. Intersect both sides with $P$.
 \end{proof}
 
-The equality separates the information available at entry to an interval
-from the deletions made within it. It will allow the search to recover
-only the terminals selected by $P$, even when the remaining layers of
-the interval are still unknown.
+In particular, given $C_c$, $U_c$, $L_a$ and the union of the deletions
+in $[a,c]$, we can recover the terminals of the interval selected by $P$
+without knowing any of the intermediate layers.

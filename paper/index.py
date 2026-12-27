@@ -1,5 +1,6 @@
-"""Check the companion's references against Lean and build its source links."""
+"""Check the manuscript's references against Lean and build its source links."""
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 import re
 
@@ -20,48 +21,142 @@ SECTIONS = [
 sections = {m: (num, sec) for num, sec, ms in SECTIONS for m in ms.split()}
 if set(sections) != {p.stem for p in (ROOT / "DFVS").glob("*.lean")}:
     raise SystemExit("Update the module concordance in paper/index.py")
+
+
+def source_path(module):
+    return "Tests.lean" if module == "Tests" else f"DFVS/{module}.lean"
+
+
+@lru_cache(maxsize=None)
+def source_lines(module):
+    path = ROOT / source_path(module)
+    return path.read_text(encoding="utf-8").splitlines()
+
+
 sources = defaultdict(list)
 refs = defaultdict(list)
+tests = set()
 records = (TEMP / "index.tsv").read_text(encoding="utf-8").splitlines()
 for row in records:
-    module, name, start, end, raw = row.split("\t")
-    if int(start):
+    module, name, start, end, raw, sig_end, body = row.split("\t")
+    start, end, sig_end, body = map(int, (start, end, sig_end, body))
+    if start:
         module = module.removeprefix("DFVS.")
         name = name.removeprefix("DFVS.")
-        path = ROOT / "DFVS" / (module + ".lean")
-        if not 1 <= int(start) <= int(end) <= len(path.read_text(encoding="utf-8").splitlines()):
+        if not 1 <= start <= end <= len(source_lines(module)):
             raise SystemExit(f"Invalid source range for {name}")
-        sources[module].append((int(start), int(end), name, raw.startswith("_private.")))
-        refs[name].append((module, start, end))
+        if (sig_end or body) and not start <= sig_end <= body <= end:
+            raise SystemExit(f"Inconsistent proof range for {name}")
+        if module == "Tests":
+            tests.add(name)
+        else:
+            sources[module].append((start, end, name, raw.startswith("_private."), sig_end, body))
+        refs[name].append((module, start, end, sig_end, body))
 
-# Two namespace labels in the prose are not declarations.
+
+def link(module, lo, hi):
+    span = f"L{lo}-L{hi}" if lo != hi else f"L{lo}"
+    return f"{source_path(module)}#{span}"
+
+
+def tex_link(*args):
+    return link(*args).replace("#", r"\#")
+
+
+def margin_row(role, ref):
+    module, start, end, sig_end, body = ref
+    if role == "statement":
+        end = sig_end
+    if role == "proof":
+        start = body
+    if not start or not end:
+        raise SystemExit(f"No {role} for {ref}. Check the referenced Lean declaration.")
+    lines = f"{start}--{end}" if start != end else str(start)
+    return rf"\sourcerow{{{tex_link(module, start, end)}}}{{{module}.lean}}{{{lines}}}"
+
+
+# A tag in the margin may cite several declarations for a combined statement.
 links = {}
+margins = {}
 mentions = defaultdict(list)
+count = defaultdict(int)
+tag_pattern = re.compile(r"\\lean(statement|proof|def)?\{([^{}]+)\}")
+env_pattern = re.compile(r"\\begin\{(theorem|lemma|corollary|proposition|example|proof|definition)\}")
+
+
+def check_pairs(file, lines):
+    """Each result must link both the types and the bodies of its Lean declarations."""
+    pending = set()
+    for line, sentence in enumerate(lines, 1):
+        env = env_pattern.match(sentence.strip())
+        if not env:
+            continue
+        expected = {"proof": "proof", "definition": "def"}.get(env[1], "statement")
+        tag = tag_pattern.match(lines[line].strip()) if line < len(lines) else None
+        if not tag or tag[1] != expected:
+            raise SystemExit(f"{file.name}:{line} needs a {expected} tab")
+        names = {name.strip() for name in tag[2].split(",")}
+        if expected == "proof":
+            if not pending or pending - names:
+                raise SystemExit(f"{file.name}:{line} has a mismatched proof tab for {pending}")
+            pending.clear()
+        elif expected == "statement":
+            if pending:
+                raise SystemExit(f"{file.name}:{line} is missing the previous proof for {pending}")
+            pending = names
+    if pending:
+        raise SystemExit(f"{file.name} is missing a proof for {pending}")
+
+
 for file in sorted(PAPER.glob("*.tex")):
-    for line, sentence in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
-        for name in re.findall(r"\\lean\{([^{}]+)\}", sentence):
-            if name in {"DFVS", "Recursive"}:
+    contents = file.read_text(encoding="utf-8").splitlines()
+    check_pairs(file, contents)
+    for line, sentence in enumerate(contents, 1):
+        for role, names in tag_pattern.findall(sentence):
+            if names in {"DFVS", "Recursive"} and not role:
                 continue
-            if len(refs[name]) != 1:
-                raise SystemExit(f"{file.name}:{line} has no unique location for {name}")
-            mod, start, end = refs[name][0]
-            path = f"DFVS/{mod}.lean"
-            links[name] = rf"\expandafter\def\csname src@{name}\endcsname{{{path}\#L{start}-L{end}}}"
-            mentions[name].append((file.name, line))
-(TEMP / "links.tex").write_text("\n".join(links[k] for k in sorted(links)) + "\n", encoding="utf-8")
+            rows = []
+            for name in names.split(","):
+                name = name.strip()
+                if len(refs[name]) != 1:
+                    raise SystemExit(f"{file.name}:{line} has no unique location for {name}")
+                ref = refs[name][0]
+                path = tex_link(*ref[:3])
+                if not role:
+                    links[name] = rf"\expandafter\def\csname src@{name}\endcsname{{{path}}}"
+                mentions[name].append((file.name, line))
+                if role:
+                    rows.append(margin_row(role, ref))
+            if role:
+                count[role] += 1
+                key = f"{role}@{names}"
+                entries = "".join(rows)
+                margins[key] = rf"\expandafter\def\csname {key}\endcsname{{{entries}}}"
+(TEMP / "links.tex").write_text(
+    "".join(d[k] + "\n" for d in (links, margins) for k in sorted(d)), encoding="utf-8"
+)
+if not tests:
+    raise SystemExit("Missing examples from Tests.lean")
+if tests - mentions.keys():
+    raise SystemExit(f"Unreferenced examples in Tests.lean: {tests - mentions.keys()}")
+print("Margin references:", dict(count))
 
 code = chr(96)
 lines = [
     "# Declaration index", "",
-    f"Lean reports **{len(records):,} declarations** in the library, including elaborator-generated names. "
+    f"Lean reports **{len(records) - len(tests):,} declarations** in the library, including elaborator-generated names. "
     f"This index covers all **{sum(map(len, sources.values())):,}** with source locations. "
-    f"The companion names **{len(links)} distinct declarations** directly. "
+    f"The manuscript cites **{len(mentions) - len(tests)} distinct declarations** directly. "
     "The remaining rows include local lemmas, auxiliary definitions and generated eliminators.",
     "",
-    "The left column links to the source range Lean recorded. The right column links to explicit "
-    "mentions in the companion. For supporting declarations the section heading gives the surrounding "
+    "Each name links to its full declaration. For theorems, the statement and proof links select the "
+    "corresponding lines separately. The right column links to margin tabs and inline "
+    "mentions in the manuscript. For supporting declarations the section heading gives the surrounding "
     "argument. Names omit the common " + code + "DFVS." + code + " prefix. "
     "The audit also checks declarations without source locations.", "",
+    "The anonymous examples in [Tests.lean](../Tests.lean) are separate from the library. "
+    "Their links appear in [Section 10.3](conclusion.tex#L" +
+    str(min(mentions[n][0][1] for n in tests)) + ").", "",
     "Regenerate this file with " + code + "./paper/build.sh" + code + ".", ""
 ]
 for number, sec, mods in SECTIONS:
@@ -71,14 +166,17 @@ for number, sec, mods in SECTIONS:
         if not sources[mod]:
             raise SystemExit("Missing declarations for " + mod)
         lines += [f"### [{mod}](../DFVS/{mod}.lean)", "",
-                  "| Lean declaration | Companion |", "|---|---|"]
-        for start, end, name, private in sorted(sources[mod]):
-            link = f"[{code}{name}{code}](../DFVS/{mod}.lean#L{start}-L{end})"
+                  "| Lean declaration | Manuscript |", "|---|---|"]
+        for start, end, name, private, sig_end, body in sorted(sources[mod]):
+            label = f"[{code}{name}{code}](../{link(mod, start, end)})"
             if private:
-                link += " (private)"
+                label += " (private)"
+            if sig_end:
+                label += f" · [statement](../{link(mod, start, sig_end)})"
+                label += f" · [proof](../{link(mod, body, end)})"
             seen = list(dict.fromkeys(mentions.get(name, ())))
             text = ", ".join(f"[{f[:-4]} L{i}]({f}#L{i})" for f, i in seen) or f"§{number}"
-            lines.append(f"| {link} | {text} |")
+            lines.append(f"| {label} | {text} |")
         lines.append("")
 (PAPER / "DECLARATIONS.md").write_text("\n".join(lines), encoding="utf-8")
-print(f"Linked {sum(map(len, mentions.values()))} references to {len(links)} declarations.")
+print(f"Linked {sum(map(len, mentions.values()))} references to {len(mentions) - len(tests)} declarations and {len(tests)} examples.")

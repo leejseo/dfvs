@@ -1,85 +1,84 @@
-\subsection{Constructing an augmenting path during the scan}\label{sec:augment}
+\subsection{Finding an augmenting path}\label{sec:augment}
 
-The path existence lemma takes a residual walk as input. To obtain a
-new flow directly from the old one, \lean{Flow.Network.augment} explores
-the network from \(s\). Each newly discovered vertex inherits the update
-along the path to its predecessor, extended by a single wire update.
-The flow returned when \(t\) is found can therefore be certified by the
-same invariant as in \eqref{eq:flow}.
+We now construct the updated flow by a traversal from \(s\). The
+traversal records at each discovered vertex \(x\) the arc assignment \(F_x\)
+obtained by sending one unit along the path that first reached \(x\).
+We need flow conservation at internal vertices only when the path
+ends at \(t\). We call a network arc a \emph{wire}. Each discovery
+changes the assignment on one wire.
 
-For a network with vertex set \(V'\) and wire set \(E'\), let
-\(\mathcal D=\{+,-\}\times E'\). We call each entry an orientation, with
-origin \(o(d)\) and target \(a(d)\). The entry \((+,e)\) goes from tail
-to head and is enabled when \(f_e<c_e\). The entry \((-,e)\) goes from
-head to tail and is enabled when \(f_e>0\). An enabled orientation is
-exactly a witness for a residual step. The two entries are distinct
-even for a loop.
+Let \(V'\) and \(E'\) be the vertices and wires of the network. Each
+wire contributes two orientations to \(\mathcal D=\{+,-\}\times E'\).
+Write \(o(d)\) and \(a(d)\) for the origin and target of \(d\).
+The forward orientation \((+,e)\) goes from tail to head and is
+enabled when \(f_e<c_e\). The reverse orientation \((-,e)\) goes from
+head to tail and is enabled when \(f_e>0\). Thus a residual step from
+\(x\) to \(y\) exists precisely when some enabled orientation goes
+from \(x\) to \(y\). Even a loop has two distinct orientations.
 
-Maintain a marked set \(M\), a worklist \(Q\subseteq\mathcal D\), and
-a flow \(F_x\) for each marked vertex \(x\). Begin with \(M=\{s\}\),
-\(F_s=f\), and all orientations out of \(s\) in \(Q\). At each step
-remove the first entry \(d\) in a fixed enumeration of the current
-worklist. Write \(x=o(d)\) and \(y=a(d)\). If \(d\) is disabled or
-\(y\in M\), proceed to the next step. Otherwise mark \(y\), put all
-orientations out of \(y\) onto the worklist, and set
+Maintain a set \(M\) of marked vertices and a set \(Q\subseteq\mathcal D\)
+of orientations awaiting inspection. Initially \(M=\{s\}\), \(F_s=f\),
+and \(Q\) contains all orientations out of \(s\). While \(Q\) is nonempty,
+remove its first element \(d\) in a fixed enumeration. Write \(x=o(d)\)
+and \(y=a(d)\). If \(d\) is disabled or \(y\in M\), continue. Otherwise
+mark \(y\), add all orientations out of \(y\) to \(Q\), and set
 \[
      F_y=\begin{cases}
        F_x[e\mapsto f_e+1]&d=(+,e),\\
        F_x[e\mapsto f_e-1]&d=(-,e).
      \end{cases}
 \]
-Both the residual test and the new value at \(e\) use the fixed input
-flow \(f\). This is the operation \lean{Flow.Network.Explore.inspect}.
+Here \(F_x[e\mapsto z]\) agrees with \(F_x\) except for assigning
+\(z\) to wire \(e\). Both the test and the new value on \(e\) use
+the original flow \(f\) (\lean{Flow.Network.Explore.inspect}).
+When \(Q\) is empty, \lean{Flow.Network.augment} returns \(F_t\) if
+\(t\in M\) and reports failure otherwise.
 
 \begin{lemma}[Residual traversal]
-The scan returns no flow exactly when \(t\) is unreachable from \(s\)
-in the residual relation. Every returned flow is obtained by a simple
-augmenting path. The scan visits at most \(\card{V'}+2\card{E'}\)
-vertices and wire orientations in total.
+\leanstatement{Flow.Network.augment_none,Flow.Network.augment_path,Flow.Network.augment_visits}
+The traversal fails exactly when \(t\) is unreachable from \(s\) in
+the residual relation. Every returned flow is obtained by a simple
+augmenting path. The total number of marked vertices and inspected
+orientations is at most \(\card{V'}+2\card{E'}\).
 \end{lemma}
 \begin{proof}
-The invariant \lean{Flow.Network.Explore.Good} requires \(s\in M\)
-and three properties.
+\leanproof{Flow.Network.augment_none,Flow.Network.augment_path,Flow.Network.augment_visits}
+Throughout the traversal \(s\in M\), and we maintain the following
+properties (\lean{Flow.Network.Explore.Good}).
 \begin{enumerate}
-\item Every marked \(x\) is reachable from \(s\) and has a simple
+\item Every \(x\in M\) is reachable from \(s\) by a simple residual
 path within \(M\) whose update gives \(F_x\).
-\item Every worklist entry starts in \(M\).
-\item Every enabled orientation from \(M\) to its complement belongs
-to \(Q\).
+\item Every member of \(Q\) starts in \(M\).
+\item Every enabled orientation from \(M\) to its complement is in \(Q\).
 \end{enumerate}
-The empty path witnesses the initial condition at \(s\). Dropping a
-disabled entry or an entry ending inside \(M\) preserves all three
-properties. In the discovery case, \(x\) already has a witnessing
-path. The new vertex \(y\) is absent from that path. Freshness gives
-\(F_x(e)=f_e\), since \(e\) is incident with \(y\). Hence the update
-at \(e\) is legal and extending the path gives precisely \(F_y\).
-All previously marked vertices retain their witnesses. The removed
-entry now ends inside \(M\), and all possible new outgoing entries
-have been added. This proves \lean{Flow.Network.Explore.Good.step}.
+The empty path gives the first property initially. Removing a disabled
+orientation or one ending in \(M\) preserves all three properties.
 
-The number of pending entries can increase. Instead consider
+Suppose an inspection discovers \(y\). Since \(x\in M\), its path
+lies in \(M\) and avoids \(y\). No wire incident with \(y\) has changed
+along that path, so \(F_x(e)=f_e\) by \lean{Flow.Network.Path.fresh}.
+Thus we may extend the path by \(d\) and its update is exactly \(F_y\).
+All earlier paths remain valid. The removed orientation now ends in
+\(M\), and every new orientation leaving \(M\) starts at \(y\) and
+has been added to \(Q\).
+
+Although \(Q\) may grow, the set
 \[
-          Q\ \cup\ \{d\in\mathcal D\mid o(d)\notin M\}.
+          Q\ \cup\ \{d\in\mathcal D\mid o(d)\notin M\}
 \]
-Every added entry already belonged to the second set. The removed entry
-started at a marked vertex, so it cannot be reintroduced by discovering
-a new vertex. This gives strict decrease under inclusion, as used in
-\lean{Flow.Network.Explore.Good.decrease}. Induction on the remaining
-iteration limit now shows that \(2\card{E'}\) iterations suffice to
-empty the worklist. At termination no enabled orientation exits \(M\).
-Induction along a residual walk gives membership of every reachable
-vertex in \(M\). The first invariant gives the converse. This proves
-\lean{Flow.Network.Explore.traverse_spec}.
-
-The procedure returns \(F_t\) if \(t\in M\), and reports failure
-otherwise. The two conclusions follow from
-\lean{Flow.Network.augment_path} and \lean{Flow.Network.augment_none}.
-The counter adds the final number of marked vertices to the number
-of inspected orientations. Since each marking is new, the required
-bound follows by \lean{Flow.Network.augment_visits}.
+decreases strictly at each inspection. Every new entry of \(Q\)
+previously belonged to the second set. The inspected orientation
+leaves the union since its origin was already marked
+(\lean{Flow.Network.Explore.Good.decrease}). Thus \(2\card{E'}\)
+inspections suffice to empty \(Q\). At termination the third property
+makes \(M\) closed under residual steps. Induction along a walk from
+\(s\) puts every reachable vertex in \(M\), and the first property
+gives the converse and the required path to \(t\) on success
+(\lean{Flow.Network.Explore.traverse_spec}).
+Each vertex is marked at most once, so adding the number of markings
+to the inspection count gives the stated bound.
 \end{proof}
 
-Here the counted operations are discoveries and inspections in an
-incidence representation. A functional update describes one change on
-top of the predecessor's flow. The visit bound is independent of how
-a given implementation stores these updates or enumerates finite sets.
+The visit count uses the incidence sets of the network. It counts a
+discovery once, independently of how one stores the update from its
+predecessor.

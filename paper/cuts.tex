@@ -1,37 +1,38 @@
 \section{Enumerating cuts and counting terminal traces}\label{sec:cuts}
 
-A layer step must find deletions that block positive walks to a specified
-set of destinations. An interval step must guess which terminals remain
-reachable after a bounded number of deletions. Both tasks admit the same
-binary search. We first bound the number of source sides produced by the
-search. We then count the distinct terminal sets that these sides can
-describe. The second count gives coefficient one on the deletion budget
-in the final exponent.
+In a single layer of the sweep, we seek a separator that blocks positive
+walks to a prescribed set of destinations. For an interval of layers, we
+must instead list the possible sets of terminals that remain reachable
+after a bounded number of deletions. We call such a set a \emph{trace}.
+The same binary branching procedure serves both purposes. We first
+bound the number of sides it produces, then count the distinct terminal
+subsets contributed by these sides.
 
 \subsection{Directed boundaries and reachable sides}
 
-Work in a finite digraph $H$ on $V$. When the current deletion set is $C$,
-we use $H$ obtained from $G$ by removing the arcs incident to $C$. This
-keeps the vertex type fixed. The vertices of $C$ are isolated. For ordinary
-reachability we start at $S\setminus C$ so that no deleted vertex is counted
-by a walk of length zero. Positive walks already avoid isolated vertices.
+Let $H$ be a digraph on a finite vertex set $V$. To account for vertices
+$C$ already deleted from $G$, we take $H$ to be the graph obtained by
+removing every arc incident with $C$. Each vertex in $C$ then remains
+in $V$ as an isolated vertex. Positive walks avoid these vertices
+automatically. When computing ordinary reachability in $G-C$, we must
+also remove $C$ from the source set to exclude walks of length zero.
 
-Write
+The outer boundary of a vertex set $A$ in $H$ is
 \[
   \bd A=\{v\in V\setminus A\mid
                   \text{some }u\in A\text{ has an arc to }v\}.
 \]
-The cost of a side $A$ with chargeable vertices $D$ and marked terminals $U$
-is
+Given $D,U\subseteq V$, charge one unit for each boundary vertex in
+$D$ and each vertex of $U$ inside $A$. The resulting cost is
 \[
   c_{D,U}(A)=\card{D\cap\bd A}+\card{U\cap A}.
 \]
-In the enumeration argument we use $c_T=c_{V,T}$. A terminal inside the
-side incurs one unit of cost, just as if an extra deletable gate separated
-it from a common sink. Later we vary both charge sets in a counting
-argument.
+For enumeration we charge every boundary vertex and each terminal in
+a prescribed set $T$, writing $c_T=c_{V,T}$. The more general cost
+will allow us to remove charges one at a time in the counting argument.
 
 \begin{lemma}[Submodularity]\label{lem:cuts-submod}
+\leanstatement{Cut.submodular}
 For fixed $D,U$ and all $A,B\subseteq V$,
 \[
  c_{D,U}(A\cup B)+c_{D,U}(A\cap B)
@@ -39,202 +40,221 @@ For fixed $D,U$ and all $A,B\subseteq V$,
 \]
 \end{lemma}
 \begin{proof}
-Put $N_D(A)=D\cap(A\cup\bd A)$. This operation preserves unions and
-is monotone. In particular $N_D(A\cap B)\subseteq N_D(A)\cap N_D(B)$.
-The cardinality identity for a union and an intersection gives the
-inequality for $\card{N_D(A)}$. The two terms in the disjoint union
-$N_D(A)=(D\cap A)\cup(D\cap\bd A)$ have additive cardinalities.
-The functions $A\mapsto\card{D\cap A}$ and $A\mapsto\card{U\cap A}$
-both satisfy the displayed relation with equality. Subtracting the first
-and adding the second proves the claim. This is \lean{Cut.submodular}.
+\leanproof{Cut.submodular}
+Put $N_D(A)=D\cap(A\cup\bd A)$. Taking a closed out-neighborhood
+preserves unions and is monotone. Hence
+\[
+ N_D(A\cup B)=N_D(A)\cup N_D(B),\qquad
+ N_D(A\cap B)\subseteq N_D(A)\cap N_D(B).
+\]
+The cardinality formula for a union shows that $\card{N_D(A)}$ is
+submodular in $A$. We have
+\[
+ c_{D,U}(A)=\card{N_D(A)}-\card{D\cap A}+\card{U\cap A}.
+\]
+The last two cardinalities satisfy the submodular inequality with
+equality, which proves the claim.
 \end{proof}
 
-Fix sources $S$, protected vertices $W$, and forbidden destinations $F$.
-The predicate \lean{Cut.Legal} requires
+Fix a source set $S$, a protected set $W$ and a set $F$ of forbidden
+destinations. A side $A$ is \emph{legal} (\lean{Cut.Legal}) if
 \[
    S\subseteq A,\qquad \bd A\cap W=\varnothing,\qquad
    \text{no arc goes from } A \text{ to } F.
 \]
-The last condition also forbids arcs ending in $A\cap F$. This matters
-when a walk of positive length may return to a source. For the moment the
-set $T$ of marked terminals is independent of $F$.
+The last condition applies even to arcs ending in $A\cap F$. In
+particular it forbids a positive walk inside $A$ from returning to a
+source in $F$. The charged terminals $T$ need not coincide with $F$.
 
-We call $R$ internally reachable from $S$ if for every $X\supseteq S$
-with $R\nsubseteq X$ there is an arc
+A set $R$ is \emph{internally reachable} from $S$ (\lean{Cut.Internal})
+if, for each $X\supseteq S$ with $R\nsubseteq X$, there is an arc
 \[
     u\longrightarrow v,\qquad u\in R\cap X,\quad v\in R\setminus X.
 \]
-This is \lean{Cut.Internal}. For $S\subseteq R$ it says that every
-vertex of $R$ can be reached from $S$ while staying in $R$. Indeed, use
-for $X$ the vertices reached inside $R$. The converse follows by taking
-the first edge leaving $X$ on a witnessing walk. In particular,
-$R=\Reach_{H-Z}(S)$ has this property and $\bd R\subseteq Z$. A surviving
-out-neighbor of $R$ would also be reached.
+When $S\subseteq R$, this says exactly that every vertex of $R$ is
+reachable from $S$ inside $R$. For one direction, take $X$ to be the
+vertices reached inside $R$. For the converse, take the first arc
+leaving $X$ on a walk to a vertex of $R\setminus X$. In particular,
+for any deletion set $Z$, the set $R=\Reach_{H-Z}(S)$ is internally
+reachable and $\bd R\subseteq Z$. Every surviving out-neighbor of a
+reached vertex is itself reached.
 
-A legal side $Y$ need not consist entirely of reachable vertices. Its
-projection is
+A legal side $Y$ can contain vertices unreachable from $S$. Define its
+projection by
 \[
        P(Y)=\Reach_{H-\bd Y}(S).
 \]
-The first edge leaving $Y$ would enter a deleted vertex, so
-$P(Y)\subseteq Y$. We also have $\bd P(Y)\subseteq\bd Y$ and hence
+A walk leaving $Y$ would enter a deleted vertex at its first exit, so
+$P(Y)\subseteq Y$. Since $\bd P(Y)\subseteq\bd Y$, we also have
 $c_T(P(Y))\le c_T(Y)$. Moreover every internally reachable $R\subseteq Y$
-lies in $P(Y)$. Otherwise the defining edge for $X=P(Y)$ would have both
-ends in $Y$, and its surviving head would extend $P(Y)$. These facts are
-\lean{Cut.boundary_reach}, \lean{Cut.reach_projection},
-\lean{Cut.internal_projection}, and \lean{Cut.price_projection}.
+lies in $P(Y)$. Otherwise, taking $X=P(Y)$ in the definition gives an
+arc from $P(Y)$ to $R\setminus P(Y)$ whose endpoints are both in $Y$.
+Its head survives and must belong to $P(Y)$, a contradiction
+(\lean{Cut.internal_projection}).
 
-\subsection{A binary search with at most $4^p$ outputs}
+\subsection{A branching procedure with at most $4^p$ outputs}
 
 \begin{proposition}[Cover by minimum-cut queries]\label{prop:cuts-cover}
-For budget $p\ge 0$ there is a family $\mathcal A$ of at most $4^p$ legal
-sides of cost at most $p$ with the following property. Whenever $X$ is
-legal, $c_T(X)\le p$, and $R\subseteq X$ is internally reachable from $S$,
-some $Y\in\mathcal A$ satisfies
+\leanstatement{Cut.smallSides_spec}
+For any integer budget $p\ge0$, we can construct a family $\mathcal A$
+of at most $4^p$ legal sides of cost at most $p$ with the following
+property. If $X$ is legal, $c_T(X)\le p$, and $R\subseteq X$ is
+internally reachable from $S$, some $Y\in\mathcal A$ satisfies
 \[
                R\subseteq Y,\qquad c_T(Y)\le c_T(X).
 \]
-The search uses at most $2\cdot 4^p-1$ minimum-cut queries, counting also
-the unsuccessful ones.
+The construction uses at most $2\cdot 4^p-1$ minimum-cut queries,
+including unsuccessful ones.
 \end{proposition}
 
 \begin{proof}
-A node stores two sets $I,D$ and a remaining depth $m$. In addition to
-legality we require $I\subseteq X$ and $X\cap D=\varnothing$. Here $D$
-is the set forced outside, and every boundary vertex still costs one.
-These constraints, recorded by \lean{Cut.Req}, are closed under unions and
-intersections. For example, any protected successor of a vertex in an
-intersection belongs to both sides. An edge from the union into a forbidden destination would
-already start in one of the two constituents.
+\leanproof{Cut.smallSides_spec,Cut.search_cover,Cut.search_bounds}
+At a node of the search tree let $m$ be the remaining depth. Two sets
+$I,D$ specify additional constraints on legal sides $X$, namely
+$I\subseteq X$ and $X\cap D=\varnothing$. Here $D$ denotes the forced
+exclusions. We use the cost $c_T$ throughout. The sides satisfying all
+constraints (\lean{Cut.Req}) are closed under union and intersection.
+Indeed, each protected successor of a vertex in either side lies in
+that side, and neither side sends an arc to $F$.
 
-The query returns failure if no side meeting these constraints costs at
-most $p$. Otherwise it returns the largest minimizing side $A$. By
-Lemma~\ref{lem:cuts-submod}, the union and intersection of two minimizers
-are both minimizers, since each costs at least the minimum. Taking a
-finite union gives $A$. Every strict feasible superset of $A$ has strictly
-higher cost. This is the query interface in \lean{Cut.farQuery_spec}.
+The query fails if no such side costs at most $p$. Otherwise it returns
+the largest minimum-cost side $A$. To see that $A$ exists, apply
+Lemma~\ref{lem:cuts-submod} to two minimizers. Their union and
+intersection each cost at least the minimum, so both attain it. The
+union of all minimizers therefore gives $A$. In particular, every
+strict superset of $A$ satisfying the constraints costs more than $A$
+(\lean{Cut.farQuery_spec}).
 
-Start at $I=D=\varnothing$ and $m=2p$. At every node we maintain, for
-each side $X$ meeting the constraints there,
+Start with $I=D=\varnothing$ and $m=2p$. At every node, each side
+$X$ satisfying the constraints must also satisfy
 \begin{equation}\label{eq:cuts-inv}
        D\subseteq\bd X,\qquad 2p\le m+\card D+c_T(X).
 \end{equation}
-A failed query returns the empty family. If $\bd A\subseteq D$, return
-$\{A\}$. Indeed, an internally reachable $R\subseteq X$ extending outside
-$A$ would have an edge into $R\cap\bd A$, contradicting $X\cap D=\varnothing$.
-The minimum property gives the required cost comparison.
+A failed query returns the empty family. If the query returns $A$ with
+$\bd A\subseteq D$, return $\{A\}$. Indeed, any internally reachable
+$R\subseteq X$ extending outside $A$ would have an arc into $R\cap\bd A$,
+contrary to $X\cap D=\varnothing$. Minimality of the cost of $A$ gives
+the required comparison.
 
-Otherwise take the first $v\in\bd A\setminus D$ in a fixed vertex order.
-Now $\card D<\card{\bd A}\le c_T(A)\le p$, so
-\eqref{eq:cuts-inv} forces $m\ge1$. The children have parameters
+Otherwise choose the first $v\in\bd A\setminus D$ in a fixed vertex
+order. Since $\card D<\card{\bd A}\le c_T(A)\le p$,
+\eqref{eq:cuts-inv} gives $m\ge1$. Recurse with the two triples
 \[
      (A\cup\{v\},D,m-1)
      \quad\text{and}\quad
      (A,D\cup\{v\},m-1).
 \]
-The first child forces a strict superset of $A$, so the minimum increases
-by at least one there. In the second child $v$ stays outside and has a
-predecessor inside $A$. It belongs to the boundary of every allowed side
-in this child. Thus $\card D$ increases by one and the minimum cannot
-decrease. Both children preserve \eqref{eq:cuts-inv}.
+In the first child every admissible side strictly contains $A$, so its
+cost is at least $c_T(A)+1$. In the second child $v$ remains outside
+and has a predecessor in $A$. Thus $v$ lies on every admissible
+boundary, the number of forced exclusions increases by one, and no
+admissible side costs less than $A$. Each child preserves
+\eqref{eq:cuts-inv}.
 
-To prove coverage, replace the proposed $X$ by $A\cup X$. The intersection
-$A\cap X$ also meets the parent constraints, so
+For coverage, replace $X$ by $A\cup X$. The intersection $A\cap X$
+satisfies the parent constraints, so
 \[
  c_T(A\cup X)\le c_T(X)+c_T(A)-c_T(A\cap X)\le c_T(X).
 \]
-The union contains $R$ and meets one of the two child constraints according
-to membership of $v$. Induction in that child proves coverage. A binary
-tree of depth at most $m$ has at most $2^m$ leaves and $2^{m+1}-1$ nodes.
-Each leaf returns at most one side. Taking the union of the two child
-families can only reduce their total size. The formal bounds and coverage
-are \lean{Cut.search_bounds} and \lean{Cut.search_cover}, combined at the
-root in \lean{Cut.smallSides_spec}.
+The union still contains $R$ and satisfies the constraints of one child,
+according as it contains $v$ or omits it. Induction in that child proves
+coverage. A binary tree of depth at most $m$ has at most $2^m$ leaves
+and $2^{m+1}-1$ nodes. Each leaf contributes at most one side and each
+node makes one query. Setting $m=2p$ gives both bounds.
 \end{proof}
 
 \subsection{Recovering all important separators}
 
 Take $S=L$, $F=U$, $T=\varnothing$ and assume $L,U\subseteq W$.
-We allow $L\cap U\ne\varnothing$. For an admissible deletion set
-$Z$ disjoint from $W\cup C$, let $J_Z$ be the vertices reached from
-$L$ by a positive walk in $H-Z$, and let $R_Z=L\cup J_Z$.
-Thus $J_Z$ is the region denoted by $F(Z)$ in Section~\ref{sec:layers}.
-A separator has $J_Z\cap U=\varnothing$. Importance means
-inclusion-minimality together with the absence of a separator $Q$ with
-$\card Q\le\card Z$ and $J_Z\subsetneq J_Q$.
-
-We will use the domination lemma from Section~\ref{sec:layers}
-(\lean{dominates}) to test importance inside a bounded family.
+The sets $L$ and $U$ may intersect. For $Z$ disjoint from $W\cup C$,
+let $J_Z$ be the vertices reached from $L$ by positive walks in $H-Z$,
+and put $R_Z=L\cup J_Z$. Thus $J_Z$ is the region $F(Z)$ of
+Section~\ref{sec:layers} and $R_Z=\Reach_{H-Z}(L)$. The set $Z$ is a
+separator if $J_Z\cap U=\varnothing$. It is important if it is
+inclusion-minimal and no separator $Q$ with
+$\card Q\le\card Z$ satisfies $J_Z\subsetneq J_Q$.
 
 \begin{proposition}\label{prop:cuts-important}
+\leanstatement{important_count,separators_eq_filter}
 All important separators of cardinality at most $p$ occur among the
-boundaries of the sides returned by Proposition~\ref{prop:cuts-cover}.
-In particular there are at most $4^p$ of them. Pairwise comparisons of
-these boundaries suffice to enumerate the important separators of any
-specified size up to $p$.
+boundaries of the sides in Proposition~\ref{prop:cuts-cover}. In
+particular there are at most $4^p$ such separators. Pairwise comparisons
+among the returned boundaries suffice to identify the important
+separators of any specified size at most $p$.
 \end{proposition}
 \begin{proof}
-If $Y$ is legal, its boundary avoids $W$ by definition and $C$ by
-isolation. Each walk from $L$ surviving deletion of $\bd Y$ stays in $Y$,
-so a final edge into $U$ would contradict legality. Thus $\bd Y$ is a
-separator. Conversely, if $Z$ is a separator, $R_Z$ is legal. Indeed
-$\bd R_Z\subseteq Z$, and an edge from $R_Z$ into $U$ would reach a
-protected destination by a positive walk. Minimality now gives
-\[
-                   Z=\bd R_Z
-\]
-for every important $Z$.
+\leanproof{important_count,separators_eq_filter,Cut.realized}
+If $Y$ is legal, its boundary avoids $W$ by definition and $C$ because
+the vertices of $C$ are isolated. Every walk from $L$ surviving deletion
+of $\bd Y$ stays in $Y$, so a final arc into $U$ would contradict
+legality. Thus $\bd Y$ is a separator.
 
-Apply the cover to $X=R=R_Z$. We get $Y\supseteq R_Z$ and
-$Q=\bd Y$ with $\card Q\le\card Z$. Every walk witnessing membership
-in $J_Z$ lies inside $R_Z$ and hence survives deletion of $Q$. Therefore
-$J_Z\subseteq J_Q$, and importance gives equality. Now
-$R_Q=R_Z$ implies $Z=\bd R_Q\subseteq Q$, so $Z=Q$.
-The key declarations are \lean{Cut.important_boundary},
-\lean{Cut.realized}, and \lean{important_count}.
+Conversely, if $Z$ is a separator, $R_Z$ is legal. Its boundary lies
+in $Z$, and an arc from $R_Z$ into $U$ would reach a protected
+destination by a positive walk. Hence $\bd R_Z$ is a separating
+subset of $Z$. Minimality gives $Z=\bd R_Z$ for every important $Z$.
 
-The same argument shows that for important $Z$ any separator $Q$ of
-no greater size with $J_Z\subseteq J_Q$ equals $Z$. Use this uniqueness
-test on the returned boundaries. If $Z$ fails either part of importance,
-there is a proper separating subset or a separator of no greater size
-with strictly larger positive region. Take an important dominator of
-that competitor. It still witnesses a smaller cardinality or a strictly
-larger region, and it occurs in the returned family. This proves the test
-in \lean{separators_eq_filter}. In particular the implementation with
-$p=z$ retains precisely the important separators of size $z$, as proved
-by \lean{Cut.smallFilter_spec}.
+Now let $Z$ be important with $\card Z\le p$. Apply the cover to
+$X=R=R_Z$. It gives $Y\supseteq R_Z$ with $Q=\bd Y$ satisfying
+$\card Q\le\card Z$. Every walk witnessing membership in $J_Z$ lies
+inside $R_Z$, so it survives deletion of $Q$. Thus $J_Z\subseteq J_Q$.
+Importance gives equality, whence $R_Z=R_Q$. It follows that
+$Z=\bd R_Q\subseteq Q$, and the size comparison gives $Z=Q$.
+
+More generally, the last argument shows that if $Z$ is important,
+then any separator $Q$ with $\card Q\le\card Z$ and $J_Z\subseteq J_Q$
+equals $Z$. Test this condition against the returned boundaries.
+If $Z$ is not important, either a proper subset separates, or a separator
+of no greater size has a strictly larger region. In the former case the
+smaller set preserves every walk surviving deletion of $Z$. In either
+case, the domination lemma of Section~\ref{sec:layers} (\lean{dominates})
+gives an important separator of no greater size whose region contains
+the competing region. This separator differs from $Z$ and occurs among
+the returned boundaries, so the test rejects $Z$. To enumerate the
+important separators of size $z$ it suffices to run the search with
+$p=z$ and apply this test to the boundaries of size $z$.
 \end{proof}
 
 \subsection{Generating traces of a prescribed size}
 
-Now let $S,T\subseteq W$ and $F=\varnothing$. Write $S_0=S\setminus C$
-for the sources used in $H$. A feasible side $R$ is legal and internally
-reachable from $S_0$. Keep a feasible $R$ if $c_T(R)\le p$ and there is no
-strict feasible superset of cost at most $c_T(R)$. Denote the resulting
-family by $\mathcal G_p$. This is \lean{Cut.gateSides}. The name refers
-to the private gate of each terminal. Given the reachable vertices $R$
-of the original graph, separation requires deletion of every vertex of
-$\bd R$ and the gate of each $t\in T\cap R$. These deletions suffice
-because no edge can then carry a walk out of $R$ to a surviving vertex
-or through a surviving gate to the sink. Their total number is $c_T(R)$.
+Now take $S,T\subseteq W$ and $F=\varnothing$. In $H$ use the source
+set $S_0=S\setminus C$. Call $R$ \emph{feasible} if it is legal and
+internally reachable from $S_0$. Let $\mathcal G_p$ consist of the
+feasible sides $R$ of cost at most $p$ for which every strict feasible
+superset costs more than $R$ (\lean{Cut.gateSides}).
 
-Every feasible side of cost at most $p$ lies in a member of $\mathcal G_p$
-of no greater cost. To see this, maximize cardinality among its feasible
-supersets of no greater cost. This proves \lean{Cut.gate_dominates}.
-The finite search can realize the same family. Project the output of
-Proposition~\ref{prop:cuts-cover} by $P$ using sources $S_0$. Every
-projection is feasible, since its boundary stays inside the original
-boundary and it contains all sources. Given any feasible $R$ with
-$c_T(R)\le p$, the cover gives $Y\supseteq R$ at no greater cost, and
-$R\subseteq P(Y)$ with $c_T(P(Y))\le c_T(Y)$. Consequently every member
-of $\mathcal G_p$ equals one of the projections. Moreover a projection
-with a cheaper or equally costly strict feasible superset also has such
-a superset among the projections. Pairwise comparison therefore recovers
-exactly $\mathcal G_p$. In Lean these are \lean{Cut.gateSides_eq_filter}
-and \lean{Cut.flowGateSides_eq}.
+To interpret the terminal charge, attach a new undeletable sink and, for each
+$t\in T$, a path of length two from $t$ to the sink through a private
+deletable vertex. If $R$ is to be the set of original vertices reached
+from $S_0$ while the sink remains unreachable, we must delete every
+vertex of $\bd R$ and the private vertex of each $t\in R\cap T$.
+For feasible $R$ these deletions suffice. Internal reachability preserves
+all of $R$, and the deletions block every exit to a surviving original
+vertex and every path to the sink. Their number is $c_T(R)$.
 
-For deletion budget $d$ and trace size $s$ put $p=d+s$. Define the
-family of guesses by
+Every feasible $R$ of cost at most $p$ lies in some member of
+$\mathcal G_p$ of no greater cost. Indeed, among the feasible supersets
+of $R$ of cost at most $c_T(R)$, choose one of maximum cardinality
+(\lean{Cut.gate_dominates}).
+
+To compute $\mathcal G_p$, project each side returned by
+Proposition~\ref{prop:cuts-cover} using the sources $S_0$. The projections
+are feasible, since each contains $S_0$ and its boundary lies in the
+boundary of the original side. For any feasible $R$ of cost at most $p$,
+the cover supplies $Y\supseteq R$ with $c_T(Y)\le c_T(R)$, and
+\[
+     R\subseteq P(Y),\qquad c_T(P(Y))\le c_T(Y).
+\]
+If $R\in\mathcal G_p$, this forces $P(Y)=R$. Conversely, a projection
+outside $\mathcal G_p$ has a strict feasible superset of no greater cost.
+Applying the same argument to that superset gives a strictly larger
+projection of no greater cost. Thus pairwise comparisons among at most
+$4^p$ projections recover exactly $\mathcal G_p$
+(\lean{Cut.gateSides_eq_filter}).
+
+Given a deletion budget $d$ and a trace size $s$, put $p=d+s$. Write
+$\binom{A}{s}$ for the family of $s$-element subsets of $A$. The
+candidate family is
 \[
  \mathcal L_{d,s}=
  \begin{cases}
@@ -243,36 +263,39 @@ family of guesses by
         &s>0.
  \end{cases}
 \]
-The union counts each distinct subset once. The specification
-\lean{candidate} and the search \lean{fastCandidate} agree by
-\lean{fastCandidate_eq}.
+The union counts a subset only once, even if several sides contain it.
+The search based on projected sides computes this family
+(\lean{fastCandidate_eq}). Some candidates may never occur as traces.
 
 \begin{lemma}[Trace coverage]\label{lem:cuts-coverage}
+\leanstatement{mem_candidate,card_candidate}
 Suppose $Z\cap W=\varnothing$, $\card Z\le d$, and
 $B=\Reach_{G-(C\cup Z)}(S)\cap T$ has size $s$. Then
-$B\in\mathcal L_{d,s}$ and $\card{\mathcal L_{d,s}}\le 8^{d+s}$.
+$B\in\mathcal L_{d,s}$. Moreover, $\card{\mathcal L_{d,s}}\le 8^{d+s}$.
 \end{lemma}
 \begin{proof}
+\leanproof{mem_candidate,card_candidate}
 The case $s=0$ follows from the definition. Otherwise put
-$R=\Reach_{H-Z}(S_0)$. This side contains $S_0$ and is internally
-reachable. Its boundary lies in $Z$, so it is legal and
-$c_T(R)\le d+s$. A member of $\mathcal G_{d+s}$ containing $R$ contributes
-$B=R\cap T$ to the union. Each of at most $4^p$ members contributes at
-most $2^p$ guesses because it contains at most $p$ terminals. This proves
-\lean{mem_candidate} and \lean{card_candidate}.
+$R=\Reach_{H-Z}(S_0)$. Removing the deleted sources gives $B=R\cap T$.
+The set $R$ contains $S_0$ because $Z$ avoids $W$. It is internally
+reachable and $\bd R\subseteq Z$, so it is feasible and
+$c_T(R)\le d+s$. Some member of $\mathcal G_{d+s}$ contains $R$ and
+therefore contributes $B$ to the union. Each of the at most $4^p$
+members contains at most $p$ vertices of $T$, so it contributes at most
+$2^p$ subsets. Their total number is at most $4^p2^p=8^p$.
 \end{proof}
 
 \subsection{An integer weight for the sharp trace bound}
 
-The previous count treats all subsets contributed by different sides as
-distinct. To exploit the overlap, fix one witness for each distinct trace
-and follow all witnesses at once. The proof uses only finite sums and
-natural-number inequalities.
+The preceding estimate counts a subset once for every side that
+contributes it. To account for overlaps, we assign each distinct
+subset a single witness and bound the total weight of the witnesses.
 
 \begin{theorem}[Trace bound]\label{thm:cuts-trace}
-Let $p\ge1$, and let $\mathcal B$ be a family of distinct $s$-element
-sets. Suppose that for each $B\in\mathcal B$ there is an internally
-reachable side $R=R_B$ from $S$ with
+\leanstatement{Cut.trace_bound}
+Let $p\ge1$ and let $\mathcal B$ be a family of distinct $s$-element
+sets. Suppose that for each $B\in\mathcal B$ there is a side $R=R_B$
+internally reachable from $S$ with
 \[
             S\subseteq R,\qquad B\subseteq R\cap T,\qquad
             \card{\bd R}+\card{T\cap R}\le p.
@@ -284,21 +307,23 @@ Then
 \end{theorem}
 
 \begin{proof}
-We work directly with the boundary of $H$. Protections have served
-their purpose in producing the witnesses, so the proof can minimize over
-all vertex sets containing the prescribed sources.
+\leanproof{Cut.trace_bound,Cut.mass_bound}
+Fix one such $R_B$ for each $B$. No protection constraints are needed
+once the witnesses have been chosen. In this proof all minimizations
+range over supersets of a specified set of vertices of $H$.
 
-\paragraph{States.}
-Let $D$ be the set of vertices that still cost a unit when on the boundary,
-$U$ the remaining marks, $M$ the marks recorded so far, and $A$ the
-current source side. At this state write
+\paragraph{States and witnesses.}
+At each stage let $D$ be the set of vertices still charged on the
+boundary, $U$ the terminals still charged inside a side, $M$ the set
+of terminals recorded so far, and $A$ the current side. Write
 \[
      c=c_{D,U},\qquad \lambda=c(A),\qquad m=\card M,\qquad
      q_B=c(A\cup R_B).
 \]
-Require $c(X)>\lambda$ for every $X\supsetneq A$. Call this the
-farthest-side property. It implies $q_B\ge\lambda$. A surviving witness
-$R=R_B$ must satisfy
+We maintain $c(X)>\lambda$ for every $X\supsetneq A$. In particular
+$q_B\ge\lambda$. Initially all members of $\mathcal B$ survive. At each
+stage we require the witness $R=R_B$ of each surviving $B$ to satisfy
+the conditions of \lean{Cut.Valid} below.
 \begin{align}
  R&\subseteq D,\qquad B\subseteq M\cup(R\cap U),\qquad
  q_B\le p+\lambda, \label{eq:cuts-live}\\
@@ -306,184 +331,185 @@ $R=R_B$ must satisfy
              \quad\Longrightarrow\quad R\cap\bd X\ne\varnothing .
  \label{eq:cuts-reach}
 \end{align}
-Initially take $D=V$, $U=T$, $M=\varnothing$ and choose $A$ largest
-among minimum-cost supersets of $S$. Such an $A$ exists by
-Lemma~\ref{lem:cuts-submod}. Each $R$ is internally reachable, so
-\eqref{eq:cuts-reach} holds. Since $A\cap R$ contains $S$,
+Initially take $D=V$, $U=T$ and $M=\varnothing$. Among the
+minimum-cost supersets of $S$ choose $A$ of maximum cardinality.
+Every strict superset of $A$ then costs more. Internal reachability
+gives \eqref{eq:cuts-reach}. Since $S\subseteq A\cap R$,
+Lemma~\ref{lem:cuts-submod} gives
 \[
     c(A\cup R)\le c(R)+c(A)-c(A\cap R)\le c(R)\le p.
 \]
-Thus all witnesses start with \eqref{eq:cuts-live} and even $q_B\le p$.
+Thus every $B$ satisfies \eqref{eq:cuts-live}, with the stronger
+initial bound $q_B\le p$.
 
-\paragraph{Moves.}
-If $v\in U\cap A$, record $v$ by removing it from $U$ and inserting it
-into $M$. Both $\lambda$ and every $q_B$ decrease by one. The farthest-side
-property persists because any other side loses at most one unit. The
-witness conditions persist as well.
+\paragraph{Recording, erasure and expansion.}
+If $v\in U\cap A$, record $v$ by moving it from $U$ to $M$.
+Both $\lambda$ and every $q_B$ decrease by one. Each strict superset
+of $A$ loses at most one unit of cost, so it still costs more than $A$.
+All witnesses continue to satisfy \eqref{eq:cuts-live}
+and~\eqref{eq:cuts-reach}.
 
-If $U\cap A$ is empty and $v\in D\cap\bd A$, form two children. One
-erases the charge on $v$ by replacing $D$ with $D\setminus\{v\}$. Only
-witnesses with $v\notin R_B$ survive there. For these witnesses $v$ is
-still outside $A\cup R_B$ and has a predecessor inside $A$. Thus
-$\lambda$ and $q_B$ each fall by one. As before, all larger sides lose at
-most one unit. The other child expands $A$ to a largest minimum-cost
-superset $A'$ of $A\cup\{v\}$, preserving the farthest-side property
-by construction. All witnesses survive expansion. Condition
-\eqref{eq:cuts-reach} is preserved because the new side contains the old
-one. Put $\Delta=c(A')-c(A)$. The farthest-side property gives
-$\Delta\ge1$.
+If $U\cap A=\varnothing$ and $v\in D\cap\bd A$, form two children.
+In the first, erase the boundary charge on $v$ by removing it from $D$.
+Keep precisely the witnesses with $v\notin R_B$. For these, $v$ is
+outside $A\cup R_B$ and has a predecessor in $A$. Thus $\lambda$
+and $q_B$ each fall by one. Again, every strict superset of $A$ loses
+at most one unit.
 
-To check the budget condition, write $q=q_B$ and $q'=c(A'\cup R_B)$.
-Applying submodularity to $A'$ and $A\cup R_B$ yields
+In the second child, expand $A$ to a minimum-cost superset $A'$ of
+$A\cup\{v\}$, choosing one of maximum cardinality. Every strict
+superset of $A'$ costs more than $A'$. Since $A\subsetneq A'$, the
+increase $\Delta=c(A')-c(A)$ is at least one. Expansion keeps every
+witness. Condition~\eqref{eq:cuts-reach} persists since $A\subseteq A'$.
+For the budget condition, put $q=q_B$ and $q'=c(A'\cup R_B)$.
+Submodularity applied to $A'$ and $A\cup R_B$ gives
 \[
         q'+c\bigl(A'\cap(A\cup R_B)\bigr)\le c(A')+q .
 \]
 The intersection contains $A$, so its cost is at least $\lambda$.
-If $v\in R_B$ it also contains $v$, so its cost is at least $c(A')$
-by the minimizing property of $A'$. We have proved
+If $v\in R_B$, the intersection also contains $v$, so its cost is
+at least $c(A')$ by the choice of $A'$. Consequently
 \begin{equation}\label{eq:cuts-growth}
   q'\le q+\Delta,\qquad v\in R_B\ \Longrightarrow\ q'\le q .
 \end{equation}
-In particular $q'-(\lambda+\Delta)\le q-\lambda\le p$.
-The two comparisons in \eqref{eq:cuts-growth} are
-\lean{Cut.expand_cost} and \lean{Cut.force_cost}. Every move decreases
-$\card D+\card U+\card{V\setminus A}$, so the search used in this
-counting proof is finite.
+The first inequality gives $q'\le p+\lambda+\Delta$ as required.
+Each of the three operations decreases
+$\card D+\card U+\card{V\setminus A}$, so the recursion terminates.
 
-\paragraph{Mass inequality.}
-Write $[x]_+=\max(x,0)$. Give each surviving $B$ the weight
+\paragraph{Weight inequality.}
+Write $[x]_+=\max(x,0)$. Give each surviving $B$ the integer weight
 \[
  w_B=2^{p+\lambda-q_B}[2p-m-q_B]_+ .
 \]
-The exponent is nonnegative by \eqref{eq:cuts-live}. Recording a mark
-leaves the exponent unchanged, and $m$ rises by at most one while $q_B$
-falls by one. Thus recording does not decrease the weight.
+The exponent is nonnegative by \eqref{eq:cuts-live}. Recording a
+terminal preserves the exponent. Since $m$ rises by at most one and
+$q_B$ falls by one, the weight cannot decrease.
 
-At a two-child step let $w_B^-$ and $w_B^+$ denote the weights in the
-erasure and expansion children respectively, assigning zero to an absent
-witness. We claim
+In the two children let $w_B^-$ denote the weight after erasure and
+$w_B^+$ the weight after expansion. Give a discarded witness weight
+zero. We claim that
 \begin{equation}\label{eq:cuts-mass}
         (1+\Delta)w_B\le \Delta w_B^-+w_B^+.
 \end{equation}
-If $v\in R_B$, \eqref{eq:cuts-growth} shows that expansion raises the
-exponent by at least $\Delta$ without decreasing the positive part.
-Hence $w_B^+\ge 2^\Delta w_B\ge(1+\Delta)w_B$, which pays for the
-missing erasure child.
+If $v\in R_B$, the second inequality in \eqref{eq:cuts-growth} shows
+that expansion increases the exponent by at least $\Delta$ without
+decreasing the positive part. Hence
+$w_B^+\ge 2^\Delta w_B\ge(1+\Delta)w_B$, which suffices even though
+$w_B^-=0$.
 
 If $v\notin R_B$, set $a=2^{p+\lambda-q_B}$ and $x=2p-m-q_B$.
 Erasure gives exactly $a[x+1]_+$. Expansion gives at least
-$a[x-\Delta]_+$ by the first inequality of \eqref{eq:cuts-growth}.
-Consequently \eqref{eq:cuts-mass} follows from
+$a[x-\Delta]_+$ by the first inequality in \eqref{eq:cuts-growth}.
+Thus \eqref{eq:cuts-mass} reduces to
 \[
        (1+\Delta)[x]_+\le \Delta[x+1]_+ + [x-\Delta]_+ .
 \]
-For $x\le 0$ the left side vanishes. For $x>0$ replace the last positive
-part on the right by $x-\Delta$ to obtain equality. The factor
-$1+\Delta$ lets us sum over all $B$ with integer arithmetic.
+For $x\le0$ the left side vanishes. For $x>0$, replacing the last
+positive part by $x-\Delta$ gives equality. This proves
+\eqref{eq:cuts-mass} in both cases (\lean{Cut.mass_branch}).
 
-\paragraph{Termination and summation.}
-At a leaf $D\cap\bd A=U\cap A=\varnothing$. By
-\eqref{eq:cuts-reach} every surviving $R_B$ lies in $A$, since a vertex
-of $R_B\cap\bd A$ would belong to $D$. Thus $\lambda=q_B=0$ and
-$B\subseteq M$. If $m>2p$, all weights vanish. Otherwise there are
-at most $\binom{m}{s}\le\binom{2p}{s}$ distinct surviving sets and
-each has weight at most $2^p\cdot 2p$. It follows that
+\paragraph{Summation.}
+At a leaf, $D\cap\bd A=U\cap A=\varnothing$. Each surviving $R_B$
+lies in $A$. Otherwise \eqref{eq:cuts-reach} gives a vertex of
+$R_B\cap\bd A$, which would belong to $D\cap\bd A$.
+Thus $\lambda=q_B=0$ and $B\subseteq M$. If $m>2p$, all weights
+vanish. Otherwise at most $\binom{m}{s}\le\binom{2p}{s}$ distinct sets
+survive, each of weight at most $2^p\cdot 2p$. In either case,
 \[
              \sum_{B\text{ surviving}}w_B
-               \le 2^p\cdot 2p\binom{2p}{s}
+               \le 2^p\cdot 2p\binom{2p}{s}.
 \]
-at every leaf. The same bound holds at every node by induction. At a
-recording step use monotonicity. At a binary step sum
-\eqref{eq:cuts-mass} and apply the common upper bound to each child,
-then cancel the positive factor $1+\Delta$.
+Induction gives this bound at every node. At a recording step use the
+monotonicity of each weight. At a branching step sum
+\eqref{eq:cuts-mass} over $B$. The increase $\Delta$ is independent of
+$B$, so applying the common bound to both children and cancelling
+$1+\Delta$ gives the same bound at the parent.
 
-Initially $m=0$ and $q_B\le p$, so each initial weight is at least $p$.
-Cancelling $p>0$ gives the claimed inequality. This proves
-\lean{Cut.trace_bound}.
+Initially $m=0$ and $q_B\le p$, so each weight is at least $p$. The
+claim follows on dividing the bound at the root by $p>0$.
 \end{proof}
 
-For $\mathcal L_{d,s}$ and $s>0$, choose as witness for $B$ any
+For each $B\in\mathcal L_{d,s}$ with $s>0$, take as witness any
 $R\in\mathcal G_{d+s}$ contributing $B$. Apply
-Theorem~\ref{thm:cuts-trace} with $S_0$ as the source set. This gives
+Theorem~\ref{thm:cuts-trace} with source set $S_0$ to obtain
 \begin{equation}\label{eq:cuts-candidate-sharp}
               \card{\mathcal L_{d,s}}
                    \le 2^{d+s+1}\binom{2(d+s)}{s}.
 \end{equation}
-The same conclusion for $s=0$ follows from the definition.
-The formal application is \lean{card_candidate_sharp}, stated for
-$d+s>0$. The search used to construct the guesses has not changed.
+The bound for $s=0$ follows from $\mathcal L_{d,0}=\{\varnothing\}$.
+The declaration \lean{card_candidate_sharp} covers all cases with $d+s>0$.
 
 \subsection{The exact maximum for singleton traces}
 
 \begin{theorem}\label{thm:cuts-single}
-For $s=1$ the maximum size of $\mathcal L_{d,1}$ over all admissible
-finite instances is $2^d$.
+\leanstatement{candidate_singleton_max,card_candidate_singleton}
+For each $d\ge0$ the maximum of $\card{\mathcal L_{d,1}}$ over finite
+digraphs and choices of $S,T\subseteq W$ with $C=\varnothing$ is $2^d$.
+The upper bound holds for arbitrary prior deletions $C$.
 \end{theorem}
 \begin{proof}
-Put $p=d+1$. Identify each singleton with its terminal $t$ and choose a
-witness $R_t$ as above. Repeat the counting argument with one change at a
-recording step. When recording $v$, retire its singleton if it is still
-present. There is at most one such candidate. Thus every remaining $t$
-satisfies $t\in R_t\cap U$ and the recorded set can be discarded. Use the
-weight
+\leanproof{candidate_singleton_max,card_candidate_singleton}
+Put $p=d+1$. Identify each singleton with its terminal $t$ and fix a
+witness $R_t$ as above. Modify the recording step by discarding the
+singleton $\{v\}$, if present, when recording $v$. At most one
+singleton disappears in this step. Every remaining $t$ satisfies
+$t\in R_t\cap U$, so we no longer need the set $M$. Use the weight
 \[
                  a_t=2^{p+\lambda-q_t},
         \qquad q_t=c(A\cup R_t).
 \]
-At every state we claim
+We prove by induction that at every state
 \begin{equation}\label{eq:cuts-one}
                  \sum_{t\text{ surviving}} a_t\le \lambda 2^p .
 \end{equation}
-At termination the left side is empty. Indeed $R_t\subseteq A$ as
-before, which would place $t$ in the empty intersection $U\cap A$.
+At a leaf the sum is empty. Indeed, any surviving witness would
+satisfy $R_t\subseteq A$ as before, placing $t$ in $U\cap A$.
 
-At a recording step every remaining weight is unchanged, since $q_t$
-and $\lambda$ decrease together. The retired weight is at most $2^p$
-because $q_t\ge\lambda$. The new bound $(\lambda-1)2^p$ therefore leaves
-exactly enough room for the possible retirement.
+Recording a terminal preserves every remaining weight, since $q_t$
+and $\lambda$ decrease together. The discarded weight is at most
+$2^p$ because $q_t\ge\lambda$. Adding this to the bound
+$(\lambda-1)2^p$ for the child gives the required estimate.
 
-At a binary step the weights again satisfy
-$(1+\Delta)a_t\le\Delta a_t^-+a_t^+$. For $v\in R_t$ the expansion
-alone gives a factor of at least $2^\Delta$. Otherwise erasure keeps
-the weight and expansion can only increase it. Apply induction in the
-two children. Their bounds combine to
+At a branching step the weights again satisfy
+$(1+\Delta)a_t\le\Delta a_t^-+a_t^+$. For $v\in R_t$ expansion
+alone gives a factor of at least $2^\Delta$. Otherwise erasure preserves
+the weight and expansion cannot decrease it. The inductive bounds for
+the two children combine to give
 \[
     \Delta(\lambda-1)2^p+(\lambda+\Delta)2^p
                =(1+\Delta)\lambda 2^p,
 \]
-which proves \eqref{eq:cuts-one}. Initially every weight is at least
+proving \eqref{eq:cuts-one}. Initially every weight is at least
 $2^\lambda$, since $q_t\le p$. Hence
 \[
       \card{\mathcal L_{d,1}}\,2^\lambda
                \le \lambda\,2^{d+1}\le 2^\lambda 2^d.
 \]
-The last inequality uses $2\lambda\le 2^\lambda$ for every integer
-$\lambda\ge0$. It is immediate at zero, and for $\lambda=j+1$ follows
-from $j+1\le2^j$. This is the independent singleton estimate in
-\lean{Cut.single_trace_bound}, applied in \lean{card_candidate_singleton}.
+The last inequality uses $2\lambda\le 2^\lambda$ for each integer
+$\lambda\ge0$. It holds at zero, and for $\lambda=j+1$ follows from
+$j+1\le 2^j$. Cancelling $2^\lambda$ gives the upper bound
+(\lean{Cut.single_trace_bound}, \lean{card_candidate_singleton}).
 
-For equality, construct a graph with root $r$ and $2^d$ distinguished
-leaves, each of which can be isolated as the only reachable leaf using
-exactly $d$ deletions. At depth zero a single vertex is both root and
-leaf. For the next depth take two disjoint copies of the preceding
-graph and give them a new common root. Join it to each copy's root by
-a directed path of length two through a fresh gate. There are no other
-new arcs. The root and all distinguished leaves are protected.
+\paragraph{Attainment.}
+Construct a rooted digraph with $2^d$ distinguished leaves so that
+each can be made the only reachable leaf by deleting exactly $d$
+vertices outside the root and the leaves. For $d=0$ a single vertex is
+both root and leaf. To pass from $d$ to $d+1$, take two disjoint copies
+of the preceding graph. Join a new root to the root of each copy by a
+directed path of length two through a separate new vertex, called its
+gate. Add no other arcs.
 
-To reach a specified leaf in copy $i$, delete the gate of the opposite
-copy and lift the inductive deletion set into copy $i$. These sets are
-disjoint, so the budget rises by exactly one. The path through the
-surviving gate reaches the selected copy's root, which the inductive
-deletions avoid. Every surviving walk from that root lifts to the copy.
-Conversely, a walk reaching a leaf must use the surviving gate and
-then stay entirely in its copy. Its suffix projects to a surviving walk
-in the previous graph. The chosen leaf is therefore reached and all other
-leaves are excluded. The inductive step is \lean{Tree.isolate} and the
-construction is \lean{singleton_lower}.
+For a leaf in one copy, delete the gate of the other copy and the $d$
+vertices supplied by induction inside the selected copy. The surviving
+gate gives access to the selected root, which the inductive deletions
+avoid. A surviving walk to the chosen leaf in that copy extends to one
+from the new root. Conversely, every surviving walk from the new root
+to a leaf must pass through this gate and then stay inside the selected
+copy. Its suffix therefore reaches only the chosen leaf
+(\lean{Tree.isolate}).
 
-With $S=\{r\}$, $T$ the leaves, $W=S\cup T$ and $C=\varnothing$,
-Lemma~\ref{lem:cuts-coverage} puts every one of the $2^d$ singletons in
-the actual family. Every member is a singleton subset of $T$ by
-\lean{candidate_spec}. This proves attainment and the maximum in
-\lean{candidate_singleton_attained} and \lean{candidate_singleton_max}.
+With $r$ the root and $T$ the set of leaves, take $S=\{r\}$,
+$W=S\cup T$ and $C=\varnothing$. Lemma~\ref{lem:cuts-coverage} places
+each of the $2^d$ singleton subsets of $T$ in $\mathcal L_{d,1}$.
+This attains the upper bound (\lean{candidate_singleton_attained}).
 \end{proof}

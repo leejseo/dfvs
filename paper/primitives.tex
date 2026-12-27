@@ -1,35 +1,45 @@
 \section{Graph traversals and cycle detection}\label{sec:primitives}
-The graph operations in a cut filter and at a recursive split are finite
-searches. We detail their implementations here. These proofs also explain
-which vertex and arc visits enter the work bounds.
+We need two kinds of graph search. To compare two sides of a cut we
+compute the vertices reachable from a given set. To test a proposed
+feedback vertex set we find the vertices that still lie on a cycle.
+In both cases we count visits to vertices and entries of adjacency lists.
 \input{reachscan}
 
-The two filters use these traversals directly. For each side $Y$ the
-ordinary scan \lean{Cut.seen} starts at $S$ after deleting $\bd Y$.
-For two separators the positive scan \lean{Cut.ahead} starts with the
-successors of surviving sources. In both cases the comparison ranges
-over an explicit list of members of the bounded pool. The equalities
-\lean{Cut.seen_eq} and \lean{Cut.ahead_eq} justify the substitutions in
-\lean{Cut.flowGateSides_eq} and \lean{Cut.activeFilter_eq}. In the
-underlying search, \lean{Cut.activeSides_eq} replaces the extremal
-specification with the network computation of Section~\ref{sec:flow}.
+For a side $Y$, \lean{Cut.seen} starts at $S$ after deleting $\bd Y$.
+To compare two separators, \lean{Cut.ahead} starts at the successors
+of the surviving sources. The equalities \lean{Cut.seen_eq} and
+\lean{Cut.ahead_eq} let us use the two traversals in the filters
+of Section~\ref{sec:cuts} (\lean{Cut.flowGateSides_eq} and
+\lean{Cut.activeFilter_eq}). We compute the sides themselves using
+the network of Section~\ref{sec:flow} (\lean{Cut.activeSides_eq}).
 
 \input{scc}
 
-\subsection{The cycle test and the choice of a pivot}
-For a deletion set $X$ use the relation $H$ consisting of the arcs of $G$
-with both endpoints outside $X$. Label $H$ by the preceding procedure,
-and mark the heads of arcs whose endpoints have equal labels. A mark on
-$v$ certifies an arc $uv$ and a return path from $v$ to $u$. If the
-return path has length zero, the arc itself is a loop. Conversely, take
-the last arc of a positive closed walk ending at $v$. Its endpoints
-can reach each other, so the two labels coincide. This proves
-\lean{Cycle.marks_spec} and \lean{Cycle.mem_cyclic}.
+\subsection{Detecting cycles}
+For a deletion set $X$, let $H$ retain all vertices of $G$ and just
+the arcs with both endpoints outside $X$. Compute the labels of
+Proposition~\ref{prop:scc-rank} on $H$.
 
-The marked set is empty exactly when $X$ is a feedback vertex set.
-This is the test \lean{Cycle.decideFVS} used by \lean{decideAccept} and
-by the region checks. When the set is nonempty, taking its first vertex
-gives a certified pivot (\lean{Cycle.pivot_spec}). The two DFS passes
-cost $2(n+\card{E(H)})$ and the marking scan is charged $n+m$.
-As $\card{E(H)}\le m$, the total is at most $3(n+m)$
-(\lean{Cycle.visits_le}).
+\begin{lemma}
+\leanstatement{Cycle.marks_spec,Cycle.visits_le}
+For each arc $uv$ of $H$ with $r(u)=r(v)$, mark $v$.
+The marked vertices are exactly those lying on positive closed walks
+in $G-X$. Computing the labels and marking the vertices costs at most
+$3(n+m)$ visits.
+\end{lemma}
+\begin{proof}
+\leanproof{Cycle.marks_spec,Cycle.visits_le}
+A mark on $v$ gives an arc $uv$ and a walk back from $v$ to $u$.
+If that walk has length zero, the arc is a loop. Conversely, take the
+last arc of a positive closed walk ending at $v$. Its endpoints can
+reach each other, so their labels coincide. The two depth-first
+searches cost $2(n+\card{E(H)})$ visits. We charge $n+m$ for marking,
+and $\card{E(H)}\le m$.
+\end{proof}
+
+\leandef{Cycle.decideFVS,Cycle.pivot}
+Thus $X$ is a feedback vertex set exactly when no vertex is marked.
+We use this test to check the final answer of a branch and to test
+the regions in Section~\ref{sec:recursive}. If any vertex is marked,
+we can take the first one in a fixed enumeration as a vertex on a
+cycle, called the \emph{pivot} (\lean{Cycle.pivot_spec}).

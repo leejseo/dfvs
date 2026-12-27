@@ -1,58 +1,56 @@
 \section{Disjoint compression by interval traversal}\label{sec:algorithm}
 
-We now turn an index in the finite type \lean{Branch} into a search
-through the graph. Throughout this section \(W\) is a nonempty feedback
-vertex set, \(h=\card W\), and the budget is \(b\). The input gives
-neither a ranking nor any of the sets \(C_j\) in a sweep. An interval
-receives a guess for its first layer. It uses that guess to determine
-the first layers of its children before it processes any of them.
-This order of operations will let us apply the recovery lemma at the
-state in which the interval is entered.
+Let \(W\) be a nonempty feedback vertex set of \(G\), let \(h=\card W\),
+and fix a budget \(b\). We seek a feedback vertex set of size at most
+\(b\) disjoint from \(W\). We enumerate the branches of
+Section~\ref{sec:branching} and try to reconstruct a sweep from each.
+Each recursive call receives a proposal for the first layer of its
+interval. From this proposal, the current state, and the ticket it
+determines the first layers of its children before visiting any of
+them. Thus we can apply Lemma~\ref{lem:lean-recover} using the deletions at entry to the parent.
 
 \subsection{Reading a ticket}
 
-Fix a profile and a ticket. Use \lean{orderOf} to number the elements
-of any finite set \(S\) by a bijection \(\iota_S\) to
-\([\card S]_0\). Applied to a family \(\mathcal F\) of sets,
-\(\operatorname{pick}(\mathcal F,k)\) returns the set with number \(k\)
-if \(k<\card{\mathcal F}\), and returns \(\varnothing\) otherwise.
+For each finite set \(S\) fix a bijection \(\iota_S\) from \(S\) to
+\([\card S]_0\) (\lean{orderOf}). For a family \(\mathcal F\) of sets,
+let \(\operatorname{pick}(\mathcal F,k)\) return the member with index
+\(k\) if \(k<\card{\mathcal F}\), and \(\varnothing\) otherwise.
 Whenever \(\card{\mathcal F}\le q\), each \(Y\in\mathcal F\) can be
-chosen by an index in \([q]_0\), namely \(\iota_{\mathcal F}(Y)\).
-This is \lean{pick_exists}.
+chosen by the index \(\iota_{\mathcal F}(Y)\in[q]_0\)
+(\lean{pick_exists}).
 
-First read the nested subsets, called masks in \lean{Profile.masks}.
-Start with \(M_0=W\). For every \(i+1<\mu\), use the corresponding
-index of the ticket to pick \(M_{i+1}\) from the family of all
-\(a_{i+1}\)-subsets of \(M_i\). These masks remain fixed during the
-traversal. The varying state is a pair \((C,U)\) of finite sets of
-vertices. A successful reconstruction will have deleted the vertices in
-\(C\) and will still have to process the terminals in \(U\).
+Fix a profile and a ticket. We first construct the nested subsets
+\(M_i\) of \(W\), called \emph{masks}. Set \(M_0=W\). For each
+\(i+1<\mu\), use the corresponding index of the ticket to pick
+\(M_{i+1}\) from the family of all \(a_{i+1}\)-element subsets of
+\(M_i\) (\lean{Profile.masks}). These sets remain fixed throughout
+the traversal.
 
-The function \lean{Profile.solve} acts on a state. Its other arguments
-specify a level, an interval start, and a proposed layer \(L\) at that
-start. There are two cases.
+The state \((C,U)\) records the vertices \(C\) deleted so far and the
+terminals \(U\) still to be processed. Given an interval, a proposed
+first layer \(L\), and an input state, \lean{Profile.solve} returns
+the state after processing that interval.
 
 \paragraph{One layer.}
-At level zero the interval is \([j,j]\). Form
+For the level-zero interval \([j,j]\), form
 \[
    \mathcal Z=\operatorname{smallFilter}(G,W,C,L,U,z_j).
 \]
 For \(L,U\subseteq W\) these are exactly the important separators of
-size \(z_j\) blocking positive walks from \(L\) to \(U\) after the
-previous deletions \(C\), with \(W\) protected. This follows from
-\lean{Cut.smallFilter_spec}. The family is a filter of the boundary
-pool, so \lean{Cut.pool_card} bounds its size by \(4^{z_j}\).
-The actual call uses \lean{Cut.activeFilter}, which
-\lean{Cut.activeFilter_eq} identifies with this family even for an
-inconsistent ticket. Use the layer's index to pick \(Z\) from \(\mathcal Z\). The transition
-\lean{Profile.leaf} returns
+size \(z_j\) blocking positive walks from \(L\) to \(U\) after deletion
+of \(C\), with \(W\) protected (\lean{Cut.smallFilter_spec}).
+Since \(\mathcal Z\) is a subfamily of the boundary pool,
+\(\card{\mathcal Z}\le4^{z_j}\) by \lean{Cut.pool_card}. The procedure
+uses the bounded search \lean{Cut.activeFilter}, which gives the same
+family on every input by \lean{Cut.activeFilter_eq}. With the index
+for layer \(j\), pick \(Z\) from \(\mathcal Z\) and return
 \[
                  (C\cup Z,\ U\setminus L).
 \]
 
 \paragraph{An interval with children.}
-At \(J=J_{i+1}(a)=[a,c]\) put \(T=U\cap M_i\). Read the pair
-\((k_J,f_J)\) belonging to \(J\) and define
+For \(J=J_{i+1}(a)=[a,c]\) put \(T=U\cap M_i\). Use the pair
+\((k_J,f_J)\) in the ticket to select
 \[
   S_J=\begin{cases}
       T & a=1,\\
@@ -61,62 +59,66 @@ At \(J=J_{i+1}(a)=[a,c]\) put \(T=U\cap M_i\). Read the pair
       \end{cases}
 \]
 Here \(\mathcal L\) is the trace family of Section~\ref{sec:cuts},
-with source set \(L\) and terminal set \(T\). The call in
-\lean{Profile.select} uses \lean{fastCandidate}. Its equality to the
-specified family is \lean{fastCandidate_eq}. For each child start \(j\)
-the proposed first layer is
+with source set \(L\) and terminal set \(T\). The bounded construction
+\lean{fastCandidate} computes this family by \lean{fastCandidate_eq}.
+For every child beginning at \(j\), \lean{Profile.select} proposes
+the first layer
 \begin{equation}\label{eq:proposed-part}
   \widehat L_j=\{v\in S_J\mid \iota_{S_J}(v)<s_J,\
         a+f_J(\iota_{S_J}(v))=j\}.
 \end{equation}
-The index test makes \lean{part} defined even when earlier guesses
-make \(\card{S_J}\ne s_J\). In the case of equality, any labelling
-\(\rho\) of \(S_J\) by integers in \([a,a+P_{i+1}-1]\) can be realized
-by setting \(f_J(\iota_{S_J}(v))=\rho(v)-a\).
-Thus \(\widehat L_j=\{v\in S_J\mid\rho(v)=j\}\) simultaneously for all \(j\),
-as proved in \lean{part_exists}.
+The index test keeps the argument of \(f_J\) in its domain even if
+earlier guesses gave \(\card{S_J}>s_J\). When \(\card{S_J}=s_J\),
+any labelling \(\rho\) of \(S_J\) by integers in
+\([a,a+P_{i+1}-1]\) can be realized. Set
+\(f_J(\iota_{S_J}(v))=\rho(v)-a\). Then
+\(\widehat L_j=\{v\in S_J\mid\rho(v)=j\}\) for all \(j\) at once
+(\lean{part_exists}).
 
 \subsection{Processing the children}
 
-The set \(S_J\) and the function \(j\mapsto\widehat L_j\) use the
-state at entry to \(J\). Keep these proposals fixed as the state changes.
-Start with \(u=c\). While \(a\le u\), let \(j\) be the start of the
-unique level-\(i\) interval containing \(u\). Apply the level-\(i\)
-solver at \(j\) with proposed layer \(\widehat L_j\), replace the state
-by its output, and set \(u=j-1\). The definitions \lean{locate} and
-\lean{walk} implement this loop with a limit of \(c+1-a\) iterations.
-Each iteration removes at least one layer.
+Keep the proposals computed at entry to \(J\) fixed throughout the
+following loop. Start with \(u=c\). While \(a\le u\), let \(j\) be the
+left endpoint of the unique level-\(i\) interval containing \(u\).
+Process that child with the proposed layer \(\widehat L_j\), replace
+the state by the child's output, and set \(u=j-1\). Each iteration
+removes at least one layer, so \lean{walk} allows \(c+1-a\) iterations.
 
 \begin{lemma}[Right-to-left traversal]\label{lem:walk-correct}
-Suppose a sequence of states \(X_j\) is given. If every child at \(j\)
+\leanstatement{walk_correct}
+Let \(X_{a-1},\ldots,X_c\) be states. If every child beginning at \(j\)
 sends \(X_{e_i(j)}\) to \(X_{j-1}\), then the loop sends \(X_c\)
 to \(X_{a-1}\).
 \end{lemma}
 \begin{proof}
-The invariant at the start of an iteration is that the state equals
-\(X_u\), the remaining starts in \([a,u]\) all have ends at most \(u\),
-and at least \(u+1-a\) iterations remain available. Containment of the
-children in \(J\) gives the endpoint bound initially. Since \(a\) itself
-is a level-\(i\) start, no earlier start can have an interval containing
-\(u\ge a\). Thus \(a\le j\le u\). The bound \(e_i(j)\le u\) and the
-containment of \(u\) give \(e_i(j)=u\). The child therefore returns
-\(X_{j-1}\). All earlier starts have ends strictly before \(j\), and
-the remaining length drops by \(u+1-j\ge1\). This proves the invariant
-by induction on the iteration limit. At exit \(u=a-1\). The general
-statement in \lean{walk_correct} works for states of any type.
+\leanproof{walk_correct}
+At the start of each iteration the state is \(X_u\), all remaining
+children end at or before \(u\), and at least \(u+1-a\) iterations
+remain available. Initially these assertions follow from the input
+state, containment of the children in \(J\), and the iteration limit.
+
+Suppose \(u\ge a\). Since \(a\in D_i\), the child containing \(u\)
+starts at some \(j\) with \(a\le j\le u\). It ends at \(u\) because
+\(u\le e_i(j)\le u\). The child therefore returns \(X_{j-1}\).
+All earlier children end strictly before \(j\), and the length still
+to be processed drops by \(u+1-j\ge1\). This preserves the assertions
+with \(u\) replaced by \(j-1\). The loop exits at \(u=a-1\) with
+state \(X_{a-1}\).
 \end{proof}
 
-The initial call \lean{Profile.run} uses the root \(J_\mu(1)\), the
-proposed layer \(W\), and state \((\varnothing,W)\). For the final
-state the predicate \lean{accept} checks exactly
+At the root \(J_\mu(1)\) the initial call \lean{Profile.run} takes
+\(W\) as its proposed layer and \((\varnothing,W)\) as its input
+state. A branch is accepted precisely when its final state satisfies
 \begin{equation}\label{eq:branch-accept}
     U=\varnothing,\qquad \card C\le b,\qquad C\cap W=\varnothing,
           \qquad \FVS(G,C).
 \end{equation}
-An inconsistent guess can reach the end of a run. The test certifies
-the answer even in this case. In a fixed enumeration of all branches,
-\lean{disjointSolver} returns \(C\) from the first accepted state,
-or reports failure if there is none.
+The test \lean{decideAccept} uses finite set comparisons and the
+strongly connected components of the remaining graph. Thus even a
+branch with inconsistent guesses can be accepted only if \(C\) is
+a solution. In a fixed enumeration of the branches,
+\lean{disjointSolver} returns \(C\) from the first accepted state
+or reports failure if no state is accepted.
 
 \subsection{Reconstructing a sweep}
 
@@ -124,247 +126,250 @@ Fix a sweep with ranking \(\rho\) and use its profile. Write
 \[
      X_j=(C_j,U_j),\qquad U_j=\{v\in W\mid\rho(v)\le j\}.
 \]
-For a level-\(i\) call at \(a\), the proposed layer is needed precisely
-when
-\[
-                  i=0\quad\text{or}\quad a\ne 1.
-\]
-In fact, an internal call beginning at \(1\) sets \(S_J=T\) independently
-of \(L\). This exception in \lean{Sweep.Needed} matters when \(1\) is a
-compulsory start outside the selected residue class.
+We say that a call on \(J_i(a)\) \emph{needs} its first layer if
+\(i=0\) or \(a\ne1\) (\lean{Sweep.Needed}). An internal call at
+\(a=1\) sets \(S_J=T\) independently of \(L\). This exception permits
+\(1\) to be a left endpoint even when its layer lies outside the
+selected residue class.
 
 \begin{lemma}[Simultaneous choices]\label{lem:faithful-ticket}
-There is a ticket for which all the following statements hold.
+\leanstatement{Sweep.faithful_exists}
+There is a ticket with the following properties.
 \begin{enumerate}
 \item \(M_i=A_i\) for every \(i<\mu\).
-\item At a leaf \(j\), the input \(X_j,L_j\) gives output \(X_{j-1}\).
-\item In every internal interval \(J=J_{i+1}(a)=[a,c]\), on input
+\item At a leaf \(j\), the input state \(X_j\) and proposed layer
+\(L_j\) give output \(X_{j-1}\).
+\item In each internal interval \(J=J_{i+1}(a)=[a,c]\), on input
 \(X_c\) with \(L=L_a\) whenever \(a\ne1\), the proposals equal the true
 layers for all children that need them.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
+\leanproof{Sweep.faithful_exists}
 The selected sets begin with \(A_0=W\), are nested, and have sizes
-\(a_i\). For \(i+1<\mu\) the family of \(a_{i+1}\)-subsets of \(A_i\)
-has cardinality \(\binom{a_i}{a_{i+1}}\) and contains \(A_{i+1}\).
-Choose the index of \(A_{i+1}\) in this family. Induction gives the
-first assertion, as in \lean{Sweep.masks_exist}.
+\(a_i\) for \(i<\mu\). For \(i+1<\mu\), the family of
+\(a_{i+1}\)-element subsets of \(A_i\) has cardinality
+\(\binom{a_i}{a_{i+1}}\) and contains \(A_{i+1}\). Choose the index of
+\(A_{i+1}\) in this family. Induction gives \(M_i=A_i\)
+(\lean{Sweep.masks_exist}).
 
-At leaf \(j\), the set \(Z_j=C_{j-1}\setminus C_j\) is an important
-separator of size \(z_j\) by the sweep property and the definition of
-the profile. It therefore occurs in the bounded family for \(X_j,L_j\).
-Choose its index at layer \(j\). Then
+At leaf \(j\), \(Z_j=C_{j-1}\setminus C_j\) is an important separator
+of size \(z_j\) by the sweep property. Choose its index in the family
+for \(X_j,L_j\). Then
 \[
      C_j\cup Z_j=C_{j-1},\qquad U_j\setminus L_j=U_{j-1},
 \]
-which proves the second assertion (\lean{Sweep.cuts_exist}).
+which gives the second assertion (\lean{Sweep.cuts_exist}).
 
-For the third assertion fix \(J\) and put \(B_J=W_J\cap A_i\), so
-\(\card{B_J}=s_J\). We first show how to obtain \(S_J=B_J\). When
-\(a=1\), positivity of the ranking gives \(W_J=U_c\) and the rule
-\(S_J=U_c\cap A_i\) already suffices. Take the unique index \(0\).
-When \(a>1\), we may use \(L=L_a\). Set
-\(Z=C_{a-1}\setminus C_c\). Equation~\eqref{eq:profile-telescope} gives
-\(\card Z=d_J\), and \(Z\subseteq C_0\) makes \(Z\) disjoint from \(W\).
-By Lemma~\ref{lem:lean-recover},
+For the third assertion fix \(J\) and put \(B_J=W_J\cap A_i\).
+Then \(\card{B_J}=s_J\). We first choose \(k_J\) so that \(S_J=B_J\).
+When \(a=1\), positivity of \(\rho\) gives \(W_J=U_c\), so the rule
+\(S_J=U_c\cap A_i\) suffices. Take the unique index \(0\).
+
+When \(a>1\), the proposed layer is \(L_a\). Put
+\(Z=C_{a-1}\setminus C_c\). By \eqref{eq:profile-telescope},
+\(\card Z=d_J\), and \(Z\subseteq C_0\) implies \(Z\cap W=\varnothing\).
+Lemma~\ref{lem:lean-recover} gives
 \[
     \Reach_{G-(C_c\cup Z)}(L_a)\cap (U_c\cap A_i)=B_J .
 \]
-Consequently Lemma~\ref{lem:cuts-coverage} puts \(B_J\) in the trace
-family used by this call. We have \(s_J>0\) since \(a>1\). Hence both
-\lean{card_candidate} and \lean{card_candidate_sharp} apply, bounding
-the family size by \(B(d_J,s_J)=b_J\). This supplies an index
-\(k_J\in[b_J]_0\) choosing \(B_J\).
+Hence \(B_J\) belongs to the trace family by
+Lemma~\ref{lem:cuts-coverage}. Since \(a>1\) implies \(s_J>0\),
+both trace bounds apply, giving a family of size at most
+\(B(d_J,s_J)=b_J\). Some \(k_J\in[b_J]_0\) therefore selects \(B_J\).
 
-Every vertex of \(B_J\) has rank between \(a\) and \(c\), and the
-length of \(J\) is at most \(P_{i+1}\). We may use the true ranking
-in \eqref{eq:proposed-part}, so that
-\(\widehat L_j=B_J\cap L_j\). For any child needing a proposal,
-\(j\equiv r\pmod{P_i}\). Indeed, \(P_0=1\) at the leaves, and
-otherwise \(j\ne1\) is a start below the root. Thus \(L_j\subseteq A_i\)
-and \(L_j\subseteq W_J\), proving \(\widehat L_j=L_j\).
+Every rank in \(B_J\) lies between \(a\) and \(c\), and
+\(c+1-a\le P_{i+1}\). We can thus choose \(f_J\) to realize \(\rho\)
+in \eqref{eq:proposed-part}, giving \(\widehat L_j=B_J\cap L_j\).
+Every child needing a proposal satisfies \(j\equiv r\pmod{P_i}\).
+Indeed, \(P_0=1\) at the leaves, and otherwise \(j\ne1\) is a left
+endpoint below the root. Thus \(L_j\subseteq A_i\cap W_J=B_J\)
+and \(\widehat L_j=L_j\).
 
-This last construction is \lean{Sweep.split_exists}. It gives a single
-pair for \(J\) valid for every permitted input layer. Each choice was
-made on the prescribed state and occupies its own field of the ticket,
-so the choices can all be taken together. The conjunction is
-\lean{Sweep.Faithful} and the existence proof is
-\lean{Sweep.faithful_exists}.
+This constructs one pair \((k_J,f_J)\) valid for every permitted
+input layer at \(J\) (\lean{Sweep.split_exists}). Each choice uses
+the prescribed sweep state and occupies a separate position in the
+ticket. We may therefore make all the choices simultaneously.
 \end{proof}
 
 \begin{proposition}[Reconstruction]\label{prop:solve-correct}
-A ticket as in Lemma~\ref{lem:faithful-ticket} sends \(X_{e_i(a)}\)
-to \(X_{a-1}\) in each interval \(J_i(a)\) with \(i\le\mu\), provided
-\(L=L_a\) when the first layer is needed. In particular every solvable
-instance has an accepted branch.
+\leanstatement{Sweep.solve_correct,Sweep.run_correct}
+In every interval \(J_i(a)\) with \(i\le\mu\), a ticket as in
+Lemma~\ref{lem:faithful-ticket} sends \(X_{e_i(a)}\) to \(X_{a-1}\)
+provided \(L=L_a\) when the first layer is needed. In particular
+every solvable instance has an accepted branch.
 \end{proposition}
 \begin{proof}
-Induct on \(i\), allowing any start and proposed layer satisfying the
-hypothesis. Level zero is the second assertion of the lemma. At level
-\(i+1\) its third assertion gives the input-layer hypothesis for each
-child. The induction hypothesis now supplies the transitions in
-Lemma~\ref{lem:walk-correct}. Their composition is the required
-transition. This is \lean{Sweep.solve_correct}.
+\leanproof{Sweep.solve_correct,Sweep.run_correct}
+Induct on \(i\), allowing any left endpoint and proposed layer
+satisfying the hypothesis. Level zero is the second assertion of
+Lemma~\ref{lem:faithful-ticket}. At level \(i+1\) the third assertion
+gives the required first layer for each child that needs it. The
+induction hypothesis supplies the child transitions, which compose
+to the required transition by Lemma~\ref{lem:walk-correct}.
 
-At the root, \(X_H=(\varnothing,W)\). If \(\mu>0\), the first layer is
-unused. If \(\mu=0\), then \(1\le H\le P_0=1\) since \(W\ne\varnothing\),
-so \(L_1=W\) is exactly the proposed layer. In both cases the root
-returns \(X_0=(C_0,\varnothing)\), by \lean{Sweep.run_correct}.
-The sweep guarantees \eqref{eq:branch-accept}. Finally, the existence
-of a solution gives a sweep by \lean{sweep_exists}.
+At the root, \(X_H=(\varnothing,W)\). If \(\mu>0\), the first layer
+is unused. If \(\mu=0\), then \(1\le H\le P_0=1\) since \(W\ne\varnothing\),
+so \(L_1=W\) is exactly the proposed layer. In either case the root
+returns \(X_0=(C_0,\varnothing)\), which satisfies
+\eqref{eq:branch-accept}. Every solvable instance admits a sweep by
+\lean{sweep_exists}.
 \end{proof}
 
-Taking the set of first components of all accepted states gives
-\lean{results}. Every element is a disjoint solution by
-\lean{results_sound}, and a solvable input gives a nonempty set by
-\lean{results_complete}. The list search satisfies the same guarantees
-by \lean{disjoint_correct}, since a failure of the search excludes every
-accepted state in the enumeration.
+The set \lean{results} of first components of accepted states therefore
+consists of solutions and is nonempty on every solvable instance.
+The list search has the same guarantees since it fails only when the
+enumeration contains no accepted state (\lean{disjoint_correct}).
 
 \subsection{Work charged to one interval}
 
-Let \(n\) count the vertices, let \(m\) count the adjacent ordered pairs,
-and put \(N=n+m\). For a side search of budget \(p\) write \(q\) for its
-number of minimum-cut queries and \(f\) for the cardinality of its
-returned family. Define
+Let \(n\) be the number of vertices, \(m\) the number of adjacent ordered
+pairs, and \(N=n+m\). For a side search of budget \(p\), write \(q\)
+for the number of minimum-cut queries and \(f\) for the number of
+distinct sides returned. We charge \(\sigma(p,q,f)\) scans, where
 \begin{align}
  R(p,f)&=(f+1)^2+(f\,2^p+1)^2+(p+2)^2,\notag\\
  \sigma(p,q,f)&=(q+1)(p+2)+R(p,f).\label{eq:scan-tariff}
 \end{align}
-The function \lean{scans} uses this number of scans. The first term
-allows for the bounded searches inside each query. The other terms
-allow for pairwise comparisons of sides, comparisons of terminal
-subsets after expansion, and local bookkeeping.
+In \lean{scans}, the term \((q+1)(p+2)\) allows for the network
+traversals. The three terms of \(R\) allow for pairwise comparisons
+of sides, pairwise comparisons of the terminal subsets they generate,
+and local bookkeeping.
 
-To justify the expansion term, consider the trace family with \(p=d+s\).
-The gate sides \(\mathcal G_p\) are obtained by projection and filtering,
-so \(\card{\mathcal G_p}\le f\). For each \(Y\in\mathcal G_p\) we have
-\(\card{Y\cap T}\le p\) by the price bound. Hence the number of inputs
-to the union of families, counting repetitions, satisfies
+To bound the number of terminal subsets before duplicates are removed,
+consider a trace family with \(p=d+s\). Projection and filtering give
+at most \(f\) gate sides in \(\mathcal G_p\). Each \(Y\in\mathcal G_p\)
+satisfies \(\card{Y\cap T}\le p\) by the price bound. Thus
 \[
-        \sum_{Y\in\mathcal G_p}\binom{\card{Y\cap T}}s\le f\,2^p .
+        \sum_{Y\in\mathcal G_p}\binom{\card{Y\cap T}}s\le f\,2^p
 \]
-This is \lean{family_inputs}. At \(s=0\) the trace procedure can
-also return \(\{\varnothing\}\) directly.
+by \lean{family_inputs}. At \(s=0\) the procedure returns
+\(\{\varnothing\}\) directly.
 
-There is a separate comparison to visits in the split network.
-Let \(D\) count the residual path searches across all \(q\) queries.
-By \lean{Cut.Net.search_eq} and \lean{Cut.Net.pathSearches_le} we
-have \(D\le q(p+1)\). The network has \(2n+2\) nodes and
-\(m+4n\) wires. Visiting all nodes and both orientations of every wire
-therefore takes \(2n+2+2(m+4n)\le 12N\) visits when \(n\ge1\).
-Allow one extra traversal per query. The count \lean{cutVisits} satisfies
+For the network term, let \(D\) count the residual path searches
+across all \(q\) queries. By \lean{Cut.Net.pathSearches_le},
+\(D\le q(p+1)\). The split network has \(2n+2\) nodes and at most \(m+4n\)
+wires. One traversal therefore uses at most
+\(2n+2+2(m+4n)\le 12N\) visits since \(n\ge1\).
+Allowing one additional reverse traversal per query gives the comparison
 \begin{align*}
   &(D+q)\bigl(2n+2+2(m+4n)\bigr)+R(p,f)N\\
   &\hspace{2em}\le (q+1)(p+2)\,12N+R(p,f)N
     \le 12\,\sigma(p,q,f)N .
 \end{align*}
-This is \lean{cutVisits_le}. The factor \(12\) converts between the
-two counts. We use the graph-scan charge \(\sigma(p,q,f)N\) below.
+Thus \lean{cutVisits} is at most twelve times the charge
+\(\sigma(p,q,f)N\) in \lean{Profile.tariff} (\lean{cutVisits_le}).
+All subsequent bounds use this charge.
 
 \begin{lemma}[Local charge]\label{lem:local-charge}
-Each interval incurs a charge of at most \(D_0=2^{8(h+b+1)}N\).
-This holds for all tickets and all input states.
+\leanstatement{Profile.tariff_le}
+For every ticket and input state, the charge for one interval,
+excluding the recursive calls, is at most \(D_0=2^{8(h+b+1)}N\).
 \end{lemma}
 \begin{proof}
-For an arbitrary side search, \lean{Cut.smallSides_spec} gives
+\leanproof{Profile.tariff_le}
+By \lean{Cut.smallSides_spec}, a side search satisfies
 \(f\le4^p\) and \(q+1\le2\cdot4^p\). Set \(K=2^{3(p+1)}\).
-Each of \(q+1,p+2,f+1,f\,2^p+1\) is at most \(K\). Indeed
-\(p+2\le2^{p+1}\), the first and third terms are at most \(2^{2p+1}\),
-and the last is at most \(2^{3p}+1\). Consequently
+Then \(q+1\) and \(f+1\) are at most \(2^{2p+1}\), while
+\(p+2\le2^{p+1}\) and \(f\,2^p+1\le2^{3p}+1\).
+Thus each factor in \eqref{eq:scan-tariff} is at most \(K\), giving
 \[
            \sigma(p,q,f)\le 4K^2=2^{6(p+1)+2}\le 2^{8(p+1)}
 \]
-by \lean{scans_le}.
+as in \lean{scans_le}.
 
-For a state \((C,U)\), use the residual graph with all edges incident
-to \(C\) suppressed. The rule \lean{Profile.tariff} charges a side
-search on this graph with protected set \(W\) and the following
-parameters.
+For a state \((C,U)\), suppress the edges incident with \(C\) and
+protect \(W\). The rule \lean{Profile.tariff} charges the side search
+with the parameters shown below.
 \[
 \begin{array}{lcccc}
- &\text{source}&\text{charged}&\text{forbidden}&p\\
+ &\text{source}&\text{charged terminals}&\text{forbidden destinations}&p\\
  \hline
  \text{leaf }j & L & \varnothing & U & z_j\\
  J_{i+1}(a),\ a>1 & L\setminus C & U\cap M_i & \varnothing & d_J+s_J
 \end{array}
 \]
-Each scan is priced at the full \(N\), even if fewer edges remain.
-An internal call at \(a=1\) simply costs \(N\). In every search the
-profile gives \(z_j\le b\), \(d_J\le b\), and \(s_J\le h\), so
-\(p\le h+b\). This proves \lean{Profile.tariff_le} with the allowance
-\lean{Profile.allowance}.
+Each scan costs the full \(N\), even when fewer edges remain.
+An internal call at \(a=1\) costs one scan. For every other call
+the profile gives \(z_j\le b\), \(d_J\le b\), and \(s_J\le h\), so
+\(p\le h+b\). The claimed bound follows.
 \end{proof}
 
 \subsection{Summing over all runs}
 
 \begin{lemma}[Metered traversal]\label{lem:metered-traversal}
-Attach a counter to the state. At each call increase it by a
-nonnegative fee at most \(u\), possibly depending on the level, start,
-proposed layer, and state at entry. Erasing the counter leaves the
-ordinary output unchanged. On a level-\(i\) interval of length
-\(\ell\), the increase is at most \(\ell(i+1)u\).
+\leanstatement{Profile.metered_spec}
+Attach a counter to the state. At each call add a charge between \(0\)
+and \(u\) to the counter. The charge may depend on the level, left
+endpoint, proposed layer, and state at entry. The final state after
+discarding the counter agrees with the ordinary output. On a level-\(i\)
+interval of length \(\ell\) the counter increases by at most
+\(\ell(i+1)u\).
 \end{lemma}
 \begin{proof}
-First consider the loop alone. Suppose the ordinary and metered versions
-of each child agree after erasure, and the cost of a child is at most
-its length times \(v\). If the remaining interval is \([a,c]\) and the
-rightmost child begins at \(j\), the endpoint argument of
-Lemma~\ref{lem:walk-correct} gives its length as \(c+1-j\).
-Erasing the counter after this child gives the ordinary state for
-the remaining loop. Induction on the iteration limit bounds the
-combined increase by
+\leanproof{Profile.metered_spec}
+First consider the loop over children. Suppose that for each child
+the two versions agree after discarding the counter, and that the
+charge for a child is at most its length times \(v\).
+If the remaining interval is \([a,c]\) and the rightmost child begins
+at \(j\), the argument of Lemma~\ref{lem:walk-correct} gives its length
+as \(c+1-j\). Processing this child leaves the same ordinary state for
+the remaining loop in both versions. By induction on the iteration
+limit, the two versions therefore agree at exit and the combined
+increase is at most
 \[
-                (c+1-j)v+(j-a)v=(c+1-a)v.
+                (c+1-j)v+(j-a)v=(c+1-a)v .
 \]
-An empty loop has zero charge. This proves \lean{walk_meter}, including
-the case where the iteration limit is reached early.
+If the loop stops immediately the increase is zero. This also proves
+the bound for an iteration limit too small to process all the children
+(\lean{walk_meter}).
 
-Now induct on the level in \lean{Profile.metered}. At a leaf, erasure
-is immediate and the charge is at most \(u\). At level \(i+1\) the
-proposals depend only on the ordinary state. Apply the loop result with
-\(v=(i+1)u\) by the induction hypothesis. The fee of the current call
-is at most \(u\le\ell u\), so the total increase is at most
-\(\ell(i+2)u\). This proves \lean{Profile.metered_spec}.
+Now induct on the level. At a leaf the output agrees by construction
+and the charge is at most \(u\). At level \(i+1\) the proposals depend
+only on the ordinary state. The induction hypothesis lets us apply the
+loop bound with \(v=(i+1)u\). The current call contributes at most
+\(u\le\ell u\), giving a total increase of at most \(\ell(i+2)u\).
 \end{proof}
 
-The run \lean{Profile.execute} begins with one allowance \(D_0\) for
-ticket setup and the final test. Using Lemmas~\ref{lem:local-charge}
-and~\ref{lem:metered-traversal} at the root gives the per-branch bound
+The run \lean{Profile.execute} starts the counter at \(D_0\) to cover
+ticket preparation and the final test. At the root,
+Lemmas~\ref{lem:local-charge} and~\ref{lem:metered-traversal} bound
+the resulting charge per branch by
 \[
    \bigl(1+H(\mu+1)\bigr)D_0
-   \le (h+1)^2D_0\le 2^{2h}D_0 .
+   \le (h+1)^2D_0\le 2^{2h}D_0 ,
 \]
-Indeed, \(H,\mu\le h\) and \(h+1\le 2^h\).
-The result \lean{Profile.execute_spec} also identifies the output
-with that of \lean{Profile.run}.
+since \(H,\mu\le h\) and \(h+1\le 2^h\). This bound and equality of
+the output with that of \lean{Profile.run} hold for each branch
+(\lean{Profile.execute_spec}).
 
 \begin{proposition}[Disjoint compression]\label{prop:disjoint-cost}
-On a nonempty protected feedback vertex set \(W\),
-\lean{Compression.measuredCall} returns a disjoint feedback vertex set
-of size at most \(b\) if one exists, and reports failure otherwise.
-Its work for either \(\gamma=1\) or \(\gamma=3\) is at most
+\leanstatement{proposition9}
+Given a nonempty feedback vertex set \(W\) of \(G\), the procedure
+\lean{Compression.measuredCall} returns a feedback vertex set of size
+at most \(b\) disjoint from \(W\) if one exists, and reports failure
+otherwise. For each \(\gamma\in\{1,3\}\) its work is at most
 \[
                  2^{\gamma b\logstar h+34(h+b+1)}(n+m).
 \]
 \end{proposition}
 \begin{proof}
-Erasure gives the same list of states in the same order, so the
-first accepted answer agrees with that of \lean{disjointSolver}
-by \lean{Compression.measuredCall_out}. Correctness follows from
-\eqref{eq:branch-accept} and Proposition~\ref{prop:solve-correct}.
+\leanproof{proposition9}
+Discarding the counters gives the same list of states in the same
+order, so the first accepted answer agrees with that of
+\lean{disjointSolver} by \lean{Compression.measuredCall_out}.
+Correctness follows from \eqref{eq:branch-accept} and
+Proposition~\ref{prop:solve-correct}.
 
-The work \lean{totalWork} sums the charges of every branch, even those
-after the first success. By Proposition~\ref{prop:branch-count} and the
-per-branch estimate this is at most
+The work \lean{totalWork} includes all branches, even those after the
+first success. By Proposition~\ref{prop:branch-count} and the preceding
+bound per branch, the sum is at most
 \[
-      2^{\gamma b\logstar h+24(h+b)+2h+8(h+b+1)}N.
+      2^{\gamma b\logstar h+24(h+b)+2h+8(h+b+1)}N .
 \]
 The difference between the claimed exponent and this exponent is
-\(2b+26\). In particular the same upper bound in the proposition
-also covers twice the measured work, a fact used in the comparison of
-compression charges. The proof \lean{totalWork_le} takes the sharp
-branch count and allows any \(\gamma\ge1\) by monotonicity.
-The two instances and the answer specification are combined in
-\lean{proposition9}.
+\(2b+26\). Thus the stated bound also covers twice the measured work,
+which we shall use when comparing compression charges. The sharper
+branch count at \(\gamma=1\) in fact gives the same conclusion for
+every integer \(\gamma\ge1\) by monotonicity (\lean{totalWork_le}).
 \end{proof}

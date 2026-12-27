@@ -1,23 +1,24 @@
 \clearpage
-\section{Concordance and verification}\label{sec:guide}
+\section{From the preprint to Lean}\label{sec:guide}
 
 \noindent
-The item numbers in the first column refer to Lee~\cite{lee}. The second
-column points to the corresponding argument in this manuscript. The
-third gives Lean entry points. The source index expands this table to
-individual declarations, including the private lemmas.
+The first column uses the numbering of our preprint~\cite{lee}.
+The second gives the sections of this manuscript. Click any name
+in the last column to open the declaration in Lean. The
+\href{https://github.com/leejseo/dfvs/blob/main/paper/DECLARATIONS.md}{declaration index}
+also lists the private lemmas and links back to the manuscript source.
 
 \begin{center}\small
 \renewcommand{\arraystretch}{1.55}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
-Source & Section & Lean declarations under \lean{DFVS}\\
+Preprint & Sections & Lean declarations in \lean{DFVS}\\
 \midrule
-Theorem 1 & \ref{sec:conclusion} &
+Theorem 1 & \ref{sec:intro}, \ref{sec:conclusion} &
   \lean{theorem1_explicit}, \lean{theorem1}\\
-Theorem 2 & \ref{sec:conclusion} &
+Theorem 2 & \ref{sec:intro}, \ref{sec:conclusion} &
   \lean{theorem2}, \lean{no_answer_iff}, \lean{multigraph}\\
-Theorem 3 (use) & \ref{sec:recursive}--\ref{sec:conclusion} &
+Theorem 3$^{*}$ & \ref{sec:recursive}--\ref{sec:conclusion} &
   \lean{Recursive.split_structural}, \lean{Recursive.algorithm_spec}\\
 Proposition 4 & \ref{sec:layers}--\ref{sec:flow} &
   \lean{dominates}, \lean{Cut.smallFilter_spec}, \lean{important_count}\\
@@ -33,7 +34,7 @@ Algorithm 1 & \ref{sec:branching}--\ref{sec:algorithm} &
   \lean{Profile.solve}, \lean{Sweep.run_correct}, \lean{disjoint_correct}\\
 Proposition 9 & \ref{sec:algorithm} &
   \lean{totalWork_le}, \lean{proposition9}\\
-Corollary 10 & \ref{sec:compression}, \ref{sec:conclusion} &
+Corollary 10 & \ref{sec:intro}, \ref{sec:compression} &
   \lean{Arcs.reduction}, \lean{corollary10}, \lean{corollary10_coarse}\\
 Theorem 11 & \ref{sec:cuts} &
   \lean{Cut.trace_bound}, \lean{card_candidate_sharp}\\
@@ -43,35 +44,33 @@ Singleton case & \ref{sec:cuts} &
 \end{tabular*}
 \end{center}
 
-\paragraph{Differences in scope and proof.}
-Theorem 3 in the source is a previously published transformation for
-a supplied compression routine. Sections~\ref{sec:recursive}
-and~\ref{sec:conclusion} prove the needed DFVS result directly. This
-project makes no claim to reprove that separate transformation in its
-full generality. Proposition 4 uses positive walks with source and
-destination sets in place of auxiliary endpoints. Theorem 11 bounds
-the family implemented here, with a finite counting proof on vertex
-boundaries. The traversal can defer checks until the final state.
-These changes explain why some proof dependencies differ from the
-source even though both vertex bounds have the stated asymptotic form.
+\noindent
+$^{*}$In our preprint we apply the general transformation of
+Lokshtanov, Ramanujan and Saurabh~\cite{lrs} as Theorem~3.
+The two declarations in that row prove the decomposition and the
+resulting work bound specifically for directed feedback vertex set.
 
-\paragraph{Mechanical checks.}
-The command \texttt{./check.sh} builds the import graph, runs regression
-proofs, audits transitive axiom dependencies of every project declaration
-and replays the compiled library with \texttt{leanchecker}. The allowed
-foundational principles are propositional extensionality, classical
-choice and quotient soundness. A separate check follows the bodies of
-project definitions from both solvers. It checks for the presence of the
-traversals and rejects references to the exhaustive specification
-functions listed in \texttt{Audit.lean}. This check is a guard against
-implementation changes. The correctness and cost inequalities themselves
-are Lean theorems.
+\paragraph{Other changes to the proofs.}
+For Proposition~4 we work with positive walks between sets of vertices.
+This lets us specify the sources and forbidden destinations directly.
+In Algorithm~1 we may postpone checking a branch until we have made
+all its choices. For Theorem~11 we count sets of reachable terminals
+using the integer weights of Section~\ref{sec:cuts}.
+
+\paragraph{Verification.}
+Running \texttt{./check.sh} builds the library, checks the seven
+examples and replays the proofs with \texttt{leanchecker}. For each
+declaration we check that its only possible axiom dependencies are
+propositional extensionality, classical choice and quotient soundness.
+We also follow the definitions called by both solvers. The script
+checks that they use the graph traversals and that they do not invoke
+the exhaustive searches listed in \texttt{Audit.lean}.
 
 \clearpage
 \subsection*{Reading the Lean modules}
-Every row below identifies the source files for one part of the argument.
-Names are relative to the \texttt{DFVS/} directory and omit the
-\texttt{.lean} suffix. The import \texttt{DFVS.lean} exposes all rows.
+To load the whole library, write \texttt{import DFVS}.
+The table lists the files in \texttt{DFVS/} without the
+\texttt{.lean} suffix.
 
 \begin{center}\small
 \renewcommand{\arraystretch}{1.32}
@@ -94,16 +93,18 @@ Section & Subject & Modules\\
 \end{tabularx}
 \end{center}
 
-The entry point \lean{dfvs} calls \lean{Recursive.algorithm}.
-The latter fixes the fuel of \lean{Recursive.measuredSearch}. Its two
-local operations are \lean{Recursive.meteredSplit} and
-\lean{Recursive.recombine}. At a merge the call to
-\lean{Compression.measuredOracle} selects a budget and restores the
-known set, with each admissible nontrivial intersection guess giving a
-call to \lean{Compression.measuredCall}. The individual tickets use
-\lean{Profile.execute}. At an internal interval they request
-\lean{fastCandidate}, and at a leaf they request \lean{Cut.activeFilter}.
-Both use the split-network query of Section~\ref{sec:flow}.
-This order follows the calls from the public function down to the
-searches. The proof in the preceding sections works in the opposite
-direction.
+\paragraph{Following a call.}
+The function \lean{dfvs} calls \lean{Recursive.algorithm}, which starts
+\lean{Recursive.measuredSearch} with recursion limit $N+k+1$.
+At a nonempty graph, \lean{Recursive.meteredSplit} gives the two
+subproblems or reports failure. If both children return solutions,
+\lean{Recursive.recombine} calls \lean{Compression.measuredOracle}
+with the known feedback vertex set formed from the two answers and $S$.
+
+For each budget the procedure restores the vertices of the known
+set. When a compression is needed, it guesses the intersection with
+the current solution. An admissible guess leaving at least one terminal
+leads to \lean{Compression.measuredCall}. This runs \lean{Profile.execute}
+for each ticket. An internal interval beginning after layer one uses
+\lean{fastCandidate}. At a leaf we use \lean{Cut.activeFilter}.
+Both calls use the network of Section~\ref{sec:flow}.

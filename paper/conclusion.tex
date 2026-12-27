@@ -1,120 +1,209 @@
 \section{Solving the recurrence}\label{sec:conclusion}
-We now prove Theorem~\ref{thm:all}. First we analyze a run that charges a
-uniform amount for the split and uses the uniform compression account.
-Then we transfer the result to the graph searches and individual branch
-charges of the actual run.
+We first use the uniform charges of Section~\ref{sec:compression}.
+This separates the induction on the two subgraphs from the work of
+individual searches. We then compare the two runs on each subgraph,
+including the cases in which one or both children report failure.
 
-\subsection{A budget for a subtree}
-With the notation of Section~\ref{sec:compression}, put
-\begin{align*}
- \Psi_{a,c}(k)&=2^{ak\logstar k+(a+2c+1)(k+1)},\\
- U(k,N)&=(k+1)^2\cdot2\Psi_{a,c}(k)N, &
- P(k,N)&=(k+1)^3N .
-\end{align*}
-These are \lean{psi}, \lean{Recursive.unit} and \lean{Recursive.fee}.
-We have $P(k,N)\le U(k,N)$ since $2\Psi_{a,c}(k)\ge k+1$.
-If the two child sizes are $N_1,N_2$ and their common budget is $j$, then
+\subsection{The uniform bound}
+\leandef{Recursive.unit,Recursive.fee}
+Fix $a,c\in\N$. For a graph of size $N=n+m$ and a budget $k$, put
+\[
+ U(k,N)=2(k+1)^2\Psi_{a,c}(k)N,\qquad P(k,N)=(k+1)^3N .
+\]
+Here $P$ is the charge for a split, and we use multiples of $U$ to
+bound the work of a subtree. Since $2\Psi_{a,c}(k)\ge k+1$, we have
+$P(k,N)\le U(k,N)$.
+
+\begin{lemma}\label{lem:half}
+\leanstatement{Recursive.child_cost}
+Let $N_1,N_2$ be the sizes of the two children of a good plan and
+$j$ their common budget. Then
 \begin{equation}\label{eq:half}
               2\bigl(U(j,N_1)+U(j,N_2)\bigr)\le U(k,N).
 \end{equation}
-Indeed, either the sum of the sizes is at most $N/2$ with unchanged
-budget, or $j+1=k$ and the sum is at most $N$. In the latter case
-$\Psi_{a,c}(k)\ge2\Psi_{a,c}(j)$ by monotonicity of $\logstar$ and
-the linear term in the exponent. This is \lean{Recursive.child_cost}.
-
-\begin{lemma}[Recombination]
-Given minimum child runs, \lean{Recursive.merge} satisfies the minimum
-specification on the parent, and costs at most $6U(k,N)$.
 \end{lemma}
 \begin{proof}
-If either child fails, \lean{Recursive.children_yes} rules out a parent
-solution within budget. Otherwise let $Y,Z$ denote the two answers,
-viewed in the parent vertex type. The block condition implies that
-$W_0=S\cup Y\cup Z$ is a feedback vertex set. Its cardinality satisfies
+\leanproof{Recursive.child_cost}
+If $j=k$, then $2(N_1+N_2)\le N$ by case (a).
+Otherwise $j+1=k$ and $N_1+N_2\le N$. In this case
+$\Psi_{a,c}(k)\ge2\Psi_{a,c}(j)$, since $k\logstar k$ is
+nondecreasing and the linear term in the exponent increases by at
+least one. The remaining factor $(k+1)^2$ is also nondecreasing.
+\end{proof}
+
+\begin{lemma}[Merging the answers]\label{lem:merge}
+\leanstatement{Recursive.merge_spec}
+Suppose both children of a good plan return a minimum solution within
+budget or correctly report failure. Then \lean{Recursive.merge} gives
+the same guarantee for the parent. The merge costs at most $6U(k,N)$.
+\end{lemma}
+\begin{proof}
+\leanproof{Recursive.merge_spec}
+If either child fails, Lemma~\ref{lem:children} rules out a parent
+solution within budget. The merge then returns failure at zero cost.
+Otherwise let $Y,Z$ be the two answers, viewed as subsets of the parent
+vertex set. By the block condition, $W_0=S\cup Y\cup Z$ is a feedback
+vertex set of the parent. We have
 \[
        \card{W_0}\le4(k+1)^2+2k\le6(k+1)^2.
 \]
-The known-set procedure solves the full parent graph at budget $k$.
-Its answer may discard vertices of $W_0$. The guarantee
-\lean{Compression.oracle_bound}, instantiated with \lean{disjoint_correct},
-gives both minimality and the bound $2\Psi_{a,c}(k)\card{W_0}N$.
-This is exactly the argument of \lean{Recursive.merge_spec}.
+Apply the procedure of Section~\ref{sec:compression} at budget $k$ with
+known set $W_0$. Its answer may discard vertices of $W_0$.
+By \lean{Compression.oracle_bound} and \lean{disjoint_correct} it gives
+the required answer and costs at most
+$2\Psi_{a,c}(k)\card{W_0}N\le6U(k,N)$.
 \end{proof}
 
-Use $N+k+1$ units of recursion fuel, decreasing by one on each descent.
-Each child has smaller size plus budget. This follows from the two cases
-of \eqref{eq:half} using the size bounds directly, since a nonempty parent
-has $N>0$. The empty graph returns the empty set at zero cost. A failed
-split proves impossibility and incurs only $P(k,N)$. For a good plan
-the induction hypothesis and the merge lemma prove correctness. If $T$
-denotes the work, the same induction gives
+\begin{proposition}\label{prop:uniform}
+\leanstatement{Recursive.search_spec,Recursive.solve_spec}
+Use any split satisfying Proposition~\ref{prop:split}.
+With a recursion limit $t>N+k$, the uniform search returns a minimum
+solution within budget or correctly reports failure. Its work satisfies
 \[
- T(k,q)\le P(k,N)+14\bigl(U(j,N_1)+U(j,N_2)\bigr)+6U(k,N)
-          \le14U(k,N).
+  T(k,q)\le14U(k,N)\le 2^{ak\logstar k+(a+2c+7)(k+1)}N .
 \]
-The induction in \lean{Recursive.search_spec} holds for every fuel value
-strictly greater than $N+k$. Using $14\le2^4$, $k+1\le2^k$ and the
-estimate \lean{lrs_time_le} gives
+\end{proposition}
+\begin{proof}
+\leanproof{Recursive.search_spec,Recursive.solve_spec}
+Induct on $t$, decreasing the limit by one on each descent.
+At $t=0$ the hypothesis is impossible. The empty graph returns the
+empty set at zero cost. On a nonempty graph a failed split proves
+impossibility and costs only $P(k,N)$.
+
+For a good plan, each child satisfies $N_i+j<N+k$.
+Indeed, if $j=k$, then $N_i\le N/2<N$, and otherwise $j<k$ and
+$N_i\le N$. Thus we can apply the induction hypothesis to both
+children. Lemma~\ref{lem:merge} proves correctness. By \eqref{eq:half},
+\begin{align*}
+ T(k,q)&\le P(k,N)+14\bigl(U(j,N_1)+U(j,N_2)\bigr)+6U(k,N)\\
+       &\le (1+7+6)U(k,N).
+\end{align*}
+For the exponential bound, $k+1\le2^k$ gives
+$2(k+1)\Psi_{a,c}(k)N\le F_{a,a+2c+2}(k,N)$
+(\lean{lrs_time_le}). The remaining factor $14(k+1)$ is at most
+$2^{4+k}\le2^{5(k+1)}$. We take $t=N+k+1$ in \lean{Recursive.solve}.
+\end{proof}
+
+\subsection{The measured bound}
+\leandef{Recursive.Tracks}
+Take $c=34$ and $a\ge1$. We compare a measured run with a uniform run
+by requiring identical answers and measured work at most $128$ times
+the uniform charge. Equality of answers matters because the two
+solutions returned by the children determine the set $W_0$ at a merge.
+
+\begin{lemma}\label{lem:tracking}
+\leanstatement{Recursive.measuredSearch_tracks}
+For every recursion limit $t$, this comparison holds for
+\lean{Recursive.measuredSearch} and the uniform search using the
+pair from Proposition~\ref{prop:selection}.
+\end{lemma}
+\begin{proof}
+\leanproof{Recursive.measuredSearch_tracks,Recursive.recombine_tracks}
+Induct on $t$. With no levels remaining, both searches return failure
+at zero cost. With a positive limit, both return the empty set on the
+empty graph. Otherwise Lemma~\ref{lem:splitcost} gives the same split
+and bounds its measured work by $128P(k,N)$. This proves the comparison
+if the split fails.
+
+On success, apply the induction hypothesis to the two children.
+If a child fails, both merges return failure at zero cost. Otherwise
+they use the same $W_0$. By Theorem~\ref{thm:lean-account} the two
+compression procedures return the same answer and the measured work
+is at most the uniform charge. The measured merge multiplies this work
+by $64$, which is at most $128$. Adding the bounds for the split,
+the two children and the merge proves the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:measured}
+\leanstatement{Recursive.algorithm_spec}
+For every integer $a\ge1$, \lean{Recursive.algorithm} returns a minimum
+feedback vertex set if one has size at most $k$, and reports failure
+otherwise. Its work is at most
 \[
-   14U(k,N)\le 2^{ak\logstar k+(a+2c+7)(k+1)}N
+                  2^{ak\logstar k+(a+82)(k+1)}N .
 \]
-as recorded in \lean{Recursive.solve_spec}.
+\end{theorem}
+\begin{proof}
+\leanproof{Recursive.algorithm_spec}
+Propositions~\ref{prop:selection} and~\ref{prop:split} supply the split
+required by Proposition~\ref{prop:uniform}. Apply Lemma~\ref{lem:tracking}
+at $t=N+k+1$. Equality of answers gives correctness. The factor
+$128=2^7$ adds at most $7(k+1)$ to the exponent. As $2\cdot34+7+7=82$,
+we obtain the stated bound.
+\end{proof}
 
-\subsection{The run whose work appears in the statement}
-Take $c=34$ and $a\ge1$. The relation \lean{Recursive.Tracks} between
-a measured and a uniform run requires identical answers and work at
-most $128$ times the uniform work. Induct on the common fuel. Both
-versions use the same plan by \lean{Recursive.meteredSplit_spec}, and
-the charge for producing it is at most $128P(k,N)$. On a successful
-split apply induction on the two actual child graphs. Equality of their
-answers ensures that both versions either skip the merge or compress
-the same $W_0$. The measured merge charges $64$ times the measured
-known-set work, which is bounded before multiplication by the uniform
-account by \lean{Compression.measuredOracle_spec}. This proves
-\lean{Recursive.recombine_tracks}. Adding costs establishes
-\lean{Recursive.measuredSearch_tracks}, also for failed splits.
+In particular $a=1$ gives the coefficient $83$ in
+Theorem~\ref{thm:all}, and $a=3$ gives $85$ in
+Corollary~\ref{cor:coarse}. The algorithm itself does not depend on $a$.
 
-The factor $128=2^7$ adds at most $7(k+1)$ to the exponent. Therefore
-\lean{Recursive.algorithm_spec} gives
-\[
-    \operatorname{work}(\mathrm{dfvs})
-    \ \le\ 2^{ak\logstar k+(a+2\cdot34+7+7)(k+1)}N .
-\]
-For $a=1$ the linear coefficient is $83$, and for $a=3$ it is $85$.
-Both estimates concern the same run. The measured proof uses the sharp
-ticket count in both instances. The separate coarse counting argument
-appears in \lean{branches_coarse}. The projection of
-Section~\ref{sec:compression} gives the arc statements. For $k\ge2$,
-$k+1\le2k$ and $\logstar k\ge1$ give the common coefficient $173$ via
-\lean{coarse_time_asymptotic}. Finally, if the answer is absent the
-failure specification rules out a feasible set. If no such set exists,
-a successful answer would itself contradict this. This proves
-\lean{no_answer_iff} and completes Theorem~\ref{thm:all}.\hfill$\square$
+\subsection{Small examples}
+The first five proofs in \href{https://github.com/leejseo/dfvs/blob/main/Tests.lean}{\texttt{Tests.lean}}
+use the theorems of Section~\ref{sec:intro} to determine the answers
+independently of how the algorithm orders the vertices. The last two
+evaluate the traversals on explicit adjacency lists.
 
-\subsection{Boundary cases checked against the public interface}
-The regression file \texttt{Tests.lean} gives small instances on which the
-specifications determine the answer independently of the enumeration order.
+\begin{example}[The empty graph]
+\leanstatement{test1}
+On a graph with no vertices, the vertex algorithm returns the empty
+set at budget zero.
+\end{example}
+\begin{proof}
+\leanproof{test1}
+There is no vertex at which a positive closed walk could start, so
+the empty set is feasible. This rules out failure. A successful answer
+has cardinality at most zero and is therefore empty.
+\end{proof}
 
-\paragraph{Empty and cyclic graphs.}
-On the empty type at budget zero, the empty set is feasible, ruling out
-failure. A successful set has size zero. On the one-point type with a
-loop, any solution must contain the point, by \lean{Compression.loop_forced}.
-The result is failure at zero and the singleton at one. On the Boolean
-type with an arc between distinct vertices in either direction, the two
-steps concatenate to a positive closed walk. This rules out the only
-possible set of size zero.
+\begin{example}[One loop]
+\leanstatement{test2,test3}
+On one vertex $v$ with a loop, the vertex algorithm reports failure
+at budget zero and returns $\{v\}$ at budget one.
+\end{example}
+\begin{proof}
+\leanproof{test2,test3}
+The empty set leaves the loop intact. Hence every feedback vertex set
+contains $v$ (\lean{Compression.loop_forced}). Deleting $v$ leaves
+no walk of positive length, so $\{v\}$ is the unique solution at
+budget one.
+\end{proof}
 
-\paragraph{Two labelled loops on one vertex.}
-Let both endpoint maps send each Boolean arc label to the unique vertex.
-If a projected solution omits even one label, that label witnesses a
-remaining loop. Thus any solution contains the entire two-element arc
-type and the arc run at budget one must fail. This example tests the
-part of \lean{corollary10} that would be lost on identifying parallel arcs.
+\begin{example}[Two opposite arcs]
+\leanstatement{test4}
+On two vertices $u,v$ with arcs $uv$ and $vu$, the vertex algorithm
+reports failure at budget zero.
+\end{example}
+\begin{proof}
+\leanproof{test4}
+A set of size zero deletes neither endpoint. Concatenating the two
+arcs gives a positive closed walk from $u$ to itself. The failure
+criterion of Theorem~\ref{thm:all} applies.
+\end{proof}
 
-\paragraph{Starting a search.}
-With empty adjacency lists the ordinary scan from one vertex returns that
-vertex, while the positive scan returns no vertex. On the two-cycle, the
-positive scan reaches its own starting vertex unless the other vertex is
-deleted. The ordinary scan without deletions counts four visits, two to
-vertices and two to adjacency entries. The last two regression proofs
-reduce the actual list traversals on these inputs.
+\begin{example}[Parallel loops]
+\leanstatement{test5}
+On one vertex with two labelled loops, the arc algorithm reports
+failure at budget one.
+\end{example}
+\begin{proof}
+\leanproof{test5}
+Any label omitted from the answer would give a surviving loop. A
+feedback arc set must therefore contain both labels, which exceeds
+the budget. This is why we keep arc identities in Corollary~\ref{cor:arc}.
+\end{proof}
+
+\begin{example}[Returning to the source]
+\leanstatement{test6,test7}
+From a single source in a graph without arcs, ordinary reachability
+gives the source and positive reachability gives the empty set.
+On the directed two-cycle, a positive walk returns to the source
+unless we delete the other vertex. With no deletions the ordinary
+search makes four visits after initialization.
+\end{example}
+\begin{proof}
+\leanproof{test6,test7}
+With empty adjacency lists, only the ordinary search places the
+source on the initial stack. On the two-cycle the first step reaches
+the other vertex, whose only successor is the source. Deleting that
+vertex leaves no first step. With both vertices present the ordinary
+search pops each vertex once and examines one entry in each row.
+\end{proof}

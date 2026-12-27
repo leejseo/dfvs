@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=27mm,top=28mm,bottom=29mm,headheight=23pt]{geometry}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=27mm,headheight=23pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{newtxtext,newtxmath}
@@ -10,9 +10,12 @@
 \definecolor{slate}{HTML}{485C6A}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
   pdftitle={Directed feedback sets in Lean 4},
-  pdfsubject={A proof companion to Hexagon 2612.01896v1}]{hyperref}
+  pdfauthor={Jongseo Lee},
+  pdfsubject={Lean 4 formalization of Hexagon 2612.01896v1 with GPT-Astra 6.3}]{hyperref}
 \urlstyle{tt}
-\newcommand{\lean}[1]{\begingroup\color{sea}\small
+\input{margins}
+\newcommand{\lean}[1]{\begingroup\normalfont\color{sea}\small
+  \def\UrlBreaks{\do\.\do\_}%
   \ifcsname src@#1\endcsname
     \href{https://github.com/leejseo/dfvs/blob/main/\csname src@#1\endcsname}{\nolinkurl{#1}}%
   \else\nolinkurl{#1}\fi\endgroup}
@@ -31,14 +34,14 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 \numberwithin{equation}{section}
 \titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{0.7em}{}
 \titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.7em}{}
 \setlist{itemsep=2pt,topsep=5pt}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{slate}DIRECTED FEEDBACK SETS}
-\fancyhead[R]{\small\sffamily\color{sea}Lean 4 \enspace / \enspace Proof companion}
+\fancyhead[R]{\small\sffamily\color{sea}Lean 4 formalization}
 \fancyfoot[L]{\small\sffamily\color{slate}Hexagon 2612.01896v1}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -51,107 +54,154 @@
 \allowdisplaybreaks[2]
 \begin{document}
 \thispagestyle{empty}
-\noindent{\color{sea}\sffamily\bfseries PROOF COMPANION\quad / \quad HEXAGON 2612.01896v1}
-\par\vspace{8mm}
+\noindent{\small\sffamily\color{sea}LEAN 4 FORMALIZATION\qquad
+  \href{https://hexagonmath.org/2612.01896}{Hexagon 2612.01896v1}}
+\par\vspace{6mm}
 \noindent{\fontsize{28}{32}\selectfont\bfseries\color{ink}Directed feedback sets in Lean 4\par}
-\vspace{2mm}
-\noindent{\large\color{slate}Depth layers, finite cut counts and recursive compression\par}
-\vspace{5mm}
-{\color{sea}\hrule height 1pt}
+\vspace{1.8mm}
+\noindent{\large Jongseo Lee\par}
+\vspace{4mm}
+{\color{sea}\hrule height 0.8pt}
 \vspace{4mm}
 \noindent
-We give a mathematical reading of the Lean formalization of Lee's algorithm~\cite{lee}.
-For a finite directed graph of size $N=n+m$ and a natural budget $k$, the vertex
-solver returns a minimum solution when one fits, and reports failure exactly when
-none fits. Its work in the graph-scan model is at most
-\[
-                2^{\,k\logstar k+83(k+1)}N .
-\]
-The arc solver keeps separate identities for parallel arcs and has the same
-bound with $86$ in place of $83$. Both bounds include $k=0$.
+We used OpenAI's GPT-Astra 6.3 to formalize our preprint
+\emph{A Nearly Single-Exponential Algorithm for Directed Feedback Vertex
+Set}~\cite{lee} in Lean~4. This manuscript follows the Lean proofs.
 
-Two proof choices determine the organization of this companion. A finite
-integer-weight argument counts reachable terminal sets directly on the vertex
-boundary. A decomposition around one vertex on a cycle replaces the external
-recursive-compression step in the proof of the main result. We derive the
-decomposition using two adjacent minimum cuts of a single residual network.
+Given a directed graph with $n$ vertices and $m$ arcs and a budget $k$,
+we find a smallest set of vertices whose deletion leaves the graph acyclic,
+or report that every such set has more than $k$ vertices. In the model
+of Section~\ref{sec:intro}, the algorithm uses at most
+\[
+                    2^{k\logstar k+83(k+1)}(n+m)
+\]
+units of work, where $\logstar$ is the iterated binary logarithm.
+For arc deletion, the same bound holds with $86$ in place of $83$.
+
+We prove the bound on the number of reachable terminal sets by summing
+integer weights. We also give a direct proof of the recursive step for
+directed feedback vertex set. This lets us verify the algorithm without
+assuming a general recursive compression theorem.
 
 \begingroup
-\renewcommand{\contentsname}{Guide to the proof}
+\renewcommand{\contentsname}{Contents}
 \tableofcontents
 \endgroup
 \vfill
 \noindent{\small\color{slate}%
-Linked names refer to declarations under \texttt{DFVS} unless
-qualified otherwise. The accompanying index links source declarations to their files and
-proofs and records the section for each module. This document
-follows the formal proof and uses its own numbering.}
-\clearpage
-\section{Statements and computational model}\label{sec:intro}
-A vertex set $X$ solves the directed feedback vertex set problem if every
-positive closed walk meets $X$. Write $m$ for the number of ordered adjacent
-pairs and $n$ for the number of vertices. In the multigraph formulation $m$
-counts labelled input arcs. A budget is a natural number. Put $t_0=1$,
-$t_{i+1}=2^{t_i}$ and $\logstar h=\min\{i:h\le t_i\}$, including
-$\logstar 0=\logstar 1=0$. All exponents below are integers.
+Click a file name or line range in the right margin to open the Lean
+\textbf{Statement}, \textbf{Proof} or \textbf{Definition} on GitHub.
+Inline names omit the namespace \texttt{DFVS}.
+Section~\ref{sec:guide} gives the theorem numbers in our preprint.}
+\newgeometry{left=18mm,right=43mm,marginparsep=4mm,marginparwidth=34mm,top=26mm,bottom=27mm,headheight=23pt}
 
-\begin{theorem}[Vertex and arc outputs]\label{thm:all}
-For every finite vertex type, every adjacency relation and every $k$, the
-run \lean{dfvs} satisfies the following properties.
-\begin{enumerate}[label=(\roman*)]
-\item An answer $X$ is a feedback vertex set with $\card X\le k$. For
-every feedback vertex set $Y$, even one exceeding the budget,
-$\card X\le\card Y$. Failure is equivalent to the absence of a solution
-of size at most $k$.
-\item Its work is at most both $2^{k\logstar k+83(k+1)}(n+m)$ and
-$2^{3k\logstar k+85(k+1)}(n+m)$. For $k\ge2$ the latter is at most
-$2^{173k\logstar k}(n+m)$.
-\item Given finite types of vertices and arcs and endpoint maps, \lean{dfas}
-has the corresponding correctness and minimum-size guarantees for arc deletion,
-with work at most $2^{k\logstar k+86(k+1)}(n+m)$. For $k\ge2$ the
-bound with $173k\logstar k$ also applies.
-\end{enumerate}
+\edef\marginnotetextwidth{\the\textwidth}
+\setlength{\headwidth}{\textwidth}
+
+\section{Results and cost model}\label{sec:intro}
+A \emph{feedback vertex set} of a directed graph $G$ is a set $X$ of
+vertices such that $G-X$ is acyclic. Equivalently, every closed walk of
+positive length meets $X$. A \emph{feedback arc set} meets every such
+walk in an arc. We allow loops. For vertex deletion we represent the graph
+by its adjacency relation, so $m$ counts distinct ordered pairs of adjacent
+vertices. For arc deletion each arc has its own identity, even when several
+arcs have the same endpoints. In that case $m$ counts all the arcs.
+Write $n$ for the number of vertices and $N=n+m$.
+
+\leandef{tower,logStar}
+We use the iterated binary logarithm. For $t_0=1$ and $t_{i+1}=2^{t_i}$,
+put $\logstar h=\min\{i\in\N:h\le t_i\}$. In particular
+$\logstar 0=\logstar 1=0$. All budgets are nonnegative integers.
+
+\subsection{What the algorithms return}
+\leandef{Compression.Run,Compression.Minimum}
+A run consists of an answer and a work count. The answer is either a
+finite set or a report of failure. The minimum-size condition compares
+a successful answer with every solution, irrespective of the budget.
+In Section~\ref{sec:conclusion} we bound the work of the same algorithm
+for each integer $a\ge1$, where $a$ is the coefficient of $k\logstar k$
+in the exponent.
+
+\begin{theorem}[Vertex deletion]\label{thm:all}
+\leanstatement{theorem2,no_answer_iff}
+For every finite directed graph $G$ and budget $k$, \lean{dfvs} returns
+a minimum feedback vertex set if one has size at most $k$, and reports
+failure otherwise. Its work is at most
+\[
+                   2^{k\logstar k+83(k+1)}N .
+\]
 \end{theorem}
-The proof ends in Section~\ref{sec:conclusion}. The program and its bound
-appear in a single proposition in \lean{theorem2}. See also
-\lean{theorem1_explicit}, \lean{theorem1}, \lean{no_answer_iff},
-\lean{multigraph}, \lean{corollary10} and \lean{corollary10_coarse}.
+\begin{proof}
+\leanproof{theorem2,no_answer_iff}
+Apply Theorem~\ref{thm:measured} with $a=1$.
+It gives the minimum-size condition and the displayed bound.
+A successful answer is itself a witness of feasibility, and the failure
+condition excludes every such witness.
+\end{proof}
 
-\paragraph{What is measured.}
-A \lean{Compression.Run} has two fields, an optional finite set and a natural
-number of work units. The model prices a traversal of the input at $n+m$
-and a residual search at the node count plus twice the wire count. The
-searches for reachable vertices, cycle witnesses, residual paths and
-strongly connected components (SCCs) have their own traversal proofs.
-We count visits in finite adjacency and incidence lists. Reading a row,
-testing and updating marks, and looking up a finite index are
-elementary operations of the model.
-Other charges cover finite-set operations, ticket setup, enumeration, final
-tests and the construction of recursive subgraphs. Some components use
-uniform upper allowances. Sections~\ref{sec:algorithm}, \ref{sec:compression}
-and~\ref{sec:recursive} specify when they are charged. The proofs compare
-the output of each instrumented traversal with its uninstrumented version.
+\begin{corollary}[The coarser exponent]\label{cor:coarse}
+\leanstatement{theorem1_explicit,theorem1}
+The same run uses at most $2^{3k\logstar k+85(k+1)}N$ units of work,
+and at most $2^{173k\logstar k}N$ for $k\ge2$.
+\end{corollary}
+\begin{proof}
+\leanproof{theorem1_explicit,theorem1}
+Use $a=3$ in Theorem~\ref{thm:measured}. For $k\ge2$ we have $k+1\le2k$ and
+$\logstar k\ge1$, so the second estimate follows from $3+2\cdot85=173$.
+\end{proof}
 
-\paragraph{Scope.}
-The mathematical functions are single-valued once finite enumerations and
-choices are fixed. They use classical decidability and choice to fix finite
-orders and enumerations. The path and SCC label searches are given in
-Sections~\ref{sec:augment} and~\ref{sec:scc}. Their definitions can
-describe a set by a predicate on a finite universe. For instance, counting
-adjacent pairs with a filter specifies the size used to charge a scan of an
-adjacency list. The Lean evaluator need not implement that scan. The theorems
-bound the defined work in this model. They do not give an executable RAM
-implementation, a bit-cost analysis, or a bound on kernel checking time.
+\begin{corollary}[Arc deletion]\label{cor:arc}
+\leanstatement{corollary10,corollary10_coarse}
+For a finite directed multigraph, \lean{dfas} returns a minimum feedback
+arc set if one has size at most $k$, and reports failure otherwise.
+Its work is at most $2^{k\logstar k+86(k+1)}N$, and at most
+$2^{173k\logstar k}N$ for $k\ge2$.
+\end{corollary}
+\begin{proof}
+\leanproof{corollary10,corollary10_coarse}
+Apply Theorem~\ref{thm:all} to the subdivision graph in
+Section~\ref{sec:compression} and project the answer to the arc
+vertices. The construction and the larger input size account for the
+increase from $83$ to $86$. For $k\ge2$ use $1+2\cdot86=173$.
+\end{proof}
 
-\paragraph{How the proof fits together.}
-First we prove that some successful sweep exists. The finite family of possible
-traces then lets us reconstruct one sweep by enumerating tickets. A ticket
-specifies indices into small families without knowing their members in advance.
-The search becomes an oracle for compression with any given feedback set.
-Finally a recursive partition supplies such sets at a cost linear in the
-input size for fixed $k$. The principal theorems quantify over the graph and
-budget alone. In particular no separation, flow, or compression oracle is a
-hypothesis of Theorem~\ref{thm:all}.
+\subsection{Counting work}
+We count visits to vertices and adjacency-list entries. One scan of $G$
+costs $N$. A search in a network with $d$ nodes and $w$ arcs costs at
+most $d+2w$ visits, since a search may inspect each arc in both directions.
+We assume indexed lists and constant-time access to vertex marks and
+finite indices. In disjoint compression we charge $N$ units of work
+per network traversal. Each such traversal makes at most $12N$ visits
+(Section~\ref{sec:algorithm}).
+
+The definition of work also assigns a cost to each step that enumerates
+or compares finite sets. For example, comparing all pairs in a family
+of $f$ vertex sets takes at most $f^2$ comparisons, each of which can
+be done in one scan. Section~\ref{sec:algorithm} gives the charges per
+branch. Sections~\ref{sec:compression} and~\ref{sec:recursive} count
+the calls made when restoring vertices and splitting a graph.
+
+We use classical choice to fix enumerations of finite types. The
+resulting Lean functions specify the answers and work counts.
+The bounds concern these counts. They do not measure evaluation
+time in Lean or the bit complexity of an extracted program.
+
+\subsection{The role of compression}
+Suppose we already know one feedback vertex set $W$. If we guess
+$X\cap W$ for a smaller solution $X$, then after deleting the guessed
+vertices we must find a solution disjoint from the remaining vertices
+of $W$. Section~\ref{sec:layers} shows how to group those vertices by
+depth. Given the state at entry to an interval of depths, we can
+recover its layers from the first layer and the deletions made during
+the interval.
+
+We do not know these deletions in advance. We therefore construct a
+list that includes every set of vertices of $W$ that can remain reachable
+after a bounded number of deletions. The list may include other sets.
+Section~\ref{sec:cuts} bounds the size of this list.
+Sections~\ref{sec:branching} and~\ref{sec:algorithm} use the bound at
+each of at most $\logstar\card W$ levels. Finally, the recursive
+decomposition provides the initial set $W$ at each call.
 
 \input{layers}
 \input{cuts}

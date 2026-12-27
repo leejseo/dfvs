@@ -1,15 +1,52 @@
 import DFVS
 import Lean
 
-/-! Emit the declarations known to Lean, including private names. -/
-open Lean Elab Command
+/-! Location data for the manuscript. Use the elaborated environment for the
+declaration range and Lean's parser for the signature and proof. A local let
+binding in a proposition can itself contain an assignment token. -/
+open Lean Elab Command Finset
+
+private def proofRange (env : Environment) (text : String) (start : Nat) : Nat × Nat := Id.run do
+  let .ok stx := Parser.runParserCategory env `command text | return (0,0)
+  let decl := stx[1]
+  unless decl.isOfKind ``Lean.Parser.Command.example || decl.isOfKind ``Lean.Parser.Command.theorem do
+    return (0,0)
+  let idx : Nat := if decl.isOfKind ``Lean.Parser.Command.example then 1 else 2
+  let rhs := decl[idx+1]
+  unless rhs.isOfKind ``Lean.Parser.Command.declValSimple do return (0,0)
+  let some stop := decl[idx].getTailPos? | return (0,0)
+  let body := rhs[1]
+  let tm := if body.isOfKind ``Lean.Parser.Term.byTactic then body[1] else body
+  let some pos := tm.getPos? | return (0,0)
+  let line := fun p => (FileMap.ofString text |>.toPosition p).line + start - 1
+  return (line stop, line pos)
 
 run_cmd liftCoreM do
-  let header := (← getEnv).header
-  for mod in header.moduleNames, data in header.moduleData do
+  let env ← getEnv
+  for mod in env.header.moduleNames, data in env.header.moduleData do
     if (`DFVS).isPrefixOf mod then
+      let path := mod.toString.replace "." "/" ++ ".lean"
+      let lines := ((← IO.FS.readFile path).splitOn "\n").toArray
       for name in data.constNames do
         let user := privateToUserName name
         let loc := (← findDeclarationRanges? name).map (fun r => (r.selectionRange.pos.line, r.range.endPos.line))
         let (line, last) := loc.getD (0,0)
-        IO.println s!"{mod}\t{user}\t{line}\t{last}\t{name}"
+        let (sigEnd, body) := if line > 0 && (lines[line-1]!).contains "theorem " then
+          proofRange env (String.intercalate "\n" (lines.extract (line-1) last).toList) line
+          else (0,0)
+        IO.println s!"{mod}\t{user}\t{line}\t{last}\t{name}\t{sigEnd}\t{body}"
+
+  -- Anonymous examples have no persistent declaration ranges. Parse the
+  -- separate command blocks of Tests.lean with the same parser as above.
+  let tests := ((← IO.FS.readFile "Tests.lean").splitOn "\n").toArray
+  let mut number := 0
+  for i in [:tests.size] do
+    if tests[i]!.startsWith "example " then
+      number := number + 1
+      let mut last := i+1
+      while last < tests.size && !tests[last]!.trimAscii.isEmpty do
+        last := last + 1
+      let text := String.intercalate "\n" (tests.extract i last).toList
+      let (sigEnd, body) := proofRange env text (i+1)
+      if body == 0 then throwError "Unable to parse example at Tests.lean:{i+1}"
+      IO.println s!"Tests\ttest{number}\t{i+1}\t{last}\t_\t{sigEnd}\t{body}"
