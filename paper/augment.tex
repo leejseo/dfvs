@@ -1,0 +1,85 @@
+\subsection{Constructing an augmenting path during the scan}\label{sec:augment}
+
+The path existence lemma takes a residual walk as input. To obtain a
+new flow directly from the old one, \lean{Flow.Network.augment} explores
+the network from \(s\). Each newly discovered vertex inherits the update
+along the path to its predecessor, extended by a single wire update.
+The flow returned when \(t\) is found can therefore be certified by the
+same invariant as in \eqref{eq:flow}.
+
+For a network with vertex set \(V'\) and wire set \(E'\), let
+\(\mathcal D=\{+,-\}\times E'\). We call each entry an orientation, with
+origin \(o(d)\) and target \(a(d)\). The entry \((+,e)\) goes from tail
+to head and is enabled when \(f_e<c_e\). The entry \((-,e)\) goes from
+head to tail and is enabled when \(f_e>0\). An enabled orientation is
+exactly a witness for a residual step. The two entries are distinct
+even for a loop.
+
+Maintain a marked set \(M\), a worklist \(Q\subseteq\mathcal D\), and
+a flow \(F_x\) for each marked vertex \(x\). Begin with \(M=\{s\}\),
+\(F_s=f\), and all orientations out of \(s\) in \(Q\). At each step
+remove the first entry \(d\) in a fixed enumeration of the current
+worklist. Write \(x=o(d)\) and \(y=a(d)\). If \(d\) is disabled or
+\(y\in M\), proceed to the next step. Otherwise mark \(y\), put all
+orientations out of \(y\) onto the worklist, and set
+\[
+     F_y=\begin{cases}
+       F_x[e\mapsto f_e+1]&d=(+,e),\\
+       F_x[e\mapsto f_e-1]&d=(-,e).
+     \end{cases}
+\]
+Both the residual test and the new value at \(e\) use the fixed input
+flow \(f\). This is the operation \lean{Flow.Network.Explore.inspect}.
+
+\begin{lemma}[Residual traversal]
+The scan returns no flow exactly when \(t\) is unreachable from \(s\)
+in the residual relation. Every returned flow is obtained by a simple
+augmenting path. The scan visits at most \(\card{V'}+2\card{E'}\)
+vertices and wire orientations in total.
+\end{lemma}
+\begin{proof}
+The invariant \lean{Flow.Network.Explore.Good} requires \(s\in M\)
+and three properties.
+\begin{enumerate}
+\item Every marked \(x\) is reachable from \(s\) and has a simple
+path within \(M\) whose update gives \(F_x\).
+\item Every worklist entry starts in \(M\).
+\item Every enabled orientation from \(M\) to its complement belongs
+to \(Q\).
+\end{enumerate}
+The empty path witnesses the initial condition at \(s\). Dropping a
+disabled entry or an entry ending inside \(M\) preserves all three
+properties. In the discovery case, \(x\) already has a witnessing
+path. The new vertex \(y\) is absent from that path. Freshness gives
+\(F_x(e)=f_e\), since \(e\) is incident with \(y\). Hence the update
+at \(e\) is legal and extending the path gives precisely \(F_y\).
+All previously marked vertices retain their witnesses. The removed
+entry now ends inside \(M\), and all possible new outgoing entries
+have been added. This proves \lean{Flow.Network.Explore.Good.step}.
+
+The number of pending entries can increase. Instead consider
+\[
+          Q\ \cup\ \{d\in\mathcal D\mid o(d)\notin M\}.
+\]
+Every added entry already belonged to the second set. The removed entry
+started at a marked vertex, so it cannot be reintroduced by discovering
+a new vertex. This gives strict decrease under inclusion, as used in
+\lean{Flow.Network.Explore.Good.decrease}. Induction on the remaining
+iteration limit now shows that \(2\card{E'}\) iterations suffice to
+empty the worklist. At termination no enabled orientation exits \(M\).
+Induction along a residual walk gives membership of every reachable
+vertex in \(M\). The first invariant gives the converse. This proves
+\lean{Flow.Network.Explore.traverse_spec}.
+
+The procedure returns \(F_t\) if \(t\in M\), and reports failure
+otherwise. The two conclusions follow from
+\lean{Flow.Network.augment_path} and \lean{Flow.Network.augment_none}.
+The counter adds the final number of marked vertices to the number
+of inspected orientations. Since each marking is new, the required
+bound follows by \lean{Flow.Network.augment_visits}.
+\end{proof}
+
+Here the counted operations are discoveries and inspections in an
+incidence representation. A functional update describes one change on
+top of the predecessor's flow. The visit bound is independent of how
+a given implementation stores these updates or enumerates finite sets.

@@ -1,0 +1,342 @@
+\section{Encoding and counting the branches}\label{sec:branching}
+
+Let \(W\) be the protected feedback vertex set, let \(h=\card{W}\), and
+let \(b\) be the deletion budget. We will enumerate a finite set depending
+only on \(h\) and \(b\). An element specifies every choice for one run of
+the disjoint compression procedure. The sets from which the procedure
+chooses may depend on all the earlier choices. To count the runs in
+advance, we encode a choice by an index in a range large enough for every
+possible set at that point.
+
+The two estimates we will prove for the cardinality of this set are
+\[
+    2^{3b\logstar h+24(h+b)}
+    \qquad\text{and}\qquad
+    2^{b\logstar h+24(h+b)}.
+\]
+The distinction comes from the bound on a single terminal family. All
+other factors are common to the two estimates.
+
+\subsection{Layer sizes and deletion budgets}
+
+A \emph{profile} consists of an integer \(H\le h\) and two sequences of
+natural numbers satisfying
+\[
+    w_j>0\quad(1\le j\le H),\qquad
+    \sum_{j=1}^H w_j=h,\qquad
+    \sum_{j=1}^H z_j\le b.
+\]
+In \lean{Profile} both sequences are functions on \(\N\) with value zero
+outside \([1,H]\). This last condition makes the functions recoverable
+from their finite restrictions.
+
+\begin{lemma}\label{lem:profile-count}
+There are at most \(2^{2h+b}\) profiles. Every successful sweep determines
+one of them.
+\end{lemma}
+\begin{proof}
+Record two sets of partial sums
+\[
+    P=\left\{\sum_{\ell=1}^{j} w_\ell \,\middle|\, 1\le j\le H\right\},
+    \qquad
+    Q=\left\{\sum_{\ell=1}^{j}(z_\ell+1) \,\middle|\, 1\le j\le H\right\}.
+\]
+We have \(P\subseteq[1,h]\) and \(Q\subseteq[1,h+b]\). Both sequences of
+partial sums are strictly increasing. Thus \(H=\card{P}\), and taking
+successive differences in increasing order, starting at zero, recovers
+the widths and the augmented deletion sizes. Subtract one from the latter
+to obtain \(z\). This proves injectivity of \lean{Profile.code}, and the
+product of the two power set sizes gives \lean{Profile.card_le}.
+
+For a sweep, write \(C_j\) for the vertices deleted strictly above layer
+\(j\), with \(C_H=\varnothing\). Put
+\[
+    w_j=\card{L_j},\qquad z_j=\card{C_{j-1}\setminus C_j}
+    \quad(1\le j\le H).
+\]
+The nonempty layers partition \(W\). Since \(C_j\subseteq C_{j-1}\), the
+successive differences are disjoint, and for every \(1\le a\le c\le H\)
+\begin{equation}\label{eq:profile-telescope}
+    \sum_{j=a}^c z_j=\card{C_{a-1}\setminus C_c}.
+\end{equation}
+Taking \(a=1\) and \(c=H\) gives the required budget bound. These facts
+are \lean{Sweep.width_sum} and \lean{Sweep.deletion_sum}. They supply
+the data of \lean{Sweep.profile}.
+\end{proof}
+
+\subsection{A hierarchy with a common offset}
+
+Write \(t_0=1\), \(t_{i+1}=2^{t_i}\), and set
+\[
+   \logstar x=\min\{i\in\N\mid x\le t_i\},\qquad
+   P_i=t_i^2,\qquad \mu=\min\{i\in\N\mid H\le P_i\}.
+\]
+The corresponding definitions are \lean{tower}, \lean{logStar},
+\lean{period}, and \lean{levels}. The elementary inequality \(x<2^x\)
+for natural \(x\) makes the tower strictly increasing. Induction gives
+\(t_i\ge 2^i\), since \(i+1\le 2^i\le t_i\) implies
+\(2^{i+1}\le t_{i+1}\). Each tower value is a power of two, so
+\(P_i\mid P_\ell\) for \(i\le\ell\). We will use
+\begin{equation}\label{eq:period-growth}
+   P_{i+1}=2^{2t_i},\qquad
+   \mu\le\logstar H\le\logstar h\le h.
+\end{equation}
+The first inequality follows from \(P_i\ge t_i\). Monotonicity follows
+from the least-index definition, which also gives
+\(\logstar(k+1)\le\logstar k+1\) by strict growth of the tower. The
+formalization includes \(\logstar 0=\logstar 1=0\).
+
+For \(H\ge1\), fix an offset \(r\in\N\). Let \(D_i\) be the set of starts
+at level \(i\). It contains \(1\), and if \(i<\mu\) it also contains all
+\(j\in[1,H]\) congruent to \(r\) modulo \(P_i\). For \(a\in D_i\) set
+\[
+   e_i(a)=\min\bigl(\{H+1\}\cup\{j\in D_i\mid j>a\}\bigr)-1,
+   \qquad J_i(a)=[a,e_i(a)].
+\]
+These are the functions \lean{starts} and \lean{stop}. The root is
+\(J_\mu(1)=[1,H]\). Level zero consists of the singletons, including
+the case \(H=1\) where the root itself is a singleton.
+
+\begin{lemma}\label{lem:hierarchy-properties}
+At each level the intervals partition \([1,H]\). Each interval at level
+\(i\) has length at most \(P_i\). For \(i\le\ell\), each level-\(i\)
+interval is contained in a unique level-\(\ell\) interval.
+\end{lemma}
+\begin{proof}
+For \(j\in[1,H]\) choose the largest start \(a\le j\). The definition of
+the end gives \(j\le e_i(a)\), and every earlier start has end less than
+\(a\). This proves \lean{interval_unique}. Below the root, among the
+next \(P_i\) integers after \(a\) there is an integer congruent to \(r\)
+modulo \(P_i\). If it lies beyond \(H\), the sentinel \(H+1\) occurs no
+later. Either way \(e_i(a)+1-a\le P_i\). The root bound follows from the
+definition of \(\mu\). Finally, divisibility gives \(D_\ell\subseteq D_i\).
+The next coarse start after a fine start is also a fine start, so the
+fine interval ends before that boundary. These are \lean{stop_length},
+\lean{starts_nested}, and \lean{interval_nested}.
+\end{proof}
+
+For example, take \(H=18\) and fix \(r=3\) to illustrate the geometry.
+The periods begin with \(1,4,16,256\). At level two the intervals are
+\([1,2]\) and \([3,18]\). The second one has the four level-one children
+\([3,6],[7,10],[11,14],[15,18]\). Knowing the four starting layers
+allows us to begin each child without assigning the other twelve layers
+at this stage.
+
+\subsection{Choosing the offset}
+
+For \(0\le i<\mu\) let
+\[
+  a_i(r)=\sum_{\substack{1\le j\le H\\j\equiv r\pmod{P_i}}}w_j,
+  \qquad F(r)=\sum_{i<\mu}t_i a_i(r).
+\]
+Only congruent indices contribute to \(a_i(r)\). In particular the
+compulsory start \(1\) need not contribute. The procedure chooses the
+least minimizer of \(F\) over \(0\le r<N\), where
+\(N=P_{\max(\mu-1,0)}\). For \(H>1\), minimality of \(\mu\) gives
+\(N<H\). If \(\mu=0\), there is one offset and the sum is empty. The
+choice \lean{offset} uses just the widths.
+
+\begin{lemma}\label{lem:weighted-anchor}
+For the chosen offset write \(a_i=a_i(r)\). Then
+\[
+        \sum_{i<\mu} a_i\le\sum_{i<\mu}t_i a_i\le 2h .
+\]
+\end{lemma}
+\begin{proof}
+For any \(m,B\in\N\) we have the discrete estimate
+\begin{equation}\label{eq:discrete-series}
+   \sum_{i<m}\left\lfloor\frac{B}{t_i}\right\rfloor
+     \le \sum_{i<m}\left\lfloor\frac{B}{2^i}\right\rfloor
+     \le 2B.
+\end{equation}
+For the second inequality, separate the \(i=0\) term and apply induction
+on \(m\) with \(B\) replaced by \(\lfloor B/2\rfloor\). This gives at most
+\(B+2\lfloor B/2\rfloor\), as in \lean{sum_div_tower}.
+
+For each \(i<\mu\), \(P_i\) divides \(N\). Divide the offsets into blocks
+of length \(P_i\). Each fixed \(j\) agrees with precisely one residue in
+each block. Summing its width over all matching offsets gives
+\[
+   \sum_{r'=0}^{N-1} a_i(r')=\frac{N}{P_i}h.
+\]
+By \lean{anchor_average}, summing first over the offsets and then over
+the levels yields
+\[
+   N F(r)\le\sum_{r'=0}^{N-1}F(r')
+   = h\sum_{i<\mu}t_i\frac{N}{P_i}
+   = h\sum_{i<\mu}\left\lfloor\frac{N}{t_i}\right\rfloor
+   \le 2Nh.
+\]
+The equality with the floor uses \(P_i=t_i^2\mid N\). Cancel \(N>0\)
+and use \(t_i\ge1\). This proves \lean{anchorCost_le} and
+\lean{sum_anchor_le}.
+\end{proof}
+
+For a sweep with layer function \(\rho\), define the selected terminals
+\(A_i=\{v\in W\mid \rho(v)\equiv r\pmod{P_i}\}\).
+Then \(A_0=W\), \(A_{i+1}\subseteq A_i\), and \(\card{A_i}=a_i\).
+Indeed, the congruences are nested, and grouping terminals by the value
+of \(\rho\) counts each selected layer once. The same argument restricted
+to \(J=[a,c]=J_{i+1}(a)\) gives
+\[
+    s_J=\sum_{\substack{j\in J\\j\equiv r\pmod{P_i}}}w_j
+        =\card{A_i\cap W_J},\qquad
+    d_J=\sum_{j\in J} z_j,
+    \qquad W_J=\bigcup_{j\in J}L_j .
+\]
+The formal statements are \lean{Sweep.sparse_anti},
+\lean{Sweep.sparse_count}, and \lean{Sweep.sparse_card}.
+The numbers \(s_J,d_J\) are defined for every profile, independently of
+the existence of a sweep. By the partition property,
+\begin{equation}\label{eq:level-totals}
+   \sum_{a\in D_{i+1}}s_{J_{i+1}(a)}=a_i,\qquad
+   \sum_{a\in D_{i+1}}d_{J_{i+1}(a)}\le b .
+\end{equation}
+When \(a>1\), its congruence at level \(i+1\) implies the congruence at
+level \(i\). Hence \(s_J\ge w_a\ge1\). This is the positivity condition
+in \lean{levelS_pos}.
+
+\subsection{A binomial estimate in natural numbers}
+
+The definition \lean{cap} gives a terminal family with parameters \(d,s\) the capacity
+\[
+   B(d,s)=\min\left\{8^{d+s},\
+       2^{d+s+1}\binom{2(d+s)}{s}\right\}.
+\]
+The first bound is convenient for constructing the family. The second
+allows an exponent with leading term \(d\) when many choices are
+multiplied. The next argument uses integer powers and floors throughout.
+
+\begin{lemma}\label{lem:integer-binomial}
+If \(t\ge1\) and \(2t\le 2^q\), then for all \(n,s\in\N\)
+\[
+   \binom ns \le 2^{qs+\lfloor n/t\rfloor+1}.
+\]
+Consequently for \(s\ge1\) and \(t\ge1\),
+\begin{equation}\label{eq:sharp-factor}
+   2^{d+s+1}\binom{2(d+s)}s
+   \le 2^{d+6ts+\lfloor 2d/t\rfloor}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(0\le j\le t\), induction gives
+\[
+    (2t+1)^j(2t+1-j)\le (2t)^j(2t+1).
+\]
+The initial case is equality. The induction step follows by multiplying
+the preceding bound by \(2t\) and using
+\((2t+1)(2t-j)\le (2t+1-j)2t\).
+Since \(2(2t+1-j)\ge 2t+1\), it follows that
+\((2t+1)^j\le 2(2t)^j\). Write \(n=ut+v\) with \(0\le v<t\). Applying
+this bound to \(u\) full blocks and the remainder gives
+\[
+   (2t+1)^n\le (2t)^n 2^{u+1}.
+\]
+If \(s\le n\), the \(s\)-th term in the expansion of \((1+2t)^n\) is
+\(\binom ns(2t)^{n-s}\). Cancel \((2t)^{n-s}\) and use \(2t\le 2^q\).
+For \(s>n\) the binomial coefficient vanishes. This proves
+\lean{choose_weighted_aux}.
+
+Now \(2t\le 2^t\), so choose \(q=t\) and \(n=2(d+s)\). The resulting
+exponent, including the prefactor, is at most
+\[
+  d+s+1+ts+\left\lfloor\frac{2d}{t}\right\rfloor+2s+1
+  \le d+6ts+\left\lfloor\frac{2d}{t}\right\rfloor.
+\]
+Here \(s\ge1\) absorbs both constant terms. This is \lean{sharp_factor_le}.
+\end{proof}
+
+There is also an explicit logarithmic form of the individual bound. Set
+\(n=2(d+s)\), \(t=\lfloor n/s\rfloor\), and
+\(u=\lfloor\log_2 t\rfloor\) for \(s>0\).
+Then \(t\ge2\), \(2t\le 2^{u+2}\), and \(n<(t+1)s\le 2ts\). The lemma
+with \(q=u+2\) bounds the exponent by
+\(d+s+1+(u+2)s+2s\le d+7su\). This gives
+\lean{sharp_log_factor} and \lean{card_candidate_log}. For the product
+over levels, the free choice \(t=t_i\) in
+\eqref{eq:sharp-factor} will be more useful.
+
+\subsection{The finite type of branches}
+
+For a fixed profile, a \emph{ticket} in \lean{Profile.Ticket} consists of
+three collections of indices. Write \([q]_0=\{0,\ldots,q-1\}\) for the
+set indexing \(q\) choices, with \([0]_0=\varnothing\).
+\begin{enumerate}
+\item For every \(i\) with \(i+1<\mu\), take an index among
+\(\binom{a_i}{a_{i+1}}\) possibilities for the next selected subset.
+\item At each layer \(j\) take an index in \([4^{z_j}]_0\) for a
+separator of size \(z_j\).
+\item For \(i<\mu\) and \(J=J_{i+1}(a)\), take a pair consisting of
+an index in \([b_J]_0\) and a function
+\(f_J\colon [s_J]_0\to[P_{i+1}]_0\), where
+\[
+   b_J=\begin{cases}
+      1 & a=1,\\
+      B(d_J,s_J) & a>1 .
+   \end{cases}
+\]
+The index selects a terminal set. For a vertex of that set with local
+index \(x\), the function proposes layer \(a+f_J(x)\).
+\end{enumerate}
+
+At most \(P_{i+1}/P_i\) indices in \(J\) match the selected residue
+modulo \(P_i\). Indeed, on those indices the map
+\(j\mapsto\lfloor(j-a)/P_i\rfloor\) is injective, and the interval
+length and divisibility give its range bound
+(\lean{selected_count_le}). The ticket uses the full range of
+\(P_{i+1}\) offsets. Allowing unused values simplifies the choice of a
+function and still costs just \(2t_i s_J\) bits by
+\eqref{eq:period-growth}.
+
+The exact product in \lean{Profile.ticket_card} is
+\begin{equation}\label{eq:ticket-product}
+ \left(\prod_{i+1<\mu}\binom{a_i}{a_{i+1}}\right)
+ \left(\prod_{j=1}^H4^{z_j}\right)
+ \prod_{i<\mu}\prod_{a\in D_{i+1}}
+       \left(b_{J_{i+1}(a)}\,P_{i+1}^{s_{J_{i+1}(a)}}\right).
+\end{equation}
+Each field is a function on a fixed finite index set, and all its range
+sizes are known from the profile. Thus the rule of product applies even
+to tickets that will make inconsistent choices. The type \lean{Branch}
+is the disjoint union of these ticket types over all profiles.
+
+\begin{proposition}\label{prop:branch-count}
+For \(\gamma=1\) and for \(\gamma=3\), the number of branches is at most
+\[
+         2^{\gamma b\logstar h+24(h+b)} .
+\]
+\end{proposition}
+\begin{proof}
+In \eqref{eq:ticket-product}, the first factor is bounded by
+\(2^{\sum_{i<\mu} a_i}\le2^{2h}\) by
+Lemma~\ref{lem:weighted-anchor}. The second is at most \(2^{2b}\).
+For a parent at level \(i+1\), apply Lemma~\ref{lem:integer-binomial} with \(t=t_i\).
+Equation~\eqref{eq:sharp-factor} bounds the number of terminal choices
+by \(2^{d_J+6ts_J+\lfloor 2d_J/t\rfloor}\) if \(a>1\).
+The first interval has just one choice, which satisfies the same bound
+even for \(s_J=0\). Alternatively \(8^{d_J+s_J}\) gives the bound with
+\(3d_J\) in place of \(d_J\). Including the function \(f_J\), the factor
+per interval is at most
+\[
+      2^{\gamma d_J+8t_i s_J+\lfloor 2d_J/t_i\rfloor}.
+\]
+Summing the exponents at a fixed level and using \eqref{eq:level-totals}
+bounds that level's exponent by
+\(\gamma b+8t_i a_i+\lfloor 2b/t_i\rfloor\).
+Here the sum of floors is at most the floor of the sum.
+Across all levels the bound becomes
+\[
+   \gamma b\mu+8\sum_{i<\mu}t_i a_i+
+        \sum_{i<\mu}\left\lfloor\frac{2b}{t_i}\right\rfloor
+   \le \gamma b\logstar h+16h+4b
+\]
+by \eqref{eq:discrete-series} and Lemma~\ref{lem:weighted-anchor}.
+Adding the separator term \(2b\) gives \lean{branchProduct_le}.
+Adding \(2h\) for the nested subsets and \(2h+b\) for the profile
+gives an overhead of \(20h+7b\le24(h+b)\).
+
+Formally, \lean{branch_card_le} bounds the sum of the ticket
+cardinalities by the number of profiles times their largest ticket
+cardinality. If there is no profile, that sum is zero. The two conclusions
+are \lean{branches_sharp} and \lean{branches_coarse}.
+\end{proof}

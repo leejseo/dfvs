@@ -1,0 +1,92 @@
+\subsection{Strongly connected components by two depth-first forests}\label{sec:scc}
+
+Write $x\leadsto_G y$ for reflexive reachability in a digraph $G$.
+We use Kosaraju's algorithm with the transpose first, so that a component
+receives a smaller label than every distinct component that reaches it.
+
+\begin{proposition}\label{prop:scc-rank}
+The function $r$ computed by \lean{SCC.rank} satisfies
+\[
+   r(x)<n,\qquad
+   x\leadsto_G y\ \Longrightarrow\ r(y)\le r(x),\qquad
+   r(x)=r(y)\ \Longrightarrow\ x\leadsto_G y .
+\]
+Thus equality of labels characterizes membership in the same strongly
+connected component. The two forests together examine exactly $2(n+m)$
+entries of the root and adjacency lists.
+\end{proposition}
+
+\begin{proof}
+For either pass let $H$ be the graph being searched. A depth-first visit
+tests its argument $x$ against the marked set $M$. If $x$ is already
+marked, the visit returns immediately. Otherwise it marks $x$, assigns
+the current tag, visits the entries of the outgoing list of $x$ in order
+with the same tag, then prepends $x$ to the finish list $P$. A recursion
+depth allowance of $n$ suffices. At every call with allowance $d$ we have
+$\card M+d\ge n$, since descending one level marks a fresh vertex and
+marks persist across siblings. In particular an argument at depth
+allowance zero is already marked.
+
+\paragraph{The finish list.}
+We maintain two facts throughout the search. First, every arc of $H$
+starting at a vertex of $P$ ends in $M$. Second, each suffix of $P$
+with first entry $x$ satisfies the implication
+\[
+   x\leadsto_{H^{\mathsf T}} y
+     \text{ along vertices of this suffix}
+   \quad\Longrightarrow\quad
+   x\leadsto_H y .
+\]
+The first fact holds because a vertex finishes only after testing
+all its outgoing neighbors. For the second, consider the visit of a
+fresh $x$ and write $M_0,P_0$ for the state immediately before the visit.
+At its return the new finish list consists of the newly marked vertices
+followed by $P_0$, with $x$ at the front. Each new vertex is reachable
+from $x$ in $H$, by induction on the recursive calls. The shorter
+suffixes already satisfy the implication by the time $x$ is prepended.
+For the full list, a walk in $H^{\mathsf T}$ from $x$ cannot first pass
+from a new vertex $u$ to a vertex $v$ of $P_0$. Such a step would give
+the arc $vu$ of $H$, forcing $u\in M_0$ by the first fact at entry.
+The entire walk therefore stays among the new vertices, as required.
+This argument also applies inside a recursive call, where some marked
+ancestors have yet to finish.
+
+\paragraph{The second pass.}
+Run the first forest with $H=G^{\mathsf T}$, testing every vertex once
+as a potential root. Its finish list contains all $n$ vertices exactly
+once. Reset the marks and use this list as the sequence of potential
+roots in $G$. A root at position $k$, counting from zero, assigns tag
+$k$ to every vertex it discovers. A skipped position still advances the
+index, so the labels may have gaps.
+
+Immediately before position $k$, all unmarked vertices occur in the
+remaining suffix. The marked set is closed under outgoing arcs, its
+tags are smaller than $k$, and tags weakly decrease along its arcs.
+Suppose the next root $x$ discovers $y$. The walk from $x$ to $y$
+cannot have entered the previously marked set, by closure of that set.
+It therefore lies in the remaining suffix. The implication proved above
+gives $y\leadsto_G x$. Hence all vertices newly tagged $k$ can reach
+one another through $x$. After this visit, every outgoing neighbor of
+each new vertex has been marked. It has tag $k$ or an earlier tag.
+This preserves all three assertions. After the last position every
+vertex is marked. Induction along a walk proves the required
+monotonicity, and distinct root positions have distinct tags.
+These are \lean{SCC.small}, \lean{SCC.anti} and \lean{SCC.tied}.
+
+\paragraph{Entry count.}
+For a list $L$ of calls, let $M,M'$ denote the marked sets before
+and after the list, and let $c,c'$ be the corresponding counters. Set
+$D_H(A)=\sum_{v\in A}\deg_H^+(v)$. The search satisfies the exact identity
+\[
+             c'+D_H(M)=c+\card L+D_H(M').
+\]
+Here $\card L$ counts list entries, including tests of previously
+marked targets. A skipped entry adds one test. A fresh entry adds
+one test and initiates a recursive list of length $\deg_H^+(x)$,
+precisely the increase of $D_H$ on marking $x$. The identities for
+successive calls add with the intermediate terms cancelling. In each
+forest the root list has length $n$, the initial marked set is empty
+and the final one contains every vertex. Summing the adjacency lengths
+in either orientation gives $m$. Thus \lean{SCC.visits_eq} gives
+$2(n+m)$ tests for the two forests in the adjacency-list model.
+\end{proof}

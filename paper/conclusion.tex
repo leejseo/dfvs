@@ -1,0 +1,120 @@
+\section{Solving the recurrence}\label{sec:conclusion}
+We now prove Theorem~\ref{thm:all}. First we analyze a run that charges a
+uniform amount for the split and uses the uniform compression account.
+Then we transfer the result to the graph searches and individual branch
+charges of the actual run.
+
+\subsection{A budget for a subtree}
+With the notation of Section~\ref{sec:compression}, put
+\begin{align*}
+ \Psi_{a,c}(k)&=2^{ak\logstar k+(a+2c+1)(k+1)},\\
+ U(k,N)&=(k+1)^2\cdot2\Psi_{a,c}(k)N, &
+ P(k,N)&=(k+1)^3N .
+\end{align*}
+These are \lean{psi}, \lean{Recursive.unit} and \lean{Recursive.fee}.
+We have $P(k,N)\le U(k,N)$ since $2\Psi_{a,c}(k)\ge k+1$.
+If the two child sizes are $N_1,N_2$ and their common budget is $j$, then
+\begin{equation}\label{eq:half}
+              2\bigl(U(j,N_1)+U(j,N_2)\bigr)\le U(k,N).
+\end{equation}
+Indeed, either the sum of the sizes is at most $N/2$ with unchanged
+budget, or $j+1=k$ and the sum is at most $N$. In the latter case
+$\Psi_{a,c}(k)\ge2\Psi_{a,c}(j)$ by monotonicity of $\logstar$ and
+the linear term in the exponent. This is \lean{Recursive.child_cost}.
+
+\begin{lemma}[Recombination]
+Given minimum child runs, \lean{Recursive.merge} satisfies the minimum
+specification on the parent, and costs at most $6U(k,N)$.
+\end{lemma}
+\begin{proof}
+If either child fails, \lean{Recursive.children_yes} rules out a parent
+solution within budget. Otherwise let $Y,Z$ denote the two answers,
+viewed in the parent vertex type. The block condition implies that
+$W_0=S\cup Y\cup Z$ is a feedback vertex set. Its cardinality satisfies
+\[
+       \card{W_0}\le4(k+1)^2+2k\le6(k+1)^2.
+\]
+The known-set procedure solves the full parent graph at budget $k$.
+Its answer may discard vertices of $W_0$. The guarantee
+\lean{Compression.oracle_bound}, instantiated with \lean{disjoint_correct},
+gives both minimality and the bound $2\Psi_{a,c}(k)\card{W_0}N$.
+This is exactly the argument of \lean{Recursive.merge_spec}.
+\end{proof}
+
+Use $N+k+1$ units of recursion fuel, decreasing by one on each descent.
+Each child has smaller size plus budget. This follows from the two cases
+of \eqref{eq:half} using the size bounds directly, since a nonempty parent
+has $N>0$. The empty graph returns the empty set at zero cost. A failed
+split proves impossibility and incurs only $P(k,N)$. For a good plan
+the induction hypothesis and the merge lemma prove correctness. If $T$
+denotes the work, the same induction gives
+\[
+ T(k,q)\le P(k,N)+14\bigl(U(j,N_1)+U(j,N_2)\bigr)+6U(k,N)
+          \le14U(k,N).
+\]
+The induction in \lean{Recursive.search_spec} holds for every fuel value
+strictly greater than $N+k$. Using $14\le2^4$, $k+1\le2^k$ and the
+estimate \lean{lrs_time_le} gives
+\[
+   14U(k,N)\le 2^{ak\logstar k+(a+2c+7)(k+1)}N
+\]
+as recorded in \lean{Recursive.solve_spec}.
+
+\subsection{The run whose work appears in the statement}
+Take $c=34$ and $a\ge1$. The relation \lean{Recursive.Tracks} between
+a measured and a uniform run requires identical answers and work at
+most $128$ times the uniform work. Induct on the common fuel. Both
+versions use the same plan by \lean{Recursive.meteredSplit_spec}, and
+the charge for producing it is at most $128P(k,N)$. On a successful
+split apply induction on the two actual child graphs. Equality of their
+answers ensures that both versions either skip the merge or compress
+the same $W_0$. The measured merge charges $64$ times the measured
+known-set work, which is bounded before multiplication by the uniform
+account by \lean{Compression.measuredOracle_spec}. This proves
+\lean{Recursive.recombine_tracks}. Adding costs establishes
+\lean{Recursive.measuredSearch_tracks}, also for failed splits.
+
+The factor $128=2^7$ adds at most $7(k+1)$ to the exponent. Therefore
+\lean{Recursive.algorithm_spec} gives
+\[
+    \operatorname{work}(\mathrm{dfvs})
+    \ \le\ 2^{ak\logstar k+(a+2\cdot34+7+7)(k+1)}N .
+\]
+For $a=1$ the linear coefficient is $83$, and for $a=3$ it is $85$.
+Both estimates concern the same run. The measured proof uses the sharp
+ticket count in both instances. The separate coarse counting argument
+appears in \lean{branches_coarse}. The projection of
+Section~\ref{sec:compression} gives the arc statements. For $k\ge2$,
+$k+1\le2k$ and $\logstar k\ge1$ give the common coefficient $173$ via
+\lean{coarse_time_asymptotic}. Finally, if the answer is absent the
+failure specification rules out a feasible set. If no such set exists,
+a successful answer would itself contradict this. This proves
+\lean{no_answer_iff} and completes Theorem~\ref{thm:all}.\hfill$\square$
+
+\subsection{Boundary cases checked against the public interface}
+The regression file \texttt{Tests.lean} gives small instances on which the
+specifications determine the answer independently of the enumeration order.
+
+\paragraph{Empty and cyclic graphs.}
+On the empty type at budget zero, the empty set is feasible, ruling out
+failure. A successful set has size zero. On the one-point type with a
+loop, any solution must contain the point, by \lean{Compression.loop_forced}.
+The result is failure at zero and the singleton at one. On the Boolean
+type with an arc between distinct vertices in either direction, the two
+steps concatenate to a positive closed walk. This rules out the only
+possible set of size zero.
+
+\paragraph{Two labelled loops on one vertex.}
+Let both endpoint maps send each Boolean arc label to the unique vertex.
+If a projected solution omits even one label, that label witnesses a
+remaining loop. Thus any solution contains the entire two-element arc
+type and the arc run at budget one must fail. This example tests the
+part of \lean{corollary10} that would be lost on identifying parallel arcs.
+
+\paragraph{Starting a search.}
+With empty adjacency lists the ordinary scan from one vertex returns that
+vertex, while the positive scan returns no vertex. On the two-cycle, the
+positive scan reaches its own starting vertex unless the other vertex is
+deleted. The ordinary scan without deletions counts four visits, two to
+vertices and two to adjacency entries. The last two regression proofs
+reduce the actual list traversals on these inputs.

@@ -1,0 +1,131 @@
+\section{Realizing a cut query by integral flow}\label{sec:flow}
+The enumeration needs the largest minimum side, including when there are
+ties. We first implement the query for an arbitrary network and then prove
+that its projection has precisely the required tie rule.
+
+\subsection{Sending one unit}
+A \lean{Flow.Network} has a source $s$, a sink $t$, and a finite type of
+arcs with tail, head and natural capacity $c_e$. Distinct arc names may have
+the same endpoints. For $0\le f_e\le c_e$, the residual relation contains
+the forward step if $f_e<c_e$ and the reverse step if $f_e>0$. Define
+\[
+ r_f(A)=\sum_{e\text{ leaving }A}(c_e-f_e)
+             +\sum_{e\text{ entering }A}f_e .
+\]
+The invariant \lean{Flow.Network.Feasible} at value $j$ is the capacity
+bound together with
+\begin{equation}\label{eq:flow}
+        \sum_{e\text{ leaving }A} c_e=r_f(A)+j
+                 \qquad(s\in A,\ t\notin A).
+\end{equation}
+Zero flow satisfies it. In particular, every cut has capacity at least $j$.
+
+\begin{lemma}
+If $t$ is reachable from $s$ in the residual relation, the invariant holds
+at value $j+1$ for a new flow.
+\end{lemma}
+\begin{proof}
+A \lean{Flow.Network.Path} records its visited vertices and updated flow.
+Induct on a residual walk. If the next vertex has already been visited,
+take the prefix ending there. Otherwise no arc incident with the new
+vertex has yet been changed, so the next step can be performed on the
+updated flow. This proves \lean{Flow.Network.path_of_can} by the prefix
+and freshness lemmas.
+
+For a step from $x$ to $y$, increase the chosen forward flow by one or
+decrease the reverse flow by one. The residual test preserves both bounds.
+Only this arc changes the sum, and in either direction its contribution gives
+\[
+ r_{f'}(A)+{\bf1}_{x\in A}=r_f(A)+{\bf1}_{y\in A}.
+\]
+Adding these identities along the path cancels the intermediate terms.
+Every source side loses one unit of residual capacity. Apply
+\eqref{eq:flow}. These are \lean{Flow.Network.Path.invariant} and
+\lean{Flow.Network.Feasible.augment}.
+\end{proof}
+
+\input{augment}
+\begin{proposition}[Capped query]
+The procedure \lean{Flow.Network.execute} started with zero flow and fuel
+$p$ takes at most $p+1$ residual searches. It returns failure if every cut
+costs more than $p$. Otherwise it returns the greatest minimum source side
+under inclusion.
+\end{proposition}
+\begin{proof}
+If a search fails, put $F=\{x:x\text{ cannot reach }t\}$ in the residual
+network. The implementation swaps wire endpoints and exchanges $s$ and
+$t$. Residual reachability is then reversed (\lean{Flow.Network.reverse_can}).
+Complementing the marked set of that traversal gives $F$ by
+\lean{Flow.Network.mem_far}. This is a source side. A positive residual contribution across
+its boundary would permit a step out of $F$, a contradiction. Hence
+$r_f(F)=0$, and \eqref{eq:flow} gives a minimum cut. Every other minimum
+side has zero residual sum as well. Such a side is closed under residual
+steps and misses $t$, hence is contained in $F$.
+
+A successful search with fuel left sends one unit and recurses. With no
+fuel left, one more successful test proves the existence of a flow of
+value $p+1$, which rules out every affordable side. Formally the induction
+starts with an arbitrary feasible value $j$ and remaining fuel $m$, and
+uses threshold $j+m$. The test count satisfies $C(0)=1$ and
+$C(m+1)\le1+C(m)$. See \lean{Flow.Network.query_spec} and
+\lean{Flow.Network.calls_le}.
+\end{proof}
+
+\subsection{Encoding vertex boundaries}
+For \lean{Cut.Req}, use $W$ for protected vertices, $S$ for sources,
+$T$ for charged terminals, $U$ for forbidden positive destinations and
+$I,D$ for the current forced inclusions and exclusions. The price of $A$
+is $\card{\bd A}+\card{T\cap A}$. In \lean{Cut.Net.wire} make two
+nodes $o_v,g_v$ per vertex and add $s,t$. Write $M=p+1$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Arc & When active & Capacity\\
+\midrule
+$s\to o_v$ & $v\in S\cup I$ & $M$\\
+$g_v\to t$ & $v\in U$ & $M$\\
+$o_u\to g_v$ & $uv$ is an arc & $M$\\
+$g_v\to o_v$ & all $v$ & $M$ on $W$, otherwise $1$\\
+$o_v\to t$ & $v\in D\cup T$ & $M$ on $D$, otherwise $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Inactive slots are loops at $s$ or $t$. Thus the counts are exactly $2n+2$
+nodes and $m+4n$ slots, by \lean{Cut.Net.node_count} and
+\lean{Cut.Net.edge_count}. At $p=0$ even a unit wire cannot cross an
+affordable cut.
+
+\begin{lemma}[Projection preserves the farthest answer]
+\lean{Cut.Net.flowQuery_eq} identifies the projected network answer
+with the specification \lean{Cut.farQuery}.
+\end{lemma}
+\begin{proof}
+Encode a legal constrained side $A$ by taking $s$, the nodes $o_v$ with
+$v\in A$, and the nodes $g_v$ with an in-neighbour in $A$. The first
+three rows contribute nothing. The fourth counts exactly the vertices
+of $\bd A$ since protected successors already lie in $A$. The fifth
+counts $T\cap A$ since $D$ is avoided. This proves \lean{Cut.Net.encode_cut}.
+
+Conversely, decode $B$ to $\{v:o_v\in B\}$. If the cut of $B$ costs at
+most $p$, all wires of capacity $M$ enforce closure. The first row enforces
+inclusions, the third puts every required gate in $B$, and the second
+precludes a positive step into $U$. The last two enforce protection and
+exclusions. Every boundary vertex and each charged terminal account for
+separate crossing wires. Thus the decoded side is admissible and its price
+is bounded by the cut capacity
+(\lean{Cut.Net.decode_req}, \lean{Cut.Net.decode_le}).
+
+Encoding and decoding now transfer failure in both directions and equate
+the optimal values on success. Every optimal vertex side has an optimal
+encoding, which lies inside the greatest optimal network side. Decoding is
+monotone and inverts encoding. Hence the projection contains every optimum.
+\end{proof}
+
+By \lean{Cut.Net.search_eq}, the binary recursion with these queries yields
+the original family. The counter \lean{Cut.Net.pathSearches} follows both
+children precisely when the query succeeds and a boundary choice exists.
+Induction on recursion depth bounds it by $p+1$ times the number of queries.
+At depth $2p$ this is at most $(2\cdot4^p-1)(p+1)$
+(\lean{Cut.Net.pathSearches_bound}). This is the network cost used in
+Section~\ref{sec:algorithm}.

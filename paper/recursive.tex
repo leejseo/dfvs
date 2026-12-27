@@ -1,0 +1,206 @@
+\section{A decomposition for recursive compression}\label{sec:recursive}
+The recursion follows the strategy of Lokshtanov, Ramanujan and
+Saurabh~\cite{lrs}. We prove the precise structural property used here.
+We allow a quadratic bound on the number of vertices put aside. This
+freedom lets us use several successive pairs of minimum cuts at the same
+pivot. We use the namespace \lean{Recursive} throughout.
+
+\subsection{The required plan}
+Let $q$ denote a graph, $q[A]$ its induced graph on the subtype $A$,
+$N=n+m$ and $\nu(A)=\card A+\card{E(q[A])}$. For disjoint $A,B$,
+\[
+                \nu(A)+\nu(B)\le N .
+\]
+Indeed, the two maps from subtype vertices into the original graph are
+injective with disjoint images. Applying the same observation to endpoint
+pairs proves the bound for arcs (\lean{Recursive.child_size}).
+
+The condition \lean{Recursive.Blocks} for $(S,A,B)$ requires pairwise
+disjointness. Whenever $u,v$ can each reach the other by positive walks
+in $q-S$, they must lie together in $A$ or together in $B$. Taking $u=v$
+includes loops. A cyclic walk outside $S$ therefore lies wholly in a
+single block. It follows that deleting $S$ and feedback sets of the
+two induced blocks suffices. Conversely, projecting any solution to a
+block gives a solution there, since every surviving closed walk in that
+block lifts to one in the parent. These are \lean{Recursive.combine}
+and \lean{Recursive.project_solution}.
+
+\begin{definition}[A good plan]
+A plan $(S,A,B,j)$ satisfies \lean{Recursive.Good} at budget $k$ if the
+block condition holds, $\card S\le4(k+1)^2$, and one of the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item $j=k$ and $2(\nu(A)+\nu(B))\le N$.
+\item $j+1=k$ and both induced blocks contain a cycle.
+\item $j+1=k$ and whenever the parent has a solution of size at most $k$,
+there is a set $X$ of size at most $j$ for which $S\cup X$ solves the parent.
+\end{enumerate}
+\end{definition}
+
+A yes-instance gives two yes-instances at the indicated budget
+(\lean{Recursive.children_yes}). In (a) use projection. In (b) a solution
+must spend a deletion in each block, so each projection has strictly
+smaller cardinality. In (c) project $S\cup X$ and use disjointness
+from $S$. These implications justify early failure at a merge.
+
+\subsection{A pivot and a restricted return cut}
+If the graph is acyclic, use the empty sets and the original budget.
+If a cycle exists and $k=0$, report failure. Otherwise fix a vertex $v$
+on a cycle. Maintain sets $S,B$ with the block condition for $(S,B,\varnothing)$
+and $v\notin B$. Initially $S=\{v\}$ and $B=V\setminus S$.
+Throughout the local procedure, test return paths in the \emph{original}
+graph $q$, even after $S$ grows.
+
+An allowed side $A$ contains $v$, has $\bd A\subseteq B$, and sends no
+arc to $v$ (\lean{Recursive.allowed_iff}). Thus the root query uses
+protected set $V\setminus B$, sources and forbidden destinations both
+$\{v\}$, and no charged terminals. The minimum boundary size $\mu$,
+when finite, is positive. With empty boundary, following a cycle from
+$v$ would stay inside $A$ up to its prohibited final step. A loop at $v$
+makes every side infeasible.
+
+If no side costs at most $k$, any solution $X$ within budget must use a
+vertex outside $B$. Otherwise $v$ survives, $\Reach_{q-X}(\{v\})$ has
+boundary in $X$, and a return arc would close a walk. This gives a forbidden
+affordable side. Hence $\card{X\cap B}<\card X$. All remaining cycles of
+$q-S$ lie in $B$, so $S\cup(X\cap B)$ solves the parent. We have obtained
+case (c) with blocks $B,\varnothing$. This argument is formalized in
+\lean{Recursive.solution_cut}, \lean{Recursive.shrink_good} and
+\lean{Recursive.rootQuery_spec}.
+
+\subsection{Consecutive minimum sides}
+Assume $1\le\mu\le k$. Call an allowed side of boundary size $\mu$
+optimal. A \lean{Median.Junction} consists of nested sets $R\subseteq Y$.
+The lower endpoint is either empty or optimal with $2\nu(R)\le N$.
+The upper endpoint is either $V$ or optimal with $2\nu(Y)>N$.
+Every optimal side between them equals an endpoint.
+
+Existence follows by taking a largest-cardinality light optimum and then
+a smallest-cardinality optimum strictly containing it. The latter must be
+heavy. If it does not exist, use $V$. If no optimum is light, take
+$\varnothing$ and a smallest optimum. This proves \lean{Median.junction_exists}
+and yields \lean{Recursive.finite_balanced}. We give the selector used
+in the work bound below.
+
+\begin{lemma}[No minimum boundary in the gap]\label{lem:gap}
+Put $K=\bd R\cup\bd Y$. Then $\card K\le2\mu$, and no optimal $A$
+has $\bd A\subseteq(Y\setminus R)\setminus K$.
+\end{lemma}
+\begin{proof}
+Each real endpoint contributes $\mu$ and the virtual endpoints contribute
+zero. Allowed sides are closed under union and intersection, so submodularity
+and minimality imply that the union and intersection of optima are optimal
+(\lean{Median.uncross}).
+
+Suppose such an $A$ existed. Each boundary vertex of $A$ lies outside $R$
+and keeps its predecessor in $A\cup R$. The new boundary has the same size
+by optimality, so $\bd(A\cup R)=\bd A$. Write $P=A\cup R$.
+Since $\bd P\subseteq Y$, the boundary of $P\cup Y$ is contained in
+$\bd Y$. It equals $\bd Y$ by the same cardinality argument. Now if
+$x\in\bd(P\cap Y)$ were in $P$, its predecessor in $P\cap Y$ would
+put it in $\bd Y=\bd(P\cup Y)$, which is impossible. Thus
+$\bd(P\cap Y)\subseteq\bd P$, with equality again by cardinality.
+The corresponding step is the identity when $R=\varnothing$ or $Y=V$.
+
+The optimum $P\cap Y$ lies between the endpoints, so equals one of them.
+Its nonempty boundary would be contained in $K$ and disjoint from $K$.
+This proves \lean{Median.Junction.bounds}.
+\end{proof}
+
+\subsection{Finding the pair with one flow}
+Keep the last flow of Section~\ref{sec:flow} at cap $k$. Encoding an
+optimum gives a network cut of capacity $\mu$, hence the last flow cannot
+admit another augmentation after $k$ successful ones. At termination
+\eqref{eq:flow} and decoding give value exactly $\mu$. A source side
+is minimum precisely when it is residual-closed. See
+\lean{Flow.Network.lastFlow_spec}, \lean{Flow.Network.minimum_closed}
+and \lean{Recursive.Order.optimality}.
+
+Let $d=2n+2$ be the number of network nodes. Use the numbering
+$r(x)<d$ of Section~\ref{sec:scc}, which is nonincreasing along residual
+paths and has mutually reachable tied nodes. Each residual adjacent pair
+is the image of one of the two orientations of a wire. Hence the two
+forests on a network with $w$ wires require at most $2(d+2w)$ visits
+(\lean{Flow.Network.numbering_visits}).
+
+For $0\le i\le d$ let
+\[
+ F_i=\{x:s\leadsto x\}\cup\{x:r(x)<i,\ x\not\leadsto t\},
+      \qquad A_i=\operatorname{decode}(F_i).
+\]
+Reachability here is reflexive in the final residual graph. Each $F_i$
+is a closed source side, and they form a chain. Every minimum side
+contains $F_0$ and lies inside $F_d$. It follows by encoding and decoding
+that $A_0$ and $A_d$ bound every vertex optimum. The new nodes of
+$F_{i+1}\setminus F_i$ all have rank $i$. If an intermediate vertex
+optimum contains one new original vertex, its encoding is residual-closed,
+so it contains all new original nodes. Otherwise it equals the lower
+endpoint. This proves adjacency after projection, even when a step adds
+only gates.
+
+To find the first heavy side, give each vertex $u$ an entry time $e(u)$.
+It is zero if $s$ reaches $o_u$, is $d+1$ if $o_u$ reaches $t$, and
+otherwise equals $r(o_u)+1$. For $i\le d$, membership in $A_i$ is
+equivalent to $e(u)\le i$. Place one event at $e(u)$ for each vertex
+and one at $\max(e(u),e(w'))$ for each arc $uw'$. The event list has
+length $N$ and its prefix count through $i$ equals $\nu(A_i)$.
+A histogram on indices $0,\ldots,d$ ignores events at $d+1$.
+The cumulative sum scan finds the first index with twice the count
+strictly above $N$. A first crossing at zero gives
+$(\varnothing,A_0)$, a crossing at $i+1$ gives $(A_i,A_{i+1})$,
+and no crossing gives $(A_d,V)$. See \lean{Recursive.Order.events_count},
+\lean{Recursive.histogram_spec}, \lean{Recursive.scan_spec},
+\lean{Recursive.Order.pick_spec} and \lean{Recursive.residualBalanced}.
+
+\subsection{The local recursion and its invariant}
+Remove $K$ as well as $S$. A walk starting in $R$ can no longer leave $R$,
+and the same holds for $Y$. Applying \lean{Recursive.Blocks.cut} to
+either endpoint separates the corresponding cyclic blocks. Consider
+\[
+ L=(B\cap R)\setminus K,\qquad D=(B\setminus Y)\setminus K,\qquad
+ B'=(B\cap(Y\setminus R))\setminus K .
+\]
+Both outer regions have mass at most $N/2$. For $L$ use inclusion in
+$R$, and for $D$ use disjointness from $Y$ and the induced-size inequality.
+Test $L$ first. If it is cyclic, pair it with $(B\setminus R)\setminus K$.
+If $L$ is acyclic and $D$ cyclic, pair $D$ with $(B\cap Y)\setminus K$.
+In either case two cyclic regions give (b), and an acyclic partner can be
+discarded to obtain (a). If both outer regions are acyclic, intersect the
+two remaining block constraints. This gives the block condition for
+$(S\cup K,B',\varnothing)$, as in \lean{Recursive.regionPlan_spec}.
+
+In the last case replace $S$ by $S\cup K$ and $B$ by $B'$. Every newly
+allowed side was previously allowed. Its boundary lies in the gap, so by
+Lemma~\ref{lem:gap} its cost strictly exceeds the old optimum.
+With $t$ rounds of fuel remaining, \lean{Recursive.Stage} records
+the block and pivot conditions together with
+\[
+ \card S+2kt\le4(k+1)^2,\qquad
+ k<\card{\bd A}+t\quad\text{for every allowed }A .
+\]
+Initially $t=k+1$. One round adds at most $2k$ vertices and the strict
+increase compensates for the lost unit of fuel. At $t=0$ no affordable
+side exists, so case (c) applies. Induction gives a good plan after at
+most $k+1$ queries. The formal steps are \lean{Recursive.start_stage},
+\lean{Recursive.next_stage}, \lean{Recursive.descend_spec} and
+\lean{Recursive.split_structural}.
+
+\subsection{Charging the split}
+The last flow is shared by the root test and the selector
+(\lean{Recursive.rootQuery_final}). Write $w=m+4n$ and let $c_f\le k+1$
+be the number of path searches. With a pivot we have $n\ge1$.
+The successful selection charge is
+\[
+ (c_f+4)(d+2w)+N+2(d+1)+2n\ \le\ 80(k+1)N .
+\]
+The extra four traversals compute two reachability tables and two DFS
+forests. The last terms cover events, histogram initialization and
+scan, and two output filters. The network construction costs $8N$,
+and the region tests cost at most $17N$, including eight full scans and
+at most three induced acyclicity checks of cost at most $3N$ each.
+A failed query omits selection and the region tests. Thus a round costs
+at most $105(k+1)N$. The initial pivot test adds $3N$. In particular
+the cost is bounded by $128(k+1)^3N$. The deliberately loose cubic
+allowance will match the recurrence below. The corresponding lemmas are
+\lean{Recursive.selectionVisits_le}, \lean{Recursive.stageVisits_le},
+\lean{Recursive.meteredDescend_spec}, \lean{Recursive.meteredSplit_out}
+and \lean{Recursive.splitCost_le}.

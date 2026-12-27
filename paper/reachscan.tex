@@ -1,0 +1,93 @@
+\subsection{Reachability by scanning outgoing lists}\label{subsec:reachscan}
+
+The reachability predicates in Section~\ref{sec:layers} admit a common
+implementation. Give each vertex $u$ a list $A(u)$ of its outgoing
+neighbours. We count one scan per vertex removed from a stack and one per
+entry inspected in its outgoing list. A separate counter records the cost
+of supplying the initial vertices. The elementary operations in this model
+include testing and setting vertex marks, reading a list by its vertex
+index, and moving an entry on or off a stack. The bounds below concern
+these scans, independently of the cost of Lean's concrete implementation of
+finite sets.
+
+The representation predicate \lean{Scan.Represents} requires
+$v\in A(u)$ exactly when $G(u,v)$ and requires each row to be free of
+repetitions. It permits loops. To build the rows from a list of arcs,
+\lean{Scan.build} starts with empty rows and prepends $v$ to row $u$
+for each pair $(u,v)$. Induction on the input list shows that membership
+in a row is equivalent to membership of the corresponding pair in the
+input. A fresh pair therefore preserves the absence of duplicates. The
+counter records one table update per input pair
+(\lean{Scan.build_spec}, \lean{Scan.build_represents}). In any such
+representation, summing the row lengths gives $m$ since each length is
+the cardinality of the set of successors and the sum counts exactly the
+ordered pairs in the relation (\lean{Scan.Represents.entries_eq}).
+
+\begin{proposition}
+For a seed set $S$ and deletion set $X$, \lean{Scan.run} computes
+$\Reach_{G-X}(S)$. Given a list of the seeds without repetitions, setup
+costs $\card{S}$ scans. The subsequent traversal uses exactly
+\[
+    \sum_{u\in\Reach_{G-X}(S)} \bigl(1+\card{A(u)}\bigr)
+    \ \le\ n+m
+\]
+scans. With $X=\varnothing$ this returns the image of the seeds under
+the reflexive transitive closure of $G$.
+\end{proposition}
+
+\begin{proof}
+Write $B$ for the set of marked vertices, $T$ for the pending stack and
+$D=B\setminus\set{\text{entries of }T}$ for the processed vertices.
+Offering $v$ inserts it into $B$ and pushes it onto $T$ exactly when
+$v\notin X\cup B$. Thus $T$ stays free of repetitions, its entries stay
+in $B$, and $D$ is unchanged. Offering all entries of a list marks
+precisely the old marks together with the undeleted entries of the list.
+The induction proving \lean{Scan.push_spec} charges one scan per entry
+even when it is skipped.
+
+Start with $B=T=\varnothing$ and offer all seeds. The invariant
+\lean{Scan.Inv} supplements the stack conditions with three assertions.
+Every surviving seed is marked, every mark has a walk from a surviving
+seed in $G-X$, and every surviving successor of a processed vertex is
+marked. Initially the walks have length zero and $D$ is empty.
+Pop $u$ and offer the list $A(u)$. New marks have walks obtained by
+appending the corresponding edge to a walk ending at $u$. All old
+marks persist. Since $u$ occurred just once on the stack and remains
+marked, popping adds $u$ to $D$, and offering the row leaves this set
+unchanged. The row supplies precisely the new closure condition at $u$
+(\lean{Scan.advance}).
+
+The recursion permits $n$ pops. More generally, with $f$ pops remaining
+it suffices that $n\le\card{D}+f$. Each pop preserves this inequality
+and at $f=0$ a pending vertex would contradict $\card{D}=n$.
+When the stack is empty, $D=B$, so induction along any surviving walk
+starting at a seed puts its endpoint in $B$. Together with the walk
+witness for every mark, this proves equality. The recursion records a
+list of vertices popped. Induction proves that this list is free of
+repetitions, disjoint from the initial $D$, and together with that $D$
+covers exactly the final marks. Its cost recurrence adds $1+\card{A(u)}$
+for each pop. This gives the stated sum and its bound by the sum over all
+vertices (\lean{Scan.visit_spec}, \lean{Scan.run_spec}).
+The identifications with the two reachability definitions are
+\lean{Scan.Represents.reach} and \lean{Scan.Represents.refl}.
+\end{proof}
+
+\begin{corollary}
+With $X=C\cup Z$, \lean{Scan.positive} computes the set
+$\{v\mid \exists u\in L,\ u\leadsto_X^+v\}$ used by \lean{front}.
+Setup and traversal each cost at most $n+m$ scans.
+\end{corollary}
+
+\begin{proof}
+For each $u\in L$, charge one scan and, if $u\notin X$, offer the entries
+of $A(u)$ directly to the initially empty search state. Its effect is
+exactly the same as offering the concatenation of these rows
+(\lean{Scan.pushFirst_spec}). With a duplicate-free source list, setup
+costs at most $\sum_{u\in L}(1+\card{A(u)})$
+(\lean{Scan.pushFirst_cost}). The traversal then uses the previous
+bound. A surviving first edge followed by a possibly empty walk is a
+positive walk, and every positive walk admits this decomposition by
+induction on its length (\lean{Scan.pos_head}). In particular a returning
+walk can mark a source even though source membership alone gives no mark.
+This proves \lean{Scan.Represents.front}.
+\end{proof}

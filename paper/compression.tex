@@ -1,0 +1,313 @@
+\section{Minimum compression and transfer to arc deletion}\label{sec:compression}
+
+The disjoint solver takes a protected feedback vertex set and returns some
+solution within budget whenever one exists. Recursive calls will need a
+stronger operation. Given an arbitrary feedback vertex set $W_0$, the
+operation must find a \emph{minimum} feedback vertex set of the graph if its
+size is at most $k$. The set returned may meet $W_0$. We first prove this
+reduction at the level of answers, then compare two ways of charging the
+very same search.
+
+\subsection{Guessing the intersection}
+
+For $I\subseteq V$, let $G[I^-]$ denote the relation obtained by suppressing
+all edges incident to $I$. The vertices in $I$ remain in the type as
+isolated vertices. Testing a step of a positive walk in $G[I^-]-Y$ amounts
+to testing its endpoints against both $I$ and $Y$. Taking transitive closures
+therefore gives
+\[
+ u\leadsto_{Y}^{+}v\text{ in }G[I^-]
+ \quad\Longleftrightarrow\quad
+ u\leadsto_{I\cup Y}^{+}v\text{ in }G.
+\]
+This identity gives \lean{Compression.fvs_remove}. For example, a loop at
+$v$ forces $v$ into every feedback vertex set by the single-edge case of a
+closed walk. If $I$ consists of loop vertices, feasibility at budget $k$
+is equivalent to $\card{I}\le k$ and feasibility in $G[I^-]$ at budget
+$k-\card{I}$. Remove $I$ from a solution in one direction and add it back
+in the other. The result is \lean{Compression.preprocess}. The algorithms
+also handle loops directly.
+
+\begin{lemma}[Intersection reduction]
+Let $W$ be a feedback vertex set of $G$. Feasibility at budget $j$ is
+equivalent to the existence of a set $I\subseteq W$ of size at most $j$
+for which
+\[
+   \bigl(G[I^-],\ W\setminus I,\ j-\card{I}\bigr)
+\]
+has a disjoint solution.
+\end{lemma}
+\begin{proof}
+The new terminal set is a feedback vertex set since
+$I\cup(W\setminus I)=W$. From a solution $X$ take $I=X\cap W$
+and $Y=X\setminus I$. Then $Y$ avoids the remaining terminals and
+$\card{Y}=\card{X}-\card{I}$. The walk identity proves feasibility
+of $Y$ in the new graph. Conversely, any disjoint solution $Y$ there
+gives $I\cup Y$ in $G$. Its cardinality is at most
+$\card{I}+\card{Y}\le j$, even if $Y$ includes isolated vertices from $I$.
+These are \lean{Compression.reduced_known} and
+\lean{Compression.intersection_iff}.
+\end{proof}
+
+The procedure \lean{Compression.compress} fixes a linear order on the
+vertices, enumerates sublists of the sorted list of $W$, and stops at the
+first successful guess. The list has length $2^{\card{W}}$ and contains
+precisely the subsets of $W$. An overbudget guess fails immediately.
+If $W\setminus I$ is empty, the guess succeeds with $I$. In every
+other admissible case the procedure calls the disjoint solver. The
+intersection lemma proves correctness, including failure of the entire
+list, under the disjoint solver specification for nonempty terminal sets.
+This is \lean{Compression.compress_correct}.
+
+\subsection{Restoring the vertices of a known solution}
+
+Fix $j$. Take a list $L$ enumerating $W_0$ without repetitions. Start
+with the empty solution of $G[W_0^-]$ and restore the vertices in reverse
+list order. More precisely, on a list with head $v$ and tail $L'$ the
+recursive call processes $L'$ in $G[\{v\}^-]$. If it succeeds with $X$,
+the set $X\cup\{v\}$ hits all cycles after restoration. Keep it if it
+fits budget $j$ and otherwise run the intersection reduction with this set
+as $W$. Its size is at most $j+1$.
+
+\begin{proposition}[Arbitrary known set]\label{prop:lean-minimum}
+For a feedback vertex set $W_0$, increasing the budget from $0$ through
+$k$ and stopping at the first successful restoration returns a minimum
+solution or correctly reports that no solution of size at most $k$ exists.
+At each tried budget $j$ there are at most
+$\card{W_0}2^{j+1}$ disjoint calls.
+\end{proposition}
+\begin{proof}
+Induct on the list for a fixed budget. With no vertex to restore the
+graph is acyclic by the hypothesis on the list. If the recursive call
+fails, a solution in the larger graph would also work after suppressing
+the edges of $v$, a contradiction. On success the preceding construction
+and correctness of compression give the required answer. At each level
+there is at most one compression and at most $2^{j+1}$ guesses in it.
+This proves \lean{Compression.insertAll_correct} and
+\lean{Compression.insertAll_bound}.
+
+Now induct on the upper budget. Success at zero is necessarily optimal.
+A previous success remains optimal. If all budgets through $j$ failed,
+every feedback vertex set has size at least $j+1$, so a success at
+$j+1$ is optimal even among solutions with no budget restriction. The
+empty known set is handled separately by returning the empty solution.
+The corresponding Lean results are \lean{Compression.least_correct}
+and \lean{Compression.minimum_correct}.
+\end{proof}
+
+\subsection{Uniform charges}
+
+Write $n=\card V$, $m=\card{E(G)}$ and $N=n+m$. Combining the
+two input sizes, write \lean{disjointTime}, \lean{psi} and \lean{fullTime}
+in the form
+\begin{align*}
+ D_{a,c}(h,b,N)&=2^{a b\logstar h+c(h+b+1)}N,\\
+ \Psi_{a,c}(j)&=2^{a j\logstar j+(a+2c+1)(j+1)},\\
+ F_{a,c}(k,N)&=2^{a k\logstar k+c(k+1)}N.
+\end{align*}
+We will use $a=3$ and $a=1$. First charge every actual disjoint call at
+budget $j$ the same amount $T_j=D_{a,c}(j+1,j,N)$. This dominates the
+corresponding expression for the call's own parameters because
+$h\le j+1$, $b\le j$ and suppression of edges cannot increase $m$.
+The formal comparison is \lean{Compression.charge_dominates}.
+
+The per-branch estimates leading to these charges can also be combined
+independently of the traversal. There are at most $H$ interval starts per
+level and at most $\logstar H\le H$ levels, so the number of steps,
+including the $H$ layer operations and a final check, is at most
+$(h+1)^2\le 2^{2h}$. Multiplying a bound of
+$2^{ab\logstar h+24(h+b)}$ on the number of branches by this step count
+and by a per-step allowance $2^{c(h+b+1)}N$ gives
+$D_{a,c+26}(h,b,N)$. This is \lean{branch_time_le}.
+
+\begin{lemma}[Summing over budgets]
+The uniform charge of the minimum procedure is at most
+$2\Psi_{a,c}(k)\card{W_0}N$.
+\end{lemma}
+\begin{proof}
+Since $\logstar(j+1)\le\logstar j+1$,
+\begin{align*}
+  (j+1)+aj\logstar(j+1)+c(2j+2)
+  &\le aj\logstar j+aj+(2c+1)(j+1)\\
+  &\le aj\logstar j+(a+2c+1)(j+1).
+\end{align*}
+Thus $2^{j+1}T_j\le\Psi_{a,c}(j)N$. The exponent in $\Psi$ increases
+by at least one at each step, and $\Psi_{a,c}(j)\ge j$. Induction using
+$2\Psi_{a,c}(j)\le\Psi_{a,c}(j+1)$ yields
+$\sum_{j=0}^k\Psi_{a,c}(j)\le2\Psi_{a,c}(k)$. Multiply by
+$\card{W_0}N$ and apply Proposition~\ref{prop:lean-minimum}. The main
+declarations are \lean{compression_time_le}, \lean{psi_sum} and
+\lean{Compression.oracle_bound}.
+\end{proof}
+
+\subsection{Charging the actual search}
+
+The uniform account charges only disjoint calls. The measured procedure
+\lean{Compression.measuredOracle} also charges one scan for every
+intersection guess visited, one for every attempted insertion, and two
+for each tried budget on a nonempty known set. A scan uses the size of
+the current graph and costs at most $N$. The inner routine
+\lean{Compression.measuredCall} charges \lean{totalWork} for all tickets
+on the actual residual graph with its own terminals and deletion budget.
+The output uses the first accepted state in the same enumeration as the
+unmetered routine.
+
+\begin{theorem}[Comparison of the two accounts]\label{thm:lean-account}
+For every $a\ge1$ the measured procedure returns exactly the answer of
+the uniform procedure with $c=34$ and charges at most its work. Consequently
+on a known feedback vertex set its work is at most
+$2\Psi_{a,34}(k)\card{W_0}N$.
+\end{theorem}
+\begin{proof}
+Equality of the outputs of a disjoint call follows ticket by ticket from
+\lean{Profile.execute_spec}. Thus all tests for stopping at a guess,
+an insertion, or a budget coincide. Each returned set fits the current
+budget by the final acceptance test and the cardinality bound for a union.
+These assertions hold even before we assume that $W_0$ hits every cycle.
+
+We prove the cost comparison in three stages. First, there is room in the
+uniform charge for the work of a whole list of guesses. For a call with
+parameters $h,b$ and input size $N'$, twice its measured work is bounded by
+\[
+  2^{1+ab\logstar h+24(h+b)+2h+8(h+b+1)}N'
+    \le D_{a,34}(h,b,N')\le T_j .
+\]
+The first bound multiplies the ticket bound, the step bound and the
+per-step allowance, including the leading factor two. Also
+\[
+  2\bigl(2^{j+1}+3j+10\bigr)N\le 2^{j+5}N\le T_j,
+\]
+using $j+1\le2^j$. When a compression occurs its known set is nonempty.
+The first guess is the empty intersection, which always invokes the
+disjoint solver. The unused part of that call's charge therefore pays for
+at most $2^{j+1}$ guess scans, including guesses that never call the
+solver. If $M$ and $U$ denote measured and uniform work for this
+compression, respectively, we have proved
+\begin{equation}\label{eq:lean-compress-reserve}
+       M+(3j+10)N\le U .
+\end{equation}
+
+Second, consider restoration at budget $j$ after processing the vertices
+of a suffix with vertex set $P$. Write $r$ for its answer. Set
+\[
+  d(P,r)=
+  \begin{cases}
+    \card{X\cap P} & r=X,\\
+    0 & r\text{ is failure},
+  \end{cases}
+  \qquad
+  e(P,r)=
+  \begin{cases}
+    0 & r=X\text{ and }P\subseteq X,\\
+    2j+8 & \text{otherwise}.
+  \end{cases}
+\]
+For the two restoration costs the induction invariant is
+\begin{equation}\label{eq:lean-insert-reserve}
+    M+e(P,r)N\le U+d(P,r)N .
+\end{equation}
+It holds with zero costs at the empty suffix. A failure stops further
+insertions. If an insertion needs no compression, the new vertex $v$ is
+outside $P$, so replacing $P,X$ by $P\cup\{v\},X\cup\{v\}$ increases
+$d$ by exactly one and cannot increase $e$. This pays the insertion scan.
+If compression is needed, the previous $d$ is at most $j$ and the new
+$e$ is at most $2j+8$. Their sum plus one insertion scan fits within
+the $3j+10$ scans of \eqref{eq:lean-compress-reserve}. The induction uses
+the same upper bound $N$ throughout, even for graphs with suppressed edges.
+
+Third, after trying budgets through $j$, retain a margin of $(2j+6)N$
+on failure and require only $M\le U$ on success. At budget zero a nonempty
+$W_0$ cannot be contained in any returned set. Thus $e=8$ and $d=0$
+in \eqref{eq:lean-insert-reserve}, paying two scans and leaving six.
+A previous success incurs no further work. Following failure at $j$,
+a successful run at $j+1$ may have $e=0$, but its $d$ is at most $j+1$.
+The previous margin covers this amount and two further scans. If the new
+run fails, its own $e=2(j+1)+8$ and $d=0$ pay those two scans and provide
+the new margin. For $W_0=\varnothing$ both accounts return immediately
+with zero charge. These comparisons prove \lean{Compression.measuredOracle_spec}.
+Combining them with the uniform estimate gives
+\lean{Compression.measuredOracle_bound}.
+\end{proof}
+
+\subsection{The recursive compression interface}
+
+One can always take $W_0=V$, which gives an extra factor $n$ in the work
+bound (\lean{Compression.direct}). Lee uses the recursive compression theorem of
+Lokshtanov, Ramanujan and Saurabh~\cite{lrs} at this point. Our proof
+uses the graph decomposition of Section~\ref{sec:recursive}. The
+arithmetic used in both arguments includes the following estimate,
+proved in \lean{lrs_time_le} using $k+1\le2^k$,
+\[
+    (k+1)\,2\Psi_{a,c}(k)N\le F_{a,a+2c+2}(k,N).
+\]
+The remaining factors arising from our decomposition are accounted for
+in Section~\ref{sec:conclusion}. No external transformation is supplied to
+the vertex solver.
+
+\subsection{Subdividing arcs and projecting an optimum}
+
+Let $E$ be a finite set of distinct arc identities, with tail and head
+maps $t,h\colon E\to V$. This represents loops and parallel arcs. For
+vertex deletion the underlying relation has at most $\card E$ ordered
+pairs, since it is the image of $e\mapsto(t(e),h(e))$
+(\lean{multigraph}). For arc deletion, $D\subseteq E$ is feasible if the
+relation given by arcs of $E\setminus D$ is acyclic.
+
+\begin{proposition}[Arc reduction]\label{prop:lean-arcs}
+For budget $k$, form a graph on
+$(V\times\{0,\ldots,k\})\sqcup E$ with edges
+\[
+   (t(e),i)\longrightarrow e,\qquad
+   e\longrightarrow(h(e),i)\qquad(0\le i\le k).
+\]
+Its vertex-deletion problem is equivalent to the original arc-deletion
+problem at budget $k$. A minimum feasible vertex set within budget
+projects to a minimum feasible arc set.
+\end{proposition}
+\begin{proof}
+Lift $D$ to the corresponding subdivision vertices. To project a walk,
+map each copy of $v$ to $v$ and each subdivision vertex to its arc's head.
+An edge entering a subdivision vertex supplies an original surviving arc.
+An edge leaving one preserves the projected position. Every positive closed
+walk contains an entering edge since the two types of edges alternate.
+Thus a surviving closed walk would project to a positive closed walk
+avoiding $D$. The lift preserves cardinality and is a feedback vertex set
+by \lean{Arcs.lift_fvs}.
+
+Conversely, let $X$ be a feedback vertex set of size at most $k$ in the
+new graph. Every $v$ has a surviving copy, since deleting all $k+1$
+distinct copies exceeds the budget (\lean{Arcs.survivor}). Fix one such
+copy per vertex. Put $D_X=\{e\in E\mid e\text{ as a vertex belongs to }X\}$.
+A walk avoiding $D_X$ lifts arc by arc through surviving subdivision vertices
+between the chosen copies. A closed positive walk would remain closed and
+positive. Hence $D_X$ is feasible and $\card{D_X}\le\card X$. This proves
+\lean{Arcs.toFAS} and \lean{Arcs.reduction}. If $X$ is minimum, then for
+any feasible arc set $D$, including one larger than the budget,
+\[
+     \card{D_X}\le\card X\le\card{\operatorname{lift}(D)}=\card D .
+\]
+Failure also transfers, since a feasible arc set within budget would lift
+to a feasible vertex set within budget.
+\end{proof}
+
+With $m=\card E$, the new graph has
+$n'=(k+1)n+m$ vertices and $m'=2(k+1)m$ edges. The edge count follows by
+indexing each edge by direction relative to the subdivision vertex, copy
+index and arc identity. This indexing is injective even for parallel arcs.
+The exact counts are \lean{Arcs.vertex_count} and \lean{Arcs.arc_count}.
+Writing $N'=n'+m'$, we have
+\[
+     N'\le3(k+1)N\le 2^{2(k+1)}N,
+     \qquad F_{a,c}(k,N')\le F_{a,c+2}(k,N).
+\]
+This is \lean{arc_time_le}. The run \lean{dfas} charges
+one additional scan of the enlarged graph. With the vertex bound from
+\lean{theorem2}, its work therefore satisfies
+\[
+    F_{1,83}(k,N')+N'\le F_{1,84}(k,N')\le F_{1,86}(k,N).
+\]
+Together with the projection argument this gives \lean{corollary10}.
+For $k\ge2$ the inequalities $\logstar k\ge1$ and $k+1\le2k$
+give $F_{a,c}(k,N)\le2^{(a+2c)k\logstar k}N$.
+This explains the common constant $173$ for $(a,c)=(1,86)$ in the
+arc bound and $(3,85)$ in the coarse vertex bound.

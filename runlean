@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if ! command -v lake >/dev/null 2>&1 && [ -x .lake/lean-local/bin/lake ]; then
+    export PATH="$(cd .lake/lean-local/bin && pwd -P):$PATH"
+fi
+case "${1:-}" in
+  lake) exec "$@" ;;
+  *) exec lake env lean "$@" ;;
+esac

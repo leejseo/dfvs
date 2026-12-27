@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=29mm,headheight=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs,array,tabularx,enumitem,microtype,fancyhdr,titlesec}
+\usepackage{xcolor,xurl}
+\definecolor{ink}{HTML}{192D42}
+\definecolor{sea}{HTML}{006967}
+\definecolor{slate}{HTML}{485C6A}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Directed feedback sets in Lean 4},
+  pdfsubject={A proof companion to Hexagon 2612.01896v1}]{hyperref}
+\urlstyle{tt}
+\newcommand{\lean}[1]{\begingroup\color{sea}\small
+  \ifcsname src@#1\endcsname
+    \href{https://github.com/leejseo/dfvs/blob/main/\csname src@#1\endcsname}{\nolinkurl{#1}}%
+  \else\nolinkurl{#1}\fi\endgroup}
+\InputIfFileExists{links.tex}{}{}
+\newcommand{\N}{\mathbb N}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Reach}{\operatorname{Reach}}
+\newcommand{\Pos}{\operatorname{Pos}}
+\newcommand{\FVS}{\operatorname{FVS}}
+\newcommand{\logstar}{\log^{*}}
+\newcommand{\bd}{\partial}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\setlist{itemsep=2pt,topsep=5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}DIRECTED FEEDBACK SETS}
+\fancyhead[R]{\small\sffamily\color{sea}Lean 4 \enspace / \enspace Proof companion}
+\fancyfoot[L]{\small\sffamily\color{slate}Hexagon 2612.01896v1}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.4pt}
+\setlength{\parindent}{1.2em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{sea}\sffamily\bfseries PROOF COMPANION\quad / \quad HEXAGON 2612.01896v1}
+\par\vspace{8mm}
+\noindent{\fontsize{28}{32}\selectfont\bfseries\color{ink}Directed feedback sets in Lean 4\par}
+\vspace{2mm}
+\noindent{\large\color{slate}Depth layers, finite cut counts and recursive compression\par}
+\vspace{5mm}
+{\color{sea}\hrule height 1pt}
+\vspace{4mm}
+\noindent
+We give a mathematical reading of the Lean formalization of Lee's algorithm~\cite{lee}.
+For a finite directed graph of size $N=n+m$ and a natural budget $k$, the vertex
+solver returns a minimum solution when one fits, and reports failure exactly when
+none fits. Its work in the graph-scan model is at most
+\[
+                2^{\,k\logstar k+83(k+1)}N .
+\]
+The arc solver keeps separate identities for parallel arcs and has the same
+bound with $86$ in place of $83$. Both bounds include $k=0$.
+
+Two proof choices determine the organization of this companion. A finite
+integer-weight argument counts reachable terminal sets directly on the vertex
+boundary. A decomposition around one vertex on a cycle replaces the external
+recursive-compression step in the proof of the main result. We derive the
+decomposition using two adjacent minimum cuts of a single residual network.
+
+\begingroup
+\renewcommand{\contentsname}{Guide to the proof}
+\tableofcontents
+\endgroup
+\vfill
+\noindent{\small\color{slate}%
+Linked names refer to declarations under \texttt{DFVS} unless
+qualified otherwise. The accompanying index links source declarations to their files and
+proofs and records the section for each module. This document
+follows the formal proof and uses its own numbering.}
+\clearpage
+\section{Statements and computational model}\label{sec:intro}
+A vertex set $X$ solves the directed feedback vertex set problem if every
+positive closed walk meets $X$. Write $m$ for the number of ordered adjacent
+pairs and $n$ for the number of vertices. In the multigraph formulation $m$
+counts labelled input arcs. A budget is a natural number. Put $t_0=1$,
+$t_{i+1}=2^{t_i}$ and $\logstar h=\min\{i:h\le t_i\}$, including
+$\logstar 0=\logstar 1=0$. All exponents below are integers.
+
+\begin{theorem}[Vertex and arc outputs]\label{thm:all}
+For every finite vertex type, every adjacency relation and every $k$, the
+run \lean{dfvs} satisfies the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item An answer $X$ is a feedback vertex set with $\card X\le k$. For
+every feedback vertex set $Y$, even one exceeding the budget,
+$\card X\le\card Y$. Failure is equivalent to the absence of a solution
+of size at most $k$.
+\item Its work is at most both $2^{k\logstar k+83(k+1)}(n+m)$ and
+$2^{3k\logstar k+85(k+1)}(n+m)$. For $k\ge2$ the latter is at most
+$2^{173k\logstar k}(n+m)$.
+\item Given finite types of vertices and arcs and endpoint maps, \lean{dfas}
+has the corresponding correctness and minimum-size guarantees for arc deletion,
+with work at most $2^{k\logstar k+86(k+1)}(n+m)$. For $k\ge2$ the
+bound with $173k\logstar k$ also applies.
+\end{enumerate}
+\end{theorem}
+The proof ends in Section~\ref{sec:conclusion}. The program and its bound
+appear in a single proposition in \lean{theorem2}. See also
+\lean{theorem1_explicit}, \lean{theorem1}, \lean{no_answer_iff},
+\lean{multigraph}, \lean{corollary10} and \lean{corollary10_coarse}.
+
+\paragraph{What is measured.}
+A \lean{Compression.Run} has two fields, an optional finite set and a natural
+number of work units. The model prices a traversal of the input at $n+m$
+and a residual search at the node count plus twice the wire count. The
+searches for reachable vertices, cycle witnesses, residual paths and
+strongly connected components (SCCs) have their own traversal proofs.
+We count visits in finite adjacency and incidence lists. Reading a row,
+testing and updating marks, and looking up a finite index are
+elementary operations of the model.
+Other charges cover finite-set operations, ticket setup, enumeration, final
+tests and the construction of recursive subgraphs. Some components use
+uniform upper allowances. Sections~\ref{sec:algorithm}, \ref{sec:compression}
+and~\ref{sec:recursive} specify when they are charged. The proofs compare
+the output of each instrumented traversal with its uninstrumented version.
+
+\paragraph{Scope.}
+The mathematical functions are single-valued once finite enumerations and
+choices are fixed. They use classical decidability and choice to fix finite
+orders and enumerations. The path and SCC label searches are given in
+Sections~\ref{sec:augment} and~\ref{sec:scc}. Their definitions can
+describe a set by a predicate on a finite universe. For instance, counting
+adjacent pairs with a filter specifies the size used to charge a scan of an
+adjacency list. The Lean evaluator need not implement that scan. The theorems
+bound the defined work in this model. They do not give an executable RAM
+implementation, a bit-cost analysis, or a bound on kernel checking time.
+
+\paragraph{How the proof fits together.}
+First we prove that some successful sweep exists. The finite family of possible
+traces then lets us reconstruct one sweep by enumerating tickets. A ticket
+specifies indices into small families without knowing their members in advance.
+The search becomes an oracle for compression with any given feedback set.
+Finally a recursive partition supplies such sets at a cost linear in the
+input size for fixed $k$. The principal theorems quantify over the graph and
+budget alone. In particular no separation, flow, or compression oracle is a
+hypothesis of Theorem~\ref{thm:all}.
+
+\input{layers}
+\input{cuts}
+\input{flow}
+\input{primitives}
+\input{branching}
+\input{algorithm}
+\input{compression}
+\input{recursive}
+\input{conclusion}
+\input{guide}
+
+\begin{thebibliography}{9}
+\bibitem{lee}
+Jongseo Lee.
+\emph{A Nearly Single-Exponential Algorithm for Directed Feedback Vertex Set}.
+13 December 2026. \href{https://hexagonmath.org/2612.01896}{Hexagon 2612.01896v1}.
+\bibitem{lrs}
+Daniel Lokshtanov, M.~S. Ramanujan and Saket Saurabh.
+\emph{When recursion is better than iteration: A linear-time algorithm for
+directed acyclicity with few error vertices}.
+Journal of Combinatorial Theory, Series B, 177 (2026), 143--185.
+\href{https://arxiv.org/abs/1609.04347}{arXiv:1609.04347}.
+\end{thebibliography}
+\end{document}
