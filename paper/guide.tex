@@ -58,14 +58,17 @@ all its choices. For Theorem~11 we count sets of reachable terminals
 using the integer weights of Section~\ref{sec:cuts}.
 
 \paragraph{Verification.}
-Running \texttt{./check.sh} builds the library, checks the nine
+Running \texttt{./check.sh} builds the library, checks the fourteen
 examples and replays the proofs with \texttt{leanchecker}. For each
 declaration we check that its only possible axiom dependencies are
 propositional extensionality, classical choice and quotient soundness.
 We also follow the definitions called by \lean{dfvs}, \lean{dfvsMulti}
 and \lean{dfas}. The script
 checks that they use the graph traversals and that they do not invoke
-the exhaustive searches listed in \texttt{Audit.lean}.
+the exhaustive searches listed in \texttt{Audit.lean}. We check ten
+routines, including the transition functions and \lean{RamStream.consume},
+for independence from classical choice. The termination proof used by
+\lean{RamStream.machine} uses classical reasoning.
 
 \clearpage
 \subsection*{Reading the Lean modules}
@@ -90,6 +93,8 @@ Section & Subject & Modules\\
 \ref{sec:recursive} & Local decomposition & Recursive, Blocks, RootCut, Median, Pivot, Decompose\\
 \ref{sec:recursive} & Computing the split & Chain, Select, SelectionCost, SplitCost\\
 \ref{sec:conclusion} & Global recursion and outputs & Recursive, Full, Main\\
+\ref{sec:ram} & Input and search & RamInput, RamRows, RamLayout, RamCycle, RamReach, RamFilter\\
+\ref{sec:ram} & Branch verification & RamCheck, RamBridge, RamStream, RamMachine, RamLabel, RamLift, RamMain\\
 \bottomrule
 \end{tabularx}
 \end{center}

@@ -1,0 +1,135 @@
+\subsection{Reachability and the two cut filters}\label{subsec:ramreach}
+
+We implement the two traversals of Section~\ref{subsec:reachscan} by a
+single program. Its output is one bit per vertex. We count instructions
+up to the first halt, including the work of clearing the output bits.
+
+\leandef{RamReach.Input,RamReach.Work}
+Number the vertices from $0$ to $n-1$. Let $A(u)$ be the outgoing list
+of $u$, let $L$ be the list of sources, and put
+$e=\sum_u\card{A(u)}$ and $s=\card{L}$, counting repetitions.
+The read-only input has a head pointer for each of these $n+1$ lists
+and a bit for each vertex indicating membership in the deletion set $X$.
+Each list cell holds a vertex and a pointer to the next cell. A null
+pointer ends a list. The machine stores its stack in a mutable array
+of links indexed by vertices, with a register for the top. Its only
+other mutable array holds the output bits.
+
+\begin{lemma}
+\leanstatement{RamReach.exists_input}
+Every such input admits a representation with $s+e$ list cells.
+\end{lemma}
+\begin{proof}
+\leanproof{RamReach.exists_input,RamReach.layout_chain}
+Index a list position by its list and its offset within that list.
+There are $s+e$ such pairs. Choose a bijection from these pairs to the
+cell addresses. Store the entry at each position and the address of
+the next position in the same list, using null past the last entry.
+Use the address at offset zero as the head, with null for an empty
+list. Induction on the remaining length shows that following the
+links from any offset reads the corresponding suffix.
+\end{proof}
+
+\leandef{RamReach.PC,RamReach.step}
+The instruction set has fixed finite control. Each step operates on
+registers, writes one indexed word, or branches with at most one indexed
+read. The only arithmetic is a guarded decrement of a counter initially
+equal to $n$. With $q$ input cells, the vertex addresses, cell addresses,
+null pointers and counter values each fit in a word of
+$\lceil\log_2(n+q+2)\rceil$ bits.
+
+\begin{proposition}[Instructions for one traversal]\label{prop:ramreach}
+\leanstatement{RamReach.Represents.run,RamReach.Represents.positive}
+Let $a$ and $b$ be the initialization and traversal visits of
+\lean{Scan.run} or \lean{Scan.positive} on the represented lists and
+deletion set. Starting with arbitrary contents of the two mutable
+arrays, the program in the corresponding mode halts within
+\[
+                         2n+5+8(a+b)
+\]
+instructions. The marked vertices are exactly those returned by the
+chosen traversal. In ordinary mode a bound is $10n+8(s+e)+5$.
+In positive mode, if $L$ has no repetitions, a bound is $18n+16e+5$.
+\end{proposition}
+\begin{proof}
+\leanproof{RamReach.Represents.run,RamReach.Represents.positive}
+Start with a null top pointer. Counting down and clearing the marks
+costs two instructions per vertex. The final zero test and the choice
+of mode bring the cost to $2n+2$.
+
+At the start of each list entry the marks agree with the abstract
+traversal, and following the links from the top reads its pending
+stack in order. Reading an entry, testing for deletion and advancing
+past a deleted vertex takes four instructions. An already marked
+surviving vertex takes five. For a new vertex $v$ we also set its
+mark, store the old top in its link and set the top to $v$, for eight
+instructions in all. Every pending vertex is marked, so writing the
+link of $v$ leaves the old stack intact. Thus each entry preserves
+the correspondence. Detecting the end of a list and returning to
+the calling loop costs two more instructions
+(\lean{RamReach.scan_steps}).
+
+In ordinary mode we scan $L$ directly, at cost at most $8a+2$.
+In positive mode we spend four instructions on a deleted source and
+five to start the row of a surviving source. The latter source also
+pays the two instructions at the end of its row. Charging eight per
+source and eight per row entry therefore suffices, apart from one
+final test for the end of $L$ (\lean{RamReach.seed_steps}).
+
+Popping a vertex and fetching its row head takes three instructions.
+Together with the two at the end of the row these fit within eight
+per pop. Each row entry again costs at most eight. As in
+Section~\ref{subsec:reachscan}, every pop adds a distinct processed
+vertex. Thus the abstract limit of $n$ pops suffices for the machine
+to reach an empty stack. The last test halts the machine, giving
+at most $8b+1$ instructions for this phase (\lean{RamReach.visit_steps}).
+Adding the three phases proves the first bound. In both modes
+$b\le n+e$. We have $a=s$ in ordinary mode and $a\le n+e$ for
+distinct sources in positive mode. Substitution gives the remaining
+bounds (\lean{RamReach.Represents.run_linear} and
+\lean{RamReach.Represents.positive_linear}).
+\end{proof}
+
+\leandef{RamFilter.boundaryTime,RamFilter.gateTime}
+Let $H$ be obtained from $G$ by isolating $C$, and put
+$N'=n+\card{E(H)}$. For a source set $S$ and a family $\mathcal F$
+of sides, the boundary filter runs the positive traversal once for
+each distinct $Z\in\{\bd_H Y\mid Y\in\mathcal F\}$, using $Z$ as
+the deletion mask. The gate filter runs the ordinary traversal once
+per $Y\in\mathcal F$ with mask $\bd_H Y$. Write $t_+$ and $t_0$ for
+the respective sums of first halting times.
+
+\begin{corollary}[Marking the filter rows]
+\leanstatement{RamFilter.Rows.times,RamFilter.Rows.measured}
+Suppose $n>0$. One layout of $H$ and $S$ serves both filters and
+every family $\mathcal F$. Using the output bits for the reachable
+sets preserves both filter outputs. For $f=\card{\mathcal F}$,
+\[
+              t_++t_0\le 46fN'\le 12(f+1)^2N'.
+\]
+When \lean{measuredSides} on $H$ with sources $S$ returns the family
+and a charge $c$, we have $t_++t_0\le 12c$.
+\end{corollary}
+\begin{proof}
+\leanproof{RamFilter.Rows.times,RamFilter.Rows.measured}
+Use one cell per source and per arc of $H$
+(\lean{RamFilter.indexed_filters}, \lean{RamFilter.exists_layout}). Changing the deletion mask preserves
+every list. For any ordering of the simple adjacency lists, the two
+traversals give the regions \lean{Cut.ahead} and \lean{Cut.seen} by
+Section~\ref{subsec:reachscan}. Substituting these equalities row by
+row preserves the comparisons in both filters
+(\lean{RamFilter.Rows.boundaries_eq} and \lean{RamFilter.Rows.gates_eq}).
+
+Since $\card S\le n$ and $n\ge1$, both bounds in
+Proposition~\ref{prop:ramreach} are at most $23N'$.
+A halted configuration is fixed by the transition function, so the
+bits at the first halt agree with those at the stated deadline
+(\lean{RamFilter.stops_of_correctAt}). Each sum has at most $f$ terms.
+Now $4f\le(f+1)^2$ gives the quadratic estimate
+(\lean{RamFilter.Rows.quadratic}). By \lean{measuredSides_eq},
+the charge includes the term $(f+1)^2N'$ of \lean{treeCharge}.
+\end{proof}
+
+The instruction counts here cover marking from indexed inputs.
+Constructing the lists and boundary masks, enumerating sides and
+comparing the resulting rows lie outside these counts.

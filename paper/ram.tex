@@ -1,0 +1,357 @@
+\clearpage
+\section{Bounded-word programs}\label{sec:ram}
+
+We now count transitions of fixed programs for several operations in
+the algorithm. In particular, we replace the final test of every
+proposed solution by a program that reads three bit arrays and
+searches the graph. We prove that this substitution preserves the
+answer, including which minimum set the algorithm returns.
+
+A configuration specifies a control location, a fixed number of
+registers and indexed memory banks. A transition tests registers,
+performs elementary word arithmetic and reads or writes a bounded
+number of indexed cells. We specify the accesses for each program.
+An array with cells indexed by $i$ is a function of $i$ in Lean.
+A write changes its value at one index. We count iterations of the
+transition function. No transition calls a finite-set enumeration,
+a reachability predicate or a flow solver.
+
+The input layout matters. We use source-ordered arcs for removing
+duplicates, linked lists for reachability and contiguous rows for
+cycle detection. Each program starts with the indicated input.
+A proof that an encoding exists gives no time bound for constructing
+it. In the combined algorithm we keep the scan charges for producing
+the proposals and for the other operations outside the verifier.
+The resulting bound is a mixed one.
+
+\subsection{Removing parallel arcs}
+\leandef{RamInput.Input,RamInput.step}
+The input has two arrays holding the endpoints of $m$ labelled arcs
+in nondecreasing order of source. Targets within a row can occur in
+any order. Use codes $1,\ldots,n$ for the vertices, reserving zero as
+a blank mark. A table indexed by target stores the most recent source.
+The output consists of two arrays and a cursor giving the occupied
+prefix. The vertex codes, cursors and addresses are at most $\max(n,m)$.
+
+\begin{proposition}
+\leanstatement{RamInput.run_spec,RamInput.halted_iff}
+From arbitrary scratch and output memory, the machine first halts after
+exactly $n+8m$ transitions from its initial configuration. Its output
+contains each distinct adjacent ordered pair exactly once.
+\end{proposition}
+\begin{proof}
+\leanproof{RamInput.run_spec,RamInput.halted_iff}
+Clear one mark per transition, counting down from $n$. On each arc
+read the source, target and old target mark, then write the new mark.
+If the old mark differs from the source, write the two endpoints and
+advance the output cursor. The three conditional instructions still
+take three transitions when the pair is skipped. Finally advance the
+input cursor. Each of these eight instructions accesses at most one
+indexed cell (\lean{RamInput.round}).
+
+For any unread pair $(u,v)$, the mark of $v$ equals $u$ exactly when
+the pair has occurred in the processed prefix. Indeed, once a different
+source overwrites that mark, the source order prevents any later
+occurrence of $u$ (\lean{RamInput.marks_step}). By induction on the
+prefix, the output contains exactly the distinct pairs read so far.
+The control location records the position within the current group of
+eight instructions. Together with the clearing and input cursors this
+gives an elapsed count increasing by at most one per transition.
+Its value at halt is $n+8m$, ruling out an earlier halt.
+\end{proof}
+
+\begin{corollary}
+\leanstatement{RamInput.solve_eq,RamInput.solve_spec}
+Feeding the output relation to \lean{dfvs} gives the answer of
+\lean{dfvsMulti}. The mixed charge is at most
+$2^{k\logstar k+84(k+1)}(n+m)$.
+\end{corollary}
+\begin{proof}
+\leanproof{RamInput.solve_eq,RamInput.solve_spec}
+The relation consists of precisely the pairs of the input. Replacing
+the $n+m$ input charge by $n+8m$ increases the total by $7m$.
+The new input charge is at most $8(n+m)$ and hence at most the bound
+for the relation algorithm with coefficient $83$. Doubling that
+bound suffices as in Section~\ref{sec:compression}.
+\end{proof}
+
+\input{ramreach}
+\input{ramcycle}
+
+\subsection{Checking a sequence of proposals}
+The graph has indexed adjacency rows. Each proposal supplies a deletion
+mask $X$ and an unprocessed terminal mask $U$. A third mask $W$ is fixed
+throughout a disjoint call. A record remains available until we reject
+it or return its deletion mask. We model the input by a list in this
+order. The machine sees only the current record and an end signal.
+It never stores the number of records.
+
+\begin{lemma}
+\leanstatement{RamCheck.drive_test,RamCheck.run_spec}
+Given the three masks and a budget $b$, the program reads one bit
+at a time. After $3n+1$ transitions it halts. It accepts exactly when
+\[
+             U=\varnothing,\qquad \card X\le b,\qquad X\cap W=\varnothing.
+\]
+\end{lemma}
+\begin{proof}
+\leanproof{RamCheck.drive_test,RamCheck.run_spec}
+At position $i$, read $X(i)$, $U(i)$ and $W(i)$ in turn.
+Increment the count if $X(i)$ is set. Clear an initially true flag
+if $U(i)$ is set or both $X(i)$ and $W(i)$ are set. After $j$ positions
+the count is the size of $X$ on $[0,j)$ and hence at most $j$.
+The flag records both set conditions on this prefix. These assertions
+follow by induction on $j$ (\lean{RamCheck.scan_spec}).
+Each group of three transitions extends the prefix by one
+(\lean{RamCheck.drive_scan}). The last transition compares the count
+with $b$ and combines the result with the flag.
+\end{proof}
+
+\leandef{RamStream.next,RamStream.consume}
+For each record run the mask test and the cycle test on $G-X$.
+Let $d_X$ be the first halting time of the latter after initialization.
+A record costs
+\[
+             (3n+1)+4n+d_X+4\le 10n+m+6
+\]
+transitions. Here we split the four writes of each clearing step into
+four separate transitions. The other four transitions receive the
+record, reset the search registers, enter the search and act on the
+answer. Reading the end signal costs one transition. A word of
+$1+\lfloor\log_2(16(n+m+b+1))\rfloor$ bits suffices for the local
+clocks and budget (\lean{Ram.clocks_fit}). Aggregate times occur only
+in the analysis.
+
+\begin{proposition}[The verifier]\label{prop:verifier}
+\leanstatement{RamStream.trace,RamStream.halted_iff,RamStream.consume_spec}
+On a sequence of $q$ proposals, the verifier halts within
+$1+q(10n+m+6)$ transitions from arbitrary scratch contents. It returns
+the deletion set of the first proposal satisfying \lean{accept}, or
+reports that no proposal passed. The count in \lean{RamStream.consume}
+equals the number of transitions up to the first halt.
+\end{proposition}
+\begin{proof}
+\leanproof{RamStream.trace,RamStream.halted_iff,RamStream.consume_spec}
+The mask test gives the first three conditions of \lean{accept}. By
+Proposition~\ref{prop:ramcycle} the cycle test gives the fourth
+(\lean{RamStream.check_spec}). For one record, induction over the
+mask positions and then the clearing countdown puts the search in its
+blank state. Induction over the search transitions takes it to the
+reply instruction. This proves the displayed count for a record,
+including the reply (\lean{RamStream.packet_trace}).
+
+If the answer is positive, the program halts with the current mask.
+If it is negative, it advances the input and retains the scratch
+contents. The induction hypothesis on the remaining sequence applies
+to these contents. An empty sequence gives failure immediately.
+This proves both the first-success rule and the stated time bound.
+
+Consider the instant one step before the recorded time. If the first
+record passes, the program is at the reply instruction. If there are
+no records, it is waiting for the end signal. After a rejection the
+same argument applies inductively to the remaining records.
+In all cases the program is still active at this instant. A halted
+configuration is fixed, so there could be no earlier halt.
+\end{proof}
+
+\begin{corollary}
+\leanstatement{RamStream.machine_eq}
+The interpreter \lean{RamStream.machine} returns the same mask or failure
+and the same transition count as \lean{RamStream.consume} for every
+initial scratch state.
+\end{corollary}
+\begin{proof}
+\leanproof{RamStream.machine_eq}
+The interpreter calls \lean{RamStream.next} until the halt tag appears.
+The least number of steps remaining until a halt decreases by one
+at each call. This number is used only in the termination proof.
+Induction on it shows that the interpreter returns the contents of
+the first halt and its time. Apply Proposition~\ref{prop:verifier}.
+\end{proof}
+
+\subsection{Verification inside the recursion}
+The recursive calls in Lean have different vertex types. At each
+disjoint call fix any numbering $e\colon V\to\{0,\ldots,n-1\}$ by a
+bijection. Apply $e$ to $W$ and to the two sets in each proposal from
+\lean{Profile.executeVisits}. Keep the original order, since several
+minimum solutions may exist. The charge includes generating every
+proposal, even if the verifier reads only a prefix. We do not charge
+for choosing the numbering, constructing the indexed rows, converting
+sets to bit arrays or decoding the returned mask.
+
+\begin{lemma}[One disjoint call]
+\leanstatement{RamLabel.verify_spec,RamLabel.indexed_spec}
+Give the verifier simple indexed rows of the numbered graph and the
+numbered proposals. For nonempty $W$, replacing the final tests by
+this verifier leaves the answer unchanged. The resulting charge is
+at most $18$ times the work of \lean{Compression.measuredCall}.
+\end{lemma}
+\begin{proof}
+\leanproof{RamLabel.verify_spec,RamLabel.indexed_spec}
+The encoding preserves cardinalities, disjointness and emptiness.
+Applying $e$ to each vertex of a positive walk, and using $e^{-1}$
+in the reverse direction, shows that it preserves the feedback set
+condition (\lean{RamLabel.fvs}). Thus each numbered proposal passes
+exactly when the original one does (\lean{RamLabel.relabel_accept}).
+The call to \lean{RamStream.machine} in \lean{RamLabel.verify} therefore
+returns the first successful mask by the preceding corollary and
+Proposition~\ref{prop:verifier}. Decoding recovers the original answer.
+
+Write $M$ for the original work and $q$ for the number of tickets.
+Every ticket includes a cycle charge of at least $n+m$. The rows
+have no repetitions, so their total length is the number of adjacent
+ordered pairs (\lean{RamCycle.Input.arcs_eq}, \lean{RamLabel.arcs}).
+Therefore $q(n+m)\le M$ (\lean{RamLabel.volume}).
+There is at least one ticket. Indeed the ticket type depends only on
+$\card W$ and $b$. On the edgeless graph the empty set is a solution
+disjoint from $W$, so the reconstruction proof supplies a ticket
+(\lean{RamLabel.records_pos}). As $n\ge1$, we have $M\ge1$.
+The verifier costs at most
+\[
+        1+q(10n+m+6)\le 1+16q(n+m)\le17M .
+\]
+Subtracting the old cycle charge on every ticket leaves at most $M$
+for the rest of the disjoint call. This gives the factor $18$.
+\end{proof}
+
+\begin{theorem}[Mixed charge]\label{thm:hybrid}
+\leanstatement{Ram.hybrid_eq,Ram.hybrid_spec}
+The algorithm \lean{Ram.hybrid} gives exactly the answer of \lean{dfvs}.
+It returns a minimum feedback vertex set of size at most $k$ if one
+exists and reports failure otherwise. Its mixed charge is at most
+\[
+        18\,\operatorname{work}(\text{\lean{dfvs}}(G,k))
+        \le 2^{k\logstar k+88(k+1)}(n+m).
+\]
+\end{theorem}
+\begin{proof}
+\leanproof{Ram.hybrid_eq,Ram.hybrid_spec}
+Simple indexed rows exist for every graph (\lean{RamCycle.rows_exist}).
+The preceding lemma thus applies at each call on a nonempty terminal
+set (\lean{Ram.call_good}). More generally, suppose a replacement
+preserves the answer and increases the charge by at most a factor
+$c\ge1$. An intersection guess leaving no terminals needs no disjoint
+call. Every other admissible guess gives the same answer under the
+replacement. Induction over the list of guesses shows that both
+searches stop at the same guess. Induction over the restored vertices
+and then the budgets gives the same conclusion for compression.
+
+Induct now on the recursion limit. The split is unchanged, and the two
+children therefore have identical inputs in the two executions.
+If either child fails, the merge reports failure in both executions.
+If both succeed, their answers give the same known feedback set.
+Each charge is bounded by $c$ times its old value, including
+the unchanged charges since $c\ge1$. Adding these inequalities gives
+one factor $c$ for the entire sum (\lean{RamLift.solve_spec}).
+Take $c=18$ and use $18\le2^5$ in Theorem~\ref{thm:all}.
+\end{proof}
+
+\subsection{When the initial test decides the instance}
+\begin{proposition}
+\leanstatement{Ram.entry_trace,Ram.entry_spec,Ram.base}
+On indexed rows with $m$ entries, the initial test \lean{Ram.entry}
+reports the first halting time of \lean{Ram.entryStep}, which is at
+most $4n+m+3$ transitions from arbitrary scratch contents.
+If $k=0$ or the graph is acyclic,
+it returns the answer of \lean{dfvs}. Otherwise it returns a vertex
+on a cycle and indicates that further search is necessary.
+\end{proposition}
+\begin{proof}
+\leanproof{Ram.entry_trace,Ram.entry_spec,Ram.base}
+Use the cycle program with no deletions. The first transition resets
+the registers and the next $n$ clear the scratch arrays. At countdown
+zero the same control state starts the search. Induction on the search
+trace takes us to the reply instruction. One further transition
+interprets the result. The reply is still active, and a halted state
+is fixed, so this is the first halt. In an acyclic
+graph the unique minimum solution is the empty set. A positive closed
+walk rules this out, which decides the case $k=0$. For positive budget
+the witness is on a cycle by Proposition~\ref{prop:ramcycle}.
+\end{proof}
+
+On simple rows the time of this initial test is at most twice the work
+of \lean{dfvs} plus three. Indeed the original call charges $3(n+m)$
+on every nonempty graph (\lean{Ram.scan_le}, \lean{Ram.entry_cost}).
+The additive constant covers the empty graph as well.
+
+For a cyclic graph with positive budget, Theorem~\ref{thm:hybrid}
+still uses the scan model for generating the tickets, computing
+the proposals and performing the recursive splits. In particular
+\lean{Profile.Ticket} can contain indices into exponentially large
+families. The machine proofs do not assume that such an index fits
+in one word. A complete word-RAM bound would require an implementation
+of those enumerations, the cut computations and the intervening
+changes of graph representation, with a bound on their combined cost.
+
+\clearpage
+\subsection{Examples of the programs}
+
+\begin{example}[A two-cycle]
+\leanstatement{test10,test11}
+On the cycle $0,1,0$, the initial test takes seven transitions.
+At budget zero it reports failure and at budget one it returns the
+cycle vertex $0$. With budget one and no protected vertices, the
+verifier accepts the second of the two proposals
+$(\varnothing,\varnothing)$ and $(\{0\},\varnothing)$ in 47 transitions.
+\end{example}
+\begin{proof}
+\leanproof{test10,test11}
+The search pushes $0$, pushes $1$, then encounters $0$ on the stack.
+Adding a reset, two clear steps and the final decision gives seven.
+With $0$ deleted the search takes six transitions. In the verifier
+the two records therefore cost $7+8+3+4$ and $7+8+6+4$.
+\end{proof}
+
+\begin{example}[Mask tests]
+\leanstatement{test12}
+On two vertices the mask $X=\{0\}$ fails when $0$ is protected, when
+$0$ remains unprocessed or when the budget is zero. It passes the mask
+test with $U=W=\varnothing$ and $b=1$.
+\end{example}
+\begin{proof}
+\leanproof{test12}
+The final count is one in all four runs. The first two clear the
+flag at index zero and the third fails the count comparison.
+\end{proof}
+
+\begin{example}[Stale marks]
+\leanstatement{test13}
+On a singleton with no arcs, the source is marked in ordinary mode
+and unmarked in positive mode even when all scratch cells start set.
+\end{example}
+\begin{proof}
+\leanproof{test13}
+Initialization clears the mark. The ordinary scan offers the source.
+The positive scan offers only its successors, of which there are none.
+\end{proof}
+
+\begin{example}[A repeated loop]
+\leanstatement{test14}
+With all old marks set to one, the list $(0,0),(0,1),(0,0)$
+gives two stored pairs with codes $(1,1)$ and $(1,2)$.
+\end{example}
+\begin{proof}
+\leanproof{test14}
+The machine clears the old marks and writes both distinct pairs.
+The last entry finds source code one already stored for target zero.
+\end{proof}
+
+\paragraph{Checking the programs on three vertices.}
+We also run
+\href{https://github.com/leejseo/dfvs/blob/main/MachineTests.lean}{\texttt{MachineTests.lean}}
+on all $2^9$ directed graphs on three vertices, including those with
+loops. For each of the eight deletion masks we enumerate closed walks
+of lengths one, two and three in the remaining graph. This suffices
+to check both the absence of a cycle and any witness the search returns.
+We inspect the states immediately before and at the reported halt.
+On each original graph we also check the initial decision for budgets
+zero and one.
+
+For each deletion mask $X$ we give the verifier three proposals.
+The first leaves all terminals unprocessed, the second deletes $X$,
+and the third deletes all vertices. The last two leave no terminal
+unprocessed. With budget three and no protected vertex the verifier
+must stop at the second proposal exactly when $G-X$ is acyclic.
+The two tests that delete all vertices take $30$ transitions each,
+including four for the search. Thus the expected total is
+$56+d_X$ if the second proposal passes and $86+d_X$ otherwise.

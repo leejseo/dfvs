@@ -72,3 +72,48 @@ example : [locate 10 2 1 0, locate 10 2 1 1, locate 10 2 1 5, locate 10 2 1 6,
 example : let arcs := [(false,true), (false,true), (true,false), (false,false)]
     let r := Arcs.collapse Prod.fst Prod.snd arcs
     r.1.card = 3 ∧ r.2 = 4 := by decide
+
+/-- Two opposite arcs. The entry test terminates at zero budget and
+produces a cycle witness at positive budget. -/
+example :
+    let g : RamCycle.Input 2 := ⟨fun _ => 1,fun i _ => 1-i,fun _ => false⟩
+    Ram.entry g 2 0 = (.infeasible,7) ∧ Ram.entry g 2 1 = (.cycle 0,7) ∧
+    RamCycle.runFor (g.withMask (fun i => decide (i = 0))) 9 = (none,6) := by
+  decide
+
+/-- The first mask leaves the cycle. The second removes vertex zero. -/
+example :
+    let g : RamCycle.Input 2 := ⟨fun _ => 1,fun i _ => 1-i,fun _ => false⟩
+    let xs : List (RamStream.Packet 2) :=
+      [(fun _ => false,fun _ => false),(fun i => decide (i=0),fun _ => false)]
+    let r := RamStream.consume g 2 1 (fun _ => false) xs
+    r.1.map (fun f => [f 0,f 1]) = some [true,false] ∧ r.2 = 47 := by
+  decide
+
+/-- The same masks are rejected if the deletion is protected, a
+terminal remains, or the deletion exceeds the budget. -/
+example :
+    let z : RamCheck.Bits 2 := fun _ => false
+    let x : RamCheck.Bits 2 := fun i => decide (i = 0)
+    [RamCheck.run x z x 1,RamCheck.run x x z 1,RamCheck.run x z z 0,
+      RamCheck.run x z z 1] = [false,false,false,true] := by
+  decide
+
+/-- Source zero has no outgoing entry. Arbitrary stale marks and links
+must not turn zero-length reachability into positive reachability. -/
+example :
+    let a : RamReach.Input 1 1 := ⟨some 0,fun _ => none,fun _ => none,
+      fun _ => 0,fun _ => false⟩
+    let w : RamReach.Work 1 := ⟨fun _ => true,fun _ => some 0,some 0⟩
+    let read := fun p => ((RamReach.step a)^[25] (RamReach.initial p w)).2.mark 0
+    (read false,read true) = (true,false) := by
+  decide
+
+/-- Within a row, equal targets need not be consecutive. The output
+uses one-based vertex codes. -/
+example :
+    let a : RamInput.Input 2 3 := ⟨fun _ => 0,fun i => if i.val = 1 then 1 else 0⟩
+    let w : RamInput.State 2 3 := ⟨.bump,0,3,0,0,0,fun _ => 1,⟨3,fun _ => 2,fun _ => 2⟩⟩
+    let o := (RamInput.run a w).out
+    o.len = 2 ∧ o.pair 0 = (1,1) ∧ o.pair 1 = (1,2) := by
+  decide

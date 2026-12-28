@@ -17,6 +17,7 @@ SECTIONS = [
     ("8", "compression", "Compression Lift Reduction Measured Arcs"),
     ("9", "recursive", "Recursive Blocks RootCut Median Pivot Decompose Chain Select SelectionCost SplitCost"),
     ("10", "conclusion", "Full Main"),
+    ("11", "ram", "RamInput RamRows RamLayout RamCycle RamReach RamFilter RamCheck RamBridge RamStream RamMachine RamLabel RamLift RamMain"),
 ]
 sections = {m: (num, sec) for num, sec, ms in SECTIONS for m in ms.split()}
 if set(sections) != {p.stem for p in (ROOT / "DFVS").glob("*.lean")}:
@@ -156,7 +157,9 @@ lines = [
     "The audit also checks declarations without source locations.", "",
     "The anonymous examples in [Tests.lean](../Tests.lean) are separate from the library. "
     "Their links appear in [Section 10.3](conclusion.tex#L" +
-    str(min(mentions[n][0][1] for n in tests)) + ").", "",
+    str(min(i for t in tests for f,i in mentions[t] if f == "conclusion.tex")) +
+    ") and [Section 11](ram.tex#L" +
+    str(min(i for t in tests for f,i in mentions[t] if f == "ram.tex")) + ").", "",
     "Regenerate this file with " + code + "./paper/build.sh" + code + ".", ""
 ]
 for number, sec, mods in SECTIONS:

@@ -82,3 +82,24 @@ run_cmd liftCoreM do
   checkAlgorithm `DFVS.dfvs
   checkAlgorithm `DFVS.dfvsMulti
   checkAlgorithm `DFVS.dfas
+
+#check DFVS.Ram.hybrid_eq
+#check DFVS.Ram.base
+#print axioms DFVS.Ram.hybrid_spec
+#print axioms DFVS.RamStream.machine
+#print axioms DFVS.RamStream.machine_eq
+#print axioms DFVS.RamStream.halted_iff
+#print axioms DFVS.RamFilter.Rows.measured
+#print axioms DFVS.RamInput.halted_iff
+
+/- The transition functions must not call the classical encodings used
+to relate the abstract graphs and the machine inputs in their proofs. -/
+run_cmd liftCoreM do
+  let kernels := [`DFVS.RamInput.step, `DFVS.RamReach.step, `DFVS.RamCycle.step,
+    `DFVS.RamCycle.clearTick, `DFVS.RamCheck.tick, `DFVS.RamStream.next,
+    `DFVS.RamStream.output, `DFVS.RamStream.consume, `DFVS.Ram.entry, `DFVS.Ram.entryStep]
+  for name in kernels do
+    let deps ← collectAxioms name
+    if deps.contains `Classical.choice then
+      throwError "Classical choice in machine routine {name}"
+  logInfo m!"Checked {kernels.length} machine routines for independence from Classical.choice"

@@ -183,7 +183,9 @@ filtering the vertex set (\lean{Scan.lists}, \lean{SCC.adj}) and fix
 an enumeration by classical choice. We do not count the time to
 evaluate these definitions or implement the tables and set operations.
 The bounds are on the work field of the run. A word-RAM or bit-cost
-bound for an executable implementation would require a separate proof.
+bound for the full solver would require a separate proof.
+Section~\ref{sec:ram} gives machine bounds for individual operations and
+accounts for the checks of proposed solutions throughout the recursion.
 
 \subsection{The role of compression}
 Suppose we already know one feedback vertex set $W$. If we guess
@@ -211,6 +213,7 @@ decomposition provides the initial set $W$ at each call.
 \input{compression}
 \input{recursive}
 \input{conclusion}
+\input{ram}
 \input{guide}
 
 \begin{thebibliography}{9}

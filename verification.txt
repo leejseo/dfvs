@@ -1,11 +1,7 @@
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-✔ [1096/1101] Built DFVS.Visits (2.1s)
-✔ [1097/1101] Built DFVS.Measured (2.2s)
-✔ [1098/1101] Built DFVS.Full (1.8s)
-✔ [1099/1101] Built DFVS.Main (1.9s)
-✔ [1100/1101] Built DFVS (1.5s)
-Build completed successfully (1101 jobs).
+Build completed successfully (1114 jobs).
 Regression proofs passed
+Entry, cycle and stream tests passed for all 512 graphs and 8 deletion masks on three vertices
 DFVS.theorem1.{u} {V : Type u} [Fintype V] (G : V → V → Prop) (k : ℕ) (hk : 2 ≤ k) :
   DFVS.Compression.Minimum G k (DFVS.dfvs G k) ∧
     (DFVS.dfvs G k).work ≤ 2 ^ (173 * k * DFVS.logStar k) * (Fintype.card V + DFVS.Compression.arcCount G)
@@ -43,11 +39,24 @@ DFVS.candidate_singleton_max (d : ℕ) :
 'DFVS.proposition9' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.card_candidate_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.candidate_singleton_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 2468 declarations in 46 DFVS modules
+Checked 3890 declarations in 59 DFVS modules
 DFVS.dfvs implementation checks passed (33 required, 17 excluded)
 DFVS.dfvsMulti implementation checks passed (34 required, 17 excluded)
 DFVS.dfas implementation checks passed (33 required, 17 excluded)
+DFVS.Ram.hybrid_eq {V : Type} [Fintype V] (G : V → V → Prop) (k : ℕ) :
+  (DFVS.Ram.hybrid G k).out = (DFVS.dfvs G k).out ∧ (DFVS.Ram.hybrid G k).work ≤ 18 * (DFVS.dfvs G k).work
+DFVS.Ram.base {n m : ℕ} (g : DFVS.RamCycle.Input n) (hm : m = g.arcs) (k : ℕ) (h : k = 0 ∨ DFVS.FVS g.graph ∅) :
+  (DFVS.Ram.entry g m k).1.decode = some (DFVS.dfvs g.graph k).out ∧ (DFVS.Ram.entry g m k).2 ≤ 4 * n + m + 3
+'DFVS.Ram.hybrid_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.RamStream.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.RamStream.machine_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.RamStream.halted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.RamFilter.Rows.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.RamInput.halted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 10 machine routines for independence from Classical.choice
 replaying DFVS
+replaying DFVS.RamBridge
+replaying DFVS.RamLabel
 replaying DFVS.Traversal
 replaying DFVS.Pivot
 replaying DFVS.Layers
@@ -56,6 +65,7 @@ replaying DFVS.Lift
 replaying DFVS.Choices
 replaying DFVS.RootCut
 replaying DFVS.Full
+replaying DFVS.RamStream
 replaying DFVS.Augment
 replaying DFVS.Decompose
 replaying DFVS.Network
@@ -64,6 +74,7 @@ replaying DFVS.Profile
 replaying DFVS.Reduction
 replaying DFVS.Depth
 replaying DFVS.Blocks
+replaying DFVS.RamMain
 replaying DFVS.Cut
 replaying DFVS.Algorithm
 replaying DFVS.Chain
@@ -71,15 +82,22 @@ replaying DFVS.Arcs
 replaying DFVS.Recursive
 replaying DFVS.SCC
 replaying DFVS.MinCutTree
+replaying DFVS.RamMachine
 replaying DFVS.Flow
 replaying DFVS.ReachScan
 replaying DFVS.Meter
 replaying DFVS.Tree
+replaying DFVS.RamCheck
 replaying DFVS.Basic
+replaying DFVS.RamLift
+replaying DFVS.RamRows
 replaying DFVS.Median
+replaying DFVS.RamInput
+replaying DFVS.RamCycle
 replaying DFVS.SelectionCost
 replaying DFVS.Enumerate
 replaying DFVS.SplitCost
+replaying DFVS.RamFilter
 replaying DFVS.Compression
 replaying DFVS.Path
 replaying DFVS.FlowBasic
@@ -90,6 +108,8 @@ replaying DFVS.Pool
 replaying DFVS.Hierarchy
 replaying DFVS.Visits
 replaying DFVS.Exchange
+replaying DFVS.RamLayout
+replaying DFVS.RamReach
 replaying DFVS.Accounting
 replaying DFVS.Main
 replaying DFVS.Boundary

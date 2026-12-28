@@ -39,7 +39,26 @@ The field `work` combines counts of graph visits with fixed charges for operatio
 
 For each ticket we charge for the nested mask choices, interval processing, and the final cycle test, even if an earlier ticket succeeds. [Visits](DFVS/Visits.lean) bounds the sum by twelve times a simpler [comparison bound](DFVS/Accounting.lean). [Measured](DFVS/Measured.lean) and [SplitCost](DFVS/SplitCost.lean) carry the charges through compression and recursive splitting. For labelled input, `DFVS.dfvsMulti` adds one input scan. A parallel arc contributes one visit even when its endpoints are already present.
 
-The model assumes indexed adjacency lists, vertex marks and finite enumerations. The input to `dfvs` is a relation. In Lean we can specify a row by filtering all vertices and fix an enumeration by classical choice. The counters do not measure the cost of evaluating these definitions, implementing set insertion, or storing and updating a flow. The library contains noncomputable definitions. It proves no word-RAM or bit-complexity bound for an executable solver.
+The scan model assumes indexed adjacency lists, vertex marks and finite enumerations. The input to `dfvs` is a relation. In Lean we specify rows by filtering vertices and fix orders by classical choice. The counters do not measure the cost of evaluating these definitions.
+
+### Which costs count machine transitions?
+
+Section 11 of the [manuscript](output/pdf/DFVS.pdf) gives bounded-word programs for several steps. A transition performs a fixed amount of register arithmetic and a bounded number of indexed reads and writes. We count transitions up to the first halt. The layout specified for each program is part of its input.
+
+* [Parallel arcs](DFVS/RamInput.lean) are removed in exactly $n+8m$ transitions when the endpoint arrays are sorted by source. Targets within each row may appear in any order.
+* [Reachability](DFVS/RamReach.lean) uses linked lists and a stack. We bound the total time to mark the reachable sets used by the [two cut filters](DFVS/RamFilter.lean). The comparisons between sets are separate.
+* The [initial cycle test](DFVS/RamMain.lean#L212-L237) on indexed rows takes at most $4n+m+3$ transitions including scratch initialization. It [decides the instance](DFVS/RamMain.lean#L145-L154) if $k=0$ or the graph is acyclic. Otherwise it returns a vertex on a cycle.
+* The [proposal verifier](DFVS/RamMachine.lean) reads a stream of deletion and terminal masks. It checks the masks and runs a [depth-first search](DFVS/RamCycle.lean) after each proposed deletion. It returns the first successful mask or reports failure. For $q$ proposals the first halt occurs within $1+q(10n+m+6)$ transitions.
+
+We use the verifier in every disjoint compression call of `DFVS.Ram.hybrid`. The interpreter runs [the transition function](DFVS/RamMachine.lean#L30-L51) until it halts. Lean proves that [the count is exact](DFVS/RamMachine.lean#L176-L190), including when the verifier stops early. The remaining operations keep their original scan charges. For this **mixed cost**, [`Ram.hybrid_eq`](DFVS/RamMain.lean#L36-L38) proves equality of the returned sets, including the choice among tied minima, and [`Ram.hybrid_spec`](DFVS/RamMain.lean#L40-L54) gives the resulting bound
+
+$$
+\operatorname{work}(\mathrm{hybrid}(G,k))
+\le 18\,\operatorname{work}(\mathrm{dfvs}(G,k))
+\le 2^{kL(k)+88(k+1)}N.
+$$
+
+Theorem 2 still has coefficient 83 in the scan model. **A word-RAM time bound for the full solver remains open in this formalization.** In particular, choosing vertex orders, building indexed subgraphs, generating tickets and proposals, computing flows and splitting the graph still require implementations with time bounds. The verifier receives its inputs through a port and never stores the total number of tickets in a word. The surrounding solver is noncomputable.
 
 ## Reproduce the checks
 
@@ -50,7 +69,9 @@ lake exe cache get
 ./check.sh
 ```
 
-The check builds the library, verifies [nine regression proofs](Tests.lean), runs [the audit](Audit.lean) and replays the compiled project with `leanchecker`. The audit checks every project declaration, including private and generated declarations, and rejects axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It also follows the definitions reachable from each solver to detect accidental use of exhaustive specifications. No proof gaps or project axioms are used.
+The check builds the library, verifies [fourteen regression proofs](Tests.lean), runs [executable tests](MachineTests.lean) and [the audit](Audit.lean), and replays the compiled project with `leanchecker`. The audit checks every project declaration, including private and generated declarations, and rejects axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It also follows the definitions reachable from each solver to detect accidental use of exhaustive specifications. No proof gaps or project axioms are used.
+
+The executable tests cover every directed graph on three vertices, including loops, and every deletion mask. They compare the search with direct cycle enumeration, test the initial decision for budgets zero and one, and check the verifier's output and time from nonzero scratch memory. The audit checks ten routines, including the transition functions, for independence from `Classical.choice`. The termination proof for the stream interpreter uses classical reasoning. Its [result and elapsed time](DFVS/RamMachine.lean#L257-L261) agree with `RamStream.consume`, one of the ten checked routines.
 
 To inspect the public results in a Lean file, use
 
@@ -59,6 +80,8 @@ import DFVS
 
 #check DFVS.theorem2
 #check DFVS.corollary10
+#check DFVS.Ram.hybrid_eq
+#check DFVS.RamStream.halted_iff
 #print axioms DFVS.theorem2
 ```
 

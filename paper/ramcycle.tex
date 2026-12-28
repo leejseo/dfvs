@@ -1,0 +1,123 @@
+\subsection{Testing a feedback vertex set by depth-first search}\label{subsec:ramcycle}
+
+The test in Section~\ref{sec:primitives} marks every vertex on a
+cycle. To check a proposed deletion set $X$, it suffices to find one
+such vertex in $G-X$ or certify that none exists. We give a program
+that stops at the first arc back to a vertex on its search stack.
+
+\leandef{RamCycle.Input,RamCycle.Packed}
+The vertex labels are $0,\ldots,n-1$. Row $u$ has length $d(u)$ and
+contains the targets of arcs leaving $u$. We allow loops and repeated
+entries. In this subsection the header $m=\sum_u d(u)$ counts entries
+with multiplicity. A separate bit array specifies $X$. The graph has
+an arc $uv$ exactly when $v$ occurs in row $u$.
+The packed input stores the lengths, the row offsets
+$b(u)=\sum_{w<u}d(w)$ and an array of $m$ targets. Reading entry $j$
+of row $u$ uses the stored offset and the target at address $b(u)+j$
+(\lean{RamCycle.Packed.rows_adj}).
+
+\begin{lemma}
+\leanstatement{RamCycle.rowAddress_bijective,RamCycle.packed_exists}
+The map $(u,j)\mapsto b(u)+j$ from row positions $0\le j<d(u)$ to
+addresses $0,\ldots,m-1$ is a bijection. Every family of indexed rows
+has a packed representation preserving all entries in order.
+\end{lemma}
+\begin{proof}
+\leanproof{RamCycle.rowAddress_bijective,RamCycle.packed_exists}
+We have $b(u)+d(u)\le m$ and, for $u<v$, also $b(u)+d(u)\le b(v)$.
+Thus every read is in range and distinct rows occupy disjoint intervals.
+Within each row the addresses are distinct. Both sets have size $m$,
+so we can fill each target cell from its unique inverse image. An
+empty row may have offset $m$ and requires no read.
+\end{proof}
+
+\leandef{RamCycle.State,RamCycle.step}
+The search state has two registers, a root index $r$ and a stack top.
+Four arrays store a parent pointer, two colour bits and a row cursor
+$c(u)$ per vertex. A null pointer has code zero and a pointer to $u$
+has code $u+1$. Initially both registers and all scratch cells are zero.
+A vertex is grey while on the stack, black after it has been popped
+and white while both bits are clear. Pushing a vertex records the
+old top as its parent, makes it the new top and sets its grey bit.
+Popping restores the parent as top and changes grey to black.
+
+The stack top determines the next transition.
+\begin{itemize}
+\item With an empty stack, halt with no witness if $r=n$.
+Otherwise increment $r$ if vertex $r$ is deleted or black, and push
+$r$ in every other case.
+\item With top $u$, pop $u$ if $c(u)=d(u)$. Otherwise read the target
+$v$ at position $c(u)$. If $v$ is deleted or black, increment $c(u)$.
+If $v$ is grey, halt with witness $v$. In the remaining case push $v$.
+\end{itemize}
+A push leaves the corresponding index unchanged. When the child
+returns, the same test now finds a black vertex and advances the index.
+Each search transition uses a bounded number of indexed reads and at
+most two array writes. We call \lean{RamCycle.runFor} with a countdown
+of $3n+m+1$ computed from the headers. It returns the answer and the
+difference between the initial and remaining counts.
+
+\begin{proposition}\label{prop:ramcycle}
+\leanstatement{RamCycle.runFor_spec,RamCycle.runFor_trace}
+Starting with zeroed scratch memory, the search halts within $3n+m+1$
+transitions. It returns no witness exactly when $X$ is a feedback
+vertex set. Any vertex it returns lies on a positive closed walk
+in $G-X$.
+\end{proposition}
+\begin{proof}
+\leanproof{RamCycle.runFor_spec,RamCycle.runFor_trace}
+We maintain the following properties (\lean{RamCycle.Valid}, \lean{RamCycle.Valid.progress}).
+The parent pointers on the grey vertices describe a simple directed
+path in $G-X$ from the current search root to the top, or the stack
+is empty and there are no grey vertices. The black vertices are
+disjoint from the grey vertices, are closed under successors in $G-X$
+and lie on no positive closed walk there. Every undeleted vertex
+below index $r$ is black. In every row $u$, each entry strictly
+before $c(u)$ points to a deleted or black vertex.
+
+These properties hold initially. An index advances only past a deleted
+or black vertex. A push starts a new path or extends the path by a
+white vertex. The parent cell written on a push belongs to a vertex
+outside the old stack. If an arc $uv$ leads to a grey vertex $v$,
+the stack gives a walk from $v$ to $u$ (\lean{RamCycle.Stack.path}).
+Appending $uv$ closes the walk, including when $u=v$.
+
+When $u$ is popped, every successor of $u$ in $G-X$ is already black.
+By closure, every positive walk from $u$ ends at a vertex that was
+black before the pop. Since $u$ was grey, no such walk returns to $u$.
+We may therefore colour $u$ black while preserving closure and the
+assertion about closed walks (\lean{RamCycle.Valid.pop}).
+At an empty stack with $r=n$, every undeleted vertex is black,
+which proves acyclicity.
+
+For the transition bound, put $q(u)=2,1,0$ for white, grey and black
+vertices, respectively. The potential (\lean{RamCycle.potential}) is
+\[
+  n-r+\sum_u\bigl(d(u)-c(u)+q(u)\bigr).
+\]
+It starts at $3n+m$. Each index advance, push or pop decreases it by
+one. By \lean{RamCycle.execute_spec}, proved by induction on the countdown, any countdown strictly
+larger than the potential suffices, including the halting transition.
+The execution record contains one final halt preceded only by
+continuing transitions. Induction on this record shows that the
+reported count is the first halting time (\lean{RamCycle.Runs.first}).
+\end{proof}
+
+\begin{corollary}
+\leanstatement{RamCycle.tick_bounds,RamCycle.initialized_trace}
+At every active search state, $r\le n$ and $c(u)\le d(u)\le m$ for
+all $u$. Starting with arbitrary scratch contents, the test including
+initialization takes at most $4n+m+2$ transitions.
+\end{corollary}
+\begin{proof}
+\leanproof{RamCycle.tick_bounds,RamCycle.initialized_trace}
+The search increments each index only while it is strictly below
+its bound. Each row length is at most the total number of entries.
+The initial register reset sets $r$ to zero, clears the top and starts
+a countdown at $n$. A clearing transition decrements the countdown
+and writes zero to all four arrays at the resulting index.
+With $i$ steps remaining, every index at least $i$ has been cleared.
+Thus after $n$ steps the state is the required initial state
+(\lean{RamCycle.clear_spec}). Adding the reset and these $n$ steps
+to Proposition~\ref{prop:ramcycle} gives the bound.
+\end{proof}
