@@ -1,0 +1,341 @@
+\section{From the arc list to a minimum feedback vertex set}\label{sec:indexedsearch}
+
+When the split in Section~\ref{sec:indexedsplit} returns a plan,
+we solve the two induced subgraphs. Their solutions, together with
+the separator, give a feedback vertex set of the parent graph. Its
+size can exceed the parent budget. We use the disjoint program of
+Section~\ref{sec:indexedsweep} to find a minimum solution from this
+starting set. Although the separator can have size quadratic in
+$k$, each enumeration of intersection guesses uses at most $k+1$
+vertices.
+
+We count the transitions of Section~\ref{sec:indexed}. On a valid
+indexed graph $q$ write $n$ for the length of the vertex list and
+$m$ for the length of the list of distinct arcs. Put $N=n+m$ and
+$M=N+1$. We identify a mask with the set of vertices it marks.
+A minimum answer at budget $k$ is a feedback vertex set of minimum
+cardinality among all feedback vertex sets, of size at most $k$,
+or failure if no such set exists.
+
+\leandef{Indexed.DataDisjoint,Indexed.Subroutine.Spec}
+To track the contribution of the disjoint program, suppose first
+that its exponent has a constant $c\in\N$. Given a nonempty feedback
+vertex set $R$ of size $h$ and a budget $b$, the program finds a
+feedback vertex set disjoint from $R$ of size at most $b$, or reports
+that none exists, within
+\[
+                  2^{b\logstar h+c(h+b+1)}M
+\]
+transitions. We require this property on every finite vertex type,
+since a recursive call uses the vertices of an induced subgraph.
+Theorem~\ref{thm:indexeddisjoint} gives $c=104$.
+
+\subsection{Compression at a fixed budget}
+
+\leandef{Indexed.Data.compressKnown,Indexed.Data.tryGuess}
+For a feedback vertex set $W$ and trial budget $j$, enumerate the
+subsets $I$ of $W$ by visiting the two choices for each successive
+vertex, first omitting it and then including it. The accumulator
+is initially empty. Once a guess succeeds, the traversal continues
+with the saved answer and makes no further disjoint calls. For
+the analysis put
+\[
+ P=2^{k\logstar k+(2c+1)(k+1)},\qquad Q=2^{k+1}P .
+\]
+These bounds apply to all trials $j\le k$.
+
+\begin{lemma}[One compression]\label{lem:indexed-compress}
+\leanstatement{Indexed.Data.Valid.compress_correct,Indexed.Data.Valid.compress_time}
+The traversal finds a feedback vertex set of size at most $j$ if
+one exists and returns failure otherwise. For $\card W\le k+1$ and
+$j\le k$ it takes at most $32QM$ transitions.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.compress_correct,Indexed.Data.Valid.compress_time}
+While the accumulator is empty, check $I\subseteq W$ and
+$\card I\le j$, skipping the guess if either test fails. Write the
+mask $R=W\setminus I$ and count its entries. If $R$ is empty,
+return $I=W$. Otherwise isolate $I$ by dropping all incident arcs
+and retaining the vertices, as in Section~\ref{sec:compression}.
+In the resulting graph $q[I^-]$, the set $R$ meets every cycle.
+Call the disjoint program on this graph with $R$ and budget
+$j-\card I$. If it returns $Y$, write $I\cup Y$. This set has
+size at most $j$, and every cycle avoiding $I$ survives in
+$q[I^-]$ and so meets $Y$.
+
+Conversely, let $X$ be any solution of size at most $j$. The
+traversal visits $I=X\cap W$ (\lean{Indexed.Data.Valid.mem_seq}).
+For this guess $X\setminus I$ is disjoint from $R$, has size at
+most $j-\card I$ and meets every cycle in $q[I^-]$. Hence either
+the accumulator already holds an answer or this guess supplies one.
+The accumulator retains it through the end of the traversal
+(\lean{Indexed.Data.saved_spec}).
+
+For the time bound, let $h=\card R$ and $b=j-\card I$. We have
+$h\le k+1$, $b\le k$ and $\logstar(k+1)\le\logstar k+1$. Thus
+\[
+ b\logstar h+c(h+b+1)
+ \le k(\logstar k+1)+2c(k+1)
+ \le k\logstar k+(2c+1)(k+1).
+\]
+Isolation can only shorten the arc list, so a disjoint call takes
+at most $PM$ transitions. The two initial tests, writing and counting
+$R$, and writing the final union take at most five vertex scans of
+$2n+1$ transitions each. Isolation takes $2m+3$. Including calls
+and returns gives at most $24PM$ per guess, even when the callback
+receives an arbitrary mask or an answer is already saved
+(\lean{Indexed.Data.guess_time}). The subset traversal, including
+the writes that extend the current guess, therefore costs at most
+\[
+                    2^{\card W}(24PM+2n+3)\le32QM
+\]
+by \lean{Indexed.Data.time_subsets}.
+\end{proof}
+
+\subsection{Restoring the vertices of a known solution}
+
+\leandef{Indexed.Data.restoreList,Indexed.Data.tryBudgets}
+The set $W_0$ supplied by the recursive step can have size quadratic
+in $k$. We list its vertices once and restore them one at a time,
+so only the current solution and one additional vertex enter a
+compression. Write
+\[
+                 E_c(k)=2^{k\logstar k+(2c+30)(k+1)}.
+\]
+
+\begin{proposition}[Restoration]\label{prop:indexed-restore}
+\leanstatement{Indexed.Data.Valid.restore_spec}
+For any feedback vertex set $W_0$, including the empty set,
+\lean{Indexed.Data.restore} computes a minimum answer at budget $k$
+within $E_c(k)(\card{W_0}+1)M$ transitions.
+\end{proposition}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.restore_spec}
+First fix $j\le k$. Maintain a list $L$ whose vertices form a
+feedback vertex set of the current graph. If $L$ is empty, the
+empty mask solves the instance. Otherwise isolate the first vertex
+$v$ and recurse on the tail of $L$. Every cycle in the new graph
+avoids $v$, so the tail still meets every cycle. Failure in this
+call implies failure before isolation, since every solution before
+isolation remains a solution afterwards.
+
+If the call returns $X$, restore $v$ by returning to the graph
+before isolation. Write $W=X\cup\{v\}$ and count it. Each cycle
+either contains $v$ or meets $X$. If $\card W\le j$, keep $W$.
+Otherwise $\card W=j+1$, so Lemma~\ref{lem:indexed-compress}
+applies. This proves by induction on $L$ that the trial succeeds
+exactly when budget $j$ suffices
+(\lean{Indexed.Data.Valid.restoreList_correct}). Try $j=0,1,\ldots,k$
+in order, retaining the first success. All smaller budgets then
+failed, which proves minimality
+(\lean{Indexed.Data.Valid.tryBudgets_min}).
+
+The two scans for $W$ and the possible compression cost at most
+$38QM$ including control. Each level also pays for isolation and
+the recursive call. Since the volume never increases, induction
+on $L$ gives at most $48(\card L+1)QM$ transitions for a trial,
+where $\card L$ denotes the list length. The $k+1$ trials with
+their control cost at most $52(k+1)(\card L+1)QM$
+(\lean{Indexed.Data.budgets_time}). Obtaining the initial list
+takes $2n+1$ transitions and gives length $\card{W_0}$. Including
+this call increases the constant from $52$ to at most $64$.
+Finally $k+1\le2^k$ gives
+\[
+ 64(k+1)Q
+ \le 2^{6+k+(k+1)+k\logstar k+(2c+1)(k+1)}
+ \le E_c(k).
+\]
+\end{proof}
+
+\subsection{Induced graphs and recombination}
+
+\leandef{Indexed.Data.induce,Indexed.Data.promote}
+For a mask $A$, filter the vertex list by membership in $A$ and
+the arc list by membership of both endpoints. A retained vertex
+has its old index together with a proof that it belongs to $A$.
+Forgetting the proof recovers the unique original entry, both for
+vertices and for arcs. Thus neither list acquires repetitions, and
+every vertex of $A$ occurs. The result is valid and represents
+exactly $q[A]$ (\lean{Indexed.Data.Valid.induce},
+\lean{Indexed.Data.induce_graph}). To lift a child mask, scan the
+parent vertices, copying the child bit on $A$ and writing zero
+elsewhere. This implements inclusion of the marked set in the
+parent (\lean{Indexed.Data.Valid.promote}). Each construction of a
+child and each lift costs at most $16M$ transitions.
+
+Put
+\[
+ C_c(k)=E_c(k)(k+1)^3,\qquad H_c(k,x)=C_c(k)x .
+\]
+We use $H_c(k,M)$ for work done at the current graph and
+$H_c(k,N)$ for the recurrence. The latter vanishes on an empty
+child.
+
+\begin{lemma}[Recombination]\label{lem:indexed-join}
+\leanstatement{Indexed.reassemble,Indexed.Data.Valid.join_spec}
+Let $(S,A,B,j)$ be a good plan at budget $k$. Given minimum answers
+for $q[A]$ and $q[B]$ at budget $j$, the program
+\lean{Indexed.Data.join} computes a minimum answer for $q$ at budget
+$k$ within $64H_c(k,M)$ transitions.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.reassemble,Indexed.Data.Valid.join_spec}
+If either child fails, Lemma~\ref{lem:children} excludes a parent
+solution within budget. Otherwise lift the two answers $X,Y$ and
+write their union with $S$, calling the resulting mask $W_0$.
+Every cycle avoiding $S$ lies in one of the two blocks and meets
+the corresponding lifted answer. Hence $W_0$ is a feedback vertex
+set and
+\[
+      \card{W_0}\le 4(k+1)^2+2j\le6(k+1)^2.
+\]
+Apply Proposition~\ref{prop:indexed-restore} to the full parent
+graph with $W_0$ and budget $k$. Since $\card{W_0}+1\le7(k+1)^3$,
+this costs at most $7H_c(k,M)$. Add the two lifts, the $2n+1$
+transitions for writing the union, and three calls. The stated
+bound follows from $M\le H_c(k,M)$.
+\end{proof}
+
+\subsection{The recursive program}
+
+\leandef{Indexed.Data.search,Indexed.Data.solve}
+The program first counts the vertices and arcs. It starts the
+search with a depth allowance of $N+k+1$ and subtracts one at each
+descent. An empty vertex list gives the empty mask. Otherwise run
+the split of Theorem~\ref{thm:indexed-split}, returning failure
+if the split fails. For a returned plan, construct both induced
+graphs, solve both in order and pass their answers to the
+recombination program. In particular, both child calls are counted
+even if the first fails.
+
+\begin{theorem}[Search on valid lists]\label{thm:indexed-search}
+\leanstatement{Indexed.Data.search_spec,Indexed.Data.Valid.solve_spec}
+For any depth allowance $t>N+k$, the search computes a minimum
+answer at budget $k$ within $2^{20}H_c(k,N)+1$ transitions.
+Including the two initial counting scans, the solver takes at most
+\[
+                    2^{k\logstar k+(2c+55)(k+1)}M
+\]
+transitions.
+\end{theorem}
+\begin{proof}
+\leanproof{Indexed.Data.search_spec,Indexed.Data.Valid.solve_spec}
+Induct on $t$. The hypothesis excludes $t=0$. On an empty graph a
+single return suffices. Otherwise $N>0$. For a good plan put
+$N_A=\nu(A)$ and $N_B=\nu(B)$ as in
+Section~\ref{sec:recursive}. Disjointness gives $N_A+N_B\le N$.
+If $j=k$ we have the stronger bound $2(N_A+N_B)\le N$, and
+otherwise $j+1=k$. In either case $N_A+j$ and $N_B+j$ are strictly
+smaller than $N+k$, so $t-1$ suffices for both calls. Correctness
+now follows from the split theorem, the induction hypothesis and
+Lemma~\ref{lem:indexed-join}.
+
+For the time estimate, monotonicity of $k\logstar k$ and the
+linear term in the exponent of $E_c(k)$ give
+$2C_c(j)\le C_c(j+1)$. Thus in both cases
+\[
+  2\bigl(H_c(j,N_A)+H_c(j,N_B)\bigr)\le H_c(k,N)
+\]
+(\lean{Indexed.Budget.children}). The two child times sum to at
+most $2^{19}H_c(k,N)+2$. The split takes at most $2^{16}(k+1)^3M$
+transitions, the two induced graphs cost at most $32M$ together,
+and recombination takes at most $64H_c(k,M)$. Add five calls, one
+for the split, two for restriction and two for the searches. Since
+$M\le2N$ and $H_c(k,N)\ge N\ge1$, the sum is at most
+\[
+ 2^{19}H_c(k,N)+(2^{16}+32+64)H_c(k,M)+7
+ \le 2^{20}H_c(k,N)+1 .
+\]
+A failed split costs only the split, its call and a return.
+
+The two initial scans and their calls cost $2N+4$. Including them
+gives at most $2^{21}H_c(k,M)$ transitions, also when $N=0$.
+Use $(k+1)^3\le2^{3k}$ and $21+3k\le25(k+1)$ to obtain the second
+bound (\lean{Indexed.Budget.final}).
+\end{proof}
+
+\subsection{Reusing the vertex lists}
+
+The disjoint program is polymorphic in the vertex type. Each
+invocation receives a finite enumeration of that type. On a child
+we already have such an enumeration in the list returned by the
+restriction scans. We use that very list, with its proofs of
+completeness and absence of repetitions, for the finite type
+instance (\lean{Indexed.Data.Valid.dictionary}).
+
+\begin{lemma}[Passing the computed enumeration]
+\leanstatement{Indexed.Code.certify_spec,Indexed.Data.solveValid_eq}
+Attaching a proved postcondition to the return value of an indexed
+program preserves its time and its value after forgetting the proof.
+Using the certified child lists as enumerations in the recursive
+solver preserves both the answer and the time.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Code.certify_spec,Indexed.Data.solveValid_eq}
+Induct on the program. At a return, pair the answer with its proof.
+At a step, keep the step and apply the induction hypothesis to the
+remaining program. At a call to a program $p$, first certify the
+subanswer by the equality $y=\operatorname{val}(p)$. This equality
+lets us use the given postcondition on the continuation applied to
+$y$. By induction the subcall and the continuation each retain
+their values and times, and the call still costs one transition.
+
+Apply this construction to the two restrictions, certifying their
+validity. Induct on the depth allowance. The split is unchanged.
+For each child, the certified data agree with the original data,
+and the two finite type instances are equal since they enumerate
+the same type without repetitions. The induction hypothesis
+therefore identifies both recursive answers and times. The same
+recombination follows (\lean{Indexed.Data.searchValid_eq}).
+The initial scans agree as well, proving the assertion for the
+solver.
+\end{proof}
+
+\subsection{The first halt on an arbitrary arc list}
+
+\leandef{Indexed.dfvs,Indexed.relation}
+The input now consists of $n$, a list of $\ell$ ordered pairs of
+indices in $\{0,\ldots,n-1\}$, and $k$. A pair is an arc if it
+occurs in the list. Loops and repetitions are allowed. The program
+loads this list as in Section~\ref{sec:indexed}, certifies the
+result and uses its vertex list for the initial enumeration.
+
+\begin{theorem}[First halt]\label{thm:indexed-first-halt}
+\leanstatement{Indexed.dfvs_spec,Indexed.first_halt}
+Starting with an empty stack, the indexed program first halts after
+some number $t$ of transitions satisfying
+\[
+             t\le 2^{k\logstar k+264(k+1)}(n+\ell+1).
+\]
+It returns failure if and only if every feedback vertex set has
+size greater than $k$. Otherwise it returns a mask marking a
+minimum feedback vertex set of size at most $k$.
+\end{theorem}
+\begin{proof}
+\leanproof{Indexed.dfvs_spec,Indexed.first_halt}
+By Theorem~\ref{thm:indexeddisjoint}, the disjoint program satisfies
+the required specification with $c=104$
+(\lean{Indexed.oracleFree_spec}). Loading preserves the input
+relation and gives $M\le n+\ell+1$. Theorem~\ref{thm:indexed-search}
+and the preceding lemma therefore give the claimed answer within
+$2^e(n+\ell+1)$ transitions after loading, where
+$e=k\logstar k+263(k+1)$ (\lean{Indexed.Data.Valid.solveValid_spec}).
+The loader costs at most $16(n+\ell+1)$ transitions. Including its
+call costs at most $32(n+\ell+1)\le 2^e(n+\ell+1)$, so the total
+has exponent at most $e+1\le k\logstar k+264(k+1)$.
+
+Take $t$ to be the time of this entire program. By
+\lean{Indexed.Code.first}, iterating the transition function $t$
+times reaches the halted configuration with the computed answer,
+and no smaller number of iterations reaches any halted configuration.
+\end{proof}
+
+\begin{corollary}\label{cor:indexed-linear}
+\leanstatement{Indexed.linear}
+If $n+\ell>0$, the first halt occurs within
+$2^{k\logstar k+265(k+1)}(n+\ell)$ transitions.
+\end{corollary}
+\begin{proof}
+\leanproof{Indexed.linear}
+Use $n+\ell+1\le2(n+\ell)$ and absorb the factor two in the exponent.
+\end{proof}

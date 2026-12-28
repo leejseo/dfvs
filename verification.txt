@@ -1,7 +1,26 @@
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-Build completed successfully (1114 jobs).
+✔ [1159/1182] Built DFVS.RamStack (3.6s)
+✔ [1160/1182] Built DFVS.RamTicketScalar (4.6s)
+✔ [1167/1182] Built DFVS.RamFlowSafety (4.8s)
+✔ [1169/1182] Built DFVS.RamPool (4.9s)
+✔ [1170/1182] Built DFVS.RamColor (3.1s)
+✔ [1171/1182] Built DFVS.RamWalk (2.7s)
+✔ [1172/1182] Built DFVS.RamWalkTime (3.0s)
+✔ [1173/1182] Built DFVS.RamFaithful (4.1s)
+✔ [1174/1182] Built DFVS.RamDisjoint (17s)
+✔ [1175/1182] Built DFVS.RamEnd (3.8s)
+✔ [1176/1182] Built DFVS.RamArena (3.6s)
+✔ [1177/1182] Built DFVS.RamRegisters (4.3s)
+✔ [1178/1182] Built DFVS.RamWord (2.5s)
+✔ [1179/1182] Built DFVS.RamPhysical (2.7s)
+✔ [1181/1182] Built DFVS (1.9s)
+Build completed successfully (1182 jobs).
 Regression proofs passed
 Entry, cycle and stream tests passed for all 512 graphs and 8 deletion masks on three vertices
+Indexed DFVS and the first-halt driver passed 68 graph-budget cases, a recursive split, residual cancellation and finite-stack dispatch.
+Indexed solver entry points reach 1086 generated definitions (214 helpers) and 8 library symbols
+15 direct recursive components, 31 including references in closures
+Generated C audit passed
 DFVS.theorem1.{u} {V : Type u} [Fintype V] (G : V → V → Prop) (k : ℕ) (hk : 2 ≤ k) :
   DFVS.Compression.Minimum G k (DFVS.dfvs G k) ∧
     (DFVS.dfvs G k).work ≤ 2 ^ (173 * k * DFVS.logStar k) * (Fintype.card V + DFVS.Compression.arcCount G)
@@ -39,7 +58,7 @@ DFVS.candidate_singleton_max (d : ℕ) :
 'DFVS.proposition9' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.card_candidate_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.candidate_singleton_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 3890 declarations in 59 DFVS modules
+Checked 7260 declarations in 125 DFVS modules
 DFVS.dfvs implementation checks passed (33 required, 17 excluded)
 DFVS.dfvsMulti implementation checks passed (34 required, 17 excluded)
 DFVS.dfas implementation checks passed (33 required, 17 excluded)
@@ -54,63 +73,170 @@ DFVS.Ram.base {n m : ℕ} (g : DFVS.RamCycle.Input n) (hm : m = g.arcs) (k : ℕ
 'DFVS.RamFilter.Rows.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.RamInput.halted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked 10 machine routines for independence from Classical.choice
+DFVS.Indexed.WordRAM.physical {n : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) (M : DFVS.RamAddress.Scratch n)
+  (stack : DFVS.Indexed.Control.Bank { n := n, m := es.length, k := k }.bits) :
+  have s := { n := n, m := es.length, k := k };
+  have z := DFVS.Indexed.WordRAM.boot (DFVS.Indexed.WordRAM.execute es k M) stack;
+  s.bits ≤ k * DFVS.logStar k + 282 * (k + 1) + 3 * (n + es.length + 1).log2 ∧
+    DFVS.RamAddress.span n < 2 ^ s.bits ∧
+      Function.Injective s.address ∧
+        ∃ t ≤ 2 ^ (k * DFVS.logStar k + 264 * (k + 1)) * (n + es.length + 1),
+          (0 < n + es.length → t ≤ 2 ^ (k * DFVS.logStar k + 265 * (k + 1)) * (n + es.length)) ∧
+            (∀ i < t,
+                have r := DFVS.Indexed.WordRAM.step^[i] z;
+                ↑r.1 = i ∧
+                  r.2 ≠ DFVS.Indexed.Control.Machine.overflow ∧
+                    ∀ (y : Option (DFVS.RamAddress.Scratch n)), r.2 ≠ DFVS.Indexed.Control.Machine.done y) ∧
+              ∃ ans,
+                (DFVS.Indexed.WordRAM.step^[t] z).2 = DFVS.Indexed.Control.Machine.done ans ∧
+                  (∀ (B : DFVS.RamAddress.Scratch n),
+                      ans = some B →
+                        have X := DFVS.Indexed.read (DFVS.Indexed.WordRAM.fetch B);
+                        X.card ≤ k ∧
+                          DFVS.FVS (DFVS.Indexed.relation n es) X ∧
+                            ∀ (Y : Finset (Fin n)), DFVS.FVS (DFVS.Indexed.relation n es) Y → X.card ≤ Y.card) ∧
+                    (ans = none → ∀ (Y : Finset (Fin n)), Y.card ≤ k → ¬DFVS.FVS (DFVS.Indexed.relation n es) Y)
+'DFVS.Indexed.WordRAM.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.WordRAM.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.Data.disjoint_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.Data.Valid.solveValid_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.Size.Scope.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.Size.Parameters.fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.Control.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.RamAddress.scan_refines' depends on axioms: [propext, Quot.sound]
+'DFVS.RamTicket.program_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.RamScc.safe_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.RamFlow.safe_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFVS.Indexed.WordRAM.solve_spec (n : ℕ) (es : List (Fin n × Fin n)) (k : ℕ) :
+  have z := DFVS.Indexed.WordRAM.solve n es k;
+  DFVS.Compression.Minimum (DFVS.Indexed.relation n es) k { out := Option.map DFVS.Indexed.read z.1, work := z.2 } ∧
+    z.2 ≤ DFVS.Indexed.bound n es.length k
+'DFVS.Indexed.WordRAM.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.WordRAM.dispatch_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.WordRAM.execute_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying DFVS
+replaying DFVS.RamAddressLoad
+replaying DFVS.RamSolveJoin
+replaying DFVS.RamTicketHierarchy
 replaying DFVS.RamBridge
+replaying DFVS.RamDivideRegion
 replaying DFVS.RamLabel
+replaying DFVS.RamMedianOrder
+replaying DFVS.RamPool
+replaying DFVS.RamSccMachine
 replaying DFVS.Traversal
 replaying DFVS.Pivot
+replaying DFVS.RamGraphSearch
 replaying DFVS.Layers
+replaying DFVS.RamScc
 replaying DFVS.Candidate
+replaying DFVS.RamFlowStorage
 replaying DFVS.Lift
+replaying DFVS.RamFlowWords
+replaying DFVS.RamTicketWords
+replaying DFVS.RamTicketLoop
 replaying DFVS.Choices
+replaying DFVS.RamWalk
+replaying DFVS.RamStack
+replaying DFVS.RamDivideRoot
 replaying DFVS.RootCut
 replaying DFVS.Full
+replaying DFVS.RamFaithful
+replaying DFVS.RamFlowMachine
 replaying DFVS.RamStream
 replaying DFVS.Augment
+replaying DFVS.RamRestore
 replaying DFVS.Decompose
 replaying DFVS.Network
+replaying DFVS.RamDivide
 replaying DFVS.Measured
 replaying DFVS.Profile
 replaying DFVS.Reduction
+replaying DFVS.RamSides
+replaying DFVS.RamTicketProgram
+replaying DFVS.RamWord
 replaying DFVS.Depth
 replaying DFVS.Blocks
+replaying DFVS.RamSolveBound
 replaying DFVS.RamMain
 replaying DFVS.Cut
+replaying DFVS.RamMedianProgram
 replaying DFVS.Algorithm
 replaying DFVS.Chain
+replaying DFVS.RamDivision
+replaying DFVS.RamAddress
+replaying DFVS.RamTicketRows
 replaying DFVS.Arcs
+replaying DFVS.RamMedianBounds
 replaying DFVS.Recursive
 replaying DFVS.SCC
 replaying DFVS.MinCutTree
+replaying DFVS.RamLoad
+replaying DFVS.RamSolve
 replaying DFVS.RamMachine
 replaying DFVS.Flow
+replaying DFVS.RamSubsets
 replaying DFVS.ReachScan
+replaying DFVS.RamWalkTime
+replaying DFVS.RamFlowSafety
 replaying DFVS.Meter
+replaying DFVS.RamTicketParse
 replaying DFVS.Tree
 replaying DFVS.RamCheck
 replaying DFVS.Basic
 replaying DFVS.RamLift
+replaying DFVS.RamDriver
 replaying DFVS.RamRows
 replaying DFVS.Median
 replaying DFVS.RamInput
+replaying DFVS.RamNet
 replaying DFVS.RamCycle
+replaying DFVS.RamTicketProfile
 replaying DFVS.SelectionCost
 replaying DFVS.Enumerate
+replaying DFVS.RamFlowSearch
 replaying DFVS.SplitCost
+replaying DFVS.RamArena
+replaying DFVS.RamEnd
+replaying DFVS.RamSccBounds
 replaying DFVS.RamFilter
+replaying DFVS.RamInduce
+replaying DFVS.RamSccOrder
+replaying DFVS.RamMedian
 replaying DFVS.Compression
 replaying DFVS.Path
+replaying DFVS.RamDivideBounds
 replaying DFVS.FlowBasic
 replaying DFVS.Select
 replaying DFVS.Branching
+replaying DFVS.RamTicketScalar
 replaying DFVS.Cycle
+replaying DFVS.RamData
+replaying DFVS.RamTicket
 replaying DFVS.Pool
+replaying DFVS.RamTicketCode
+replaying DFVS.RamRestoreBase
+replaying DFVS.RamTicketInner
 replaying DFVS.Hierarchy
 replaying DFVS.Visits
+replaying DFVS.RamProgram
+replaying DFVS.RamRegisters
+replaying DFVS.RamNetBase
 replaying DFVS.Exchange
 replaying DFVS.RamLayout
 replaying DFVS.RamReach
+replaying DFVS.RamFlowPath
+replaying DFVS.RamFlow
+replaying DFVS.RamFlowBuild
 replaying DFVS.Accounting
+replaying DFVS.RamDisjoint
+replaying DFVS.RamRestoreGuess
+replaying DFVS.RamColor
+replaying DFVS.RamPhysical
+replaying DFVS.RamSccRows
+replaying DFVS.RamSccForest
+replaying DFVS.RamSolveValid
 replaying DFVS.Main
 replaying DFVS.Boundary
+replaying DFVS.RamFlowBase
 Lean kernel replay passed

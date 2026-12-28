@@ -1,0 +1,280 @@
+\section{Executing one branch}\label{sec:indexedsweep}
+
+Fix a valid graph, a nonempty feedback vertex set $W$ of size $h$
+and a budget $b$. As before, $M=1+\card V+\card E$.
+The branch generator supplies a profile and a ticket. We describe
+how to interpret their indices using only the input lists, the arrays
+of Section~\ref{sec:indexedticket} and the graph programs of
+Sections~\ref{sec:indexedflow} and~\ref{sec:indexedsplit}.
+
+\subsection{A path in the cut tree}
+
+\leandef{Indexed.Data.path,Indexed.Data.side}
+A cut query has parameters $W,S,T,U,p$ as in
+Section~\ref{sec:cuts}. At a node of the binary tree the two masks
+$I,D$ specify forced inclusions and exclusions. Both are empty at
+the root. Given an integer $0\le j<4^p$, read its $2p$ bits starting
+with the low bit. At each node ask the indexed cut query for its
+side $A$, returning failure if the query fails. At depth $2p$
+return $A$. At smaller depths find the first vertex $u$ in
+$\bd A\setminus D$ in the vertex list. If there is none, return $A$.
+Otherwise take the next bit. For zero replace $(I,D)$ by
+$(A\cup\{u\},D)$, and for one replace it by $(A,D\cup\{u\})$.
+
+\begin{lemma}\label{lem:indexedpath}
+\leanstatement{Indexed.Data.Valid.side_iff,Indexed.Data.Valid.cover,Indexed.Data.Valid.side_time}
+The distinct sides returned by these indices form a cover in the
+sense of Proposition~\ref{prop:cuts-cover}. For any one index,
+following the path from the root to a side or a failure takes at
+most $2^{2p+11}M$ transitions.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.side_iff,Indexed.Data.Valid.cover,Indexed.Data.Valid.side_time}
+Fix the pivot rule given by the input list. A failure has no side.
+An early leaf accepts any remaining suffix of bits. At a branching
+node, child index $q$ corresponds to $2q$ or $2q+1$, and division
+by two recovers $q$ in both cases. Induction on the remaining depth
+gives precisely the family returned by the binary search with this
+pivot rule. The cover proof uses only that a pivot is selected from
+a nonempty difference. The query has the required value by
+Theorem~\ref{thm:indexedquery}.
+
+The query costs at most $512(p+1)M$. Computing the boundary, finding
+a pivot and writing the changed mask, including control, bring the
+cost per node to at most $544(p+1)M$. Apply $p+1\le 2^p$ to
+$(2p+1)544(p+1)M$.
+\end{proof}
+
+\begin{lemma}[Selecting a separator]
+\leanstatement{Indexed.Data.Valid.chooseCut_exists,Indexed.Data.Valid.chooseCut_time}
+Suppose $S,U\subseteq W$. If $Z$ is an important separator of size
+at most $p$ with existing deletions $C$, some index below $4^p$
+returns $Z$ in at most $2^{2p+13}M$ transitions.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.chooseCut_exists,Indexed.Data.Valid.chooseCut_time}
+Isolate $C$, take $T=\varnothing$, follow the indexed path and
+return the boundary of the resulting side. On failure use the empty
+mask. By \lean{Cut.realized_of_cover}, every cover contains a side
+with boundary $Z$. Indeed, start with the side reached after deleting
+$Z$. A covering side preserves all the positively reachable vertices
+and has no larger boundary. Importance forbids any further positive
+reach. Each vertex of $Z$ must therefore remain on the boundary,
+and equality follows from the size bound. The extra scans for
+isolation and the boundary fit in the displayed time.
+\end{proof}
+
+There is no need to enumerate the other separators to decide whether
+the returned one is important. A wrong choice can be rejected by
+checking the proposed deletion set at the end.
+
+\subsection{Which terminal subsets pass?}
+
+\leandef{Indexed.Data.witness,Indexed.Data.test}
+Let $G'$ be the graph with $C$ isolated and let $S=L\setminus C$.
+Fix a set $T$ of candidate terminals, a deletion allowance $D$
+and a requested size $s>0$. Put $p=D+s$. In $G'$ use the path
+program with sources $S$, charged terminals $T$ and no forbidden
+destinations. For each returned side $Y$ form
+\[
+          R_Y=\Reach_{G'-\bd_{G'}Y}(S).
+\]
+Use the surviving arc wires of the pivot test and add unit wires
+from the source to the surviving vertices of $S$. With zero flow and
+zero budget the search marks exactly $R_Y$, including these vertices.
+The search and the scan that stores the marks on the original vertices
+take at most $128M$ transitions
+(\lean{Indexed.Data.Valid.reach}, \lean{Indexed.Data.time_reach}).
+
+A subset $B\subseteq T$ passes if $\card B=s$ and $B\subseteq R_Y$
+for some such $Y$. To perform the test, first count $B$. If the
+size agrees, multiply by four $p$ times starting from one, and
+test the resulting number of paths in descending index order,
+stopping at the first witness.
+
+\begin{proposition}[Equality of the candidate families]\label{prop:indexedfamily}
+\leanstatement{Indexed.Data.Valid.test_iff,Indexed.Data.Valid.trace_family}
+The passing subsets are exactly the members of
+$\mathcal L_{D,s}$ (\lean{candidate}) from Section~\ref{sec:cuts}.
+\end{proposition}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.test_iff,Indexed.Data.Valid.trace_family}
+Projection onto $R_Y$ gives a feasible side with price at most
+that of $Y$, by \lean{Cut.projected} and \lean{Cut.price_projection}.
+Among its feasible supersets of no greater price, take a maximal one.
+It belongs to \lean{Cut.gateSides}, still contains $B$, and has
+price at most $p$. Hence $B$ is a candidate.
+
+Conversely let $R$ witness membership in the candidate family.
+The cover provides $Y$ of price at most that of $R$ and containing
+$R$. Each vertex of $R$ can be reached from $S$ within $R$. Such
+a path avoids the boundary of $Y$, so $R\subseteq R_Y$.
+This path index witnesses the test for $B$. The subset traversal
+visits $B$ once, regardless of the number of witnessing paths.
+\end{proof}
+
+\begin{lemma}[An index for a trace]
+\leanstatement{Indexed.Data.Valid.trace_exists,Indexed.Data.Valid.trace_time}
+For $\card T\le h$, $D+s\le h+b$ and $s>0$, every candidate has
+an index below
+\[
+                  \min\{8^p,\,2^{p+1}\tbinom{2p}{s}\}.
+\]
+The routine takes at most $2^{5(h+b)+16}M$ transitions on every input.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.trace_exists,Indexed.Data.Valid.trace_time}
+Combine Proposition~\ref{prop:indexedfamily} with the two candidate
+bounds of Section~\ref{sec:cuts} and Lemma~\ref{lem:indexedselect}.
+For the time bound we first count $T$. We return the zero mask if
+$\card T>h$ or $D+s>h+b$. Each witness test costs at most
+$2^{2p+12}M$ by Lemma~\ref{lem:indexedpath}, including the boundary,
+the reachability search and the subset test. Trying up to $4^p$ paths
+and computing the loop bound cost at most $2^{4p+13}M$ per subset
+(\lean{Indexed.Data.Valid.test_time}). Substitution in
+Lemma~\ref{lem:indexedselect} and the scans for counting and isolation
+give the stated bound. This estimate also applies at $s=0$.
+\end{proof}
+
+
+\subsection{Reconstructing the layers}
+
+\leandef{Indexed.Data.nested,Indexed.Data.color}
+To obtain $M_i$ we start with $W$ and use the first $i$ subset
+indices. For step $u$ the test counts the proposed subset and
+compares its size with $a_{u+1}$. We first check that the previous
+mask has at most $h$ vertices. If it is larger we use the empty mask.
+Thus the cost of any one selection is at most $2^{h+5}M$ by
+Lemma~\ref{lem:indexedselect} (\lean{Indexed.Data.thin_time}).
+
+To implement \eqref{eq:proposed-part}, filter the vertex list by
+$S_J$ and traverse it backwards. When processing $v$ write the number
+of vertices already processed as its rank. The test for membership
+of $v$ in $\widehat L_j$ can now read its rank and the corresponding
+digit of $f_J$, provided the rank is below $s_J$. We perform this
+work for $v\in S_J$ only. The two list traversals and the calls
+cost at most $6M$ in all (\lean{Indexed.Data.color_time}).
+
+\begin{lemma}[Choosing the digits]
+\leanstatement{Indexed.Data.Valid.thin_exists,Indexed.Data.Valid.color_exists}
+Every $s$-element subset of a mask of size $a\le h$ is obtained
+at some index below $\binom as$. If $\card{S_J}=s_J$, any assignment
+of the vertices of $S_J$ to labels in $[a,a+P_{i+1}-1]$ is realized by
+one choice of $f_J$.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.thin_exists,Indexed.Data.Valid.color_exists}
+The subsets passing the size test are precisely the $s$-element
+subsets. Apply Lemma~\ref{lem:indexedselect}. For the second claim,
+a vertex of rank $u$ occurs at position $u$, counting from zero,
+in the reversed list. This follows by induction because prepending a
+vertex assigns it the old length as rank and leaves the other ranks
+unchanged. Store the required label of that vertex minus $a$ at
+position $u$.
+\end{proof}
+
+\leandef{Indexed.Data.bottom,Indexed.Data.divideAt,Indexed.Data.traverse}
+At a leaf $j$ use the separator index of the ticket with budget
+$z_j$, source $L$ and forbidden destinations $U$. For the returned
+mask $Z$, replace $(C,U)$ by $(C\cup Z,U\setminus L)$, writing both
+masks. At $J_{i+1}(a)=[a,c]$ compute $M_i$ and $T=U\cap M_i$.
+Use $T$ itself for $S_J$ if $a=1$. Otherwise select a trace with
+$D=d_J$ and $s=s_J$. Compute the ranks for $S_J$ and run the children
+from right to left. The state returned by one child becomes the
+input of the next.
+
+\begin{proposition}[A successful branch]
+\leanstatement{Indexed.Realize.faithful_exists,Indexed.Realize.run_correct}
+For any sweep there is a ticket for its profile on which the indexed
+traversal from $(\varnothing,W)$ returns $(C_0,\varnothing)$.
+\end{proposition}
+\begin{proof}
+\leanproof{Indexed.Realize.faithful_exists,Indexed.Realize.run_correct}
+We use the three requirements of Lemma~\ref{lem:faithful-ticket}.
+Since the sets $A_i$ of the sweep are nested, choose the subset
+indices in order to give $M_i=A_i$ (\lean{Indexed.Realize.nested_exists}).
+At each leaf $j$ the prescribed difference $C_{j-1}\setminus C_j$
+is important. Choose a path returning that separator. The two mask
+writes then give $X_{j-1}$ from $X_j$
+(\lean{Indexed.Realize.bottom_exists}).
+
+For an internal interval let $B=W_J\cap A_i$. In state $X_c$, when
+$a=1$ we have $B=U_c\cap A_i$. For $a>1$, the deletion difference
+$C_{a-1}\setminus C_c$ has size $d_J$, and recovery gives exactly
+$B$ as the trace on $U_c\cap A_i$. Its size $s_J$ is positive.
+The guards pass since $d_J\le b$, $s_J\le h$ and $U_c\subseteq W$.
+Choose a trace index returning $B$. In both cases label the vertices
+of $B$ by their true layer numbers. The interval length is at most
+$P_{i+1}$. Every child that needs its first layer either has level
+zero or starts in the selected residue class, so the layer is
+contained in $B$ (\lean{Indexed.Realize.split_exists}).
+
+These choices are made at distinct ticket positions. With this
+ticket, the traversal of $[a,c]$ sends $X_c$ to $X_{a-1}$ whenever
+it receives the required layer. Induct on the level, using
+Lemma~\ref{lem:walk-correct} on the children and the preceding
+choices (\lean{Indexed.Realize.traverse_correct}). At the root
+$X_H=(\varnothing,W)$ and the proposed layer is $W$. The root needs
+this layer only if it is a leaf, in which case $H=1$ and $L_1=W$.
+The last active mask is empty by positivity of the layer numbers.
+\end{proof}
+
+\subsection{Time on arbitrary tickets}
+
+\begin{lemma}
+\leanstatement{Indexed.Data.traverse_time,Indexed.Data.run_time}
+Put $K=2^{5(h+b)+19}M$. The traversal of $J_i(a)=[a,c]$ costs at most
+$(c+1-a)(i+1)K$ on any input state. A whole ticket, with its hierarchy
+parameters available, takes at most $2^{7(h+b)+19}M$.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.traverse_time,Indexed.Data.run_time}
+A leaf costs at most $2^{5(h+b)+15}M$ since $z_j\le b$.
+For a call at level $i+1$, reconstructing $M_i$ costs at most
+$(i+1)2^{h+6}M$, including the size queries. Computing the trace and
+assigning ranks costs at most $2^{5(h+b)+17}M$. Including the start
+and endpoint queries and the calls, this leaves at least $18(h+1)$
+out of $K$.
+
+If a child ending at $u$ starts at $j$, the unprocessed part has
+length $j-a$. Thus the sum of the child lengths is the length of the
+parent. Under the induction hypothesis the child traversal, including
+the cost of finding each $j$, takes at most
+\[
+           (c+1-a)\bigl((i+1)K+18(h+1)\bigr)+1
+\]
+by \lean{Indexed.children_time}. The additive one is the return on
+the empty remainder and is included in the parent allowance.
+This proves the induction step. At the root both $H$ and $\mu+1$
+are at most $2^h$. This proves the second bound.
+\end{proof}
+
+\begin{theorem}[Indexed disjoint compression]\label{thm:indexeddisjoint}
+\leanstatement{Indexed.Data.disjoint_spec,Indexed.Data.Valid.disjoint_time}
+The indexed disjoint program returns a feedback vertex set disjoint
+from $W$ of size at most $b$, or reports that none exists, in at most
+\[
+                 2^{b\logstar h+104(h+b+1)}M
+\]
+transitions.
+\end{theorem}
+\begin{proof}
+\leanproof{Indexed.Data.disjoint_spec,Indexed.Data.Valid.disjoint_time}
+For a proposed deletion mask, count it, test inclusion in the complement
+of $W$, and test for a surviving cycle. These checks cost at most
+$144M$. We can ignore the final active mask, since a deletion set
+passing the three tests is already a solution. Retain the first
+success. The callback on later tickets returns immediately.
+
+If a solution exists, \lean{sweep_exists} gives a sweep. Its successful
+ticket occurs in the schedule. Induction over the schedule shows
+that an empty result requires every ticket to fail
+(\lean{Indexed.Data.Valid.fold_spec}). This is impossible for the
+ticket just constructed.
+
+Including preparation of the hierarchy, one callback costs at most
+$2^{10(h+b)+21}M$. Apply Theorem~\ref{thm:ticketprogram} with this
+bound. The number of tickets is at most $2^{b\logstar h+24(h+b)}$.
+The sum of the resulting two terms and the initial count of $W$
+is bounded as claimed.
+\end{proof}

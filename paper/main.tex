@@ -71,19 +71,25 @@ Set}~\cite{lee} in Lean~4. This manuscript follows the Lean proofs.
 Given a directed graph with $n$ vertices and $m$ arcs and a budget $k$,
 we find a smallest set of vertices whose deletion leaves the graph acyclic,
 or report that every such set has more than $k$ vertices. In the model
-of Section~\ref{sec:intro}, the algorithm uses at most
+of graph scans in Section~\ref{sec:intro}, the algorithm uses at most
 \[
                     2^{k\logstar k+83(k+1)}(n+m)
 \]
 units of work, where $\logstar$ is the iterated binary logarithm.
 For arc deletion, the same bound holds with $86$ in place of $83$.
 
-We prove the bound on the number of reachable terminal sets by summing
-integer weights. We also give a direct proof of the recursive step for
-directed feedback vertex set. This lets us verify the algorithm without
-assuming a general recursive compression theorem.
+We also give an executable program for vertex deletion. Starting with
+an unsorted list of $\ell$ arcs, including repetitions, the program
+first halts within $2^{k\logstar k+264(k+1)}(n+\ell+1)$ transitions
+of the indexed machine in Sections~\ref{sec:indexed}--\ref{sec:words}.
+We prove the recursive step directly for directed feedback vertex set.
 
 \begingroup
+\small
+\setlength{\parskip}{1.5pt}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.3em}}
+\makeatother
 \renewcommand{\contentsname}{Contents}
 \tableofcontents
 \endgroup
@@ -93,7 +99,7 @@ Click a file name or line range in the right margin to open the Lean
 \textbf{Statement}, \textbf{Proof} or \textbf{Definition} on GitHub.
 Inline names omit the namespace \texttt{DFVS}.
 Section~\ref{sec:guide} gives the theorem numbers in our preprint.}
-\newgeometry{left=18mm,right=43mm,marginparsep=4mm,marginparwidth=34mm,top=26mm,bottom=27mm,headheight=23pt}
+\newgeometry{left=18mm,right=43mm,marginparsep=4mm,marginparwidth=34.5mm,top=26mm,bottom=27mm,headheight=23pt}
 
 \edef\marginnotetextwidth{\the\textwidth}
 \setlength{\headwidth}{\textwidth}
@@ -182,10 +188,24 @@ graph in Lean is a relation. We can specify its adjacency lists by
 filtering the vertex set (\lean{Scan.lists}, \lean{SCC.adj}) and fix
 an enumeration by classical choice. We do not count the time to
 evaluate these definitions or implement the tables and set operations.
-The bounds are on the work field of the run. A word-RAM or bit-cost
-bound for the full solver would require a separate proof.
-Section~\ref{sec:ram} gives machine bounds for individual operations and
-accounts for the checks of proposed solutions throughout the recursion.
+The bounds above apply to the work field of this run.
+Section~\ref{sec:ram} counts machine transitions for individual
+operations and for checking proposed solutions throughout the recursion.
+
+\subsection{Time to the first halt}
+For vertex deletion we also start directly from a list of $\ell$
+ordered pairs on $n$ numbered vertices. Here $\ell$ counts repetitions.
+Sections~\ref{sec:indexed}--\ref{sec:words} describe the program and
+count its transitions, including generating branches, solving cut
+queries, building induced graphs and writing the answer.
+Theorem~\ref{thm:physical} gives, when $n+\ell>0$, the bound
+\[
+             2^{k\logstar k+265(k+1)}(n+\ell).
+\]
+We count calls, returns and ordinary steps on indexed data. The
+word width grows logarithmically in the time bound. The two algorithms
+can break ties differently, but both return a minimum set whenever
+the budget permits one.
 
 \subsection{The role of compression}
 Suppose we already know one feedback vertex set $W$. If we guess
@@ -214,6 +234,13 @@ decomposition provides the initial set $W$ at each call.
 \input{recursive}
 \input{conclusion}
 \input{ram}
+\input{indexed}
+\input{indexedflow}
+\input{indexedsplit}
+\input{indexedticket}
+\input{indexedsweep}
+\input{indexedsearch}
+\input{words}
 \input{guide}
 
 \begin{thebibliography}{9}

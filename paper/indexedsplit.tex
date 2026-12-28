@@ -1,0 +1,334 @@
+\section{An indexed program for the recursive split}\label{sec:indexedsplit}
+
+We implement the split of Section~\ref{sec:recursive} using the flow
+returned by Theorem~\ref{thm:idxflow}. The choice of augmenting paths
+can affect the residual graph. We show that any feasible flow of
+value at most $k$ with no residual path from source to sink suffices
+for selecting the two sides. This lets us use the flow, the two
+reachability tables and the component labels from a single network.
+
+As before, $q$ has vertex set $V$, with $n$ vertices and $m$ distinct
+arcs. Write $N=n+m$, $M=N+1$ and $\nu(A)=\card A+\card{E(q[A])}$.
+The lists of vertices and arcs each contain their elements once.
+The extra unit in $M$ accounts for work on empty lists. For the
+network we use $a$ nodes and $b$ wires, as in
+Section~\ref{sec:indexedflow}.
+
+\subsection{Numbering the residual components}
+
+\leandef{RamScc.load,RamScc.programFrom}
+Clear the forward and reverse row heads by scanning the node list.
+For a wire $xy$ with flow $f$ and capacity $c$, insert the arc $xy$
+if $f<c$ and the arc $yx$ if $f>0$. Inserting an arc prepends its
+target to the forward row of its tail and its tail to the reverse
+row of its target. By induction on the wire list, the two tables
+represent precisely the residual graph and its transpose
+(\lean{RamScc.tables_spec}). Each table has at most $2j$ entries
+after $j$ wires, even for parallel wires and loops
+(\lean{RamScc.table_prefix}).
+
+\leandef{RamScc.Config,RamScc.step}
+Both passes use the same depth-first search. We store a marked bit
+and a label at each node. The registers hold a root counter, the
+remaining root list, the stack and a list of finished nodes. A list
+register holds a pointer to its first cell. Each stack frame consists
+of a node and a pointer to the unprocessed part of its row. There
+are three active cases.
+\begin{itemize}
+\item If the stack is empty, take the next root, increment the
+counter and test that root.
+\item If the top frame has a nonempty row, read its first target,
+advance the pointer in that frame and test the target.
+\item If the top frame has an empty row, pop the frame and prepend
+its node to the finished list.
+\end{itemize}
+Testing a marked node does nothing further. On testing an unmarked
+node we mark it, assign the counter minus one as its label and push
+a frame pointing to the start of its row. Each case takes one tick,
+including the test. If both the stack and the root list are empty,
+the machine remains idle.
+
+\begin{proposition}[Residual labels]\label{prop:indexed-scc}
+\leanstatement{RamScc.rank_spec,RamScc.programFrom_spec}
+The program with supplied node and wire lists and their lengths
+takes $7a+5b+13$ transitions, including initialization from arbitrary
+scratch contents. Its labels $r(x)<a$ weakly decrease along residual
+walks. Two nodes have the same label exactly when they are mutually
+reachable.
+\end{proposition}
+\begin{proof}
+\leanproof{RamScc.rank_spec,RamScc.programFrom_spec}
+Fix a pass with rows $H(x)$, and let $U$ be the marked set.
+Put $D(U)=\sum_{x\in U}(1+\card{H(x)})$. Suppose we process a list
+$L$ of entries, including all descents they initiate, and return
+to the pending stack below them. If $U'$ is the new marked set and
+$d$ is the number of ticks, then
+\[
+                 d+D(U)=\card L+D(U').
+\]
+For a marked entry we spend one tick. For a new node $x$, besides
+the entry test we spend one tick to pop its frame and process all
+of $H(x)$. The pop and the row length give exactly the increase in
+$D$ on adding $x$. Adding the identities for consecutive entries
+cancels the intermediate terms. Formally, induction on the number
+of unmarked nodes justifies the descent, and induction along the
+row handles the successive scans
+(\lean{RamScc.calls}, \lean{RamScc.Calls.row}). The stack below a
+descent can be arbitrary, since the only change to the caller's
+frame occurs before pushing the child.
+
+The reverse pass starts with all $a$ nodes as roots. Each node
+finishes once, so its output gives a root list of length $a$ for
+the forward pass. In either pass $U$ grows from the empty set to
+all nodes. The identity gives $2a+\sum_x\card{H(x)}$ active ticks.
+We run each clock for $2a+2b$ ticks, with any excess spent idle.
+
+The proof of the suffix property in Section~\ref{sec:scc} applies
+to the explicit pop operation. Just before the first visit to $x$,
+all arcs from old finished nodes lead to old marks. A walk in the
+opposite graph from $x$ within the new finished list cannot first
+enter the old list, since the preceding node would then have been
+marked before this visit. The walk therefore stays among the new
+nodes, all reachable from $x$ in the graph being searched
+(\lean{RamScc.Segment.pop}). Applying this property in the forward
+pass shows that all discoveries at one root can return to it.
+Previously marked nodes form a set closed under outgoing arcs.
+An arc out of a new node therefore ends at a node of its own label
+or a smaller one. Skipped roots also advance the counter, so distinct
+trees have distinct labels, all below $a$
+(\lean{RamScc.Forest.advance}). This proves both implications.
+
+There are three scans of the node list, one for the two row tables
+and one to reset the search banks before each pass. Add one scan of
+the wires and the two clocks. Each of these six subroutines costs
+one call and one return in addition to its iterations. The final
+return contributes one more transition
+(\lean{RamScc.time_programFrom}).
+\end{proof}
+
+\begin{lemma}[Stack and pointer bounds]
+\leanstatement{RamScc.safe_passes}
+During either pass, the number of pending frames plus the number of
+finished cells is at most $a$. The root counter and all stored labels
+are at most $a$. Every row pointer on the stack addresses a suffix
+of its node's row, possibly empty.
+\end{lemma}
+\begin{proof}
+\leanproof{RamScc.safe_passes}
+A newly marked node adds one frame, and a pop exchanges one frame
+for one finished cell. Their combined number is the number of marks.
+The root counter plus the number of remaining roots is $a$ at every
+tick. A push takes the row head from the table, and a later update
+takes the tail of the same row. These invariants also hold at idle
+ticks.
+\end{proof}
+
+\subsection{Cycle tests on vertex masks}
+
+\leandef{Indexed.Data.walkWire,Indexed.Data.pivot}
+We also use the component program to find a pivot. For a deletion
+mask $X$, give capacity one to each wire from an original node $o_u$
+to $o_w$ representing an arc $uw$ with both endpoints outside $X$.
+For this test give every other wire capacity zero and use zero flow.
+After labelling, scan the input arcs for a surviving arc whose
+endpoints have equal labels, returning its tail if one exists.
+
+\begin{lemma}
+\leanstatement{Indexed.Data.Valid.pivot,Indexed.Data.time_pivot}
+The test costs at most $132M$ transitions. It returns a vertex on
+a positive closed walk in $q-X$ or certifies that $X$ is a feedback
+vertex set.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.pivot,Indexed.Data.time_pivot}
+From a surviving arc $uw$ with equal labels we obtain a walk from
+$w$ to $u$ by Proposition~\ref{prop:indexed-scc}. Every residual step
+out of an original node follows a surviving arc. This gives a
+positive closed walk even if $u=w$. Conversely, the last arc of
+any such walk has mutually reachable endpoints and will pass the
+test.
+
+The network has $a=2n+2$ nodes and $b=m+4n$ wires. Producing both
+address lists costs at most $8M+16M$ transitions. Counting their
+lengths costs $2a+2b+2$. With four calls and the component program,
+this gives at most $128M$ for the labels. One call and an arc scan
+of cost $2m+1$ give the claimed bound.
+\end{proof}
+
+\subsection{Finding a median from the three tables}
+
+Fix the pivot $v$ and the current block $B$. The root query uses the
+network for allowed sides in Section~\ref{sec:recursive}. Suppose we
+have a feasible flow of value $\mu\le k$ and the sink is unreachable
+from the source in the residual graph. Let $P$ be the nodes reachable
+from the source and $T$ the nodes that can reach the sink. The third
+table gives the residual labels $r$.
+
+\begin{proposition}[Median selection]\label{prop:indexed-median}
+\leanstatement{RamMedian.program_spec,RamMedian.time_eq}
+The value $\mu$ is the minimum boundary size of an allowed side.
+Given the three tables, the program returns the masks of two nested
+sets $R,Y$ satisfying the three median conditions of
+Section~\ref{sec:recursive}. It uses $12n+4m+23$ transitions.
+\end{proposition}
+\begin{proof}
+\leanproof{RamMedian.program_spec,RamMedian.time_eq}
+For any allowed side, its encoding has capacity equal to its boundary
+size. Feasibility gives the lower bound $\mu$. For $0\le i\le a$,
+put
+\[
+   F_i=P\cup\{x:r(x)<i,\ x\notin T\},\qquad
+   A_i=\{u:o_u\in F_i\}.
+\]
+As in Proposition~\ref{prop:selection}, these are closed source
+sides and their projections. Each $F_i$ has capacity $\mu$, so its
+projection $A_i$ is allowed and attains the lower bound. Every
+optimal side lies between $A_0$ and $A_a$. All new nodes in one
+step have the same label. A closed encoding containing any one of
+the new original nodes must contain all of them. Thus there is no
+optimal side strictly between consecutive projections. The argument
+uses only feasibility, the absence of a residual source-to-sink path
+and the label properties. In particular, it applies to the specific
+flow returned by the indexed search.
+
+For vertex $u$, the program reads the three tables at $o_u$. It sets
+$e(u)=0$ on $P$, $e(u)=a+1$ on $T$ and $e(u)=r(o_u)+1$ otherwise.
+Then $u\in A_i$ exactly when $e(u)\le i$ (\lean{RamMedian.entry_spec}).
+Clear bins $0,\ldots,a$. Each arc $uw$ increments the bin with
+index $\max(e(u),e(w))$, and each vertex increments the bin at its
+own entry time. Ignore index $a+1$ in both scans. These two scans
+update a single table. The list concatenating the vertex and arc
+events occurs only in the proof (\lean{RamMedian.fill_eq}).
+
+The cumulative count through bin $i$ is $\nu(A_i)$. The vertex
+events contribute $\card{A_i}$, and the arc events in the prefix
+correspond bijectively to the arcs of $q[A_i]$ by forgetting the
+membership proofs on the two endpoints
+(\lean{RamMedian.events_count}). The scan records the first bin at
+which twice the running count exceeds $N$. Induction on the number
+of bins shows that the running count and crossing index agree with
+the scan of Section~\ref{sec:recursive} (\lean{RamMedian.scan_eq}).
+A crossing at zero gives $(\varnothing,A_0)$, a crossing at $i+1$
+gives $(A_i,A_{i+1})$, and no crossing gives $(A_a,V)$. The extremal
+and adjacency properties above prove the median conditions.
+
+The two input counts cost $2n+2m+2$. The call that fills the bins
+takes $4n+2m+8$, including its internal calls. The prefix clock
+costs $a+2$, and writing the two masks costs $4n+2$. Add six calls
+and one return and substitute $a=2n+2$.
+\end{proof}
+
+\begin{lemma}[Histogram registers]
+\leanstatement{RamMedian.partial_bin,RamMedian.prefix_bounds}
+Each bin and every running sum are at most $N$. On processing bin
+$i$ the sum including its increment still fits this bound. After
+processing $i$ bins, any recorded crossing index is strictly less
+than $i$.
+\end{lemma}
+\begin{proof}
+\leanproof{RamMedian.partial_bin,RamMedian.prefix_bounds}
+By the rank bound every event time is at most $a+1$
+(\lean{RamMedian.event_bounds}). Only times at most $a$ address
+bins. At an intermediate point of the two backward scans, the events
+already counted form a suffix of the proof list. A bin counts at
+most the length of that suffix. During the subsequent prefix scan
+each partial sum counts a subset of all $N$ events, including just
+after the current bin is added. A new crossing records the index of
+that bin, and later steps preserve it.
+\end{proof}
+
+\subsection{A complete split}
+
+\leandef{Indexed.Data.rootPair,Indexed.Data.regions}
+We store the separator $S$ and current block $B$ as masks. To query
+the root, write the masks of $V\setminus B$, $\{v\}$ and
+$\varnothing$. A failed flow query rules out every allowed side of
+boundary size at most $k$. On success use the returned flow for the
+labels and the two returned reachability tables for the median.
+This is the only flow computation at the pivot in that round
+(\lean{Indexed.Data.Valid.rootPair}).
+
+\begin{lemma}[Testing the regions]
+\leanstatement{Indexed.Data.Valid.regions,Indexed.Data.time_regions}
+Given $S,B,R,Y$, the region tests return the plan of
+\lean{Recursive.regionPlan} if that plan exists. Otherwise they
+supply the masks for the next round. They take at most $600M$
+transitions.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.regions,Indexed.Data.time_regions}
+Take $K=\bd R\cup\bd Y$. Write the next separator $S\cup K$ and
+block $(B\cap(Y\setminus R))\setminus K$ into fresh tables.
+The two possible pairs of regions are
+\[
+ \bigl((B\cap R)\setminus K,(B\setminus R)\setminus K\bigr),
+ \qquad
+ \bigl((B\setminus Y)\setminus K,(B\cap Y)\setminus K\bigr).
+\]
+Test all four masks. For a region $A$, run the pivot test with
+$V\setminus A$ deleted. A positive closed walk in $q[A]$ projects
+to a surviving walk in $q$, and every vertex of a surviving positive
+closed walk belongs to $A$. Thus the test agrees with acyclicity
+of the induced graph. Choose the first pair whose first region
+contains a cycle. Discard an acyclic partner and retain budget $k$,
+or keep a cyclic partner and reduce the budget by one. If neither
+pair qualifies, continue with the two updated masks.
+
+We use two boundary scans of cost $2n+m+3$ each and seven mask
+writes of cost $2n+1$ each. Each first-region test costs at most
+$136M$, including the complement mask. Testing a partner and forming
+the candidate plan costs at most $138M$. With thirteen calls and one
+return the sum is at most $600M$.
+\end{proof}
+
+\begin{theorem}[Indexed split]\label{thm:indexed-split}
+\leanstatement{Indexed.Data.Valid.split_spec,Indexed.Data.Valid.split_time}
+The program \lean{Indexed.Data.split} either returns a good plan or
+certifies that no feedback vertex set of size at most $k$ exists.
+It uses at most $2^{16}(k+1)^3M$ transitions.
+\end{theorem}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.split_spec,Indexed.Data.Valid.split_time}
+First test the graph with the empty deletion mask. If it is acyclic,
+return the plan with three empty sets and budget $k$. A cycle at
+budget zero certifies failure. Otherwise initialize $S=\{v\}$,
+$B=V\setminus S$ at the returned pivot, allowing $k+1$ rounds.
+
+The induction of Proposition~\ref{prop:split} now applies to the
+actual masks. In a successful round the minimum is positive because
+$v$ lies on a cycle. Lemma~\ref{lem:gap} bounds $\card K$ by $2k$
+and excludes every old minimum boundary from the new block.
+If the region tests give no plan, the block condition persists and
+every remaining allowed side has boundary larger than the old
+minimum. This preserves both inequalities of the stage invariant
+when we decrease the round counter by one. A failed query or
+exhausted counter gives the plan of Lemma~\ref{lem:shrink}.
+
+The flow tables cost at most $500(k+1)M$. Including the initial
+masks, labels, median and control, one root query costs at most
+$700(k+1)M$ (\lean{Indexed.Data.rootPair_time}). Allowing also the
+region tests, $t$ remaining rounds cost at most $1400t(k+1)M+1$ by
+induction (\lean{Indexed.Data.rounds_time}). Taking $t=k+1$ and
+including the initial pivot, masks and control yields the stated
+bound.
+\end{proof}
+
+\begin{corollary}[Dimensions and counters]
+\leanstatement{Indexed.Data.dimensions,Indexed.Data.Active.tables}
+In a split, $a\le2M$, $b\le4M$, the component clock is at most
+$12M$ per pass and the flow clocks are at most $60(k+1)M$ each.
+The remaining round count, the capacities and all flow entries
+used for selection are at most $k+1$.
+\end{corollary}
+\begin{proof}
+\leanproof{Indexed.Data.dimensions,Indexed.Data.Active.tables}
+Substitute $a=2n+2$ and $b=m+4n$ into the component clock $2a+2b$
+and the bound on $D(a,b,p)$ in Theorem~\ref{thm:idxflow}, with
+$p\le k$. Each retry decrements the counter starting from $k+1$.
+Each root wire has capacity one or $k+1$, and feasibility bounds
+its flow by its capacity. Every returned plan has budget at most
+$k$ (\lean{Indexed.Data.split_budget}). Together with the stack and
+histogram bounds this accounts for the search indices, labels and
+the doubled running counts. The bound on the total time of a split
+is used only in the proof.
+\end{proof}

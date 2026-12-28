@@ -1,6 +1,6 @@
 # Directed feedback sets in Lean 4
 
-[Manuscript (PDF)](output/pdf/DFVS.pdf) · [Lean statements](DFVS/Main.lean) · [Declaration index](paper/DECLARATIONS.md) · [Verification record](verification.txt)
+[Manuscript (PDF)](output/pdf/DFVS.pdf) · [Executable solver](DFVS/RamDriver.lean) · [Lean statements](DFVS/Main.lean) · [Declaration index](paper/DECLARATIONS.md) · [Verification record](verification.txt)
 
 We used OpenAI's GPT-Astra 6.3 to formalize our preprint [*A Nearly Single-Exponential Algorithm for Directed Feedback Vertex Set*](https://hexagonmath.org/2612.01896) in Lean 4. We also formalized the reduction to directed feedback arc set. The [manuscript](output/pdf/DFVS.pdf) follows the Lean proofs. In its right margin, click a file name or line range under **Statement**, **Proof** or **Definition** to open that part of the Lean source on GitHub.
 
@@ -8,11 +8,57 @@ We used OpenAI's GPT-Astra 6.3 to formalize our preprint [*A Nearly Single-Expon
 
 Daniel Lokshtanov, M. S. Ramanujan and Saket Saurabh independently obtained a $2^{O(k(1+\log^{\ast} k))}(n+m)$-time algorithm for Directed Feedback Vertex Set in [*When Recursion is Better than Permutation: Breaking the Factorial Barrier for Directed Feedback Vertex Set*](https://arxiv.org/abs/2612.23251) (arXiv:2612.23251).
 
-## What Lean proves
+## Executable solver for vertex deletion
+
+[`DFVS.Indexed.WordRAM.solve`](DFVS/RamDriver.lean#L82-L93) takes a vertex count, an unsorted list of ordered pairs and a budget. It returns an optional mask and the number of transitions up to the first halt. The mask marks a **minimum** feedback vertex set. The result is `none` exactly when no such set has size at most the budget. Loops, repeated pairs, isolated vertices and the empty graph are allowed.
+
+For example, the following Lean code runs the machine on one vertex with two copies of a loop.
+
+```lean
+import DFVS
+open DFVS.Indexed
+
+def exampleRun (n : Nat) (es : List (Fin n × Fin n)) (k : Nat) :=
+  let (ans,steps) := WordRAM.solve n es k
+  (ans.map (fun x => (List.finRange n).filter x), steps)
+
+#eval exampleRun 1 [(0,0),(0,0)] 0  -- (none, 136)
+#eval exampleRun 1 [(0,0),(0,0)] 1  -- (some [0], 764)
+```
+
+Let $m$ be the length of the input list, counting repetitions. Write $L(k)$ for the iterated binary logarithm with $L(0)=L(1)=0$. [`WordRAM.physical`](DFVS/RamPhysical.lean#L96-L122) proves correctness, absence of stack overflow and a bound on the first halting time $t$ for arbitrary initial scratch and return banks. With $w$ bits per word the bounds are
+
+$$
+\begin{aligned}
+ t &\le 2^{kL(k)+264(k+1)}(n+m+1), \\
+ w &\le kL(k)+282(k+1)+3\lfloor\log_2(n+m+1)\rfloor .
+\end{aligned}
+$$
+
+For $n+m>0$ this gives $t\le 2^{kL(k)+265(k+1)}(n+m)$. The [driver](DFVS/RamDriver.lean#L14-L55) stops on the first terminal state. It does not precompute $t$. The count starts at [`boot`](DFVS/RamWord.lean) with the machine width selected. The example converts the returned mask to a list for display after the machine stops.
+
+Sections 12–18 of the [manuscript](output/pdf/DFVS.pdf) follow this implementation.
+
+| Operation | Lean source |
+| --- | --- |
+| Read the pairs and remove duplicates | [Load](DFVS/RamLoad.lean), [direct-address input](DFVS/RamAddressLoad.lean) |
+| Construct the network, find paths and update residual flow | [Network](DFVS/RamNet.lean), [flow](DFVS/RamFlow.lean), [bounds on words](DFVS/RamFlowWords.lean) |
+| Label strong components, select cuts and split the graph | [Components](DFVS/RamScc.lean), [median](DFVS/RamMedian.lean), [split](DFVS/RamDivide.lean) |
+| Generate and check branches | [Tickets](DFVS/RamTicketProgram.lean), [cut paths](DFVS/RamSides.lean), [disjoint compression](DFVS/RamDisjoint.lean) |
+| Build induced graphs, restore vertices and solve recursively | [Restriction](DFVS/RamInduce.lean), [restoration](DFVS/RamRestore.lean), [search](DFVS/RamSolveValid.lean), [full solver](DFVS/RamEnd.lean) |
+| Address tables, save return labels and deliver the mask | [Offsets](DFVS/RamAddress.lean), [registers](DFVS/RamRegisters.lean), [stack](DFVS/RamStack.lean), [output](DFVS/RamPhysical.lean) |
+
+### What a transition counts
+
+The [indexed machine](DFVS/RamProgram.lean) counts a call, a return or one ordinary step as one transition. Tables support indexed reads and writes. For example, `Function.update` models a single write. The finite stack pointer and serial number are words. The machine uses typed return labels with saved locals. The [address layout](DFVS/RamArena.lean) and local arithmetic bounds are proved separately.
+
+The program type allows Lean functions as step bodies and continuations. It does not check that an arbitrary body consists of a bounded number of elementary word operations, or compile every saved local to a flat word array. The theorem counts this program's indexed transitions. Evaluating chains of functional updates in Lean or in generated C can cost more. The proof gives no native runtime or fixed 64-bit guarantee.
+
+## Results in the graph-scan model
 
 Given a finite directed graph and a natural number $k$, `DFVS.dfvs` returns a run with fields `out` and `work`. A successful answer is a **minimum** feedback vertex set and has size at most $k$. Failure is equivalent to there being no feasible set within budget. The same guarantees hold for labelled arc deletion via `DFVS.dfas`.
 
-Let $N=n+m$ and let $L(k)$ be the iterated binary logarithm, with $L(0)=L(1)=0$. For vertex deletion $m$ counts adjacent ordered pairs, or all input arcs in the multigraph bound. For arc deletion $m$ counts distinct arc identities.
+Put $N=n+m$. For vertex deletion $m$ counts adjacent ordered pairs, or all input arcs in the multigraph bound. For arc deletion $m$ counts distinct arc identities.
 
 | Result | Lean entry point | Work bound in the graph-scan model |
 | --- | --- | --- |
@@ -41,7 +87,7 @@ For each ticket we charge for the nested mask choices, interval processing, and 
 
 The scan model assumes indexed adjacency lists, vertex marks and finite enumerations. The input to `dfvs` is a relation. In Lean we specify rows by filtering vertices and fix orders by classical choice. The counters do not measure the cost of evaluating these definitions.
 
-### Which costs count machine transitions?
+## Individual machine programs and the mixed bound
 
 Section 11 of the [manuscript](output/pdf/DFVS.pdf) gives bounded-word programs for several steps. A transition performs a fixed amount of register arithmetic and a bounded number of indexed reads and writes. We count transitions up to the first halt. The layout specified for each program is part of its input.
 
@@ -58,26 +104,33 @@ $$
 \le 2^{kL(k)+88(k+1)}N.
 $$
 
-Theorem 2 still has coefficient 83 in the scan model. **A word-RAM time bound for the full solver remains open in this formalization.** In particular, choosing vertex orders, building indexed subgraphs, generating tickets and proposals, computing flows and splitting the graph still require implementations with time bounds. The verifier receives its inputs through a port and never stores the total number of tickets in a word. The surrounding solver is noncomputable.
+The verifier receives its proposals through a port. The indexed solver in Sections 12–18 generates the proposals itself. Its [mask interface](DFVS/RamEnd.lean) and [direct-address interface](DFVS/RamPhysical.lean) give [the same answer](DFVS/RamDriver.lean#L102-L130) even in a tie. Writing the result adds exactly $2n+4$ transitions on success and two on failure.
 
 ## Reproduce the checks
 
-Install Lean through [elan](https://github.com/leanprover/elan). The project pins Lean 4.33.1 in [lean-toolchain](lean-toolchain) and a specific mathlib revision in [lakefile.toml](lakefile.toml). From a fresh checkout, run
+Use Python 3.9 or later and install Lean through [elan](https://github.com/leanprover/elan). The project pins Lean 4.33.1 in [lean-toolchain](lean-toolchain) and a specific mathlib revision in [lakefile.toml](lakefile.toml). From a fresh checkout, run
 
 ```sh
 lake exe cache get
 ./check.sh
 ```
 
-The check builds the library, verifies [fourteen regression proofs](Tests.lean), runs [executable tests](MachineTests.lean) and [the audit](Audit.lean), and replays the compiled project with `leanchecker`. The audit checks every project declaration, including private and generated declarations, and rejects axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It also follows the definitions reachable from each solver to detect accidental use of exhaustive specifications. No proof gaps or project axioms are used.
+The check builds the library, verifies [fourteen regression proofs](Tests.lean), runs the executable tests and [the declaration audit](Audit.lean), and replays the compiled project with `leanchecker`. The audit checks every project declaration, including private and generated declarations, and rejects axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It also follows the definitions reachable from each solver to detect accidental use of exhaustive specifications. No proof gaps or project axioms are used.
 
-The executable tests cover every directed graph on three vertices, including loops, and every deletion mask. They compare the search with direct cycle enumeration, test the initial decision for budgets zero and one, and check the verifier's output and time from nonzero scratch memory. The audit checks ten routines, including the transition functions, for independence from `Classical.choice`. The termination proof for the stream interpreter uses classical reasoning. Its [result and elapsed time](DFVS/RamMachine.lean#L257-L261) agree with `RamStream.consume`, one of the ten checked routines.
+[IndexedTests.lean](IndexedTests.lean) runs both the indexed solver and the first-halt driver on 68 graph and budget pairs. It checks the results against independent exhaustive enumeration, including all two-vertex graphs at budgets zero through two. It also tests a recursive split, cancellation of flow, nonzero initial memory, and overflow with a deliberately insufficient word width.
+
+[ProgramAudit.py](ProgramAudit.py) inspects the generated C for the pinned Lean compiler. It checks references, recursive calls and the driver loop to catch unexpected computations in the executable definitions. This regression test follows syntactic references. It cannot resolve arbitrary dynamic calls and plays no role in the Lean proofs.
+
+[MachineTests.lean](MachineTests.lean) covers every directed graph on three vertices, including loops, and every deletion mask. It compares the search with direct cycle enumeration, tests the initial decision for budgets zero and one, and checks the verifier's output and time from nonzero scratch memory. The audit checks ten routines, including the transition functions, for independence from `Classical.choice`. The termination proof for the stream interpreter uses classical reasoning. Its [result and elapsed time](DFVS/RamMachine.lean#L257-L261) agree with `RamStream.consume`, one of the ten checked routines.
 
 To inspect the public results in a Lean file, use
 
 ```lean
 import DFVS
 
+#check DFVS.Indexed.WordRAM.physical
+#check DFVS.Indexed.WordRAM.solve_spec
+#print axioms DFVS.Indexed.WordRAM.solve_spec
 #check DFVS.theorem2
 #check DFVS.corollary10
 #check DFVS.Ram.hybrid_eq
@@ -87,7 +140,7 @@ import DFVS
 
 ## Rebuild the manuscript
 
-Run `./paper/build.sh` with Python 3.9 or later and a TeX Live installation including pdfLaTeX, New TX, marginnote, xurl, titlesec, microtype and the AMS packages. [Index.lean](paper/Index.lean) reads declaration ranges from the compiled environment and uses Lean's parser to locate each theorem statement and proof. [index.py](paper/index.py) checks manuscript references and generates both the source index and the PDF hyperlinks. Intermediate files go to the ignored `tmp/pdfs/` directory. The final PDF is tracked at [output/pdf/DFVS.pdf](output/pdf/DFVS.pdf).
+Run `./paper/build.sh` with Python 3.9 or later and a TeX Live installation including pdfLaTeX, New TX, graphicx, marginnote, xurl, titlesec, microtype and the AMS packages. [Index.lean](paper/Index.lean) reads declaration ranges from the compiled environment and uses Lean's parser to locate each theorem statement and proof. [index.py](paper/index.py) checks manuscript references and generates both the source index and the PDF hyperlinks. Intermediate files go to the ignored `tmp/pdfs/` directory. The final PDF is tracked at [output/pdf/DFVS.pdf](output/pdf/DFVS.pdf).
 
 ## License
 

@@ -1,0 +1,344 @@
+\section{Words, addresses and the first halt}\label{sec:words}
+
+We finish by specifying addresses for the tables, replacing the
+abstract stack by a finite return bank and giving the input and
+output operations on word arrays. Put
+\[
+ Q=n+\ell+1,\qquad e=k\logstar k+264(k+1),\qquad T=2^eQ,
+ \qquad q=\lfloor\log_2 Q\rfloor .
+\]
+Here $\ell$ counts the input pairs, including repetitions. We allow
+the word width to depend on both the input length and the parameter.
+The width we use is
+\[
+                       w=e+2k+3q+18.
+\]
+It is logarithmic in the time bound. In particular we do not require
+$k$ to be logarithmic in the graph size.
+
+\subsection{Graph addresses}
+
+\leandef{RamAddress.key,RamAddress.mark}
+Write $D=(n+1)^2$. For graph tables we reserve offsets below $32D$.
+A tag $t$ and a payload $z<D$ give the offset $tD+z$. The payload
+of a vertex is its original number. The payload of an arc $(u,v)$
+is $u(n+1)+v$. An auxiliary wire is determined by its kind and the
+vertex or arc that created it. A dart also specifies one of two
+directions. We use the following tags.
+\begin{center}
+\begin{tabular}{@{}rl@{\qquad}rl@{}}
+\toprule
+Tag & Key & Tag & Key\\
+\midrule
+0, 1 & Unmarked, root & 8--12 & Wire\\
+2, 3 & Vertex, ordered pair & 13--17 & Dart in one direction\\
+4--7 & Network node & 18--22 & Dart in the other direction\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two special marks have payload zero. A predecessor mark is the
+address of its dart. The five kinds of wire stay distinct even when
+their endpoints coincide.
+
+\begin{lemma}[Offsets]
+\leanstatement{RamAddress.key_bounds,RamAddress.intermediate_bounds,RamAddress.dart_restrict}
+The graph keys have distinct offsets in $[2D,23D)$. Computing a
+tagged pair requires only intermediate values below $32D$.
+Restriction to an induced graph preserves the offsets of retained
+vertices, arcs, nodes, wires and darts.
+\end{lemma}
+\begin{proof}
+\leanproof{RamAddress.key_bounds,RamAddress.intermediate_bounds,RamAddress.dart_restrict}
+The payload of a pair is below $D$ and has unique quotient and
+remainder on division by $n+1$. The same argument in radix $D$
+recovers the tag and payload. The cases in \lean{RamAddress.key}
+are disjoint by their tags. The partial products and sums are bounded
+by the full offset or by $D$. A vertex of the induced graph carries
+a proof of membership in the selected set. Forgetting the proof
+gives its old number. Substitution in the address formulas proves
+the assertion first for vertices and pairs, then for the other keys
+(\lean{RamAddress.node_restrict}, \lean{RamAddress.wire_restrict}).
+\end{proof}
+
+\begin{lemma}[Table operations]
+\leanstatement{RamAddress.lookup_write,RamAddress.scan_refines,RamAddress.materialize_refines}
+An indexed write at a key can be performed by a single write at its
+offset. A scan that reads and replaces an entry and updates an
+accumulator gives the same entries and accumulator at these offsets,
+in the same number of transitions. Writing a mask into an arbitrary
+initial bank also preserves its interpretation and time.
+\end{lemma}
+\begin{proof}
+\leanproof{RamAddress.lookup_write,RamAddress.scan_refines,RamAddress.materialize_refines}
+Write $p$ for the injective address function and $m$ for memory.
+The logical table is $m\circ p$. After writing $x$ at $p(u)$, the
+entry for $v$ equals $x$ if $p(v)=p(u)$ and equals its old value
+otherwise. Injectivity replaces this test by $v=u$. Induction on
+the input list now proves the claim for a scan. The two traversals
+have the same length. If entries themselves are encoded, apply the
+write rule to the encoding of $x$ (\lean{RamAddress.Represents.store}).
+For a mask we write the code of the given bit at every vertex
+offset, so no initial entry at such an offset survives.
+\end{proof}
+
+\subsection{Space for fresh blocks}
+
+\leandef{Indexed.Size.stride,Indexed.Size.address}
+Use $B=32(Q+k+1)^2$ cells per block. A transition with serial
+number $t$ has 64 block names available. For a local number $j<64$
+and offset $a<B$ the address is
+\[
+                            (64t+j)B+a .
+\]
+This is a convenient upper bound on available space. The name of a
+block can be kept when only a single entry changes. New lists need
+only a cell and a link for each prepend. The two largest simultaneous
+row insertions in a flow step use one cell per orientation. There
+is no scan over unused addresses.
+
+\begin{lemma}
+\leanstatement{Indexed.Size.room,Indexed.Size.separate,Indexed.Size.read_write}
+For $0\le t\le T$ these addresses are distinct and fit in $w$ bits.
+A read from a graph block after a write gives the new value exactly
+at the specified time, block and offset, and the old value elsewhere.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Size.room,Indexed.Size.separate,Indexed.Size.read_write}
+We have $Q<2^{q+1}$ and $k+1\le 2^k$. Hence
+\[
+ T+1\le 2^{e+q+1},\qquad
+ B<2^{5+2(q+k+2)},\qquad
+ (T+1)64B<2^w .
+\]
+All the address computations use nonnegative terms bounded by this
+last product. Unique quotient and remainder first in radix $B$ and
+then in radix 64 recover the three indices. Apply the write rule
+above, using $32D\le B$.
+\end{proof}
+
+\subsection{Local registers}
+
+\leandef{Indexed.Size.Scope,Indexed.Size.Parameters}
+A graph call is in range if the lists are valid, their combined
+length plus one is at most $Q$, and the budget is at most $k$.
+For a disjoint call we require the extra bounds $h\le k+1$ and
+$b\le k$ on the number of terminals and the new budget.
+
+\begin{lemma}[Ranges of calls]
+\leanstatement{Indexed.Size.Scope.child,Indexed.Size.Scope.guess}
+The initial call is in range. Its recursive calls and the disjoint
+calls made during restoration meet the corresponding bounds.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Size.Scope.child,Indexed.Size.Scope.guess}
+The initial bounds follow from the loader. Induction on the calls
+suffices since filtering a list does not increase its length and
+the budget of a child is at most that of its parent. Isolation also
+only removes arcs (\lean{Indexed.Size.Scope.restrict}). At trial
+budget $j$ the successful return on the tail of a restoration list
+is a set of size at most $j$. Adding the current vertex gives at
+most $j+1$, even if the original restoration list was much longer.
+Removing the guessed intersection can only reduce the number of
+terminals and the remaining budget.
+\end{proof}
+
+\begin{proposition}[Register bounds]
+\leanstatement{Indexed.Size.Scope.flow,Indexed.Size.Parameters.fields,Indexed.Size.Parameters.path}
+The network queries in these calls, the individual ticket indices
+and the indices used to follow a path in the cut tree fit in $w$ bits.
+This includes the reverse search made after a successful query.
+\end{proposition}
+\begin{proof}
+\leanproof{Indexed.Size.Scope.flow,Indexed.Size.Parameters.fields,Indexed.Size.Parameters.path}
+The initial recursion limit is at most $Q+k$. A split uses a flow
+budget at most $k$. On a branch the flow budget is at most $h+b$
+since the deletion allowance is at most $b$ and a requested subset
+size is at most $h$. Thus every query budget $p$ is at most $2k+1$.
+With $M$ the local graph volume, the bound of
+Section~\ref{sec:indexedflow} on the width of the flow registers is
+\[
+     \lfloor\log_2 M\rfloor+\lfloor\log_2(p+1)\rfloor+11
+           \le q+p+11\le w .
+\]
+This also covers the zero-budget searches for reachability.
+The bounds on list lengths, component labels, histogram entries
+and prefix sums in Section~\ref{sec:indexedsplit} apply with $M\le Q$.
+
+By Proposition~\ref{prop:ticketbits}, $4(h+b+1)\le8(k+1)$ bits
+suffice for the ticket arithmetic, including the products before
+division. When we count down from a subset index plus one we start
+at most at its radix. A layer label added to its starting point is
+at most $h+2^{2h}$. A path test starts with $4^p$ possible indices,
+has $2p$ bits to inspect and only decreases the current index.
+These estimates apply to arbitrary tickets, including the ones that
+will fail the final test.
+\end{proof}
+
+\subsection{The return bank}
+
+\leandef{Indexed.Control.Stores,Indexed.Control.Machine}
+A word is an integer in $[0,2^w)$. The stack pointer $s$ is a word
+and names the first free slot of a return bank. Each slot holds a
+typed return label together with its saved locals. The bank stores
+the empty stack when $s=0$. It stores the stack with top frame $f$
+and tail $S$ when $s>0$, slot $s-1$ holds $f$, and the bank up to
+$s-1$ stores $S$. Thus the contents at or above $s$ are immaterial.
+
+\begin{lemma}[Finite stack]
+\leanstatement{Indexed.Control.Matches.advance,Indexed.Control.first,Indexed.WordRAM.exact_run}
+Let $P$ be a program with $t(P)<2^w$. From any initial return bank
+with pointer zero and serial number zero, the first halt occurs at
+$t(P)$ and gives $v(P)$. At each earlier time $i$ the serial number
+is $i$ and the stack has not overflowed.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Control.Matches.advance,Indexed.Control.first,Indexed.WordRAM.exact_run}
+At time $i$ compare the control location and stack with those of
+Section~\ref{sec:indexed}. Require agreement of the locations,
+the storage property above and $s\le i$. This holds initially. If
+$i<t(P)$ then $s+1\le i+1<2^w$. A call can therefore write its
+frame to slot $s$ and increment $s$. The write preserves all lower
+slots (\lean{Indexed.Control.Stores.keep}). An ordinary step preserves
+the stack. A return either halts at $s=0$ or reads precisely the frame
+at $s-1$ and resumes with that pointer. The storage property supplies
+the type equality needed to pass the result to the saved label. This
+proof is erased.
+
+The serial number increases by one at each of these transitions.
+Both increments test against the all-ones word before adding one
+(\lean{Indexed.WordRAM.stepAt_eq}). Induction gives agreement up to
+time $t(P)$. Lemma~\ref{lem:indexedcall} identifies the first halt
+and its result.
+\end{proof}
+
+\subsection{Input and output in the same bank}
+
+\begin{lemma}
+\leanstatement{RamAddress.dedup_load,Indexed.WordRAM.input_eq,Indexed.WordRAM.output_spec}
+For any initial scratch bank the direct-address loader gives the
+same graph lists as in Section~\ref{sec:indexed} in $2n+2\ell+7$
+transitions. Writing the answer takes at most $3M$ transitions.
+Reading it at the vertex offsets recovers the original answer.
+\end{lemma}
+\begin{proof}
+\leanproof{RamAddress.dedup_load,Indexed.WordRAM.input_eq,Indexed.WordRAM.output_spec}
+Clear the offsets of all input pairs, then use those same offsets
+for the duplicate test. By the table write rule, the second scan
+has the same sequence of test results as the logical loader. Thus
+it prepends the same pairs in the same order. The vertex loop is
+unchanged (\lean{Indexed.WordRAM.input_time}).
+
+On failure the output routine returns immediately. On success it
+writes a bit at the offset of each vertex on the list. Every vertex
+occurs, and writes at other offsets preserve this bit. Hence
+\lean{Indexed.WordRAM.fetch} recovers the entire mask. The scan,
+its call and the final return take $2n+3\le 3M$ transitions.
+\end{proof}
+
+\begin{theorem}[Indexed DFVS with a finite return bank]\label{thm:physical}
+\leanstatement{Indexed.WordRAM.execute_spec,Indexed.WordRAM.physical}
+Let the input be any list of $\ell$ pairs on $n$ vertices and a
+budget $k$. Start \lean{Indexed.WordRAM.execute} with arbitrary
+scratch and return banks. The word width satisfies
+\[
+ w\le k\logstar k + 282(k+1)+3\lfloor\log_2(n+\ell+1)\rfloor .
+\]
+The first halt occurs without stack overflow within
+\[
+             2^{k\logstar k+264(k+1)}(n+\ell+1)
+\]
+transitions. For $n+\ell>0$ the bound is also at most
+$2^{k\logstar k+265(k+1)}(n+\ell)$. The output is a minimum feedback
+vertex set of size at most $k$ if one exists within budget, and
+failure otherwise.
+\end{theorem}
+\begin{proof}
+\leanproof{Indexed.WordRAM.execute_spec,Indexed.WordRAM.physical}
+The width estimate follows from the formula for $w$. By the preceding
+lemma the graph has the input relation and $M\le Q$. Use
+Theorem~\ref{thm:indexeddisjoint} with $c=104$ in the search of
+Theorem~\ref{thm:indexed-search}, using the enumeration computed by
+the loader. As in Theorem~\ref{thm:indexed-first-halt}, the search
+takes at most $2^{k\logstar k+263(k+1)}Q$ transitions. Input, output
+and the two calls together cost at most $32Q$, which is at most the
+same bound. Adding gives at most $T$ transitions, and the output
+lemma preserves the minimum set or the failure report.
+
+Since $T<2^w$ (\lean{Indexed.Size.clock_fit}), the finite stack lemma
+applies to this whole program. The address bound and injectivity
+follow from the block calculation above. If $n+\ell>0$ we have
+$Q\le 2(n+\ell)$, giving the second estimate.
+\end{proof}
+
+\clearpage
+\subsection{Running until the answer is ready}
+
+\leandef{Indexed.WordRAM.dispatch,Indexed.WordRAM.solve}
+The driver tests the control tag. If the program is running, it
+performs one transition and repeats. Otherwise it returns the state.
+For termination in Lean the driver also counts down from the all-ones
+word, stopping at zero. The caller need not supply the time to halt.
+
+\begin{corollary}[Answer and elapsed time]
+\leanstatement{Indexed.WordRAM.dispatch_exact,Indexed.WordRAM.solve_spec,Indexed.WordRAM.execute_eq}
+The driver returns the answer of \lean{Indexed.dfvs}, including its
+choice among tied minima, and the first halting time of the
+direct-address program. The latter takes exactly $2n+4$ additional
+transitions on success and two on failure.
+\end{corollary}
+\begin{proof}
+\leanproof{Indexed.WordRAM.dispatch_exact,Indexed.WordRAM.solve_spec,Indexed.WordRAM.execute_eq}
+If the first halt occurs at time $t$ and the countdown starts at
+$r\ge t$, induction on $t$ identifies the returned state with the
+$t$-fold iterate. At $t=0$ the driver returns immediately. Otherwise
+the current tag is running, so a single transition reduces the two
+numbers to $t-1$ and $r-1$ (\lean{Indexed.WordRAM.dispatch_first}).
+Theorem~\ref{thm:physical} gives $t<2^w$. Hence $r=2^w-1$ suffices.
+The serial number is $t$ and the returned state contains the answer
+(\lean{Indexed.WordRAM.runWith_eq}).
+
+The two loaders take the same time and return identical lists in
+the same order. Certifying the lists preserves them, so the search
+calls agree. After loading, the mask program enters the search
+directly. The direct-address program saves one extra return frame
+so that it can write the result. This adds one call and either
+$2n+3$ transitions for a successful write or one for failure.
+Reading the written mask preserves each bit.
+\end{proof}
+
+The convenience function \lean{Indexed.WordRAM.solve} sets up the
+machine in Lean, using the input length to select $w$. The reported
+count starts at \lean{Indexed.WordRAM.boot} with that width.
+
+\paragraph{Reading the counter.}
+The following runs illustrate the difference between returning a
+mask and writing it at the vertex offsets. The two middle rows have
+the same input graph. Its unique vertex must be deleted even though
+the loop occurs twice in the list.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r l r l r r@{}}
+\toprule
+$n$ & Input pairs & $k$ & Answer & Mask & Direct address\\
+\midrule
+0 & Empty list & 0 & $\varnothing$ & 13 & 17\\
+1 & $(0,0),(0,0)$ & 0 & Failure & 134 & 136\\
+1 & $(0,0),(0,0)$ & 1 & $\{0\}$ & 758 & 764\\
+3 & $(0,1),(1,2),(2,0)$ & 1 & $\{0\}$ & 14\,714 & 14\,724\\
+\bottomrule
+\end{tabular*}
+\end{center}
+On the empty graph the mask has no entries. The two extra calls
+and their returns still cost four transitions. On the three-cycle
+every singleton is optimal. The agreement on vertex zero follows
+from using the same lists and the same search order.
+
+\paragraph{Scope of the machine theorem.}
+The transition function uses typed continuations and indexed tables.
+The return pointer, the serial number and the input and output
+offsets are finite indices in the running program. We prove range
+bounds for local arithmetic and give injective addresses for the
+tables separately. The program type permits arbitrary Lean functions
+as continuations. It does not enforce a particular machine instruction
+set or encode every saved local in a flat array of words. The time
+above counts the transitions of Section~\ref{sec:indexed}. It gives
+no bound on the running time of Lean's evaluator or its generated C.

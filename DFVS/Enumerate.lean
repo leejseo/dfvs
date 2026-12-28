@@ -180,9 +180,11 @@ theorem important_boundary (hs : S ⊆ W) (hu : U ⊆ W)
   Subset.antisymm (hz.2.1 _ (boundary_sep (legal_front hs hu hz.1)) boundary_reach)
     boundary_reach
 
-theorem realized (hs : S ⊆ W) (hu : U ⊆ W)
+theorem realized_of_cover {F : Finset (Finset V)}
+    (cov : Cover (residual G C) S ∅ p (Legal (residual G C) W S U) F)
+    (hs : S ⊆ W) (hu : U ⊆ W)
     (hz : Important G W C S U Z) (hp : Z.card ≤ p) :
-    Z ∈ (sides (residual G C) W S ∅ U p).image (boundary (residual G C)) := by
+    Z ∈ F.image (boundary (residual G C)) := by
   let H := residual G C
   let R := Reach H Z S
   have hr : Legal H W S U R := legal_front hs hu hz.1
@@ -190,8 +192,8 @@ theorem realized (hs : S ⊆ W) (hu : U ⊆ W)
     rw [price_eq]
     have he : Z = boundary H R := important_boundary hs hu hz
     simp [← he]
-  obtain ⟨Y,hY,hrY,hq⟩ := sides_cover.2 R hr (eq.le.trans hp) R (Subset.refl _) reach_internal
-  have hy : Legal H W S U Y := (sides_cover.1 Y hY).1
+  obtain ⟨Y,hY,hrY,hq⟩ := cov.2 R hr (eq.le.trans hp) R (Subset.refl _) reach_internal
+  have hy : Legal H W S U Y := (cov.1 Y hY).1
   have hsep := boundary_sep hy
   have hcard : (boundary H Y).card ≤ Z.card := by
     rw [price_eq] at hq
@@ -210,6 +212,12 @@ theorem realized (hs : S ⊆ W) (hu : U ⊆ W)
     have h := hge (to_front (hr' hu') hn hg)
     exact (mem_Reach.mp (front_subset h)).1 hv
   exact mem_image.mpr ⟨Y,hY,(eq_of_subset_of_card_le hsub hcard).symm⟩
+
+theorem realized (hs : S ⊆ W) (hu : U ⊆ W)
+    (hz : Important G W C S U Z) (hp : Z.card ≤ p) :
+    Z ∈ (sides (residual G C) W S ∅ U p).image (boundary (residual G C)) :=
+  realized_of_cover sides_cover hs hu hz hp
+
 /-- All important separators of size at most p occur in this pool of
 at most 4^p sets. Every pool element is itself a separator. -/
 noncomputable def pool (G : V → V → Prop) (W C S U : Finset V) (p : ℕ) :=

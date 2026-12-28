@@ -279,9 +279,10 @@ still uses the scan model for generating the tickets, computing
 the proposals and performing the recursive splits. In particular
 \lean{Profile.Ticket} can contain indices into exponentially large
 families. The machine proofs do not assume that such an index fits
-in one word. A complete word-RAM bound would require an implementation
-of those enumerations, the cut computations and the intervening
-changes of graph representation, with a bound on their combined cost.
+in one word. Sections~\ref{sec:indexed}--\ref{sec:words} give a separate
+program which generates the tickets, computes the cuts and builds
+the lists for recursive calls. We will bound the individual ticket
+fields without keeping a counter for the number of tickets.
 
 \clearpage
 \subsection{Examples of the programs}

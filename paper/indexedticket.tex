@@ -1,0 +1,358 @@
+\section{Generating the branches in order}\label{sec:indexedticket}
+
+Fix \(h=\card W\) and a deletion budget \(b\). In
+Section~\ref{sec:branching} we counted pairs \((p,q)\) consisting of a
+profile \(p\) and a ticket \(q\) for that profile. We now give a program
+that supplies the pairs one at a time to a subroutine. The subroutine
+receives the current accumulator and a pair, and returns the next
+accumulator. This permits, for example, keeping the first successful
+answer while continuing to count the remaining trials.
+
+There are two ordering questions. We must determine which profiles to
+visit, and for each profile we must enumerate a product whose factors
+depend on that profile. We fix an order for both. The program enumerates
+the same branches as the finite set in Lean, possibly in a different
+order. In particular, equality of the two enumerations as sets does
+not imply that they select the same witness when several answers work.
+
+\subsection{Reading a profile from two counters}
+
+\leandef{RamTicket.Outer,RamTicket.parser}
+Use the two sets of bar positions from Lemma~\ref{lem:profile-count}.
+Bit positions start at one, with the least significant bit first.
+Encode a list of nonnegative integers by writing \(x\) zeros followed
+by a one for each entry \(x\), then padding with zeros. In the first
+field encode the \(w_j-1\) in \(h\) bits. In the second encode the
+\(z_j\) in \(h+b\) bits. For example, \(w=(2,1,2)\) gives bits
+\(0,1,1,0,1\) in reading order. The set bits are at positions \(2,3,5\).
+With \(z=(0,2,0)\) and \(b=2\), the second field has set bits at
+positions \(1,4,5\).
+
+\begin{lemma}\label{lem:ticketparse}
+\leanstatement{RamTicket.parse_encode,RamTicket.encode_parse}
+Among the \(2^{2h+b}\) counter values, exactly one passes the checks
+for each admissible profile. The program returns that profile on its
+code and rejects every unused code. It takes at most \(16(h+b+1)\)
+transitions per pair of fields.
+\end{lemma}
+\begin{proof}
+\leanproof{RamTicket.parse_encode,RamTicket.encode_parse}
+For a list \(X\), put \(d(X)=\sum_{x\in X}(x+1)\), counting entries
+with multiplicity. Write \((x,X)\) for the list with first entry \(x\) and tail \(X\). Its integer code satisfies
+\[
+ E([])=0,\qquad E(x,X)=2^x\bigl(1+2E(X)\bigr).
+\]
+Induction gives \(E(X)<2^{d(X)}\). To decode \(k+1\) bits of \(u\),
+first decode \(k\) bits of \(\lfloor u/2\rfloor\). If \(u\) is odd,
+prepend zero. If \(u\) is even, increment the first digit, leaving
+the empty list unchanged. Thus padding contributes no digit.
+For an odd code we remove the initial one, and for a positive even
+code we remove one zero from the first block. Induction on the field
+length proves that decoding \(E(X)\) recovers \(X\) whenever
+\(d(X)\le k\), and that re-encoding any decoded \(k\)-bit integer
+recovers the integer (\lean{RamTicket.unpack_pack},
+\lean{RamTicket.pack_unpack}).
+
+Store the first list with one added to each digit and the second list
+unchanged. Both arrays give zero on reads outside their one-based
+ranges. Let \(H\) be the length of the first list. Check that
+\(H\le h\), that the second list also has length \(H\), and that
+the two sums are respectively \(h\) and at most \(b\). Positivity
+of the widths is automatic. Every accepted pair defines a profile.
+Conversely an admissible profile requires \(h\) and
+\(H+\sum_j z_j\le h+b\) bits, so the two inverse identities apply.
+This also covers \(h=0\), when both lists of an accepted code are empty.
+
+Decoding a field of length \(k\) costs \(2k+1\) transitions.
+Writing a list of length \(\ell\) to an array costs \(\ell+1\).
+The two sum checks and final comparison use at most
+\(4\ell_1+4\ell_2+5\) transitions for list lengths \(\ell_1,\ell_2\).
+Including four calls, the total is at most
+\(4h+2b+5(\ell_1+\ell_2)+13\). Since \(\ell_1+\ell_2\le 2h+b\),
+this gives the stated bound.
+\end{proof}
+
+\subsection{Computing the hierarchy}
+
+\leandef{RamTicket.prepare,RamTicket.Meta}
+We use the notation \(t_i,P_i,\mu,D_i,e_i(a),a_i(r),F(r)\) of
+Section~\ref{sec:branching}. The program stores \(\mu\) and the
+least minimizing offset \(r\) with the profile. The other parameters
+can then be computed by scans of the two arrays.
+
+\begin{lemma}\label{lem:ticketlayout}
+\leanstatement{RamTicket.layout_val,RamTicket.prepare_time}
+The preparation program computes the specified \(\mu,r\) in at most
+\(2^{10(h+b+1)}\) transitions. At levels used by the hierarchy, each
+of the following queries costs at most \(16(h+1)\) transitions.
+One may test for an interval start, find an interval end, locate the
+interval containing a layer, or compute \(a_i\), \(s_J\), \(d_J\)
+or \(z_j\).
+\end{lemma}
+\begin{proof}
+\leanproof{RamTicket.layout_val,RamTicket.prepare_time}
+Starting with \(t=1\), test \(H\le t^2\). On failure replace \(t\)
+by \(1\) shifted left by \(t\) places, and repeat. After \(i\)
+failures the value is \(t_i\). The first successful index is
+\(\mu\le H\), giving at most \(H+1\) transitions
+(\lean{RamTicket.height_spec}). Computing a particular \(P_i\) from
+scratch takes \(i+3\) transitions.
+
+For \(0\le r'<P_{\max(\mu-1,0)}\), compute \(F(r')\) in increasing
+order of \(r'\). For each \(i<\mu\) scan all layers, adding \(w_j\)
+on a residue match. Multiply this sum by \(t_i\) and add it to the
+score. The scan and the two tower computations give at most
+\(H(6H+12)+1\) transitions per score (\lean{RamTicket.score_time}).
+Replace the saved candidate only on a strict improvement. After each
+iteration it is the first minimizer on the processed prefix, which
+proves the required tie rule (\lean{RamTicket.best_offset}). There
+are at most \(h+1\) candidates. Including the initialization and the
+return of the two parameters, the cost is at most
+\[
+ (h+1)\bigl(h(6h+12)+4\bigr)+2h+10
+ \ \le\ 32(h+1)^3 \ \le\ 2^{10(h+b+1)} .
+\]
+
+Membership in \(D_i\) uses the residue and the special case \(a=1\).
+To obtain \(e_i(a)\), scan the layers, retaining the smallest start
+strictly greater than \(a\), with initial value \(H+1\). Subtract one
+at the end (\lean{RamTicket.Meta.last_val}). To locate the interval
+containing \(c\), take the largest matching residue at most \(c\)
+and compare it with \(1\), using \(1\) alone at the root or if no
+residue fits (\lean{RamTicket.Meta.pos_val}).
+For \(J=J_{i+1}(a)\) sum \(z_j\) over \(J\) for \(d_J\). For \(s_J\)
+sum \(w_j\) over \(J\) restricted to the residue at level \(i\).
+The full-range version gives \(a_i\). The most expensive of these
+scans, for \(s_J\), uses at most \(2i+6H+14\) transitions
+(\lean{RamTicket.Meta.width_time}). The deletion vector is already
+indexed. These costs satisfy the claimed bound since \(i,H\le h\).
+\end{proof}
+
+\subsection{An order for products and tables}
+
+\leandef{RamTicket.Index,RamTicket.ticket}
+For a family \(A\) we specify a positive radix \(n_A\) and a bijection
+from \([n_A]_0\) onto \(A\). The order is that of decreasing indices.
+For a product \(A\times B\), the first and second indices of rank \(v\)
+are \(\lfloor v/n_B\rfloor\) and \(v\bmod n_B\). It follows that we
+may visit the pairs by looping over \(A\) and, for each value, looping
+over \(B\) from the beginning (\lean{RamTicket.Index.order_pair}).
+
+A table is a product in increasing order of its keys. The empty
+table has one value. With first key \(j\), a table consists of a
+value at \(j\) and a table on the remaining keys. Writing the value
+at \(j\) extends the smaller table, and reading \(j\) and restricting
+to the remaining keys inverts this operation
+(\lean{RamTicket.Index.addCell}). The program constructs the key list
+by counting down through the possible addresses and prepending each
+eligible key. Each list thus has at most \(h\) elements. Only its
+entries are needed, regardless of the number of possible tables.
+
+\begin{proposition}\label{prop:ticketschedule}
+\leanstatement{RamTicket.schedule_perm,RamTicket.schedule_sharp}
+The resulting list \(\mathcal L\) contains each branch exactly once,
+and its length \(Q\) satisfies
+\[
+                 Q\le 2^{b\logstar h+24(h+b)}.
+\]
+\end{proposition}
+\begin{proof}
+\leanproof{RamTicket.schedule_perm,RamTicket.schedule_sharp}
+For a fixed profile apply the product construction to the factors
+in \eqref{eq:ticket-product}. Use the mask indices first, then the
+layer separator indices, then the interval choices in increasing
+order of level and start. At an interval the trace digit comes before
+the \(s_J\) digits for \(f_J\). The subset radices are positive by
+nesting, and all other radices are positive by their formulas. The
+bijections give each ticket exactly once
+(\lean{RamTicket.ticket_limit}, \lean{RamTicket.Index.order_nodup}).
+
+Visit the outer counter in decreasing order, with the width field
+above the deletion field. At a rejected code contribute the empty
+list. Otherwise contribute the tickets paired with their common
+profile. Lemma~\ref{lem:ticketparse} shows that two distinct outer
+codes cannot contribute the same pair. It also supplies the code for
+every pair. Thus the concatenation is a permutation of the list of
+all branches, and Proposition~\ref{prop:branch-count} gives the bound.
+\end{proof}
+
+For example, let \(h=5\), \(b=0\) and \(H=5\). Every width is one.
+The periods are \(1,4,16\) and the least minimizing offset is zero.
+Only layer \(4\) is selected at level one, so the subset index has
+five values. The two level-one intervals are \([1,3]\) and \([4,5]\).
+Their five layer-offset digits each have four values. The second
+interval also has \(B(0,2)=48\) trace choices. At the root the
+single selected terminal has sixteen possible offsets. Thus this
+one profile already gives \(5\cdot4^5\cdot48\cdot16=3{,}932{,}160\)
+tickets, although its largest individual radix is \(48\).
+
+There is a direct implementation of this order using a single ticket
+rank for each profile. It constructs a decoder, counts down through
+its ranks, then discards the decoder. The fold agrees with a left
+fold over \(\mathcal L\) for every accumulator and update rule
+(\lean{RamTicket.fold_eq}). The structural count in
+\lean{RamTicket.countedFold_bound} charges parser calls, construction
+and traversal of the decoder, binomial iterations and loop transitions.
+It is at most
+\[
+  4(2^{2h+b}+1) + (Q+2^{2h+b})\bigl(16(h+1)^3+2h+b+4\bigr).
+\]
+Here \(16(h+1)^3\) bounds both the setup count and the number of
+decoder nodes visited per ticket (\lean{RamTicket.ticket_setup},
+\lean{RamTicket.ticket_nodes}). This calculation leaves the hierarchy
+arithmetic separate. We next give the transition bound for a program
+that includes that arithmetic and avoids forming a full ticket rank.
+
+\subsection{Executing the nested loops}
+
+\leandef{RamTicket.Gen,RamTicket.Spec}
+A generator for a list \(L\) receives a subroutine \(v\) and an
+initial accumulator \(s\). Let \(v_0(s,x)\) denote the value returned
+by \(v(s,x)\). For a nonempty list we say that the generator has
+overhead \(t\) per output if it computes the left fold of \(v_0\)
+over \(L\) and has time at most \(\card L(C+t)\) whenever every
+subroutine call takes at most \(C\) transitions.
+
+\begin{lemma}\label{lem:ticketwork}
+\leanstatement{RamTicket.Meta.loops_spec,RamTicket.tickets_spec}
+For each profile the nested loops generate its tickets in the
+specified order with overhead at most \(2^{12(h+b+1)}\) per ticket,
+including preparation of the hierarchy.
+\end{lemma}
+\begin{proof}
+\leanproof{RamTicket.Meta.loops_spec,RamTicket.tickets_spec}
+A countdown through a positive radix \(N\) calls \(v\) once at each
+index \(N-1,\ldots,0\), passing the returned accumulator to the next
+call. Including its final return it takes at most \(N(C+1)+1\),
+so overhead \(2\) suffices (\lean{RamTicket.Gen.digit_spec}).
+If the radix is computed first, add the time for this computation
+and one call. Suppose two generators have overheads \(t,u\) for
+lists of lengths \(l,r>0\). For each of the \(l\) values, the
+second loop receives the accumulator from the previous iteration
+and visits all \(r\) pairs. Forming a pair takes one step, and one
+step enters the inner loop. The time is at most
+\[
+             l\bigl(r(C+1+u)+1+t\bigr)
+              \le lr(C+t+u+2).
+\]
+Folding over the inner lists successively is the fold over their
+concatenation (\lean{RamTicket.Gen.pair_spec}).
+
+For a table with \(\ell\) keys, suppose the key list takes at most
+\(K\) transitions to produce and each cell generator has overhead at
+most \(t\). Start with overhead one for the empty table. Each new
+cell adds \(t+2\) for the product and one for writing the entry.
+Including key generation and returning the completed table gives
+overhead at most
+\[
+                  \ell(t+3)+K+3
+\]
+by induction (\lean{RamTicket.Gen.table_spec}). Here we count extension
+by one fresh key as an indexed write. The Lean lookup function
+\lean{RamTicket.Index.addCell} first tests this key and otherwise
+consults the old table. The transition count excludes the cost of
+evaluating the resulting chain of functions in Lean.
+
+For the scalar choices use a left shift to compute a power of two.
+For a binomial radix compute consecutive coefficients by
+\[
+ x_0=1,\qquad x_{j+1}=\frac{x_j(N-j)}{j+1}.
+\]
+The identity \((j+1)\binom N{j+1}=(N-j)\binom Nj\) proves exactness.
+The time through \(x_j\) is \(2j+1\) transitions
+(\lean{RamTicket.chooseAt_val}, \lean{RamTicket.chooseAt_time}).
+For an interval with left endpoint one the trace radix is one.
+Otherwise compute both entries of the minimum defining \(B(d_J,s_J)\).
+These operations, the scans in Lemma~\ref{lem:ticketlayout} and
+the countdown rule give the common bound \(U=64(h+1)\) for overhead
+per digit. The same \(U\) bounds construction of any key list.
+
+Write \(T(t)=h(t+3)+U+3\). The tables of subset indices and of
+separator indices each have overhead at most \(T(U)\). A single
+interval needs at most \(U+T(U)+2\) for its trace index and table
+of layer offsets. Tabulate these choices first by starts, then
+by levels. Applying the product rule twice more bounds the overhead
+of the three ticket fields by
+\[
+  2T(U)+T\bigl(T(U+T(U)+2)\bigr)+4 \le 1024(h+1)^4 .
+\]
+Every profile has at least one ticket, even when the tables are empty.
+We can therefore add the preparation bound from
+Lemma~\ref{lem:ticketlayout} and one call to this per-ticket bound.
+Using \(h+1\le2^h\) gives the claim.
+\end{proof}
+
+\begin{theorem}[Branch generator]\label{thm:ticketprogram}
+\leanstatement{RamTicket.program_val,RamTicket.program_time}
+The program computes the left fold of \(v_0\) over \(\mathcal L\).
+If each call to \(v\) takes at most \(C\) transitions, the total time
+is at most
+\[
+              2^{b\logstar h+100(h+b+1)}+QC .
+\]
+\end{theorem}
+\begin{proof}
+\leanproof{RamTicket.program_val,RamTicket.program_time}
+Use a countdown starting at \(2^{2h+b}\). At each iteration split
+the next counter value by quotient and remainder modulo \(2^{h+b}\)
+and parse the two fields. At an unused code keep the accumulator.
+At a valid code apply Lemma~\ref{lem:ticketwork}. Induction on the
+countdown proves the fold identity. In the same induction we charge
+for \(Q\) subroutine calls in total, since the lengths of the lists
+contributed by the individual codes sum to \(Q\).
+The parser costs at most \(16(h+b+1)\) per code. Four further
+transitions suffice for splitting, calling and returning control.
+Including the initial step and final return gives
+\[
+   2^{2h+b}\bigl(16(h+b+1)+4\bigr)+2+
+        Q\bigl(C+2^{12(h+b+1)}\bigr).
+\]
+Apply Proposition~\ref{prop:ticketschedule} and
+\(16(h+b+1)+4\le2^{12(h+b+1)}\) to the terms independent of \(C\).
+This proves the stated bound with room in its linear term.
+\end{proof}
+
+\subsection{Sizes of the integers}
+
+\leandef{RamTicket.wordBits,RamTicket.Fits}
+The transition model here permits shifts, multiplication and integer
+division on a word. For the local arithmetic in the nested ticket
+generator we take \(4(h+b+1)\) bits. This includes a sentinel above
+the largest value of the outer counter. Neither \(Q\) nor the sum
+of the transition counts is used for control.
+
+\begin{proposition}\label{prop:ticketbits}
+\leanstatement{RamTicket.tower_fits,RamTicket.option_fits}
+The periods evaluated by the program, each individual radix, and
+the intermediate products in computing the radices fit in this
+width. For \(h\le k+1\) and \(b\le k\) the width is at most \(8(k+1)\).
+\end{proposition}
+\begin{proof}
+\leanproof{RamTicket.tower_fits,RamTicket.option_fits}
+The two field sizes and the initial counter fit by
+\lean{RamTicket.counter_fits}. A digit contributes its value plus
+one to the number of occupied bits. Thus even a rejected code
+has validation sums at most \(h\) and \(h+b\), respectively
+(\lean{RamTicket.validation_fits}).
+
+The program evaluates \(P_i\) only for \(i\le\mu\). For \(i>0\),
+minimality of \(\mu\) gives \(t_{i-1}\le P_{i-1}<H\). Hence
+\[
+       t_i\le P_i=2^{2t_{i-1}}\le 2^{2h}.
+\]
+Also \(P_0=1\). For each candidate offset, the score has at most
+\(h\) summands and each is a product of two numbers at most \(h\).
+The partial sums are nonnegative and bounded by \(h^3\)
+(\lean{RamTicket.score_bound}). A subset radix is at most \(2^h\)
+and a separator radix at most \(2^{2b}\)
+(\lean{RamTicket.mask_fits}, \lean{RamTicket.cut_fits}).
+
+In the binomial loop \(N\le2(h+b)\). Before division the numerator
+is at most \(2^N N\le 2^{2N}\). Put \(m'=d_J+s_J\le h+b\).
+The two possible trace bounds are at most \(2^{3m'}\) and
+\(2^{3m'+1}\), respectively. Thus even the larger of them fits.
+The last assertion follows by substitution (\lean{RamTicket.wordBits_le}).
+These bounds concern the generator's local values. The subroutine
+processing a branch must also be able to address its graph and work
+arrays.
+\end{proof}

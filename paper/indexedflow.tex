@@ -1,0 +1,303 @@
+\section{An indexed flow program for cut queries}\label{sec:indexedflow}
+
+In Section~\ref{sec:augment} a newly discovered node inherited a flow
+assignment from its predecessor. The indexed program keeps one flow
+table and records only the entering orientation of each newly
+discovered node. To augment, it follows these parent pointers from
+the sink back to the source and updates the flow along the path.
+The order of inspection may change the paths chosen. We will show
+that the cut query still gives the same answer.
+
+\subsection{Searching the residual graph}
+
+\leandef{RamFlow.Banks,RamFlow.step}
+Let a network have $a$ nodes, $b$ wires, source $s$ and sink $t$.
+The input lists the node and wire addresses, each exactly once
+(\lean{RamFlow.Enum}). Given a wire address $e$ we can read its tail,
+head and capacity $c_e$. Use the two orientations of each wire from
+Section~\ref{sec:augment}, with origin $o(d)$ and target $y(d)$ for
+an orientation $d$. We store one list head per node, one flow value
+per wire and one parent entry per node. A parent entry is either
+unmarked, the root mark, or an orientation entering that node.
+
+One transition of \lean{RamFlow.step} executes one iteration of an
+elementary loop. It can test a tag, follow or prepend a link, and
+read or write a constant number of indexed words. For example, loading
+a wire prepends both orientations to their respective lists and
+initializes its flow. The time bounds below count these transitions.
+All scans of lists, including the scans that clear the tables, take
+a separate transition for each entry.
+
+\begin{lemma}[Incidence lists and residual search]
+\leanstatement{RamFlow.setup_steps,RamFlow.search_steps}
+Starting from arbitrary table contents, initialization takes at most
+$a+b+2$ transitions. The resulting row $R(x)$ contains the orientations
+with origin $x$, and $\sum_x\card{R(x)}=2b$. With these rows fixed,
+one search takes at most $2a+2b+1$ transitions up to the test of its
+result. It marks precisely the nodes reachable from $s$ in the
+residual graph and records a simple residual path to each of them.
+\end{lemma}
+\begin{proof}
+\leanproof{RamFlow.setup_steps,RamFlow.search_steps}
+First clear all $a$ row heads. Then read each wire once. After any
+prefix of the wire list, each row contains exactly the orientations
+in that prefix starting at its node. Each wire increases the sum of
+the row lengths by two, also when it is a loop. During this pass copy
+the supplied initial flow one wire at a time. Each pass ends with one
+test of the empty list.
+
+For each search, clear the $a$ parent entries, give $s$ the root mark
+and put a pointer to $R(s)$ on a stack. This takes $a+1$ transitions
+(\lean{RamFlow.init_search}). The top pointer gives the unexamined
+suffix of the current row. Pop an empty suffix. Otherwise take its
+first orientation $d$ and advance the pointer. If $d$ is enabled and
+its target $z=y(d)$ is unmarked, store $d$ as the parent of $z$
+and push the head of $R(z)$.
+
+Each pending orientation starts at a marked node. A new mark extends
+the path of $o(d)$ by one step to a vertex absent from that path.
+The earlier paths persist since the program writes each parent only
+at first discovery. Every enabled orientation leaving the marked set
+is still pending. Indeed, discovery adds its entire row, and inspecting
+an enabled orientation leaves its target marked
+(\lean{RamFlow.Good.push}, \lean{RamFlow.Good.skip}). When the stack
+is empty the marked set is therefore closed under residual steps.
+Induction on walks gives completeness, and the recorded paths give
+soundness (\lean{RamFlow.Good.complete}).
+
+If $M$ is the marked set and $P$ the stack of suffixes, consider
+\[
+    \card P+\sum_{L\in P}\card L
+      +\sum_{x\notin M}(1+\card{R(x)}),
+\]
+where the first sum counts stack positions with multiplicity.
+Initially this is $a+2b$. A pop removes one position. Inspecting an
+orientation consumes one entry. On discovery the new position and
+its row transfer from the last sum to the first two terms.
+The quantity thus decreases by one in either case.
+\end{proof}
+
+\subsection{Updating a single flow table}
+
+\begin{lemma}[Replaying the parent path]
+\leanstatement{RamFlow.Trail.replay}
+Suppose $t$ is marked and its parent path visits the node set $A$.
+The program can send one unit along this simple path within
+$2\card A$ transitions, starting at the instruction that reads the
+parent of $t$ and ending with an empty stack of updates.
+\end{lemma}
+\begin{proof}
+\leanproof{RamFlow.Trail.replay}
+On reading an entering orientation, push it onto a second stack and
+move to its origin. The root mark switches the program to forward
+replay. The first orientation on the path is now on top. Each replay
+step removes the top orientation and increments or decrements the
+flow of its wire.
+
+Induct on the parent path, allowing an arbitrary suffix of updates
+already on the second stack. The root costs one transition and sends
+nothing. For an extension by $d$, push $d$ and apply the induction
+hypothesis to the shorter path with $d$ at the front of the saved
+suffix. The shorter path avoids $y(d)$, so it leaves the flow of
+the wire of $d$ unchanged (\lean{Flow.Network.Path.fresh}). The
+test that enabled $d$ at discovery is therefore still valid. Send
+along $d$ in one further transition. This restores the original
+suffix and adds at most two transitions for the new node.
+\end{proof}
+
+\begin{theorem}[Capped flow]\label{thm:idxflow}
+\leanstatement{RamFlow.run_spec,RamFlow.solveWith_spec}
+At budget $p$ the program starting from zero flow either certifies
+that every source side has capacity greater than $p$, or returns a
+feasible flow of value at most $p$ with no residual path from $s$ to
+$t$. In the latter case the returned parent table marks exactly the
+nodes reachable from $s$. The program has halted by
+\[
+ D(a,b,p)=a+b+2+(p+1)(4a+2b+3)\le 10(p+1)(a+b)
+\]
+transitions.
+\end{theorem}
+\begin{proof}
+\leanproof{RamFlow.run_spec,RamFlow.solveWith_spec}
+Suppose $j$ units have been sent and the remaining budget is $p-j$.
+If the search misses $t$, keep the current flow and parent table.
+If the search finds $t$ and $j=p$, one more augmentation would give
+a feasible flow of value $p+1$. Equation~\eqref{eq:flow} then
+excludes every cut of capacity at most $p$. Otherwise decrement the
+budget, replay the parent path and search again. The new value is
+$j+1$ by \lean{Flow.Network.Feasible.augment}. Induction on the
+remaining budget proves the assertion.
+
+Each search costs at most $2a+2b+1$, followed by one decision.
+A successful augmentation costs at most $2a$ for the path and one
+transition to start clearing the parent table. There are at most
+$p+1$ searches. Add the one-time initialization and use $a\ge1$
+for the last inequality (\lean{RamFlow.deadline_le}). The halt
+instruction fixes the state, so running the clock for the entire
+allowance returns the same tables.
+\end{proof}
+
+With budget zero and an arbitrary supplied assignment $f$, both
+exits retain the search marks and leave $f$ unchanged
+(\lean{RamFlow.reach_run}). Reversing the network exchanges the
+source and sink and reverses every residual step. Thus one such run
+marks exactly the nodes that can reach $t$ in the original residual
+graph (\lean{RamFlow.reverse_spec}).
+
+\subsection{The cut query on indexed graph data}
+
+Return to a digraph with $n$ vertices and $m$ distinct arcs and write
+$q=n+m+1$. We are given lists of all vertices and all arcs without
+repetitions, together with bit tables for the six sets $W,S,T,U,I,D$
+of Section~\ref{sec:flow}.
+
+\leandef{Indexed.Data.nodes,Indexed.Data.wires}
+The program starts the node list with $s,t$ and adds $o_v,g_v$ for
+each vertex $v$. For each graph arc it emits one wire address carrying
+the endpoints. It then prepends the four addresses belonging to each
+vertex. The address tags distinguish the five rows of the wire table
+in Section~\ref{sec:flow}. A read of the appropriate bits determines
+the two endpoints and the capacity, including the inactive loops
+(\lean{Indexed.Data.net_eq}). Every node and every wire has been
+listed. The list lengths
+\[
+                  a=2n+2,\qquad b=m+4n
+\]
+equal the cardinalities of the two address types. Hence both lists
+are free of repetitions (\lean{Indexed.Data.Valid.nodes_enum},
+\lean{Indexed.Data.Valid.wires_enum}).
+
+\begin{theorem}[Indexed cut query]\label{thm:indexedquery}
+\leanstatement{Indexed.Data.Valid.query_val,Indexed.Data.Valid.query_time}
+Among sides $A$ satisfying the constraints for $W,S,U,I,D$, the
+program \lean{Indexed.Data.query} minimizes the cost
+$\card{\bd A}+\card{A\cap T}$. It returns the largest minimizer if
+the minimum is at most $p$, and failure if no admissible side costs
+at most $p$. Its time is at most $512(p+1)q$.
+\end{theorem}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.query_val,Indexed.Data.Valid.query_time}
+Apply Theorem~\ref{thm:idxflow} to the split network.
+On success let $f$ be the final flow and $j$ its value. Keep the
+forward marks and compute the reverse marks just described.
+These two tables and $f$ are the outputs of
+\lean{Indexed.Data.flowTables} on success
+(\lean{Indexed.Data.Valid.flowTables_spec}).
+
+Let $B$ consist of the nodes without a reverse mark. This source
+side is closed under residual steps, so $r_f(B)=0$ and its capacity
+is $j$. Every minimum side has capacity $j$ and is likewise closed.
+Since it omits $t$, it lies in $B$. Thus $B$ is the largest minimum
+side. In Lean the same argument identifies $B$ with the last side
+in the residual order of Section~\ref{sec:recursive}
+(\lean{Indexed.Data.query_of_blocked}). The program sets the output
+bit of $v$ precisely when $o_v\in B$. The projection result
+\lean{Cut.Net.flowQuery_eq} gives the claimed graph side. The same
+result transfers the certificate of failure if every network cut
+exceeds the budget.
+
+To count the steps, first allow $8q$ for the node list and $16q$ for
+the wire list (\lean{Indexed.Data.nodes_time},
+\lean{Indexed.Data.wires_time}). Before each run we count the two
+lists and then apply the clock of Theorem~\ref{thm:idxflow}.
+Including calls and returns, a run at budget $i$ costs
+$D(a,b,i)+2(a+b)+5$ (\lean{Indexed.Data.loops_time}).
+The two runs together, including the decision between them and
+the return of the tables, therefore cost at most
+\[
+              D(a,b,p)+D(a,b,0)+4(a+b)+13 .
+\]
+We omit the second run on failure. Since $a+b\le6q$, adding
+the cost of constructing the lists and the two call steps gives at most
+$500(p+1)q$ (\lean{Indexed.Data.flowTables_bound}).
+The final pass over the $n$ original vertices and the remaining
+calls and returns cost at most $2n+4$. This proves the bound.
+\end{proof}
+
+\subsection{Bounds at intermediate instructions}
+
+The cut query starts each flow program with empty scratch tables.
+The following invariant applies also when the input flow is the
+one supplied to the reverse search. It concerns every intermediate
+state, including the states between two successive updates of a path.
+
+\begin{lemma}[Storage and legal updates]\label{lem:idxstorage}
+\leanstatement{RamFlow.safe_iterate,RamFlow.Safe.control}
+Suppose the initial flow is within capacities. Starting with empty
+banks, the program always has at most $2b$ stored row entries.
+The search stack holds at most $a$ suffix pointers covering at most
+$2b$ pending entries in total. The path stack holds at most $a$
+orientations. Every recorded parent orientation enters the node at
+which it is stored. The remaining budget never exceeds its initial
+value and every flow entry stays between zero and its capacity.
+Before a forward update the value is strictly below capacity, and
+before a backward update it is positive.
+\end{lemma}
+\begin{proof}
+\leanproof{RamFlow.safe_iterate,RamFlow.Safe.control}
+Induct on the transitions. During loading, the number of stored
+entries plus twice the number of wires still to load is at most
+$2b$. Each orientation is put in the row of its origin. Clearing a
+parent deletes its entry, and a discovery writes the orientation at
+its target. The budget register changes only by a guarded decrement.
+
+For the search stack, keep the two parts of the earlier potential
+separate. Let $u$ be the number of unmarked nodes, and let $h$ be the
+sum of their row lengths. If $P$ is the stack, maintain
+\[
+              \card P+u\le a,\qquad
+              \sum_{L\in P}\card L+h\le 2b .
+\]
+The root transfers one row to the stack. Each discovery does the
+same, and advancing or popping a pointer only decreases the
+corresponding left side. Each pointer starts at a row head and
+advances along that row (\lean{RamFlow.StackSafe.push}).
+
+During the backward traversal let $A$ be the set of nodes on the
+parent path up to the current node and $L$ the saved suffix of
+updates. We have $\card A+\card L\le a$. We also maintain that
+after sending along the prefix, every successive update of $L$ is
+enabled for the flow then present. Initially $L$ is empty. Moving
+one step towards $s$ removes the last node of the prefix and puts
+its entering orientation $d$ at the front of $L$. The shorter
+prefix leaves the wire of $d$ unchanged, so the new first update
+is enabled and produces the flow to which the old assertion applies.
+At the root this proves the assertion for the entire stack.
+Each forward replay step now consumes one enabled update, preserving
+the capacity bounds (\lean{RamFlow.write_safe}).
+\end{proof}
+
+\begin{corollary}[Word width for a cut query]
+\leanstatement{Indexed.Data.Valid.flow_words,Indexed.Data.flowWidth_le}
+For the indexed cut query the two flow runs can use words of
+\[
+   w=\lfloor\log_2 q\rfloor+\lfloor\log_2(p+1)\rfloor+11
+      \ \le\ \lfloor\log_2 q\rfloor+p+11
+\]
+bits for the node and wire indices, parent entries, stack positions,
+flow values, capacities, budget and clocks.
+\end{corollary}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.flow_words,Indexed.Data.flowWidth_le}
+Number the nodes and wires by their positions starting at zero
+in the two input lists. The numbering witnesses the range of the
+local codes. The program accesses the indexed tables directly.
+Section~\ref{sec:words} treats the original addresses retained when
+we restrict the graph.
+Use codes $0$ and $1$ for an unmarked node and the root mark,
+respectively. For wire $i$ use $2i+2$ for its backward orientation
+and $2i+3$ for its forward orientation. These codes are distinct
+and at most $2b+1$ (\lean{RamFlow.parentCode_injective},
+\lean{RamFlow.parentCode_le}). Lemma~\ref{lem:idxstorage} bounds
+the positions in the linked rows and both stacks. Each flow value
+is at most its capacity, which is at most $p+1$.
+
+By the definition of the two logarithms,
+$512(p+1)q<2^w$ (\lean{Indexed.Data.flowWidth_fit}). This covers
+the preceding indices and values, both run deadlines and the entire
+query time. The first run starts with zero flow, and the reverse run
+starts with the capacity-bounded flow returned by the first.
+Thus the bounds apply at every transition of both runs
+(\lean{RamFlow.Fits.bank_words}). Finally $p+1<2^{p+1}$ gives the
+stated upper estimate for $w$.
+\end{proof}

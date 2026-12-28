@@ -1,5 +1,7 @@
 % The link targets and file ranges come from Index.lean and index.py.
-\usepackage{marginnote}
+\usepackage{marginnote,graphicx}
+\newsavebox{\sourcelabel}
+\newsavebox{\sourcelines}
 \definecolor{proofblue}{HTML}{375776}
 \definecolor{tabgrey}{HTML}{536570}
 \newcommand{\sourcebase}{https://github.com/leejseo/dfvs/blob/main/}
@@ -7,7 +9,10 @@
   \hbox{\href{\sourcebase#1}{%
     \hbox to \dimexpr\marginparwidth-6pt\relax{%
       \normalfont\sffamily\fontsize{7.7}{9.4}\selectfont\color{ink}%
-      \strut#2\hfill\textcolor{tabink}{#3}}}}}
+      \sbox{\sourcelabel}{#2}\sbox{\sourcelines}{\textcolor{tabink}{#3}}%
+      \strut\ifdim\wd\sourcelabel>\dimexpr\marginparwidth-10pt-\wd\sourcelines\relax
+        \resizebox{\dimexpr\marginparwidth-10pt-\wd\sourcelines\relax}{!}{\usebox{\sourcelabel}}%
+      \else\usebox{\sourcelabel}\fi\hfill\usebox{\sourcelines}}}}}
 \newcommand{\sourcetab}[4]{%
   \leavevmode\marginnote{%
     \colorlet{tabink}{#2}%

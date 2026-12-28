@@ -1,0 +1,170 @@
+\clearpage
+\section{Programs on indexed graphs}\label{sec:indexed}
+
+We now start with just a vertex count $n$, a list of $\ell$ ordered
+pairs of vertex numbers and a budget $k$. A pair may occur many
+times. For instance, in the input $(1,0),(0,1),(1,0)$ we must read
+three pairs, but only two arcs need appear in a cut computation.
+The answer in this example is either of the two singleton sets when
+$k\ge 1$. Our implementation can choose a different singleton from the
+one chosen in Section~\ref{sec:conclusion}. We will prove optimality
+directly for the order in which this program visits the vertices.
+
+\subsection{Calls and returns}
+
+\leandef{Indexed.Code,Indexed.Code.next}
+A running configuration consists of a program and a stack. A program
+has one of the following three forms. In a return, the value goes to
+the topmost saved continuation, which is then removed. A return with
+an empty stack halts. An ordinary step updates the state and gives the
+next program. A call saves a continuation and enters the subprogram.
+A continuation specifies where to return and which local variables to
+keep. The type of the expected return value is part of the label in
+Lean. The machine need not compare types.
+
+We count one transition for each of these three operations. A step may
+inspect a fixed number of tags, read or write indexed cells, follow
+a link or create a list cell. The arithmetic operations are comparisons,
+addition, truncated subtraction, multiplication, quotient, remainder
+and shifts on words. A list or table in a saved local is a pointer.
+For instance, the expression that prepends a dart to a row reads the
+head pointer, makes a cell and replaces the head pointer. It never
+copies the row.
+
+\begin{lemma}[Time to return]\label{lem:indexedcall}
+\leanstatement{Indexed.Code.running,Indexed.Code.first}
+Write $v(P)$ and $t(P)$ for the two fields of
+\lean{Indexed.Code.eval}. On any stack the program $P$ returns $v(P)$
+to the caller after $t(P)$ transitions. On the empty stack this is
+the first halt.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Code.running,Indexed.Code.first}
+Induct on the program. Returning a value takes one transition.
+An ordinary step with successor $Q$ takes $1+t(Q)$ transitions.
+For a call to $Q$ with continuation $f$, first push $f$, then run
+$Q$ until it returns to this frame. By induction the resulting
+program is $f(v(Q))$ on the original stack. A second use of the
+induction hypothesis gives
+\[
+               t(P)=1+t(Q)+t(f(v(Q))).
+\]
+There is no earlier halt during either subcomputation. When the
+original stack is empty the final return is the first halt.
+\end{proof}
+
+The program type allows Lean functions as the bodies of steps and
+continuations. Thus the lemma alone gives no bound on the work inside
+an arbitrary step. We specify the operations used in each loop below.
+In particular, a table is modeled by its lookup function, and
+\texttt{Function.update} denotes a single indexed write. Evaluating a
+chain of such functions in the Lean interpreter can take longer than
+the corresponding sequence of indexed accesses. Section~\ref{sec:words}
+gives the addresses and word bounds.
+
+\leandef{Indexed.Code.clock,Indexed.Code.scan,Indexed.Code.back}
+A loop of $r$ ordinary steps followed by a return costs $r+1$.
+This applies to a forward traversal of a list of length $r$, with one
+step per cell. To process the list from the tail we call the loop on
+the tail and keep the head in a frame. The empty list returns in one
+transition. Each element adds a call and a return, for a total of
+$2r+1$. Induction identifies the results with left and right folds,
+respectively (\lean{Indexed.Code.val_scan}, \lean{Indexed.Code.val_back}).
+We use the backward traversal to filter a list in its original order.
+
+\subsection{Loading the graph}
+
+\leandef{Indexed.Data,Indexed.Data.Valid}
+Within a call the graph consists of a vertex list and an arc list.
+Validity means that the first lists all vertices once each and the
+second has no repetitions. The adjacency relation is membership of an
+ordered pair in the second list. It is used only in specifications.
+Write $M$ for the sum of the two lengths plus one. On valid data,
+$M=1+\card V+\card E$ by \lean{Indexed.Data.Valid.vol}.
+
+\begin{lemma}[Unsorted input]
+\leanstatement{Indexed.Data.loadFrom_spec}
+With any initial contents of the duplicate table, loading the graph
+takes $2n+2\ell+7$ transitions. It yields valid data with the given
+adjacency relation and $M\le n+\ell+1$.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.loadFrom_spec}
+The vertex loop generates $n-1,\ldots,0$ in $2n+1$ transitions,
+including vertices absent from the arc list. First clear the bit of
+each pair in the input. Next scan the list again, setting the bit
+and prepending the pair to the output on its first occurrence.
+Immediately before a pair is inspected, its bit is set exactly if
+that pair has already occurred in this scan. This follows by induction
+on the prefix, since the first scan cleared every bit we will read.
+Each of the two forward scans costs $\ell+1$. Three calls and the
+last return give the claimed total.
+\end{proof}
+
+\leandef{Indexed.Mask,Indexed.read}
+A mask has one bit at each vertex. Its interpretation as a set is
+the set of positions whose bit is true. The only mask representing
+$X$ is its characteristic function \lean{Indexed.bits}. A union,
+intersection or difference of two stored masks requires a fixed
+number of bit operations at a given position. Before keeping a
+sequence of such updates, we write the result to a table, one
+position at a time.
+
+\begin{lemma}[Elementary scans]
+\leanstatement{Indexed.Data.Valid.tab,Indexed.Data.Valid.boundary}
+For $n$ vertices and $m$ distinct arcs, writing a vertex table from a
+function of the vertex takes $2n+1$ transitions when each entry is
+obtained in one step. Constructing the outgoing boundary of a mask
+takes $2n+m+3$.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.tab,Indexed.Data.Valid.boundary}
+The backward traversal writes the specified value at each vertex,
+so every read after the traversal gives that value. For the boundary
+start with the zero table. Inspect an arc $(u,v)$ and set the bit at
+$v$ if $u$ is inside the mask and $v$ outside it. The set of marked
+vertices after each prefix is the set of heads of such arcs in the
+prefix. The time is that of the two traversals and one call.
+\end{proof}
+
+Counting a mask, listing it, testing inclusion and locating a marked
+vertex each use one backward traversal. Filtering out all arcs incident
+with a mask $C$ leaves the vertex list unchanged. This is the graph
+with the vertices of $C$ isolated, and costs $2m+3$ transitions
+(\lean{Indexed.Data.isolate_rel}, \lean{Indexed.Data.time_isolate}).
+
+\subsection{Selecting a subset}
+
+\leandef{Indexed.Data.enumSub,Indexed.Data.select}
+Several guesses ask for the $j$th subset that passes a test, numbering
+from zero. We list the marked vertices of a mask $T$ and visit the
+binary tree that omits or takes each successive vertex. At a leaf we
+run the test. A counter starts at $j+1$. On a passing subset we
+decrement a positive counter and remember the subset if the new value
+is zero. Once recorded, the answer does not change. If the counter
+never reaches zero the answer is the empty mask.
+
+\begin{lemma}[Selection by index]\label{lem:indexedselect}
+\leanstatement{Indexed.Data.Valid.select_exists,Indexed.Data.time_select}
+If at most $r$ subsets pass, every passing subset is returned at some
+index $j<r$. For a test of cost at most $c$ on any mask the program
+takes at most
+\[
+             2^{\card T}\bigl(c+2+(2n+3)\bigr)+2
+\]
+transitions, even on an index past the end.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Data.Valid.select_exists,Indexed.Data.time_select}
+The vertex list has no repetitions. The two subtrees are disjoint
+because only the second includes the current vertex. Induction shows
+that every subset occurs exactly once. A passing subset with $j$
+earlier passing subsets is recorded at index $j$.
+
+At a leaf the test, call and return cost at most $c+2$. At an internal
+node the two subtrees run consecutively. Taking the current vertex
+requires materializing the augmented mask. This and the two calls
+cost $2n+3$. A binary tree with $2^{\card T}$ leaves has one fewer
+internal node. The unused $2n+3$ pays for forming the vertex list
+and passing it to the traversal. The last call and return cost two.
+\end{proof}

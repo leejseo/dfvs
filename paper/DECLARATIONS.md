@@ -1,10 +1,10 @@
 # Declaration index
 
-Lean reports **3,890 declarations** in the library, including elaborator-generated names. This index covers all **1,902** with source locations. The manuscript cites **450 distinct declarations** directly. The remaining rows include local lemmas, auxiliary definitions and generated eliminators.
+Lean reports **7,260 declarations** in the library, including elaborator-generated names. This index covers all **3,412** with source locations. The manuscript cites **737 distinct declarations** directly. The remaining rows include local lemmas, auxiliary definitions and generated eliminators.
 
 Each name links to its full declaration. For theorems, the statement and proof links select the corresponding lines separately. The right column links to margin tabs and inline mentions in the manuscript. For supporting declarations the section heading gives the surrounding argument. Names omit the common `DFVS.` prefix. The audit also checks declarations without source locations.
 
-The anonymous examples in [Tests.lean](../Tests.lean) are separate from the library. Their links appear in [Section 10.3](conclusion.tex#L146) and [Section 11](ram.tex#L290).
+The anonymous examples in [Tests.lean](../Tests.lean) are separate from the library. Their links appear in [Section 10.3](conclusion.tex#L146) and [Section 11](ram.tex#L291).
 
 Regenerate this file with `./paper/build.sh`.
 
@@ -106,7 +106,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Sweep.depth`](../DFVS/Layers.lean#L30) | §2 |
 | [`Sweep.step`](../DFVS/Layers.lean#L31) | §2 |
 | [`finish_sweep`](../DFVS/Layers.lean#L36-L79) (private) · [statement](../DFVS/Layers.lean#L36-L42) · [proof](../DFVS/Layers.lean#L43-L79) | [layers L233](layers.tex#L233) |
-| [`sweep_exists`](../DFVS/Layers.lean#L83-L90) · [statement](../DFVS/Layers.lean#L83-L84) · [proof](../DFVS/Layers.lean#L85-L90) | [algorithm L228](algorithm.tex#L228), [guide L28](guide.tex#L28), [layers L222](layers.tex#L222), [layers L233](layers.tex#L233) |
+| [`sweep_exists`](../DFVS/Layers.lean#L83-L90) · [statement](../DFVS/Layers.lean#L83-L84) · [proof](../DFVS/Layers.lean#L85-L90) | [algorithm L228](algorithm.tex#L228), [guide L28](guide.tex#L28), [indexedsweep L269](indexedsweep.tex#L269), [layers L222](layers.tex#L222), [layers L233](layers.tex#L233) |
 | [`Sweep.deleted`](../DFVS/Layers.lean#L96-L98) · [statement](../DFVS/Layers.lean#L96-L97) · [proof](../DFVS/Layers.lean#L98) | [layers L262](layers.tex#L262) |
 | [`Sweep.deleted_card`](../DFVS/Layers.lean#L100-L102) · [statement](../DFVS/Layers.lean#L100-L101) · [proof](../DFVS/Layers.lean#L102) | [layers L262](layers.tex#L262) |
 | [`Sweep.no_arc`](../DFVS/Layers.lean#L104-L111) · [statement](../DFVS/Layers.lean#L104-L105) · [proof](../DFVS/Layers.lean#L106-L111) | [layers L249](layers.tex#L249) |
@@ -186,7 +186,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.boundary_disjoint`](../DFVS/Enumerate.lean#L100-L102) · [statement](../DFVS/Enumerate.lean#L100) · [proof](../DFVS/Enumerate.lean#L101-L102) | §3 |
 | [`Cut.reach_projection`](../DFVS/Enumerate.lean#L104-L116) · [statement](../DFVS/Enumerate.lean#L104) · [proof](../DFVS/Enumerate.lean#L105-L116) | §3 |
 | [`Cut.internal_projection`](../DFVS/Enumerate.lean#L118-L123) · [statement](../DFVS/Enumerate.lean#L118-L119) · [proof](../DFVS/Enumerate.lean#L120-L123) | [cuts L93](cuts.tex#L93) |
-| [`Cut.price_projection`](../DFVS/Enumerate.lean#L125-L129) · [statement](../DFVS/Enumerate.lean#L125-L126) · [proof](../DFVS/Enumerate.lean#L127-L129) | §3 |
+| [`Cut.price_projection`](../DFVS/Enumerate.lean#L125-L129) · [statement](../DFVS/Enumerate.lean#L125-L126) · [proof](../DFVS/Enumerate.lean#L127-L129) | [indexedsweep L103](indexedsweep.tex#L103) |
 | [`Cut.legal_reach`](../DFVS/Enumerate.lean#L132-L134) · [statement](../DFVS/Enumerate.lean#L132) · [proof](../DFVS/Enumerate.lean#L133-L134) | §3 |
 | [`Cut.to_front`](../DFVS/Enumerate.lean#L136-L142) (private) · [statement](../DFVS/Enumerate.lean#L136-L137) · [proof](../DFVS/Enumerate.lean#L138-L142) | §3 |
 | [`Cut.from_front`](../DFVS/Enumerate.lean#L144-L150) (private) · [statement](../DFVS/Enumerate.lean#L144-L145) · [proof](../DFVS/Enumerate.lean#L146-L150) | §3 |
@@ -194,30 +194,31 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.legal_front`](../DFVS/Enumerate.lean#L157-L163) (private) · [statement](../DFVS/Enumerate.lean#L157-L158) · [proof](../DFVS/Enumerate.lean#L159-L163) | §3 |
 | [`Cut.boundary_sep`](../DFVS/Enumerate.lean#L165-L175) · [statement](../DFVS/Enumerate.lean#L165-L166) · [proof](../DFVS/Enumerate.lean#L167-L175) | §3 |
 | [`Cut.important_boundary`](../DFVS/Enumerate.lean#L177-L181) · [statement](../DFVS/Enumerate.lean#L177-L179) · [proof](../DFVS/Enumerate.lean#L180-L181) | §3 |
-| [`Cut.realized`](../DFVS/Enumerate.lean#L183-L212) · [statement](../DFVS/Enumerate.lean#L183-L185) · [proof](../DFVS/Enumerate.lean#L186-L212) | [cuts L186](cuts.tex#L186) |
-| [`Cut.pool`](../DFVS/Enumerate.lean#L215-L216) | §3 |
-| [`Cut.pool_card`](../DFVS/Enumerate.lean#L218-L219) · [statement](../DFVS/Enumerate.lean#L218) · [proof](../DFVS/Enumerate.lean#L219) | [algorithm L43](algorithm.tex#L43) |
-| [`Cut.pool_sep`](../DFVS/Enumerate.lean#L221-L223) · [statement](../DFVS/Enumerate.lean#L221) · [proof](../DFVS/Enumerate.lean#L222-L223) | §3 |
-| [`Cut.important_tie`](../DFVS/Enumerate.lean#L227-L240) (private) · [statement](../DFVS/Enumerate.lean#L227-L230) · [proof](../DFVS/Enumerate.lean#L231-L240) | §3 |
-| [`Cut.smallFilter`](../DFVS/Enumerate.lean#L244-L248) | §3 |
-| [`Cut.smallFilter_spec`](../DFVS/Enumerate.lean#L250-L270) · [statement](../DFVS/Enumerate.lean#L250-L251) · [proof](../DFVS/Enumerate.lean#L252-L270) | [algorithm L41](algorithm.tex#L41), [guide L24](guide.tex#L24) |
-| [`separators`](../DFVS/Enumerate.lean#L277-L281) | §3 |
-| [`mem_separators`](../DFVS/Enumerate.lean#L283-L289) · [statement](../DFVS/Enumerate.lean#L283-L284) · [proof](../DFVS/Enumerate.lean#L285-L289) | §3 |
-| [`important_count`](../DFVS/Enumerate.lean#L292-L298) · [statement](../DFVS/Enumerate.lean#L292-L294) · [proof](../DFVS/Enumerate.lean#L295-L298) | [cuts L178](cuts.tex#L178), [cuts L186](cuts.tex#L186), [guide L24](guide.tex#L24) |
-| [`card_separators`](../DFVS/Enumerate.lean#L300-L303) · [statement](../DFVS/Enumerate.lean#L300-L301) · [proof](../DFVS/Enumerate.lean#L302-L303) | §3 |
+| [`Cut.realized_of_cover`](../DFVS/Enumerate.lean#L183-L214) · [statement](../DFVS/Enumerate.lean#L183-L187) · [proof](../DFVS/Enumerate.lean#L188-L214) | [indexedsweep L58](indexedsweep.tex#L58) |
+| [`Cut.realized`](../DFVS/Enumerate.lean#L216-L219) · [statement](../DFVS/Enumerate.lean#L216-L218) · [proof](../DFVS/Enumerate.lean#L219) | [cuts L186](cuts.tex#L186) |
+| [`Cut.pool`](../DFVS/Enumerate.lean#L223-L224) | §3 |
+| [`Cut.pool_card`](../DFVS/Enumerate.lean#L226-L227) · [statement](../DFVS/Enumerate.lean#L226) · [proof](../DFVS/Enumerate.lean#L227) | [algorithm L43](algorithm.tex#L43) |
+| [`Cut.pool_sep`](../DFVS/Enumerate.lean#L229-L231) · [statement](../DFVS/Enumerate.lean#L229) · [proof](../DFVS/Enumerate.lean#L230-L231) | §3 |
+| [`Cut.important_tie`](../DFVS/Enumerate.lean#L235-L248) (private) · [statement](../DFVS/Enumerate.lean#L235-L238) · [proof](../DFVS/Enumerate.lean#L239-L248) | §3 |
+| [`Cut.smallFilter`](../DFVS/Enumerate.lean#L252-L256) | §3 |
+| [`Cut.smallFilter_spec`](../DFVS/Enumerate.lean#L258-L278) · [statement](../DFVS/Enumerate.lean#L258-L259) · [proof](../DFVS/Enumerate.lean#L260-L278) | [algorithm L41](algorithm.tex#L41), [guide L24](guide.tex#L24) |
+| [`separators`](../DFVS/Enumerate.lean#L285-L289) | §3 |
+| [`mem_separators`](../DFVS/Enumerate.lean#L291-L297) · [statement](../DFVS/Enumerate.lean#L291-L292) · [proof](../DFVS/Enumerate.lean#L293-L297) | §3 |
+| [`important_count`](../DFVS/Enumerate.lean#L300-L306) · [statement](../DFVS/Enumerate.lean#L300-L302) · [proof](../DFVS/Enumerate.lean#L303-L306) | [cuts L178](cuts.tex#L178), [cuts L186](cuts.tex#L186), [guide L24](guide.tex#L24) |
+| [`card_separators`](../DFVS/Enumerate.lean#L308-L311) · [statement](../DFVS/Enumerate.lean#L308-L309) · [proof](../DFVS/Enumerate.lean#L310-L311) | §3 |
 
 ### [Candidate](../DFVS/Candidate.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
 | [`Cut.Feasible`](../DFVS/Candidate.lean#L17-L18) | §3 |
-| [`Cut.gateSides`](../DFVS/Candidate.lean#L20-L24) | [cuts L224](cuts.tex#L224) |
+| [`Cut.gateSides`](../DFVS/Candidate.lean#L20-L24) | [cuts L224](cuts.tex#L224), [indexedsweep L105](indexedsweep.tex#L105) |
 | [`Cut.mem_gateSides`](../DFVS/Candidate.lean#L26-L30) · [statement](../DFVS/Candidate.lean#L26-L28) · [proof](../DFVS/Candidate.lean#L29-L30) | §3 |
 | [`Cut.gate_dominates`](../DFVS/Candidate.lean#L32-L44) · [statement](../DFVS/Candidate.lean#L32-L33) · [proof](../DFVS/Candidate.lean#L34-L44) | [cuts L238](cuts.tex#L238) |
-| [`Cut.projected`](../DFVS/Candidate.lean#L46-L51) · [statement](../DFVS/Candidate.lean#L46-L47) · [proof](../DFVS/Candidate.lean#L48-L51) | §3 |
+| [`Cut.projected`](../DFVS/Candidate.lean#L46-L51) · [statement](../DFVS/Candidate.lean#L46-L47) · [proof](../DFVS/Candidate.lean#L48-L51) | [indexedsweep L103](indexedsweep.tex#L103) |
 | [`Cut.gateSides_card`](../DFVS/Candidate.lean#L53-L63) · [statement](../DFVS/Candidate.lean#L53) · [proof](../DFVS/Candidate.lean#L54-L63) | §3 |
 | [`Cut.source_clean`](../DFVS/Candidate.lean#L65-L77) (private) · [statement](../DFVS/Candidate.lean#L65-L66) · [proof](../DFVS/Candidate.lean#L67-L77) | §3 |
-| [`candidate`](../DFVS/Candidate.lean#L86-L90) | §3 |
+| [`candidate`](../DFVS/Candidate.lean#L86-L90) | [indexedsweep L98](indexedsweep.tex#L98) |
 | [`candidate_iff`](../DFVS/Candidate.lean#L92-L95) · [statement](../DFVS/Candidate.lean#L92-L94) · [proof](../DFVS/Candidate.lean#L95) | §3 |
 | [`candidate_spec`](../DFVS/Candidate.lean#L97-L102) · [statement](../DFVS/Candidate.lean#L97) · [proof](../DFVS/Candidate.lean#L98-L102) | §3 |
 | [`mem_candidate`](../DFVS/Candidate.lean#L105-L119) · [statement](../DFVS/Candidate.lean#L105-L107) · [proof](../DFVS/Candidate.lean#L108-L119) | [cuts L271](cuts.tex#L271), [cuts L277](cuts.tex#L277), [guide L32](guide.tex#L32) |
@@ -379,7 +380,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flow.Network.Path.extend`](../DFVS/Path.lean#L38-L39) | §4 |
 | [`Flow.Network.Path.mem`](../DFVS/Path.lean#L41-L44) · [statement](../DFVS/Path.lean#L41) · [proof](../DFVS/Path.lean#L42-L44) | §4 |
 | [`Flow.Network.Path.initial`](../DFVS/Path.lean#L46-L55) · [statement](../DFVS/Path.lean#L46-L47) · [proof](../DFVS/Path.lean#L48-L55) | §4 |
-| [`Flow.Network.Path.fresh`](../DFVS/Path.lean#L58-L70) · [statement](../DFVS/Path.lean#L58-L59) · [proof](../DFVS/Path.lean#L60-L70) | [augment L77](augment.tex#L77) |
+| [`Flow.Network.Path.fresh`](../DFVS/Path.lean#L58-L70) · [statement](../DFVS/Path.lean#L58-L59) · [proof](../DFVS/Path.lean#L60-L70) | [augment L77](augment.tex#L77), [indexedflow L102](indexedflow.tex#L102) |
 | [`Flow.Network.Path.fresh_move`](../DFVS/Path.lean#L72-L79) (private) · [statement](../DFVS/Path.lean#L72-L73) · [proof](../DFVS/Path.lean#L74-L79) | §4 |
 | [`Flow.Network.path_of_can`](../DFVS/Path.lean#L83-L91) · [statement](../DFVS/Path.lean#L83) · [proof](../DFVS/Path.lean#L84-L91) | [flow L32](flow.tex#L32), [flow L38](flow.tex#L38) |
 | [`Flow.Network.remaining`](../DFVS/Path.lean#L93-L95) | §4 |
@@ -389,7 +390,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flow.Network.Path.invariant`](../DFVS/Path.lean#L132-L142) · [statement](../DFVS/Path.lean#L132-L135) · [proof](../DFVS/Path.lean#L136-L142) | [flow L57](flow.tex#L57) |
 | [`Flow.Network.Feasible`](../DFVS/Path.lean#L145-L146) | [flow L23](flow.tex#L23) |
 | [`Flow.Network.zero_feasible`](../DFVS/Path.lean#L151-L153) · [statement](../DFVS/Path.lean#L151) · [proof](../DFVS/Path.lean#L152-L153) | §4 |
-| [`Flow.Network.Feasible.augment`](../DFVS/Path.lean#L155-L162) · [statement](../DFVS/Path.lean#L155-L156) · [proof](../DFVS/Path.lean#L157-L162) | [flow L32](flow.tex#L32), [flow L38](flow.tex#L38) |
+| [`Flow.Network.Feasible.augment`](../DFVS/Path.lean#L155-L162) · [statement](../DFVS/Path.lean#L155-L156) · [proof](../DFVS/Path.lean#L157-L162) | [flow L32](flow.tex#L32), [flow L38](flow.tex#L38), [indexedflow L128](indexedflow.tex#L128) |
 | [`Flow.Network.Feasible.lower`](../DFVS/Path.lean#L165-L167) · [statement](../DFVS/Path.lean#L165) · [proof](../DFVS/Path.lean#L166-L167) | §4 |
 
 ### [Augment](../DFVS/Augment.lean)
@@ -535,7 +536,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.Net.sum_indicator_le`](../DFVS/Network.lean#L195-L204) (private) · [statement](../DFVS/Network.lean#L195-L196) · [proof](../DFVS/Network.lean#L197-L204) | §4 |
 | [`Cut.Net.decode_le`](../DFVS/Network.lean#L206-L225) · [statement](../DFVS/Network.lean#L206-L208) · [proof](../DFVS/Network.lean#L209-L225) | [flow L207](flow.tex#L207) |
 | [`Cut.Net.flowQuery`](../DFVS/Network.lean#L228-L229) | §4 |
-| [`Cut.Net.flowQuery_eq`](../DFVS/Network.lean#L233-L261) · [statement](../DFVS/Network.lean#L233) · [proof](../DFVS/Network.lean#L234-L261) | [flow L183](flow.tex#L183), [flow L190](flow.tex#L190) |
+| [`Cut.Net.flowQuery_eq`](../DFVS/Network.lean#L233-L261) · [statement](../DFVS/Network.lean#L233) · [proof](../DFVS/Network.lean#L234-L261) | [flow L183](flow.tex#L183), [flow L190](flow.tex#L190), [indexedflow L195](indexedflow.tex#L195) |
 | [`Cut.Net.flowQuery_spec`](../DFVS/Network.lean#L263-L265) · [statement](../DFVS/Network.lean#L263) · [proof](../DFVS/Network.lean#L264-L265) | §4 |
 | [`Cut.Net.search_eq`](../DFVS/Network.lean#L269-L273) · [statement](../DFVS/Network.lean#L269-L271) · [proof](../DFVS/Network.lean#L272-L273) | [flow L250](flow.tex#L250) |
 | [`Cut.Net.pathSearches`](../DFVS/Network.lean#L277-L288) | [flow L248](flow.tex#L248) |
@@ -630,7 +631,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Scan.Represents.recOn`](../DFVS/ReachScan.lean#L339-L341) | §5 |
 | [`Scan.Represents.exact_edge`](../DFVS/ReachScan.lean#L340) | §5 |
 | [`Scan.Represents.simple`](../DFVS/ReachScan.lean#L341) | §5 |
-| [`Scan.lists`](../DFVS/ReachScan.lean#L347-L348) | [main L182](main.tex#L182) |
+| [`Scan.lists`](../DFVS/ReachScan.lean#L347-L348) | [main L188](main.tex#L188) |
 | [`Scan.lists_represents`](../DFVS/ReachScan.lean#L351-L354) · [statement](../DFVS/ReachScan.lean#L351) · [proof](../DFVS/ReachScan.lean#L352-L354) | §5 |
 | [`Scan.Represents.entries_eq`](../DFVS/ReachScan.lean#L356-L367) · [statement](../DFVS/ReachScan.lean#L356-L357) · [proof](../DFVS/ReachScan.lean#L358-L367) | [reachscan L20](reachscan.tex#L20) |
 | [`Scan.Represents.reach`](../DFVS/ReachScan.lean#L369-L374) · [statement](../DFVS/ReachScan.lean#L369-L372) · [proof](../DFVS/ReachScan.lean#L373-L374) | [reachscan L23](reachscan.tex#L23), [reachscan L36](reachscan.tex#L36) |
@@ -667,7 +668,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`SCC.Good.closed`](../DFVS/SCC.lean#L47) (private) | §5 |
 | [`SCC.Good.order`](../DFVS/SCC.lean#L48) (private) | §5 |
 | [`SCC.good_start`](../DFVS/SCC.lean#L50-L51) (private) · [statement](../DFVS/SCC.lean#L50) · [proof](../DFVS/SCC.lean#L51) | §5 |
-| [`SCC.adj`](../DFVS/SCC.lean#L55) (private) | [main L182](main.tex#L182) |
+| [`SCC.adj`](../DFVS/SCC.lean#L55) (private) | [main L188](main.tex#L188) |
 | [`SCC.mem_adj`](../DFVS/SCC.lean#L57-L58) (private) · [statement](../DFVS/SCC.lean#L57) · [proof](../DFVS/SCC.lean#L58) | §5 |
 | [`SCC.visit`](../DFVS/SCC.lean#L62-L66) (private) | [scc L34](scc.tex#L34) |
 | [`SCC.toll`](../DFVS/SCC.lean#L68-L69) (private) | §5 |
@@ -740,7 +741,7 @@ Regenerate this file with `./paper/build.sh`.
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`tower`](../DFVS/Hierarchy.lean#L19-L21) | [main L111](main.tex#L111) |
+| [`tower`](../DFVS/Hierarchy.lean#L19-L21) | [main L117](main.tex#L117) |
 | [`tower_zero`](../DFVS/Hierarchy.lean#L23) · [statement](../DFVS/Hierarchy.lean#L23) · [proof](../DFVS/Hierarchy.lean#L23) | §6 |
 | [`tower_succ`](../DFVS/Hierarchy.lean#L24) · [statement](../DFVS/Hierarchy.lean#L24) · [proof](../DFVS/Hierarchy.lean#L24) | §6 |
 | [`tower_strictMono`](../DFVS/Hierarchy.lean#L26-L27) · [statement](../DFVS/Hierarchy.lean#L26) · [proof](../DFVS/Hierarchy.lean#L27) | §6 |
@@ -755,7 +756,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`period_mono`](../DFVS/Hierarchy.lean#L52-L53) · [statement](../DFVS/Hierarchy.lean#L52) · [proof](../DFVS/Hierarchy.lean#L53) | §6 |
 | [`period_succ`](../DFVS/Hierarchy.lean#L54-L55) · [statement](../DFVS/Hierarchy.lean#L54) · [proof](../DFVS/Hierarchy.lean#L55) | §6 |
 | [`tower_exists`](../DFVS/Hierarchy.lean#L57-L58) (private) · [statement](../DFVS/Hierarchy.lean#L57) · [proof](../DFVS/Hierarchy.lean#L58) | §6 |
-| [`logStar`](../DFVS/Hierarchy.lean#L60) | [main L111](main.tex#L111) |
+| [`logStar`](../DFVS/Hierarchy.lean#L60) | [main L117](main.tex#L117) |
 | [`le_tower_logStar`](../DFVS/Hierarchy.lean#L61) · [statement](../DFVS/Hierarchy.lean#L61) · [proof](../DFVS/Hierarchy.lean#L61) | §6 |
 | [`logStar_le`](../DFVS/Hierarchy.lean#L62) · [statement](../DFVS/Hierarchy.lean#L62) · [proof](../DFVS/Hierarchy.lean#L62) | §6 |
 | [`logStar_mono`](../DFVS/Hierarchy.lean#L63) · [statement](../DFVS/Hierarchy.lean#L63) · [proof](../DFVS/Hierarchy.lean#L63) | §6 |
@@ -1046,7 +1047,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Compression.preprocess`](../DFVS/Compression.lean#L70-L81) · [statement](../DFVS/Compression.lean#L70-L72) · [proof](../DFVS/Compression.lean#L73-L81) | [compression L29](compression.tex#L29) |
 | [`Compression.Run.mk`](../DFVS/Compression.lean#L86) | §8 |
 | [`Compression.Run.mk.noConfusion`](../DFVS/Compression.lean#L86) | §8 |
-| [`Compression.Run`](../DFVS/Compression.lean#L86-L88) | [main L117](main.tex#L117) |
+| [`Compression.Run`](../DFVS/Compression.lean#L86-L88) | [main L123](main.tex#L123) |
 | [`Compression.Run.casesOn`](../DFVS/Compression.lean#L86-L88) | §8 |
 | [`Compression.Run.noConfusion`](../DFVS/Compression.lean#L86-L88) | §8 |
 | [`Compression.Run.rec`](../DFVS/Compression.lean#L86-L88) | §8 |
@@ -1056,7 +1057,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Compression.Solver`](../DFVS/Compression.lean#L90) | §8 |
 | [`Compression.DisjointCorrect`](../DFVS/Compression.lean#L93-L96) | §8 |
 | [`Compression.Correct`](../DFVS/Compression.lean#L98-L100) | §8 |
-| [`Compression.Minimum`](../DFVS/Compression.lean#L102-L103) | [main L117](main.tex#L117) |
+| [`Compression.Minimum`](../DFVS/Compression.lean#L102-L103) | [main L123](main.tex#L123) |
 | [`Compression.first`](../DFVS/Compression.lean#L106-L114) (private) | §8 |
 | [`Compression.first_some`](../DFVS/Compression.lean#L116-L127) (private) · [statement](../DFVS/Compression.lean#L116-L117) · [proof](../DFVS/Compression.lean#L118-L127) | §8 |
 | [`Compression.first_none`](../DFVS/Compression.lean#L129-L140) (private) · [statement](../DFVS/Compression.lean#L129-L130) · [proof](../DFVS/Compression.lean#L131-L140) | §8 |
@@ -1272,7 +1273,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.Blocks.swap`](../DFVS/Blocks.lean#L112-L113) · [statement](../DFVS/Blocks.lean#L112) · [proof](../DFVS/Blocks.lean#L113) | §9 |
 | [`Recursive.Blocks.cut`](../DFVS/Blocks.lean#L116-L137) · [statement](../DFVS/Blocks.lean#L116-L117) · [proof](../DFVS/Blocks.lean#L118-L137) | [recursive L231](recursive.tex#L231) |
 | [`Recursive.Blocks.inter`](../DFVS/Blocks.lean#L139-L145) · [statement](../DFVS/Blocks.lean#L139-L140) · [proof](../DFVS/Blocks.lean#L141-L145) | §9 |
-| [`Recursive.regionPlan`](../DFVS/Blocks.lean#L149-L159) | §9 |
+| [`Recursive.regionPlan`](../DFVS/Blocks.lean#L149-L159) | [indexedsplit L254](indexedsplit.tex#L254) |
 | [`Recursive.regionPlan_spec`](../DFVS/Blocks.lean#L161-L195) · [statement](../DFVS/Blocks.lean#L161-L168) · [proof](../DFVS/Blocks.lean#L169-L195) | [recursive L245](recursive.tex#L245) |
 | [`Recursive.region_cases`](../DFVS/Blocks.lean#L197-L206) · [statement](../DFVS/Blocks.lean#L197-L202) · [proof](../DFVS/Blocks.lean#L203-L206) | §9 |
 
@@ -1477,16 +1478,16 @@ Regenerate this file with `./paper/build.sh`.
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`dfvs`](../DFVS/Main.lean#L20-L21) | [guide L65](guide.tex#L65), [guide L103](guide.tex#L103), [main L127](main.tex#L127), [ram L65](ram.tex#L65), [ram L219](ram.tex#L219), [ram L223](ram.tex#L223), [ram L256](ram.tex#L256), [ram L273](ram.tex#L273) |
+| [`dfvs`](../DFVS/Main.lean#L20-L21) | [guide L65](guide.tex#L65), [guide L103](guide.tex#L103), [main L133](main.tex#L133), [ram L65](ram.tex#L65), [ram L219](ram.tex#L219), [ram L223](ram.tex#L223), [ram L256](ram.tex#L256), [ram L273](ram.tex#L273) |
 | [`proposition9`](../DFVS/Main.lean#L25-L37) · [statement](../DFVS/Main.lean#L25-L31) · [proof](../DFVS/Main.lean#L32-L37) | [algorithm L436](algorithm.tex#L436), [algorithm L446](algorithm.tex#L446), [guide L36](guide.tex#L36) |
-| [`theorem1_explicit`](../DFVS/Main.lean#L40-L44) · [statement](../DFVS/Main.lean#L40-L42) · [proof](../DFVS/Main.lean#L43-L44) | [guide L18](guide.tex#L18), [main L143](main.tex#L143), [main L148](main.tex#L148) |
-| [`theorem1`](../DFVS/Main.lean#L47-L51) · [statement](../DFVS/Main.lean#L47-L49) · [proof](../DFVS/Main.lean#L50-L51) | [guide L18](guide.tex#L18), [main L143](main.tex#L143), [main L148](main.tex#L148) |
-| [`theorem2`](../DFVS/Main.lean#L55-L60) · [statement](../DFVS/Main.lean#L55-L57) · [proof](../DFVS/Main.lean#L58-L60) | [compression L379](compression.tex#L379), [guide L20](guide.tex#L20), [main L126](main.tex#L126), [main L135](main.tex#L135) |
-| [`no_answer_iff`](../DFVS/Main.lean#L62-L68) · [statement](../DFVS/Main.lean#L62-L63) · [proof](../DFVS/Main.lean#L64-L68) | [guide L20](guide.tex#L20), [main L126](main.tex#L126), [main L135](main.tex#L135) |
+| [`theorem1_explicit`](../DFVS/Main.lean#L40-L44) · [statement](../DFVS/Main.lean#L40-L42) · [proof](../DFVS/Main.lean#L43-L44) | [guide L18](guide.tex#L18), [main L149](main.tex#L149), [main L154](main.tex#L154) |
+| [`theorem1`](../DFVS/Main.lean#L47-L51) · [statement](../DFVS/Main.lean#L47-L49) · [proof](../DFVS/Main.lean#L50-L51) | [guide L18](guide.tex#L18), [main L149](main.tex#L149), [main L154](main.tex#L154) |
+| [`theorem2`](../DFVS/Main.lean#L55-L60) · [statement](../DFVS/Main.lean#L55-L57) · [proof](../DFVS/Main.lean#L58-L60) | [compression L379](compression.tex#L379), [guide L20](guide.tex#L20), [main L132](main.tex#L132), [main L141](main.tex#L141) |
+| [`no_answer_iff`](../DFVS/Main.lean#L62-L68) · [statement](../DFVS/Main.lean#L62-L63) · [proof](../DFVS/Main.lean#L64-L68) | [guide L20](guide.tex#L20), [main L132](main.tex#L132), [main L141](main.tex#L141) |
 | [`multigraph`](../DFVS/Main.lean#L71-L84) · [statement](../DFVS/Main.lean#L71-L74) · [proof](../DFVS/Main.lean#L75-L84) | [compression L292](compression.tex#L292), [compression L319](compression.tex#L319), [guide L20](guide.tex#L20) |
-| [`dfas`](../DFVS/Main.lean#L87-L89) | [compression L378](compression.tex#L378), [guide L66](guide.tex#L66), [main L155](main.tex#L155) |
-| [`corollary10`](../DFVS/Main.lean#L91-L116) · [statement](../DFVS/Main.lean#L91-L95) · [proof](../DFVS/Main.lean#L96-L116) | [compression L325](compression.tex#L325), [compression L338](compression.tex#L338), [guide L38](guide.tex#L38), [main L154](main.tex#L154), [main L161](main.tex#L161) |
-| [`corollary10_coarse`](../DFVS/Main.lean#L118-L122) · [statement](../DFVS/Main.lean#L118-L119) · [proof](../DFVS/Main.lean#L120-L122) | [guide L38](guide.tex#L38), [main L154](main.tex#L154), [main L161](main.tex#L161) |
+| [`dfas`](../DFVS/Main.lean#L87-L89) | [compression L378](compression.tex#L378), [guide L66](guide.tex#L66), [main L161](main.tex#L161) |
+| [`corollary10`](../DFVS/Main.lean#L91-L116) · [statement](../DFVS/Main.lean#L91-L95) · [proof](../DFVS/Main.lean#L96-L116) | [compression L325](compression.tex#L325), [compression L338](compression.tex#L338), [guide L38](guide.tex#L38), [main L160](main.tex#L160), [main L167](main.tex#L167) |
+| [`corollary10_coarse`](../DFVS/Main.lean#L118-L122) · [statement](../DFVS/Main.lean#L118-L119) · [proof](../DFVS/Main.lean#L120-L122) | [guide L38](guide.tex#L38), [main L160](main.tex#L160), [main L167](main.tex#L167) |
 | [`Arcs.collectPair`](../DFVS/Main.lean#L143-L144) (private) | §10 |
 | [`Arcs.collapse`](../DFVS/Main.lean#L148-L149) | [compression L297](compression.tex#L297) |
 | [`Arcs.collectPair_spec`](../DFVS/Main.lean#L151-L167) (private) · [statement](../DFVS/Main.lean#L151-L155) · [proof](../DFVS/Main.lean#L156-L167) | §10 |
@@ -2219,3 +2220,1856 @@ Regenerate this file with `./paper/build.sh`.
 | [`Ram.entryClear`](../DFVS/RamMain.lean#L186-L195) (private) · [statement](../DFVS/RamMain.lean#L186-L187) · [proof](../DFVS/RamMain.lean#L188-L195) | §11 |
 | [`Ram.entryDFS`](../DFVS/RamMain.lean#L197-L208) (private) · [statement](../DFVS/RamMain.lean#L197-L200) · [proof](../DFVS/RamMain.lean#L201-L208) | §11 |
 | [`Ram.entry_trace`](../DFVS/RamMain.lean#L212-L237) · [statement](../DFVS/RamMain.lean#L212-L215) · [proof](../DFVS/RamMain.lean#L216-L237) | [ram L251](ram.tex#L251), [ram L260](ram.tex#L260) |
+
+## [12. Programs on indexed graphs](indexed.tex)
+
+### [RamProgram](../DFVS/RamProgram.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Code`](../DFVS/RamProgram.lean#L17-L20) | [indexed L15](indexed.tex#L15) |
+| [`Indexed.Code.below`](../DFVS/RamProgram.lean#L17-L20) | §12 |
+| [`Indexed.Code.brecOn`](../DFVS/RamProgram.lean#L17-L20) | §12 |
+| [`Indexed.Code.casesOn`](../DFVS/RamProgram.lean#L17-L20) | §12 |
+| [`Indexed.Code.ctorElim`](../DFVS/RamProgram.lean#L17-L20) | §12 |
+| [`Indexed.Code.noConfusion`](../DFVS/RamProgram.lean#L17-L20) | §12 |
+| [`Indexed.Code.rec`](../DFVS/RamProgram.lean#L17-L20) | §12 |
+| [`Indexed.Code.recOn`](../DFVS/RamProgram.lean#L17-L20) | §12 |
+| [`Indexed.Code.ret`](../DFVS/RamProgram.lean#L18) | §12 |
+| [`Indexed.Code.ret.elim`](../DFVS/RamProgram.lean#L18) | §12 |
+| [`Indexed.Code.ret.noConfusion`](../DFVS/RamProgram.lean#L18) | §12 |
+| [`Indexed.Code.step`](../DFVS/RamProgram.lean#L19) | §12 |
+| [`Indexed.Code.step.elim`](../DFVS/RamProgram.lean#L19) | §12 |
+| [`Indexed.Code.step.noConfusion`](../DFVS/RamProgram.lean#L19) | §12 |
+| [`Indexed.Code.call`](../DFVS/RamProgram.lean#L20) | §12 |
+| [`Indexed.Code.call.elim`](../DFVS/RamProgram.lean#L20) | §12 |
+| [`Indexed.Code.call.noConfusion`](../DFVS/RamProgram.lean#L20) | §12 |
+| [`Indexed.Code.instPure`](../DFVS/RamProgram.lean#L25) | §12 |
+| [`Indexed.Code.instBind`](../DFVS/RamProgram.lean#L26) | §12 |
+| [`Indexed.Code.eval`](../DFVS/RamProgram.lean#L28-L36) | [indexed L37](indexed.tex#L37) |
+| [`Indexed.Code.val`](../DFVS/RamProgram.lean#L38) | §12 |
+| [`Indexed.Code.time`](../DFVS/RamProgram.lean#L39) | §12 |
+| [`Indexed.Code.val_ret`](../DFVS/RamProgram.lean#L41) · [statement](../DFVS/RamProgram.lean#L41) · [proof](../DFVS/RamProgram.lean#L41) | §12 |
+| [`Indexed.Code.val_pure`](../DFVS/RamProgram.lean#L42) · [statement](../DFVS/RamProgram.lean#L42) · [proof](../DFVS/RamProgram.lean#L42) | §12 |
+| [`Indexed.Code.time_ret`](../DFVS/RamProgram.lean#L43) · [statement](../DFVS/RamProgram.lean#L43) · [proof](../DFVS/RamProgram.lean#L43) | §12 |
+| [`Indexed.Code.time_pure`](../DFVS/RamProgram.lean#L44) · [statement](../DFVS/RamProgram.lean#L44) · [proof](../DFVS/RamProgram.lean#L44) | §12 |
+| [`Indexed.Code.val_step`](../DFVS/RamProgram.lean#L45) · [statement](../DFVS/RamProgram.lean#L45) · [proof](../DFVS/RamProgram.lean#L45) | §12 |
+| [`Indexed.Code.time_step`](../DFVS/RamProgram.lean#L46) · [statement](../DFVS/RamProgram.lean#L46) · [proof](../DFVS/RamProgram.lean#L46) | §12 |
+| [`Indexed.Code.val_bind`](../DFVS/RamProgram.lean#L47-L48) · [statement](../DFVS/RamProgram.lean#L47-L48) · [proof](../DFVS/RamProgram.lean#L48) | §12 |
+| [`Indexed.Code.time_bind`](../DFVS/RamProgram.lean#L49-L50) · [statement](../DFVS/RamProgram.lean#L49-L50) · [proof](../DFVS/RamProgram.lean#L50) | §12 |
+| [`Indexed.Code.Stack`](../DFVS/RamProgram.lean#L52-L54) | §12 |
+| [`Indexed.Code.Stack.below`](../DFVS/RamProgram.lean#L52-L54) | §12 |
+| [`Indexed.Code.Stack.brecOn`](../DFVS/RamProgram.lean#L52-L54) | §12 |
+| [`Indexed.Code.Stack.casesOn`](../DFVS/RamProgram.lean#L52-L54) | §12 |
+| [`Indexed.Code.Stack.ctorElim`](../DFVS/RamProgram.lean#L52-L54) | §12 |
+| [`Indexed.Code.Stack.noConfusion`](../DFVS/RamProgram.lean#L52-L54) | §12 |
+| [`Indexed.Code.Stack.rec`](../DFVS/RamProgram.lean#L52-L54) | §12 |
+| [`Indexed.Code.Stack.recOn`](../DFVS/RamProgram.lean#L52-L54) | §12 |
+| [`Indexed.Code.Stack.nil`](../DFVS/RamProgram.lean#L53) | §12 |
+| [`Indexed.Code.Stack.nil.elim`](../DFVS/RamProgram.lean#L53) | §12 |
+| [`Indexed.Code.Stack.push`](../DFVS/RamProgram.lean#L54) | §12 |
+| [`Indexed.Code.Stack.push.elim`](../DFVS/RamProgram.lean#L54) | §12 |
+| [`Indexed.Code.Stack.push.noConfusion`](../DFVS/RamProgram.lean#L54) | §12 |
+| [`Indexed.Code.Config`](../DFVS/RamProgram.lean#L56-L58) | §12 |
+| [`Indexed.Code.Config.casesOn`](../DFVS/RamProgram.lean#L56-L58) | §12 |
+| [`Indexed.Code.Config.ctorElim`](../DFVS/RamProgram.lean#L56-L58) | §12 |
+| [`Indexed.Code.Config.noConfusion`](../DFVS/RamProgram.lean#L56-L58) | §12 |
+| [`Indexed.Code.Config.rec`](../DFVS/RamProgram.lean#L56-L58) | §12 |
+| [`Indexed.Code.Config.recOn`](../DFVS/RamProgram.lean#L56-L58) | §12 |
+| [`Indexed.Code.Config.run`](../DFVS/RamProgram.lean#L57) | §12 |
+| [`Indexed.Code.Config.run.elim`](../DFVS/RamProgram.lean#L57) | §12 |
+| [`Indexed.Code.Config.run.noConfusion`](../DFVS/RamProgram.lean#L57) | §12 |
+| [`Indexed.Code.Config.done`](../DFVS/RamProgram.lean#L58) | §12 |
+| [`Indexed.Code.Config.done.elim`](../DFVS/RamProgram.lean#L58) | §12 |
+| [`Indexed.Code.Config.done.noConfusion`](../DFVS/RamProgram.lean#L58) | §12 |
+| [`Indexed.Code.next`](../DFVS/RamProgram.lean#L60-L65) | [indexed L15](indexed.tex#L15) |
+| [`Indexed.Code.resume`](../DFVS/RamProgram.lean#L67-L70) | §12 |
+| [`Indexed.Code.running`](../DFVS/RamProgram.lean#L74-L106) · [statement](../DFVS/RamProgram.lean#L74-L76) · [proof](../DFVS/RamProgram.lean#L77-L106) | [indexed L35](indexed.tex#L35), [indexed L42](indexed.tex#L42) |
+| [`Indexed.Code.first`](../DFVS/RamProgram.lean#L108-L111) · [statement](../DFVS/RamProgram.lean#L108-L110) · [proof](../DFVS/RamProgram.lean#L111) | [indexed L35](indexed.tex#L35), [indexed L42](indexed.tex#L42), [indexedsearch L328](indexedsearch.tex#L328) |
+| [`Indexed.Code.clock`](../DFVS/RamProgram.lean#L114-L116) | [indexed L65](indexed.tex#L65) |
+| [`Indexed.Code.val_clock`](../DFVS/RamProgram.lean#L118-L121) · [statement](../DFVS/RamProgram.lean#L118) · [proof](../DFVS/RamProgram.lean#L119-L121) | §12 |
+| [`Indexed.Code.time_clock`](../DFVS/RamProgram.lean#L123-L126) · [statement](../DFVS/RamProgram.lean#L123) · [proof](../DFVS/RamProgram.lean#L124-L126) | §12 |
+| [`Indexed.Code.scan`](../DFVS/RamProgram.lean#L129-L131) | [indexed L65](indexed.tex#L65) |
+| [`Indexed.Code.val_scan`](../DFVS/RamProgram.lean#L133-L137) · [statement](../DFVS/RamProgram.lean#L133-L134) · [proof](../DFVS/RamProgram.lean#L135-L137) | [indexed L72](indexed.tex#L72) |
+| [`Indexed.Code.time_scan`](../DFVS/RamProgram.lean#L139-L143) · [statement](../DFVS/RamProgram.lean#L139-L140) · [proof](../DFVS/RamProgram.lean#L141-L143) | §12 |
+| [`Indexed.Code.back`](../DFVS/RamProgram.lean#L146-L150) | [indexed L65](indexed.tex#L65) |
+| [`Indexed.Code.val_back`](../DFVS/RamProgram.lean#L152-L154) · [statement](../DFVS/RamProgram.lean#L152-L153) · [proof](../DFVS/RamProgram.lean#L154) | [indexed L72](indexed.tex#L72) |
+| [`Indexed.Code.time_back`](../DFVS/RamProgram.lean#L156-L158) · [statement](../DFVS/RamProgram.lean#L156-L157) · [proof](../DFVS/RamProgram.lean#L158) | §12 |
+| [`Indexed.Code.map`](../DFVS/RamProgram.lean#L161) | §12 |
+| [`Indexed.Code.keep`](../DFVS/RamProgram.lean#L162) | §12 |
+| [`Indexed.Code.keepMap`](../DFVS/RamProgram.lean#L163-L164) | §12 |
+| [`Indexed.Code.val_map`](../DFVS/RamProgram.lean#L166-L168) · [statement](../DFVS/RamProgram.lean#L166) · [proof](../DFVS/RamProgram.lean#L167-L168) | §12 |
+| [`Indexed.Code.val_keep`](../DFVS/RamProgram.lean#L170-L172) · [statement](../DFVS/RamProgram.lean#L170) · [proof](../DFVS/RamProgram.lean#L171-L172) | §12 |
+| [`Indexed.Code.val_keepMap`](../DFVS/RamProgram.lean#L174-L177) · [statement](../DFVS/RamProgram.lean#L174-L175) · [proof](../DFVS/RamProgram.lean#L176-L177) | §12 |
+| [`Indexed.Code.time_map`](../DFVS/RamProgram.lean#L179-L180) · [statement](../DFVS/RamProgram.lean#L179) · [proof](../DFVS/RamProgram.lean#L180) | §12 |
+| [`Indexed.Code.time_keep`](../DFVS/RamProgram.lean#L181-L182) · [statement](../DFVS/RamProgram.lean#L181) · [proof](../DFVS/RamProgram.lean#L182) | §12 |
+| [`Indexed.Code.time_keepMap`](../DFVS/RamProgram.lean#L183-L184) · [statement](../DFVS/RamProgram.lean#L183-L184) · [proof](../DFVS/RamProgram.lean#L184) | §12 |
+| [`Indexed.Code.size`](../DFVS/RamProgram.lean#L186) | §12 |
+| [`Indexed.Code.val_size`](../DFVS/RamProgram.lean#L188-L190) · [statement](../DFVS/RamProgram.lean#L188) · [proof](../DFVS/RamProgram.lean#L189-L190) | §12 |
+| [`Indexed.Code.time_size`](../DFVS/RamProgram.lean#L191-L192) · [statement](../DFVS/RamProgram.lean#L191) · [proof](../DFVS/RamProgram.lean#L192) | §12 |
+
+### [RamData](../DFVS/RamData.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Mask`](../DFVS/RamData.lean#L16) | [indexed L104](indexed.tex#L104) |
+| [`Indexed.read`](../DFVS/RamData.lean#L18) | [indexed L104](indexed.tex#L104) |
+| [`Indexed.mem_read`](../DFVS/RamData.lean#L20-L21) · [statement](../DFVS/RamData.lean#L20) · [proof](../DFVS/RamData.lean#L21) | §12 |
+| [`Indexed.bits`](../DFVS/RamData.lean#L23) | [indexed L107](indexed.tex#L107) |
+| [`Indexed.read_bits`](../DFVS/RamData.lean#L25-L26) · [statement](../DFVS/RamData.lean#L25-L26) · [proof](../DFVS/RamData.lean#L26) | §12 |
+| [`Indexed.bits_read`](../DFVS/RamData.lean#L27-L28) · [statement](../DFVS/RamData.lean#L27-L28) · [proof](../DFVS/RamData.lean#L28) | §12 |
+| [`Indexed.zero`](../DFVS/RamData.lean#L30) | §12 |
+| [`Indexed.one`](../DFVS/RamData.lean#L31) | §12 |
+| [`Indexed.single`](../DFVS/RamData.lean#L32) | §12 |
+| [`Indexed.cup`](../DFVS/RamData.lean#L33) | §12 |
+| [`Indexed.capM`](../DFVS/RamData.lean#L34) | §12 |
+| [`Indexed.diff`](../DFVS/RamData.lean#L35) | §12 |
+| [`Indexed.read_zero`](../DFVS/RamData.lean#L41) · [statement](../DFVS/RamData.lean#L41) · [proof](../DFVS/RamData.lean#L41) | §12 |
+| [`Indexed.read_one`](../DFVS/RamData.lean#L43) · [statement](../DFVS/RamData.lean#L43) · [proof](../DFVS/RamData.lean#L43) | §12 |
+| [`Indexed.read_single`](../DFVS/RamData.lean#L44) · [statement](../DFVS/RamData.lean#L44) · [proof](../DFVS/RamData.lean#L44) | §12 |
+| [`Indexed.read_cup`](../DFVS/RamData.lean#L45) · [statement](../DFVS/RamData.lean#L45) · [proof](../DFVS/RamData.lean#L45) | §12 |
+| [`Indexed.read_capM`](../DFVS/RamData.lean#L46) · [statement](../DFVS/RamData.lean#L46) · [proof](../DFVS/RamData.lean#L46) | §12 |
+| [`Indexed.read_diff`](../DFVS/RamData.lean#L47) · [statement](../DFVS/RamData.lean#L47) · [proof](../DFVS/RamData.lean#L47) | §12 |
+| [`Indexed.Data.mk`](../DFVS/RamData.lean#L51) | §12 |
+| [`Indexed.Data.mk.noConfusion`](../DFVS/RamData.lean#L51) | §12 |
+| [`Indexed.Data`](../DFVS/RamData.lean#L51-L53) | [indexed L77](indexed.tex#L77) |
+| [`Indexed.Data.casesOn`](../DFVS/RamData.lean#L51-L53) | §12 |
+| [`Indexed.Data.noConfusion`](../DFVS/RamData.lean#L51-L53) | §12 |
+| [`Indexed.Data.rec`](../DFVS/RamData.lean#L51-L53) | §12 |
+| [`Indexed.Data.recOn`](../DFVS/RamData.lean#L51-L53) | §12 |
+| [`Indexed.Data.vs`](../DFVS/RamData.lean#L52) | §12 |
+| [`Indexed.Data.es`](../DFVS/RamData.lean#L53) | §12 |
+| [`Indexed.Data.Valid.mk`](../DFVS/RamData.lean#L58) | §12 |
+| [`Indexed.Data.Valid`](../DFVS/RamData.lean#L58-L60) | [indexed L77](indexed.tex#L77) |
+| [`Indexed.Data.Valid.casesOn`](../DFVS/RamData.lean#L58-L60) | §12 |
+| [`Indexed.Data.Valid.rec`](../DFVS/RamData.lean#L58-L60) | §12 |
+| [`Indexed.Data.Valid.recOn`](../DFVS/RamData.lean#L58-L60) | §12 |
+| [`Indexed.Data.Valid.verts`](../DFVS/RamData.lean#L59) | §12 |
+| [`Indexed.Data.Valid.arcs`](../DFVS/RamData.lean#L60) | §12 |
+| [`Indexed.Data.rel`](../DFVS/RamData.lean#L62) | §12 |
+| [`Indexed.Data.vol`](../DFVS/RamData.lean#L63) | §12 |
+| [`Indexed.Data.tab`](../DFVS/RamData.lean#L65-L66) | §12 |
+| [`Indexed.Data.materialize`](../DFVS/RamData.lean#L68) | §12 |
+| [`Indexed.Data.graph`](../DFVS/RamData.lean#L70) | §12 |
+| [`Indexed.Data.set_all`](../DFVS/RamData.lean#L72-L81) (private) · [statement](../DFVS/RamData.lean#L72-L73) · [proof](../DFVS/RamData.lean#L74-L81) | §12 |
+| [`Indexed.Data.Valid.tab`](../DFVS/RamData.lean#L83-L86) · [statement](../DFVS/RamData.lean#L83-L84) · [proof](../DFVS/RamData.lean#L85-L86) | [indexed L114](indexed.tex#L114), [indexed L121](indexed.tex#L121) |
+| [`Indexed.Data.Valid.materialize`](../DFVS/RamData.lean#L88-L89) · [statement](../DFVS/RamData.lean#L88-L89) · [proof](../DFVS/RamData.lean#L89) | §12 |
+| [`Indexed.Data.time_tab`](../DFVS/RamData.lean#L91-L92) · [statement](../DFVS/RamData.lean#L91-L92) · [proof](../DFVS/RamData.lean#L92) | §12 |
+| [`Indexed.Data.time_materialize`](../DFVS/RamData.lean#L94-L95) · [statement](../DFVS/RamData.lean#L94-L95) · [proof](../DFVS/RamData.lean#L95) | §12 |
+| [`Indexed.Data.card`](../DFVS/RamData.lean#L97) | §12 |
+| [`Indexed.Data.list`](../DFVS/RamData.lean#L99) | §12 |
+| [`Indexed.Data.subset`](../DFVS/RamData.lean#L101) | §12 |
+| [`Indexed.Data.find`](../DFVS/RamData.lean#L103) | §12 |
+| [`Indexed.Data.isolate`](../DFVS/RamData.lean#L105-L107) | §12 |
+| [`Indexed.Data.boundary`](../DFVS/RamData.lean#L109-L111) | §12 |
+| [`Indexed.Data.time_card`](../DFVS/RamData.lean#L113) · [statement](../DFVS/RamData.lean#L113) · [proof](../DFVS/RamData.lean#L113) | §12 |
+| [`Indexed.Data.time_list`](../DFVS/RamData.lean#L114) · [statement](../DFVS/RamData.lean#L114) · [proof](../DFVS/RamData.lean#L114) | §12 |
+| [`Indexed.Data.time_subset`](../DFVS/RamData.lean#L115) · [statement](../DFVS/RamData.lean#L115) · [proof](../DFVS/RamData.lean#L115) | §12 |
+| [`Indexed.Data.time_find`](../DFVS/RamData.lean#L116) · [statement](../DFVS/RamData.lean#L116) · [proof](../DFVS/RamData.lean#L116) | §12 |
+| [`Indexed.Data.time_isolate`](../DFVS/RamData.lean#L117) · [statement](../DFVS/RamData.lean#L117) · [proof](../DFVS/RamData.lean#L117) | [indexed L134](indexed.tex#L134) |
+| [`Indexed.Data.time_boundary`](../DFVS/RamData.lean#L118-L119) · [statement](../DFVS/RamData.lean#L118-L119) · [proof](../DFVS/RamData.lean#L119) | §12 |
+| [`Indexed.Data.val_list`](../DFVS/RamData.lean#L120) · [statement](../DFVS/RamData.lean#L120) · [proof](../DFVS/RamData.lean#L120) | §12 |
+| [`Indexed.Data.val_isolate`](../DFVS/RamData.lean#L121-L122) · [statement](../DFVS/RamData.lean#L121-L122) · [proof](../DFVS/RamData.lean#L122) | §12 |
+| [`Indexed.Data.val_card`](../DFVS/RamData.lean#L124-L128) · [statement](../DFVS/RamData.lean#L124) · [proof](../DFVS/RamData.lean#L125-L128) | §12 |
+| [`Indexed.Data.isolate_vol`](../DFVS/RamData.lean#L130-L133) · [statement](../DFVS/RamData.lean#L130) · [proof](../DFVS/RamData.lean#L131-L133) | §12 |
+| [`Indexed.Data.Valid.isolate`](../DFVS/RamData.lean#L135-L138) · [statement](../DFVS/RamData.lean#L135-L136) · [proof](../DFVS/RamData.lean#L137-L138) | §12 |
+| [`Indexed.Data.isolate_rel`](../DFVS/RamData.lean#L142-L147) · [statement](../DFVS/RamData.lean#L142) · [proof](../DFVS/RamData.lean#L143-L147) | [indexed L134](indexed.tex#L134) |
+| [`Indexed.Data.subset_fold`](../DFVS/RamData.lean#L150-L155) (private) · [statement](../DFVS/RamData.lean#L150-L152) · [proof](../DFVS/RamData.lean#L153-L155) | §12 |
+| [`Indexed.Data.Valid.subset`](../DFVS/RamData.lean#L157-L160) · [statement](../DFVS/RamData.lean#L157-L158) · [proof](../DFVS/RamData.lean#L159-L160) | §12 |
+| [`Indexed.Data.first_hit`](../DFVS/RamData.lean#L163-L167) (private) · [statement](../DFVS/RamData.lean#L163-L164) · [proof](../DFVS/RamData.lean#L165-L167) | §12 |
+| [`Indexed.Data.Valid.find`](../DFVS/RamData.lean#L169-L177) · [statement](../DFVS/RamData.lean#L169-L170) · [proof](../DFVS/RamData.lean#L171-L177) | §12 |
+| [`Indexed.Data.Valid.list`](../DFVS/RamData.lean#L179-L182) · [statement](../DFVS/RamData.lean#L179-L180) · [proof](../DFVS/RamData.lean#L181-L182) | §12 |
+| [`Indexed.Data.Valid.card`](../DFVS/RamData.lean#L184-L188) · [statement](../DFVS/RamData.lean#L184-L185) · [proof](../DFVS/RamData.lean#L186-L188) | §12 |
+| [`Indexed.Data.Valid.count`](../DFVS/RamData.lean#L190-L196) · [statement](../DFVS/RamData.lean#L190) · [proof](../DFVS/RamData.lean#L191-L196) | §12 |
+| [`Indexed.Data.Valid.vol`](../DFVS/RamData.lean#L198-L200) · [statement](../DFVS/RamData.lean#L198) · [proof](../DFVS/RamData.lean#L199-L200) | [indexed L83](indexed.tex#L83) |
+| [`Indexed.Data.bd_fold`](../DFVS/RamData.lean#L204-L216) (private) · [statement](../DFVS/RamData.lean#L204-L206) · [proof](../DFVS/RamData.lean#L207-L216) | §12 |
+| [`Indexed.Data.Valid.boundary`](../DFVS/RamData.lean#L218-L223) · [statement](../DFVS/RamData.lean#L218-L219) · [proof](../DFVS/RamData.lean#L220-L223) | [indexed L114](indexed.tex#L114), [indexed L121](indexed.tex#L121) |
+
+### [RamLoad](../DFVS/RamLoad.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.vertices`](../DFVS/RamLoad.lean#L15-L19) | §12 |
+| [`Indexed.Data.vertices_spec`](../DFVS/RamLoad.lean#L21-L34) · [statement](../DFVS/RamLoad.lean#L21-L23) · [proof](../DFVS/RamLoad.lean#L24-L34) | §12 |
+| [`Indexed.Data.clearBit`](../DFVS/RamLoad.lean#L39) (private) | §12 |
+| [`Indexed.Data.cleared`](../DFVS/RamLoad.lean#L41-L49) (private) · [statement](../DFVS/RamLoad.lean#L41-L42) · [proof](../DFVS/RamLoad.lean#L43-L49) | §12 |
+| [`Indexed.Data.emit`](../DFVS/RamLoad.lean#L51-L52) (private) | §12 |
+| [`Indexed.Data.emit_spec`](../DFVS/RamLoad.lean#L56-L95) (private) · [statement](../DFVS/RamLoad.lean#L56-L60) · [proof](../DFVS/RamLoad.lean#L61-L95) | §12 |
+| [`Indexed.Data.loadFrom`](../DFVS/RamLoad.lean#L100-L105) | §12 |
+| [`Indexed.Data.loadFrom_spec`](../DFVS/RamLoad.lean#L107-L122) · [statement](../DFVS/RamLoad.lean#L107-L110) · [proof](../DFVS/RamLoad.lean#L111-L122) | [indexed L86](indexed.tex#L86), [indexed L92](indexed.tex#L92) |
+| [`Indexed.Data.load`](../DFVS/RamLoad.lean#L124) | §12 |
+| [`Indexed.Data.load_valid`](../DFVS/RamLoad.lean#L126-L127) · [statement](../DFVS/RamLoad.lean#L126) · [proof](../DFVS/RamLoad.lean#L127) | §12 |
+| [`Indexed.Data.load_rel`](../DFVS/RamLoad.lean#L129-L131) · [statement](../DFVS/RamLoad.lean#L129-L130) · [proof](../DFVS/RamLoad.lean#L131) | §12 |
+| [`Indexed.Data.load_vol`](../DFVS/RamLoad.lean#L133-L135) · [statement](../DFVS/RamLoad.lean#L133-L134) · [proof](../DFVS/RamLoad.lean#L135) | §12 |
+| [`Indexed.Data.load_time`](../DFVS/RamLoad.lean#L137-L140) · [statement](../DFVS/RamLoad.lean#L137-L138) · [proof](../DFVS/RamLoad.lean#L139-L140) | §12 |
+
+### [RamSubsets](../DFVS/RamSubsets.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.enumSub`](../DFVS/RamSubsets.lean#L16-L21) | [indexed L138](indexed.tex#L138) |
+| [`Indexed.Data.subsets`](../DFVS/RamSubsets.lean#L23-L25) | §12 |
+| [`Indexed.Data.order`](../DFVS/RamSubsets.lean#L27-L29) | §12 |
+| [`Indexed.Data.length_order`](../DFVS/RamSubsets.lean#L31-L34) · [statement](../DFVS/RamSubsets.lean#L31) · [proof](../DFVS/RamSubsets.lean#L32-L34) | §12 |
+| [`Indexed.Data.time_enumSub`](../DFVS/RamSubsets.lean#L36-L46) · [statement](../DFVS/RamSubsets.lean#L36-L38) · [proof](../DFVS/RamSubsets.lean#L39-L46) | §12 |
+| [`Indexed.Data.time_subsets`](../DFVS/RamSubsets.lean#L48-L53) · [statement](../DFVS/RamSubsets.lean#L48-L50) · [proof](../DFVS/RamSubsets.lean#L51-L53) | [indexedsearch L92](indexedsearch.tex#L92) |
+| [`Indexed.Data.Valid.enumSub`](../DFVS/RamSubsets.lean#L57-L62) · [statement](../DFVS/RamSubsets.lean#L57-L59) · [proof](../DFVS/RamSubsets.lean#L60-L62) | §12 |
+| [`Indexed.Data.seq`](../DFVS/RamSubsets.lean#L64) | §12 |
+| [`Indexed.Data.Valid.subsets`](../DFVS/RamSubsets.lean#L66-L68) · [statement](../DFVS/RamSubsets.lean#L66-L67) · [proof](../DFVS/RamSubsets.lean#L68) | §12 |
+| [`Indexed.Data.read_inj`](../DFVS/RamSubsets.lean#L72-L73) · [statement](../DFVS/RamSubsets.lean#L72) · [proof](../DFVS/RamSubsets.lean#L73) | §12 |
+| [`Indexed.Data.mem_order`](../DFVS/RamSubsets.lean#L75-L98) (private) · [statement](../DFVS/RamSubsets.lean#L75-L76) · [proof](../DFVS/RamSubsets.lean#L77-L98) | §12 |
+| [`Indexed.Data.Valid.mem_seq`](../DFVS/RamSubsets.lean#L100-L104) · [statement](../DFVS/RamSubsets.lean#L100-L101) · [proof](../DFVS/RamSubsets.lean#L102-L104) | [indexedsearch L67](indexedsearch.tex#L67) |
+| [`Indexed.Data.Valid.nodup_seq`](../DFVS/RamSubsets.lean#L106-L114) · [statement](../DFVS/RamSubsets.lean#L106-L107) · [proof](../DFVS/RamSubsets.lean#L108-L114) | §12 |
+| [`Indexed.Data.chooseStep`](../DFVS/RamSubsets.lean#L119-L120) | §12 |
+| [`Indexed.Data.select`](../DFVS/RamSubsets.lean#L122-L126) | [indexed L138](indexed.tex#L138) |
+| [`Indexed.Data.select_stable`](../DFVS/RamSubsets.lean#L129-L133) (private) · [statement](../DFVS/RamSubsets.lean#L129-L130) · [proof](../DFVS/RamSubsets.lean#L131-L133) | §12 |
+| [`Indexed.Data.select_at`](../DFVS/RamSubsets.lean#L136-L145) (private) · [statement](../DFVS/RamSubsets.lean#L136-L137) · [proof](../DFVS/RamSubsets.lean#L138-L145) | §12 |
+| [`Indexed.Data.filter_fold`](../DFVS/RamSubsets.lean#L148-L153) (private) · [statement](../DFVS/RamSubsets.lean#L148-L150) · [proof](../DFVS/RamSubsets.lean#L151-L153) | §12 |
+| [`Indexed.Data.selected`](../DFVS/RamSubsets.lean#L155-L156) | §12 |
+| [`Indexed.Data.family`](../DFVS/RamSubsets.lean#L158-L159) | §12 |
+| [`Indexed.Data.Valid.mem_family`](../DFVS/RamSubsets.lean#L161-L164) · [statement](../DFVS/RamSubsets.lean#L161-L162) · [proof](../DFVS/RamSubsets.lean#L163-L164) | §12 |
+| [`Indexed.Data.Valid.select_exists`](../DFVS/RamSubsets.lean#L166-L176) · [statement](../DFVS/RamSubsets.lean#L166-L168) · [proof](../DFVS/RamSubsets.lean#L169-L176) | [indexed L148](indexed.tex#L148), [indexed L158](indexed.tex#L158) |
+| [`Indexed.Data.time_select`](../DFVS/RamSubsets.lean#L179-L184) · [statement](../DFVS/RamSubsets.lean#L179-L181) · [proof](../DFVS/RamSubsets.lean#L182-L184) | [indexed L148](indexed.tex#L148), [indexed L158](indexed.tex#L158) |
+
+## [13. An indexed flow program for cut queries](indexedflow.tex)
+
+### [RamFlowBase](../DFVS/RamFlowBase.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamFlow.Enum.mk`](../DFVS/RamFlowBase.lean#L10) | §13 |
+| [`RamFlow.Enum`](../DFVS/RamFlowBase.lean#L10-L12) | [indexedflow L16](indexedflow.tex#L16) |
+| [`RamFlow.Enum.casesOn`](../DFVS/RamFlowBase.lean#L10-L12) | §13 |
+| [`RamFlow.Enum.rec`](../DFVS/RamFlowBase.lean#L10-L12) | §13 |
+| [`RamFlow.Enum.recOn`](../DFVS/RamFlowBase.lean#L10-L12) | §13 |
+| [`RamFlow.Enum.nodup`](../DFVS/RamFlowBase.lean#L11) | §13 |
+| [`RamFlow.Enum.all`](../DFVS/RamFlowBase.lean#L12) | §13 |
+| [`RamFlow.Enum.length`](../DFVS/RamFlowBase.lean#L14-L18) · [statement](../DFVS/RamFlowBase.lean#L14-L15) · [proof](../DFVS/RamFlowBase.lean#L16-L18) | §13 |
+| [`RamFlow.Correct`](../DFVS/RamFlowBase.lean#L21-L23) | §13 |
+| [`RamFlow.Dart`](../DFVS/RamFlowBase.lean#L26) | §13 |
+| [`RamFlow.Rows`](../DFVS/RamFlowBase.lean#L27) | §13 |
+| [`RamFlow.Parent`](../DFVS/RamFlowBase.lean#L31) | §13 |
+| [`RamFlow.Result.mk`](../DFVS/RamFlowBase.lean#L34) | §13 |
+| [`RamFlow.Result.mk.noConfusion`](../DFVS/RamFlowBase.lean#L34) | §13 |
+| [`RamFlow.Result`](../DFVS/RamFlowBase.lean#L34-L36) | §13 |
+| [`RamFlow.Result.casesOn`](../DFVS/RamFlowBase.lean#L34-L36) | §13 |
+| [`RamFlow.Result.noConfusion`](../DFVS/RamFlowBase.lean#L34-L36) | §13 |
+| [`RamFlow.Result.rec`](../DFVS/RamFlowBase.lean#L34-L36) | §13 |
+| [`RamFlow.Result.recOn`](../DFVS/RamFlowBase.lean#L34-L36) | §13 |
+| [`RamFlow.Result.flow`](../DFVS/RamFlowBase.lean#L35) | §13 |
+| [`RamFlow.Result.parent`](../DFVS/RamFlowBase.lean#L36) | §13 |
+| [`RamFlow.Marks`](../DFVS/RamFlowBase.lean#L38-L39) | §13 |
+
+### [RamFlowMachine](../DFVS/RamFlowMachine.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamFlow.origin`](../DFVS/RamFlowMachine.lean#L26-L27) | §13 |
+| [`RamFlow.target`](../DFVS/RamFlowMachine.lean#L29-L30) | §13 |
+| [`RamFlow.usable`](../DFVS/RamFlowMachine.lean#L32-L33) | §13 |
+| [`RamFlow.write`](../DFVS/RamFlowMachine.lean#L37-L38) | §13 |
+| [`RamFlow.prepend`](../DFVS/RamFlowMachine.lean#L40-L42) | §13 |
+| [`RamFlow.loadWire`](../DFVS/RamFlowMachine.lean#L44-L45) | §13 |
+| [`RamFlow.Banks.mk`](../DFVS/RamFlowMachine.lean#L47) | §13 |
+| [`RamFlow.Banks.mk.noConfusion`](../DFVS/RamFlowMachine.lean#L47) | §13 |
+| [`RamFlow.Banks`](../DFVS/RamFlowMachine.lean#L47-L50) | [indexedflow L13](indexedflow.tex#L13) |
+| [`RamFlow.Banks.casesOn`](../DFVS/RamFlowMachine.lean#L47-L50) | §13 |
+| [`RamFlow.Banks.noConfusion`](../DFVS/RamFlowMachine.lean#L47-L50) | §13 |
+| [`RamFlow.Banks.rec`](../DFVS/RamFlowMachine.lean#L47-L50) | §13 |
+| [`RamFlow.Banks.recOn`](../DFVS/RamFlowMachine.lean#L47-L50) | §13 |
+| [`RamFlow.Banks.rows`](../DFVS/RamFlowMachine.lean#L48) | §13 |
+| [`RamFlow.Banks.flow`](../DFVS/RamFlowMachine.lean#L49) | §13 |
+| [`RamFlow.Banks.parent`](../DFVS/RamFlowMachine.lean#L50) | §13 |
+| [`RamFlow.addCell`](../DFVS/RamFlowMachine.lean#L55-L57) (private) | §13 |
+| [`RamFlow.blank`](../DFVS/RamFlowMachine.lean#L59) | §13 |
+| [`RamFlow.Pending`](../DFVS/RamFlowMachine.lean#L61) | §13 |
+| [`RamFlow.PC`](../DFVS/RamFlowMachine.lean#L63-L70) | §13 |
+| [`RamFlow.PC.casesOn`](../DFVS/RamFlowMachine.lean#L63-L70) | §13 |
+| [`RamFlow.PC.ctorElim`](../DFVS/RamFlowMachine.lean#L63-L70) | §13 |
+| [`RamFlow.PC.noConfusion`](../DFVS/RamFlowMachine.lean#L63-L70) | §13 |
+| [`RamFlow.PC.rec`](../DFVS/RamFlowMachine.lean#L63-L70) | §13 |
+| [`RamFlow.PC.recOn`](../DFVS/RamFlowMachine.lean#L63-L70) | §13 |
+| [`RamFlow.PC.wipe`](../DFVS/RamFlowMachine.lean#L64) | §13 |
+| [`RamFlow.PC.wipe.elim`](../DFVS/RamFlowMachine.lean#L64) | §13 |
+| [`RamFlow.PC.wipe.noConfusion`](../DFVS/RamFlowMachine.lean#L64) | §13 |
+| [`RamFlow.PC.load`](../DFVS/RamFlowMachine.lean#L65) | §13 |
+| [`RamFlow.PC.load.elim`](../DFVS/RamFlowMachine.lean#L65) | §13 |
+| [`RamFlow.PC.load.noConfusion`](../DFVS/RamFlowMachine.lean#L65) | §13 |
+| [`RamFlow.PC.clear`](../DFVS/RamFlowMachine.lean#L66) | §13 |
+| [`RamFlow.PC.clear.elim`](../DFVS/RamFlowMachine.lean#L66) | §13 |
+| [`RamFlow.PC.clear.noConfusion`](../DFVS/RamFlowMachine.lean#L66) | §13 |
+| [`RamFlow.PC.scan`](../DFVS/RamFlowMachine.lean#L67) | §13 |
+| [`RamFlow.PC.scan.elim`](../DFVS/RamFlowMachine.lean#L67) | §13 |
+| [`RamFlow.PC.scan.noConfusion`](../DFVS/RamFlowMachine.lean#L67) | §13 |
+| [`RamFlow.PC.back`](../DFVS/RamFlowMachine.lean#L68) | §13 |
+| [`RamFlow.PC.back.elim`](../DFVS/RamFlowMachine.lean#L68) | §13 |
+| [`RamFlow.PC.back.noConfusion`](../DFVS/RamFlowMachine.lean#L68) | §13 |
+| [`RamFlow.PC.send`](../DFVS/RamFlowMachine.lean#L69) | §13 |
+| [`RamFlow.PC.send.elim`](../DFVS/RamFlowMachine.lean#L69) | §13 |
+| [`RamFlow.PC.send.noConfusion`](../DFVS/RamFlowMachine.lean#L69) | §13 |
+| [`RamFlow.PC.halt`](../DFVS/RamFlowMachine.lean#L70) | §13 |
+| [`RamFlow.PC.halt.elim`](../DFVS/RamFlowMachine.lean#L70) | §13 |
+| [`RamFlow.PC.halt.noConfusion`](../DFVS/RamFlowMachine.lean#L70) | §13 |
+| [`RamFlow.State`](../DFVS/RamFlowMachine.lean#L73) | §13 |
+| [`RamFlow.initial`](../DFVS/RamFlowMachine.lean#L75) | §13 |
+| [`RamFlow.step`](../DFVS/RamFlowMachine.lean#L79-L107) | [indexedflow L13](indexedflow.tex#L13), [indexedflow L23](indexedflow.tex#L23) |
+| [`RamFlow.output`](../DFVS/RamFlowMachine.lean#L109-L111) | §13 |
+| [`RamFlow.deadline`](../DFVS/RamFlowMachine.lean#L115) | §13 |
+| [`RamFlow.run`](../DFVS/RamFlowMachine.lean#L117-L119) | §13 |
+| [`RamFlow.solveWith`](../DFVS/RamFlowMachine.lean#L121-L122) | §13 |
+| [`RamFlow.solve`](../DFVS/RamFlowMachine.lean#L124-L125) | §13 |
+| [`RamFlow.reach`](../DFVS/RamFlowMachine.lean#L129-L130) | §13 |
+| [`RamFlow.Within`](../DFVS/RamFlowMachine.lean#L133-L135) | §13 |
+| [`RamFlow.Within.refl`](../DFVS/RamFlowMachine.lean#L140-L141) · [statement](../DFVS/RamFlowMachine.lean#L140) · [proof](../DFVS/RamFlowMachine.lean#L141) | §13 |
+| [`RamFlow.Within.tick`](../DFVS/RamFlowMachine.lean#L143-L146) · [statement](../DFVS/RamFlowMachine.lean#L143-L144) · [proof](../DFVS/RamFlowMachine.lean#L145-L146) | §13 |
+| [`RamFlow.Within.trans`](../DFVS/RamFlowMachine.lean#L148-L152) · [statement](../DFVS/RamFlowMachine.lean#L148-L149) · [proof](../DFVS/RamFlowMachine.lean#L150-L152) | §13 |
+| [`RamFlow.Within.mono`](../DFVS/RamFlowMachine.lean#L154-L157) · [statement](../DFVS/RamFlowMachine.lean#L154-L155) · [proof](../DFVS/RamFlowMachine.lean#L156-L157) | §13 |
+
+### [RamFlowBuild](../DFVS/RamFlowBuild.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamFlow.Indexed.mk`](../DFVS/RamFlowBuild.lean#L11) | §13 |
+| [`RamFlow.Indexed`](../DFVS/RamFlowBuild.lean#L11-L13) | §13 |
+| [`RamFlow.Indexed.casesOn`](../DFVS/RamFlowBuild.lean#L11-L13) | §13 |
+| [`RamFlow.Indexed.rec`](../DFVS/RamFlowBuild.lean#L11-L13) | §13 |
+| [`RamFlow.Indexed.recOn`](../DFVS/RamFlowBuild.lean#L11-L13) | §13 |
+| [`RamFlow.Indexed.mem`](../DFVS/RamFlowBuild.lean#L12) | §13 |
+| [`RamFlow.Indexed.total`](../DFVS/RamFlowBuild.lean#L13) | §13 |
+| [`RamFlow.put_mem`](../DFVS/RamFlowBuild.lean#L16-L21) (private) · [statement](../DFVS/RamFlowBuild.lean#L16-L17) · [proof](../DFVS/RamFlowBuild.lean#L18-L21) | §13 |
+| [`RamFlow.load_mem`](../DFVS/RamFlowBuild.lean#L24-L28) (private) · [statement](../DFVS/RamFlowBuild.lean#L24-L25) · [proof](../DFVS/RamFlowBuild.lean#L26-L28) | §13 |
+| [`RamFlow.put_total`](../DFVS/RamFlowBuild.lean#L31-L39) (private) · [statement](../DFVS/RamFlowBuild.lean#L31-L32) · [proof](../DFVS/RamFlowBuild.lean#L33-L39) | §13 |
+| [`RamFlow.wipe_steps`](../DFVS/RamFlowBuild.lean#L41-L56) (private) · [statement](../DFVS/RamFlowBuild.lean#L41-L44) · [proof](../DFVS/RamFlowBuild.lean#L45-L56) | §13 |
+| [`RamFlow.load_steps`](../DFVS/RamFlowBuild.lean#L58-L82) (private) · [statement](../DFVS/RamFlowBuild.lean#L58-L64) · [proof](../DFVS/RamFlowBuild.lean#L65-L82) | §13 |
+| [`RamFlow.setup_steps`](../DFVS/RamFlowBuild.lean#L84-L97) · [statement](../DFVS/RamFlowBuild.lean#L84-L88) · [proof](../DFVS/RamFlowBuild.lean#L89-L97) | [indexedflow L32](indexedflow.tex#L32), [indexedflow L41](indexedflow.tex#L41) |
+| [`RamFlow.clear_steps`](../DFVS/RamFlowBuild.lean#L99-L115) (private) · [statement](../DFVS/RamFlowBuild.lean#L99-L103) · [proof](../DFVS/RamFlowBuild.lean#L104-L115) | §13 |
+| [`RamFlow.root`](../DFVS/RamFlowBuild.lean#L117-L118) | §13 |
+| [`RamFlow.init_search`](../DFVS/RamFlowBuild.lean#L120-L127) · [statement](../DFVS/RamFlowBuild.lean#L120-L123) · [proof](../DFVS/RamFlowBuild.lean#L124-L127) | [indexedflow L51](indexedflow.tex#L51) |
+
+### [RamFlowSearch](../DFVS/RamFlowSearch.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamFlow.Good.mk`](../DFVS/RamFlowSearch.lean#L19) | §13 |
+| [`RamFlow.Good`](../DFVS/RamFlowSearch.lean#L19-L24) | §13 |
+| [`RamFlow.Good.casesOn`](../DFVS/RamFlowSearch.lean#L19-L24) | §13 |
+| [`RamFlow.Good.rec`](../DFVS/RamFlowSearch.lean#L19-L24) | §13 |
+| [`RamFlow.Good.recOn`](../DFVS/RamFlowSearch.lean#L19-L24) | §13 |
+| [`RamFlow.Good.source`](../DFVS/RamFlowSearch.lean#L20) | §13 |
+| [`RamFlow.Good.trail`](../DFVS/RamFlowSearch.lean#L21) | §13 |
+| [`RamFlow.Good.origin_marked`](../DFVS/RamFlowSearch.lean#L22) | §13 |
+| [`RamFlow.Good.pending`](../DFVS/RamFlowSearch.lean#L23) | §13 |
+| [`RamFlow.Good.complete`](../DFVS/RamFlowSearch.lean#L26-L39) · [statement](../DFVS/RamFlowSearch.lean#L26) · [proof](../DFVS/RamFlowSearch.lean#L27-L39) | [indexedflow L66](indexedflow.tex#L66) |
+| [`RamFlow.Good.pop`](../DFVS/RamFlowSearch.lean#L41-L42) · [statement](../DFVS/RamFlowSearch.lean#L41) · [proof](../DFVS/RamFlowSearch.lean#L42) | §13 |
+| [`RamFlow.tail_mem`](../DFVS/RamFlowSearch.lean#L44-L46) (private) · [statement](../DFVS/RamFlowSearch.lean#L44-L45) · [proof](../DFVS/RamFlowSearch.lean#L46) | §13 |
+| [`RamFlow.Good.skip`](../DFVS/RamFlowSearch.lean#L48-L55) · [statement](../DFVS/RamFlowSearch.lean#L48-L50) · [proof](../DFVS/RamFlowSearch.lean#L51-L55) | [indexedflow L63](indexedflow.tex#L63) |
+| [`RamFlow.root_iff`](../DFVS/RamFlowSearch.lean#L60-L61) (private) · [statement](../DFVS/RamFlowSearch.lean#L60) · [proof](../DFVS/RamFlowSearch.lean#L61) | §13 |
+| [`RamFlow.Indexed.good`](../DFVS/RamFlowSearch.lean#L63-L71) · [statement](../DFVS/RamFlowSearch.lean#L63) · [proof](../DFVS/RamFlowSearch.lean#L64-L71) | §13 |
+| [`RamFlow.Good.push`](../DFVS/RamFlowSearch.lean#L73-L106) · [statement](../DFVS/RamFlowSearch.lean#L73-L75) · [proof](../DFVS/RamFlowSearch.lean#L76-L106) | [indexedflow L63](indexedflow.tex#L63) |
+| [`RamFlow.unseen`](../DFVS/RamFlowSearch.lean#L108-L109) (private) | §13 |
+| [`RamFlow.potential`](../DFVS/RamFlowSearch.lean#L111-L112) (private) | §13 |
+| [`RamFlow.transfer`](../DFVS/RamFlowSearch.lean#L114-L123) (private) · [statement](../DFVS/RamFlowSearch.lean#L114-L115) · [proof](../DFVS/RamFlowSearch.lean#L116-L123) | §13 |
+| [`RamFlow.initial_potential`](../DFVS/RamFlowSearch.lean#L125-L133) (private) · [statement](../DFVS/RamFlowSearch.lean#L125-L126) · [proof](../DFVS/RamFlowSearch.lean#L127-L133) | §13 |
+| [`RamFlow.scan_steps`](../DFVS/RamFlowSearch.lean#L137-L172) (private) · [statement](../DFVS/RamFlowSearch.lean#L137-L140) · [proof](../DFVS/RamFlowSearch.lean#L141-L172) | §13 |
+| [`RamFlow.search_steps`](../DFVS/RamFlowSearch.lean#L175-L182) · [statement](../DFVS/RamFlowSearch.lean#L175-L179) · [proof](../DFVS/RamFlowSearch.lean#L180-L182) | [indexedflow L32](indexedflow.tex#L32), [indexedflow L41](indexedflow.tex#L41) |
+
+### [RamFlowPath](../DFVS/RamFlowPath.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamFlow.arc_iff`](../DFVS/RamFlowPath.lean#L17-L25) · [statement](../DFVS/RamFlowPath.lean#L17-L18) · [proof](../DFVS/RamFlowPath.lean#L19-L25) | §13 |
+| [`RamFlow.Trail`](../DFVS/RamFlowPath.lean#L29-L34) | §13 |
+| [`RamFlow.Trail.casesOn`](../DFVS/RamFlowPath.lean#L29-L34) | §13 |
+| [`RamFlow.Trail.rec`](../DFVS/RamFlowPath.lean#L29-L34) | §13 |
+| [`RamFlow.Trail.recOn`](../DFVS/RamFlowPath.lean#L29-L34) | §13 |
+| [`RamFlow.Trail.root`](../DFVS/RamFlowPath.lean#L30) | §13 |
+| [`RamFlow.Trail.next`](../DFVS/RamFlowPath.lean#L31-L34) | §13 |
+| [`RamFlow.Trail.marked`](../DFVS/RamFlowPath.lean#L36-L43) · [statement](../DFVS/RamFlowPath.lean#L36) · [proof](../DFVS/RamFlowPath.lean#L37-L43) | §13 |
+| [`RamFlow.Trail.keep`](../DFVS/RamFlowPath.lean#L45-L50) · [statement](../DFVS/RamFlowPath.lean#L45-L46) · [proof](../DFVS/RamFlowPath.lean#L47-L50) | §13 |
+| [`RamFlow.Trail.can`](../DFVS/RamFlowPath.lean#L52-L55) · [statement](../DFVS/RamFlowPath.lean#L52) · [proof](../DFVS/RamFlowPath.lean#L53-L55) | §13 |
+| [`RamFlow.move`](../DFVS/RamFlowPath.lean#L59-L69) (private) · [statement](../DFVS/RamFlowPath.lean#L59-L62) · [proof](../DFVS/RamFlowPath.lean#L63-L69) | §13 |
+| [`RamFlow.Trail.replay`](../DFVS/RamFlowPath.lean#L74-L94) · [statement](../DFVS/RamFlowPath.lean#L74-L79) · [proof](../DFVS/RamFlowPath.lean#L80-L94) | [indexedflow L83](indexedflow.tex#L83), [indexedflow L90](indexedflow.tex#L90) |
+
+### [RamFlow](../DFVS/RamFlow.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamFlow.Within.halt`](../DFVS/RamFlow.lean#L23-L28) · [statement](../DFVS/RamFlow.lean#L23-L25) · [proof](../DFVS/RamFlow.lean#L26-L28) | §13 |
+| [`RamFlow.deadline_le`](../DFVS/RamFlow.lean#L32-L38) · [statement](../DFVS/RamFlow.lean#L32-L33) · [proof](../DFVS/RamFlow.lean#L34-L38) | [indexedflow L135](indexedflow.tex#L135) |
+| [`RamFlow.reach_run`](../DFVS/RamFlow.lean#L44-L55) · [statement](../DFVS/RamFlow.lean#L44-L46) · [proof](../DFVS/RamFlow.lean#L47-L55) | [indexedflow L142](indexedflow.tex#L142) |
+| [`RamFlow.reach_spec`](../DFVS/RamFlow.lean#L57-L61) · [statement](../DFVS/RamFlow.lean#L57-L58) · [proof](../DFVS/RamFlow.lean#L59-L61) | §13 |
+| [`RamFlow.reverse_spec`](../DFVS/RamFlow.lean#L65-L67) · [statement](../DFVS/RamFlow.lean#L65-L66) · [proof](../DFVS/RamFlow.lean#L67) | [indexedflow L145](indexedflow.tex#L145) |
+| [`RamFlow.Certificate.mk`](../DFVS/RamFlow.lean#L73) | §13 |
+| [`RamFlow.Certificate`](../DFVS/RamFlow.lean#L73-L77) | §13 |
+| [`RamFlow.Certificate.casesOn`](../DFVS/RamFlow.lean#L73-L77) | §13 |
+| [`RamFlow.Certificate.rec`](../DFVS/RamFlow.lean#L73-L77) | §13 |
+| [`RamFlow.Certificate.recOn`](../DFVS/RamFlow.lean#L73-L77) | §13 |
+| [`RamFlow.Certificate.feasible`](../DFVS/RamFlow.lean#L74) | §13 |
+| [`RamFlow.Certificate.marks`](../DFVS/RamFlow.lean#L75) | §13 |
+| [`RamFlow.Certificate.blocked`](../DFVS/RamFlow.lean#L76) | §13 |
+| [`RamFlow.Certificate.lower`](../DFVS/RamFlow.lean#L77) | §13 |
+| [`RamFlow.execute_steps`](../DFVS/RamFlow.lean#L80-L128) (private) · [statement](../DFVS/RamFlow.lean#L80-L84) · [proof](../DFVS/RamFlow.lean#L85-L128) | §13 |
+| [`RamFlow.run_spec`](../DFVS/RamFlow.lean#L132-L138) · [statement](../DFVS/RamFlow.lean#L132-L134) · [proof](../DFVS/RamFlow.lean#L135-L138) | [indexedflow L109](indexedflow.tex#L109), [indexedflow L121](indexedflow.tex#L121) |
+| [`RamFlow.solveWith_spec`](../DFVS/RamFlow.lean#L140-L156) · [statement](../DFVS/RamFlow.lean#L140-L142) · [proof](../DFVS/RamFlow.lean#L143-L156) | [indexedflow L109](indexedflow.tex#L109), [indexedflow L121](indexedflow.tex#L121) |
+| [`RamFlow.solve_spec`](../DFVS/RamFlow.lean#L158-L160) · [statement](../DFVS/RamFlow.lean#L158-L159) · [proof](../DFVS/RamFlow.lean#L160) | §13 |
+
+### [RamFlowStorage](../DFVS/RamFlowStorage.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamFlow.Oriented`](../DFVS/RamFlowStorage.lean#L19-L20) | §13 |
+| [`RamFlow.ParentsAt`](../DFVS/RamFlowStorage.lean#L22-L23) | §13 |
+| [`RamFlow.cells`](../DFVS/RamFlowStorage.lean#L27) | §13 |
+| [`RamFlow.Oriented.prepend`](../DFVS/RamFlowStorage.lean#L30-L40) · [statement](../DFVS/RamFlowStorage.lean#L30-L31) · [proof](../DFVS/RamFlowStorage.lean#L32-L40) | §13 |
+| [`RamFlow.cells_prepend`](../DFVS/RamFlowStorage.lean#L42-L51) · [statement](../DFVS/RamFlowStorage.lean#L42-L43) · [proof](../DFVS/RamFlowStorage.lean#L44-L51) | §13 |
+| [`RamFlow.ParentsAt.reset`](../DFVS/RamFlowStorage.lean#L54-L60) · [statement](../DFVS/RamFlowStorage.lean#L54-L55) · [proof](../DFVS/RamFlowStorage.lean#L56-L60) | §13 |
+| [`RamFlow.ParentsAt.push`](../DFVS/RamFlowStorage.lean#L63-L71) · [statement](../DFVS/RamFlowStorage.lean#L63-L64) · [proof](../DFVS/RamFlowStorage.lean#L65-L71) | §13 |
+| [`RamFlow.space`](../DFVS/RamFlowStorage.lean#L74-L75) | §13 |
+| [`RamFlow.transfer`](../DFVS/RamFlowStorage.lean#L77-L86) (private) · [statement](../DFVS/RamFlowStorage.lean#L77-L78) · [proof](../DFVS/RamFlowStorage.lean#L79-L86) | §13 |
+| [`RamFlow.StackSafe.mk`](../DFVS/RamFlowStorage.lean#L88) | §13 |
+| [`RamFlow.StackSafe`](../DFVS/RamFlowStorage.lean#L88-L93) | §13 |
+| [`RamFlow.StackSafe.casesOn`](../DFVS/RamFlowStorage.lean#L88-L93) | §13 |
+| [`RamFlow.StackSafe.rec`](../DFVS/RamFlowStorage.lean#L88-L93) | §13 |
+| [`RamFlow.StackSafe.recOn`](../DFVS/RamFlowStorage.lean#L88-L93) | §13 |
+| [`RamFlow.StackSafe.trail`](../DFVS/RamFlowStorage.lean#L90) | §13 |
+| [`RamFlow.StackSafe.frame`](../DFVS/RamFlowStorage.lean#L91) | §13 |
+| [`RamFlow.StackSafe.depth`](../DFVS/RamFlowStorage.lean#L92) | §13 |
+| [`RamFlow.StackSafe.darts`](../DFVS/RamFlowStorage.lean#L93) | §13 |
+| [`RamFlow.StackSafe.init`](../DFVS/RamFlowStorage.lean#L95-L114) · [statement](../DFVS/RamFlowStorage.lean#L95-L96) · [proof](../DFVS/RamFlowStorage.lean#L97-L114) | §13 |
+| [`RamFlow.StackSafe.pop`](../DFVS/RamFlowStorage.lean#L116-L121) · [statement](../DFVS/RamFlowStorage.lean#L116-L117) · [proof](../DFVS/RamFlowStorage.lean#L118-L121) | §13 |
+| [`RamFlow.StackSafe.advance`](../DFVS/RamFlowStorage.lean#L123-L133) · [statement](../DFVS/RamFlowStorage.lean#L123-L124) · [proof](../DFVS/RamFlowStorage.lean#L125-L133) | §13 |
+| [`RamFlow.StackSafe.push`](../DFVS/RamFlowStorage.lean#L135-L164) · [statement](../DFVS/RamFlowStorage.lean#L135-L137) · [proof](../DFVS/RamFlowStorage.lean#L138-L164) | [indexedflow L254](indexedflow.tex#L254) |
+| [`RamFlow.Replay`](../DFVS/RamFlowStorage.lean#L169-L171) | §13 |
+| [`RamFlow.BackSafe`](../DFVS/RamFlowStorage.lean#L175-L178) | §13 |
+| [`RamFlow.next_replay`](../DFVS/RamFlowStorage.lean#L181-L194) (private) · [statement](../DFVS/RamFlowStorage.lean#L181-L184) · [proof](../DFVS/RamFlowStorage.lean#L185-L194) | §13 |
+| [`RamFlow.write_safe`](../DFVS/RamFlowStorage.lean#L197-L207) · [statement](../DFVS/RamFlowStorage.lean#L197-L198) · [proof](../DFVS/RamFlowStorage.lean#L199-L207) | [indexedflow L267](indexedflow.tex#L267) |
+| [`RamFlow.BackSafe.next`](../DFVS/RamFlowStorage.lean#L210-L225) · [statement](../DFVS/RamFlowStorage.lean#L210-L213) · [proof](../DFVS/RamFlowStorage.lean#L214-L225) | §13 |
+
+### [RamFlowSafety](../DFVS/RamFlowSafety.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamFlow.Phase`](../DFVS/RamFlowSafety.lean#L16-L23) | §13 |
+| [`RamFlow.Safe.mk`](../DFVS/RamFlowSafety.lean#L25) | §13 |
+| [`RamFlow.Safe`](../DFVS/RamFlowSafety.lean#L25-L31) | §13 |
+| [`RamFlow.Safe.casesOn`](../DFVS/RamFlowSafety.lean#L25-L31) | §13 |
+| [`RamFlow.Safe.rec`](../DFVS/RamFlowSafety.lean#L25-L31) | §13 |
+| [`RamFlow.Safe.recOn`](../DFVS/RamFlowSafety.lean#L25-L31) | §13 |
+| [`RamFlow.Safe.counter`](../DFVS/RamFlowSafety.lean#L26) | §13 |
+| [`RamFlow.Safe.flow`](../DFVS/RamFlowSafety.lean#L27) | §13 |
+| [`RamFlow.Safe.parents`](../DFVS/RamFlowSafety.lean#L28) | §13 |
+| [`RamFlow.Safe.table`](../DFVS/RamFlowSafety.lean#L29) | §13 |
+| [`RamFlow.Safe.storage`](../DFVS/RamFlowSafety.lean#L30) | §13 |
+| [`RamFlow.Safe.phase`](../DFVS/RamFlowSafety.lean#L31) | §13 |
+| [`RamFlow.safe_initial`](../DFVS/RamFlowSafety.lean#L36-L41) · [statement](../DFVS/RamFlowSafety.lean#L36-L37) · [proof](../DFVS/RamFlowSafety.lean#L38-L41) | §13 |
+| [`RamFlow.clear_entry`](../DFVS/RamFlowSafety.lean#L43-L45) (private) · [statement](../DFVS/RamFlowSafety.lean#L43-L44) · [proof](../DFVS/RamFlowSafety.lean#L45) | §13 |
+| [`RamFlow.depart`](../DFVS/RamFlowSafety.lean#L47-L60) (private) · [statement](../DFVS/RamFlowSafety.lean#L47-L49) · [proof](../DFVS/RamFlowSafety.lean#L50-L60) | §13 |
+| [`RamFlow.Safe.step`](../DFVS/RamFlowSafety.lean#L62-L143) · [statement](../DFVS/RamFlowSafety.lean#L62-L64) · [proof](../DFVS/RamFlowSafety.lean#L65-L143) | §13 |
+| [`RamFlow.safe_iterate`](../DFVS/RamFlowSafety.lean#L148-L155) · [statement](../DFVS/RamFlowSafety.lean#L148-L150) · [proof](../DFVS/RamFlowSafety.lean#L151-L155) | [indexedflow L225](indexedflow.tex#L225), [indexedflow L237](indexedflow.tex#L237) |
+
+### [RamFlowWords](../DFVS/RamFlowWords.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamFlow.parentCode`](../DFVS/RamFlowWords.lean#L22-L25) | §13 |
+| [`RamFlow.parentCode_le`](../DFVS/RamFlowWords.lean#L27-L33) · [statement](../DFVS/RamFlowWords.lean#L27-L28) · [proof](../DFVS/RamFlowWords.lean#L29-L33) | [indexedflow L291](indexedflow.tex#L291) |
+| [`RamFlow.parentCode_injective`](../DFVS/RamFlowWords.lean#L35-L37) · [statement](../DFVS/RamFlowWords.lean#L35) · [proof](../DFVS/RamFlowWords.lean#L36-L37) | [indexedflow L290](indexedflow.tex#L290) |
+| [`RamFlow.ControlFits`](../DFVS/RamFlowWords.lean#L44-L54) | §13 |
+| [`RamFlow.Safe.control`](../DFVS/RamFlowWords.lean#L56-L84) · [statement](../DFVS/RamFlowWords.lean#L56-L57) · [proof](../DFVS/RamFlowWords.lean#L58-L84) | [indexedflow L225](indexedflow.tex#L225), [indexedflow L237](indexedflow.tex#L237) |
+| [`RamFlow.Fits.mk`](../DFVS/RamFlowWords.lean#L88) | §13 |
+| [`RamFlow.Fits`](../DFVS/RamFlowWords.lean#L88-L100) | §13 |
+| [`RamFlow.Fits.casesOn`](../DFVS/RamFlowWords.lean#L88-L100) | §13 |
+| [`RamFlow.Fits.rec`](../DFVS/RamFlowWords.lean#L88-L100) | §13 |
+| [`RamFlow.Fits.recOn`](../DFVS/RamFlowWords.lean#L88-L100) | §13 |
+| [`RamFlow.Fits.nodes`](../DFVS/RamFlowWords.lean#L90) | §13 |
+| [`RamFlow.Fits.darts`](../DFVS/RamFlowWords.lean#L91) | §13 |
+| [`RamFlow.Fits.names`](../DFVS/RamFlowWords.lean#L92) | §13 |
+| [`RamFlow.Fits.codes`](../DFVS/RamFlowWords.lean#L93) | §13 |
+| [`RamFlow.Fits.budget`](../DFVS/RamFlowWords.lean#L94) | §13 |
+| [`RamFlow.Fits.clock`](../DFVS/RamFlowWords.lean#L95) | §13 |
+| [`RamFlow.Fits.capacity`](../DFVS/RamFlowWords.lean#L96) | §13 |
+| [`RamFlow.Fits.initialFlow`](../DFVS/RamFlowWords.lean#L97) | §13 |
+| [`RamFlow.Fits.live`](../DFVS/RamFlowWords.lean#L98) | §13 |
+| [`RamFlow.fits_of_deadline`](../DFVS/RamFlowWords.lean#L102-L120) · [statement](../DFVS/RamFlowWords.lean#L102-L105) · [proof](../DFVS/RamFlowWords.lean#L106-L120) | §13 |
+| [`RamFlow.Fits.bank_words`](../DFVS/RamFlowWords.lean#L122-L131) · [statement](../DFVS/RamFlowWords.lean#L122-L127) · [proof](../DFVS/RamFlowWords.lean#L128-L131) | [indexedflow L301](indexedflow.tex#L301) |
+| [`Indexed.Data.flowWidth`](../DFVS/RamFlowWords.lean#L140) | §13 |
+| [`Indexed.Data.flowWidth_le`](../DFVS/RamFlowWords.lean#L142-L145) · [statement](../DFVS/RamFlowWords.lean#L142) · [proof](../DFVS/RamFlowWords.lean#L143-L145) | [indexedflow L271](indexedflow.tex#L271), [indexedflow L281](indexedflow.tex#L281) |
+| [`Indexed.Data.flowWidth_fit`](../DFVS/RamFlowWords.lean#L147-L156) · [statement](../DFVS/RamFlowWords.lean#L147) · [proof](../DFVS/RamFlowWords.lean#L148-L156) | [indexedflow L296](indexedflow.tex#L296) |
+| [`Indexed.Data.net_deadline`](../DFVS/RamFlowWords.lean#L161-L171) (private) · [statement](../DFVS/RamFlowWords.lean#L161-L162) · [proof](../DFVS/RamFlowWords.lean#L163-L171) | §13 |
+| [`Indexed.Data.Valid.flow_words`](../DFVS/RamFlowWords.lean#L175-L198) · [statement](../DFVS/RamFlowWords.lean#L175-L182) · [proof](../DFVS/RamFlowWords.lean#L183-L198) | [indexedflow L271](indexedflow.tex#L271), [indexedflow L281](indexedflow.tex#L281) |
+
+### [RamNetBase](../DFVS/RamNetBase.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.nodes`](../DFVS/RamNetBase.lean#L16-L17) | [indexedflow L154](indexedflow.tex#L154) |
+| [`Indexed.Data.nodes_time`](../DFVS/RamNetBase.lean#L19-L21) · [statement](../DFVS/RamNetBase.lean#L19) · [proof](../DFVS/RamNetBase.lean#L20-L21) | [indexedflow L200](indexedflow.tex#L200) |
+| [`Indexed.Data.nodes_length`](../DFVS/RamNetBase.lean#L23-L29) · [statement](../DFVS/RamNetBase.lean#L23) · [proof](../DFVS/RamNetBase.lean#L24-L29) | §13 |
+| [`Indexed.Data.mem_nodes`](../DFVS/RamNetBase.lean#L31-L41) (private) · [statement](../DFVS/RamNetBase.lean#L31-L32) · [proof](../DFVS/RamNetBase.lean#L33-L41) | §13 |
+| [`Indexed.Data.nodup_all`](../DFVS/RamNetBase.lean#L43-L48) (private) · [statement](../DFVS/RamNetBase.lean#L43-L44) · [proof](../DFVS/RamNetBase.lean#L45-L48) | §13 |
+| [`Indexed.Data.Valid.nodes_enum`](../DFVS/RamNetBase.lean#L52-L62) · [statement](../DFVS/RamNetBase.lean#L52) · [proof](../DFVS/RamNetBase.lean#L53-L62) | [indexedflow L167](indexedflow.tex#L167) |
+| [`Indexed.Data.arcWire`](../DFVS/RamNetBase.lean#L64-L65) (private) | §13 |
+| [`Indexed.Data.arcWires`](../DFVS/RamNetBase.lean#L67-L71) (private) | §13 |
+| [`Indexed.Data.arcs_time`](../DFVS/RamNetBase.lean#L73-L80) (private) · [statement](../DFVS/RamNetBase.lean#L73-L74) · [proof](../DFVS/RamNetBase.lean#L75-L80) | §13 |
+| [`Indexed.Data.arcs_length`](../DFVS/RamNetBase.lean#L82-L88) (private) · [statement](../DFVS/RamNetBase.lean#L82-L83) · [proof](../DFVS/RamNetBase.lean#L84-L88) | §13 |
+| [`Indexed.Data.arc_mem`](../DFVS/RamNetBase.lean#L90-L98) (private) · [statement](../DFVS/RamNetBase.lean#L90-L91) · [proof](../DFVS/RamNetBase.lean#L92-L98) | §13 |
+| [`Indexed.Data.vertexWires`](../DFVS/RamNetBase.lean#L100-L102) (private) | §13 |
+| [`Indexed.Data.wires`](../DFVS/RamNetBase.lean#L104-L106) | [indexedflow L154](indexedflow.tex#L154) |
+| [`Indexed.Data.wires_time`](../DFVS/RamNetBase.lean#L108-L111) · [statement](../DFVS/RamNetBase.lean#L108) · [proof](../DFVS/RamNetBase.lean#L109-L111) | [indexedflow L201](indexedflow.tex#L201) |
+| [`Indexed.Data.wires_length`](../DFVS/RamNetBase.lean#L113-L123) · [statement](../DFVS/RamNetBase.lean#L113) · [proof](../DFVS/RamNetBase.lean#L114-L123) | §13 |
+| [`Indexed.Data.move_disj`](../DFVS/RamNetBase.lean#L125-L127) (private) · [statement](../DFVS/RamNetBase.lean#L125-L126) · [proof](../DFVS/RamNetBase.lean#L127) | §13 |
+| [`Indexed.Data.wires_mem`](../DFVS/RamNetBase.lean#L129-L137) (private) · [statement](../DFVS/RamNetBase.lean#L129-L130) · [proof](../DFVS/RamNetBase.lean#L131-L137) | §13 |
+| [`Indexed.Data.Valid.wires_enum`](../DFVS/RamNetBase.lean#L139-L151) · [statement](../DFVS/RamNetBase.lean#L139) · [proof](../DFVS/RamNetBase.lean#L140-L151) | [indexedflow L168](indexedflow.tex#L168) |
+| [`Indexed.Data.wireAt`](../DFVS/RamNetBase.lean#L155-L162) | §13 |
+| [`Indexed.Data.net`](../DFVS/RamNetBase.lean#L164-L170) | §13 |
+| [`Indexed.Data.net_eq`](../DFVS/RamNetBase.lean#L172-L181) · [statement](../DFVS/RamNetBase.lean#L172-L174) · [proof](../DFVS/RamNetBase.lean#L175-L181) | [indexedflow L161](indexedflow.tex#L161) |
+| [`Indexed.Data.Tables`](../DFVS/RamNetBase.lean#L183) | §13 |
+| [`Indexed.Data.TablesSpec.mk`](../DFVS/RamNetBase.lean#L185) | §13 |
+| [`Indexed.Data.TablesSpec`](../DFVS/RamNetBase.lean#L185-L190) | §13 |
+| [`Indexed.Data.TablesSpec.casesOn`](../DFVS/RamNetBase.lean#L185-L190) | §13 |
+| [`Indexed.Data.TablesSpec.rec`](../DFVS/RamNetBase.lean#L185-L190) | §13 |
+| [`Indexed.Data.TablesSpec.recOn`](../DFVS/RamNetBase.lean#L185-L190) | §13 |
+| [`Indexed.Data.TablesSpec.fail`](../DFVS/RamNetBase.lean#L187) | §13 |
+| [`Indexed.Data.TablesSpec.ok`](../DFVS/RamNetBase.lean#L188) | §13 |
+
+### [RamNet](../DFVS/RamNet.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.loops`](../DFVS/RamNet.lean#L23-L28) (private) | §13 |
+| [`Indexed.Data.loops_val`](../DFVS/RamNet.lean#L30-L32) (private) · [statement](../DFVS/RamNet.lean#L30-L31) · [proof](../DFVS/RamNet.lean#L32) | §13 |
+| [`Indexed.Data.loops_time`](../DFVS/RamNet.lean#L34-L38) (private) · [statement](../DFVS/RamNet.lean#L34-L36) · [proof](../DFVS/RamNet.lean#L37-L38) | [indexedflow L204](indexedflow.tex#L204) |
+| [`Indexed.Data.tablesFrom`](../DFVS/RamNet.lean#L44-L51) (private) | §13 |
+| [`Indexed.Data.tablesFrom_val`](../DFVS/RamNet.lean#L53-L62) (private) · [statement](../DFVS/RamNet.lean#L53-L57) · [proof](../DFVS/RamNet.lean#L58-L62) | §13 |
+| [`Indexed.Data.tablesFrom_spec`](../DFVS/RamNet.lean#L64-L79) (private) · [statement](../DFVS/RamNet.lean#L64-L66) · [proof](../DFVS/RamNet.lean#L67-L79) | §13 |
+| [`Indexed.Data.tablesFrom_time`](../DFVS/RamNet.lean#L81-L91) (private) · [statement](../DFVS/RamNet.lean#L81-L85) · [proof](../DFVS/RamNet.lean#L86-L91) | §13 |
+| [`Indexed.Data.flowTables`](../DFVS/RamNet.lean#L95-L98) | [indexedflow L184](indexedflow.tex#L184) |
+| [`Indexed.Data.Valid.flowTables_spec`](../DFVS/RamNet.lean#L100-L104) · [statement](../DFVS/RamNet.lean#L100-L102) · [proof](../DFVS/RamNet.lean#L103-L104) | [indexedflow L185](indexedflow.tex#L185) |
+| [`Indexed.Data.split_deadline`](../DFVS/RamNet.lean#L107-L114) (private) · [statement](../DFVS/RamNet.lean#L107-L108) · [proof](../DFVS/RamNet.lean#L109-L114) | §13 |
+| [`Indexed.Data.flowTables_bound`](../DFVS/RamNet.lean#L118-L132) · [statement](../DFVS/RamNet.lean#L118-L119) · [proof](../DFVS/RamNet.lean#L120-L132) | [indexedflow L212](indexedflow.tex#L212) |
+| [`Indexed.Data.Valid.flowTables_time`](../DFVS/RamNet.lean#L134-L137) · [statement](../DFVS/RamNet.lean#L134-L136) · [proof](../DFVS/RamNet.lean#L137) | §13 |
+| [`Indexed.Data.query`](../DFVS/RamNet.lean#L141-L147) | [indexedflow L173](indexedflow.tex#L173) |
+| [`Indexed.Data.Valid.query_time`](../DFVS/RamNet.lean#L149-L157) · [statement](../DFVS/RamNet.lean#L149-L151) · [proof](../DFVS/RamNet.lean#L152-L157) | [indexedflow L171](indexedflow.tex#L171), [indexedflow L179](indexedflow.tex#L179) |
+| [`Indexed.Data.query_of_blocked`](../DFVS/RamNet.lean#L165-L182) (private) · [statement](../DFVS/RamNet.lean#L165-L166) · [proof](../DFVS/RamNet.lean#L167-L182) | [indexedflow L193](indexedflow.tex#L193) |
+| [`Indexed.Data.Valid.query_val`](../DFVS/RamNet.lean#L188-L214) · [statement](../DFVS/RamNet.lean#L188-L191) · [proof](../DFVS/RamNet.lean#L192-L214) | [indexedflow L171](indexedflow.tex#L171), [indexedflow L179](indexedflow.tex#L179) |
+
+## [14. An indexed program for the recursive split](indexedsplit.tex)
+
+### [RamSccMachine](../DFVS/RamSccMachine.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamScc.Rows.mk`](../DFVS/RamSccMachine.lean#L24) | §14 |
+| [`RamScc.Rows`](../DFVS/RamSccMachine.lean#L24-L31) | §14 |
+| [`RamScc.Rows.casesOn`](../DFVS/RamSccMachine.lean#L24-L31) | §14 |
+| [`RamScc.Rows.rec`](../DFVS/RamSccMachine.lean#L24-L31) | §14 |
+| [`RamScc.Rows.recOn`](../DFVS/RamSccMachine.lean#L24-L31) | §14 |
+| [`RamScc.Rows.all`](../DFVS/RamSccMachine.lean#L26) | §14 |
+| [`RamScc.Rows.nodup`](../DFVS/RamSccMachine.lean#L27) | §14 |
+| [`RamScc.Rows.fwd`](../DFVS/RamSccMachine.lean#L28) | §14 |
+| [`RamScc.Rows.rev`](../DFVS/RamSccMachine.lean#L29) | §14 |
+| [`RamScc.Rows.fwd_len`](../DFVS/RamSccMachine.lean#L30) | §14 |
+| [`RamScc.Rows.rev_len`](../DFVS/RamSccMachine.lean#L31) | §14 |
+| [`RamScc.Work.mk`](../DFVS/RamSccMachine.lean#L33) | §14 |
+| [`RamScc.Work.mk.noConfusion`](../DFVS/RamSccMachine.lean#L33) | §14 |
+| [`RamScc.Work`](../DFVS/RamSccMachine.lean#L33-L36) | §14 |
+| [`RamScc.Work.casesOn`](../DFVS/RamSccMachine.lean#L33-L36) | §14 |
+| [`RamScc.Work.noConfusion`](../DFVS/RamSccMachine.lean#L33-L36) | §14 |
+| [`RamScc.Work.rec`](../DFVS/RamSccMachine.lean#L33-L36) | §14 |
+| [`RamScc.Work.recOn`](../DFVS/RamSccMachine.lean#L33-L36) | §14 |
+| [`RamScc.Work.mark`](../DFVS/RamSccMachine.lean#L34) | §14 |
+| [`RamScc.Work.tag`](../DFVS/RamSccMachine.lean#L35) | §14 |
+| [`RamScc.Work.out`](../DFVS/RamSccMachine.lean#L36) | §14 |
+| [`RamScc.Config.mk`](../DFVS/RamSccMachine.lean#L38) | §14 |
+| [`RamScc.Config.mk.noConfusion`](../DFVS/RamSccMachine.lean#L38) | §14 |
+| [`RamScc.Config`](../DFVS/RamSccMachine.lean#L38-L42) | [indexedsplit L30](indexedsplit.tex#L30) |
+| [`RamScc.Config.casesOn`](../DFVS/RamSccMachine.lean#L38-L42) | §14 |
+| [`RamScc.Config.noConfusion`](../DFVS/RamSccMachine.lean#L38-L42) | §14 |
+| [`RamScc.Config.rec`](../DFVS/RamSccMachine.lean#L38-L42) | §14 |
+| [`RamScc.Config.recOn`](../DFVS/RamSccMachine.lean#L38-L42) | §14 |
+| [`RamScc.Config.work`](../DFVS/RamSccMachine.lean#L39) | §14 |
+| [`RamScc.Config.next`](../DFVS/RamSccMachine.lean#L40) | §14 |
+| [`RamScc.Config.roots`](../DFVS/RamSccMachine.lean#L41) | §14 |
+| [`RamScc.Config.stack`](../DFVS/RamSccMachine.lean#L42) | §14 |
+| [`RamScc.blank`](../DFVS/RamSccMachine.lean#L44) | §14 |
+| [`RamScc.start`](../DFVS/RamSccMachine.lean#L46) | §14 |
+| [`RamScc.leave`](../DFVS/RamSccMachine.lean#L48) | §14 |
+| [`RamScc.enter`](../DFVS/RamSccMachine.lean#L52-L53) | §14 |
+| [`RamScc.test`](../DFVS/RamSccMachine.lean#L57-L59) | §14 |
+| [`RamScc.step`](../DFVS/RamSccMachine.lean#L65-L69) | [indexedsplit L30](indexedsplit.tex#L30) |
+| [`RamScc.clock`](../DFVS/RamSccMachine.lean#L71-L73) | §14 |
+| [`RamScc.clock_eq`](../DFVS/RamSccMachine.lean#L75-L79) · [statement](../DFVS/RamSccMachine.lean#L75-L76) · [proof](../DFVS/RamSccMachine.lean#L77-L79) | §14 |
+| [`RamScc.pass`](../DFVS/RamSccMachine.lean#L81-L82) | §14 |
+| [`RamScc.rank`](../DFVS/RamSccMachine.lean#L84-L87) | §14 |
+| [`RamScc.reset`](../DFVS/RamSccMachine.lean#L90-L91) | §14 |
+| [`RamScc.initializeBanks`](../DFVS/RamSccMachine.lean#L93-L94) | §14 |
+| [`RamScc.reset_spec`](../DFVS/RamSccMachine.lean#L96-L109) (private) · [statement](../DFVS/RamSccMachine.lean#L96-L99) · [proof](../DFVS/RamSccMachine.lean#L100-L109) | §14 |
+| [`RamScc.initializeBanks_eq`](../DFVS/RamSccMachine.lean#L111-L122) · [statement](../DFVS/RamSccMachine.lean#L111-L112) · [proof](../DFVS/RamSccMachine.lean#L113-L122) | §14 |
+| [`RamScc.Work.seen`](../DFVS/RamSccMachine.lean#L126) | §14 |
+| [`RamScc.mem_seen`](../DFVS/RamSccMachine.lean#L129-L131) · [statement](../DFVS/RamSccMachine.lean#L129-L130) · [proof](../DFVS/RamSccMachine.lean#L131) | §14 |
+| [`RamScc.seen_enter`](../DFVS/RamSccMachine.lean#L133-L138) · [statement](../DFVS/RamSccMachine.lean#L133-L134) · [proof](../DFVS/RamSccMachine.lean#L135-L138) | §14 |
+| [`RamScc.seen_leave`](../DFVS/RamSccMachine.lean#L141-L142) · [statement](../DFVS/RamSccMachine.lean#L141-L142) · [proof](../DFVS/RamSccMachine.lean#L142) | §14 |
+| [`RamScc.seen_blank`](../DFVS/RamSccMachine.lean#L145-L147) · [statement](../DFVS/RamSccMachine.lean#L145) · [proof](../DFVS/RamSccMachine.lean#L146-L147) | §14 |
+| [`RamScc.Bounded.mk`](../DFVS/RamSccMachine.lean#L151) | §14 |
+| [`RamScc.Bounded`](../DFVS/RamSccMachine.lean#L151-L154) | §14 |
+| [`RamScc.Bounded.casesOn`](../DFVS/RamSccMachine.lean#L151-L154) | §14 |
+| [`RamScc.Bounded.rec`](../DFVS/RamSccMachine.lean#L151-L154) | §14 |
+| [`RamScc.Bounded.recOn`](../DFVS/RamSccMachine.lean#L151-L154) | §14 |
+| [`RamScc.Bounded.counter`](../DFVS/RamSccMachine.lean#L152) | §14 |
+| [`RamScc.Bounded.cells`](../DFVS/RamSccMachine.lean#L153) | §14 |
+| [`RamScc.Bounded.labels`](../DFVS/RamSccMachine.lean#L154) | §14 |
+| [`RamScc.Bounded.test`](../DFVS/RamSccMachine.lean#L159-L177) · [statement](../DFVS/RamSccMachine.lean#L159-L160) · [proof](../DFVS/RamSccMachine.lean#L161-L177) | §14 |
+| [`RamScc.Bounded.step`](../DFVS/RamSccMachine.lean#L179-L201) · [statement](../DFVS/RamSccMachine.lean#L179-L180) · [proof](../DFVS/RamSccMachine.lean#L181-L201) | §14 |
+| [`RamScc.clock_bounds`](../DFVS/RamSccMachine.lean#L203-L213) · [statement](../DFVS/RamSccMachine.lean#L203-L207) · [proof](../DFVS/RamSccMachine.lean#L208-L213) | §14 |
+| [`RamScc.Rows.length`](../DFVS/RamSccMachine.lean#L215-L217) · [statement](../DFVS/RamSccMachine.lean#L215) · [proof](../DFVS/RamSccMachine.lean#L216-L217) | §14 |
+
+### [RamSccForest](../DFVS/RamSccForest.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamScc.Ordered`](../DFVS/RamSccForest.lean#L17-L21) | §14 |
+| [`RamScc.Good.mk`](../DFVS/RamSccForest.lean#L25) | §14 |
+| [`RamScc.Good`](../DFVS/RamSccForest.lean#L25-L27) | §14 |
+| [`RamScc.Good.casesOn`](../DFVS/RamSccForest.lean#L25-L27) | §14 |
+| [`RamScc.Good.rec`](../DFVS/RamSccForest.lean#L25-L27) | §14 |
+| [`RamScc.Good.recOn`](../DFVS/RamSccForest.lean#L25-L27) | §14 |
+| [`RamScc.Good.closed`](../DFVS/RamSccForest.lean#L26) | §14 |
+| [`RamScc.Good.order`](../DFVS/RamSccForest.lean#L27) | §14 |
+| [`RamScc.due`](../DFVS/RamSccForest.lean#L29) | §14 |
+| [`RamScc.Segment.mk`](../DFVS/RamSccForest.lean#L32) | §14 |
+| [`RamScc.Segment`](../DFVS/RamSccForest.lean#L32-L42) | §14 |
+| [`RamScc.Segment.casesOn`](../DFVS/RamSccForest.lean#L32-L42) | §14 |
+| [`RamScc.Segment.rec`](../DFVS/RamSccForest.lean#L32-L42) | §14 |
+| [`RamScc.Segment.recOn`](../DFVS/RamSccForest.lean#L32-L42) | §14 |
+| [`RamScc.Segment.good`](../DFVS/RamSccForest.lean#L34) | §14 |
+| [`RamScc.Segment.grows`](../DFVS/RamSccForest.lean#L35) | §14 |
+| [`RamScc.Segment.done`](../DFVS/RamSccForest.lean#L36) | §14 |
+| [`RamScc.Segment.out`](../DFVS/RamSccForest.lean#L37) | §14 |
+| [`RamScc.Segment.path`](../DFVS/RamSccForest.lean#L38) | §14 |
+| [`RamScc.Segment.old`](../DFVS/RamSccForest.lean#L39) | §14 |
+| [`RamScc.Segment.fresh`](../DFVS/RamSccForest.lean#L40) | §14 |
+| [`RamScc.Segment.size`](../DFVS/RamSccForest.lean#L41) | §14 |
+| [`RamScc.Segment.ticks`](../DFVS/RamSccForest.lean#L42) | §14 |
+| [`RamScc.Segment.cons`](../DFVS/RamSccForest.lean#L44-L74) · [statement](../DFVS/RamSccForest.lean#L44-L45) · [proof](../DFVS/RamSccForest.lean#L46-L74) | §14 |
+| [`RamScc.Segment.empty`](../DFVS/RamSccForest.lean#L76-L78) · [statement](../DFVS/RamSccForest.lean#L76) · [proof](../DFVS/RamSccForest.lean#L77-L78) | §14 |
+| [`RamScc.Segment.skip`](../DFVS/RamSccForest.lean#L80-L82) · [statement](../DFVS/RamSccForest.lean#L80) · [proof](../DFVS/RamSccForest.lean#L81-L82) | §14 |
+| [`RamScc.Segment.pop`](../DFVS/RamSccForest.lean#L88-L136) · [statement](../DFVS/RamSccForest.lean#L88-L91) · [proof](../DFVS/RamSccForest.lean#L92-L136) | [indexedsplit L93](indexedsplit.tex#L93) |
+| [`RamScc.Calls`](../DFVS/RamSccForest.lean#L142-L146) | §14 |
+| [`RamScc.Calls.row`](../DFVS/RamSccForest.lean#L148-L160) · [statement](../DFVS/RamSccForest.lean#L148-L152) · [proof](../DFVS/RamSccForest.lean#L153-L160) | [indexedsplit L76](indexedsplit.tex#L76) |
+| [`RamScc.calls`](../DFVS/RamSccForest.lean#L162-L186) · [statement](../DFVS/RamSccForest.lean#L162) · [proof](../DFVS/RamSccForest.lean#L163-L186) | [indexedsplit L76](indexedsplit.tex#L76) |
+| [`RamScc.Forest.mk`](../DFVS/RamSccForest.lean#L191) | §14 |
+| [`RamScc.Forest`](../DFVS/RamSccForest.lean#L191-L199) | §14 |
+| [`RamScc.Forest.casesOn`](../DFVS/RamSccForest.lean#L191-L199) | §14 |
+| [`RamScc.Forest.rec`](../DFVS/RamSccForest.lean#L191-L199) | §14 |
+| [`RamScc.Forest.recOn`](../DFVS/RamSccForest.lean#L191-L199) | §14 |
+| [`RamScc.Forest.good`](../DFVS/RamSccForest.lean#L192) | §14 |
+| [`RamScc.Forest.order`](../DFVS/RamSccForest.lean#L193) | §14 |
+| [`RamScc.Forest.rest`](../DFVS/RamSccForest.lean#L194) | §14 |
+| [`RamScc.Forest.full`](../DFVS/RamSccForest.lean#L195) | §14 |
+| [`RamScc.Forest.size`](../DFVS/RamSccForest.lean#L196) | §14 |
+| [`RamScc.Forest.small`](../DFVS/RamSccForest.lean#L197) | §14 |
+| [`RamScc.Forest.edge`](../DFVS/RamSccForest.lean#L198) | §14 |
+| [`RamScc.Forest.tied`](../DFVS/RamSccForest.lean#L199) | §14 |
+| [`RamScc.Forest.back`](../DFVS/RamSccForest.lean#L204-L213) · [statement](../DFVS/RamSccForest.lean#L204-L205) · [proof](../DFVS/RamSccForest.lean#L206-L213) | §14 |
+| [`RamScc.Forest.advance`](../DFVS/RamSccForest.lean#L216-L258) · [statement](../DFVS/RamSccForest.lean#L216-L217) · [proof](../DFVS/RamSccForest.lean#L218-L258) | [indexedsplit L99](indexedsplit.tex#L99) |
+| [`RamScc.Forest.complete`](../DFVS/RamSccForest.lean#L262-L276) · [statement](../DFVS/RamSccForest.lean#L262-L265) · [proof](../DFVS/RamSccForest.lean#L266-L276) | §14 |
+| [`RamScc.Finished.mk`](../DFVS/RamSccForest.lean#L280) | §14 |
+| [`RamScc.Finished`](../DFVS/RamSccForest.lean#L280-L283) | §14 |
+| [`RamScc.Finished.casesOn`](../DFVS/RamSccForest.lean#L280-L283) | §14 |
+| [`RamScc.Finished.rec`](../DFVS/RamSccForest.lean#L280-L283) | §14 |
+| [`RamScc.Finished.recOn`](../DFVS/RamSccForest.lean#L280-L283) | §14 |
+| [`RamScc.Finished.idle`](../DFVS/RamSccForest.lean#L281) | §14 |
+| [`RamScc.Finished.all`](../DFVS/RamSccForest.lean#L282) | §14 |
+| [`RamScc.Finished.forest`](../DFVS/RamSccForest.lean#L283) | §14 |
+| [`RamScc.pass_spec`](../DFVS/RamSccForest.lean#L287-L307) · [statement](../DFVS/RamSccForest.lean#L287-L289) · [proof](../DFVS/RamSccForest.lean#L290-L307) | §14 |
+
+### [RamSccOrder](../DFVS/RamSccOrder.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamScc.Correct.mk`](../DFVS/RamSccOrder.lean#L12) | §14 |
+| [`RamScc.Correct`](../DFVS/RamSccOrder.lean#L12-L15) | §14 |
+| [`RamScc.Correct.casesOn`](../DFVS/RamSccOrder.lean#L12-L15) | §14 |
+| [`RamScc.Correct.rec`](../DFVS/RamSccOrder.lean#L12-L15) | §14 |
+| [`RamScc.Correct.recOn`](../DFVS/RamSccOrder.lean#L12-L15) | §14 |
+| [`RamScc.Correct.small`](../DFVS/RamSccOrder.lean#L13) | §14 |
+| [`RamScc.Correct.anti`](../DFVS/RamSccOrder.lean#L14) | §14 |
+| [`RamScc.Correct.tied`](../DFVS/RamSccOrder.lean#L15) | §14 |
+| [`RamScc.passes`](../DFVS/RamSccOrder.lean#L22-L32) · [statement](../DFVS/RamSccOrder.lean#L22-L26) · [proof](../DFVS/RamSccOrder.lean#L27-L32) | §14 |
+| [`RamScc.rank_spec`](../DFVS/RamSccOrder.lean#L34-L45) · [statement](../DFVS/RamSccOrder.lean#L34-L35) · [proof](../DFVS/RamSccOrder.lean#L36-L45) | [indexedsplit L52](indexedsplit.tex#L52), [indexedsplit L60](indexedsplit.tex#L60) |
+| [`RamScc.rankFrom`](../DFVS/RamSccOrder.lean#L50-L54) | §14 |
+| [`RamScc.rankFrom_eq`](../DFVS/RamSccOrder.lean#L57-L60) · [statement](../DFVS/RamSccOrder.lean#L57-L58) · [proof](../DFVS/RamSccOrder.lean#L59-L60) | §14 |
+| [`RamScc.initialized_spec`](../DFVS/RamSccOrder.lean#L65-L69) · [statement](../DFVS/RamSccOrder.lean#L65-L67) · [proof](../DFVS/RamSccOrder.lean#L68-L69) | §14 |
+| [`RamScc.numbering`](../DFVS/RamSccOrder.lean#L72-L78) | §14 |
+
+### [RamSccRows](../DFVS/RamSccRows.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamScc.Tables.mk`](../DFVS/RamSccRows.lean#L17) | §14 |
+| [`RamScc.Tables.mk.noConfusion`](../DFVS/RamSccRows.lean#L17) | §14 |
+| [`RamScc.Tables`](../DFVS/RamSccRows.lean#L17-L19) | §14 |
+| [`RamScc.Tables.casesOn`](../DFVS/RamSccRows.lean#L17-L19) | §14 |
+| [`RamScc.Tables.noConfusion`](../DFVS/RamSccRows.lean#L17-L19) | §14 |
+| [`RamScc.Tables.rec`](../DFVS/RamSccRows.lean#L17-L19) | §14 |
+| [`RamScc.Tables.recOn`](../DFVS/RamSccRows.lean#L17-L19) | §14 |
+| [`RamScc.Tables.fwd`](../DFVS/RamSccRows.lean#L18) | §14 |
+| [`RamScc.Tables.rev`](../DFVS/RamSccRows.lean#L19) | §14 |
+| [`RamScc.empty`](../DFVS/RamSccRows.lean#L21) | §14 |
+| [`RamScc.clear`](../DFVS/RamSccRows.lean#L25-L26) | §14 |
+| [`RamScc.emit`](../DFVS/RamSccRows.lean#L28-L29) | §14 |
+| [`RamScc.load`](../DFVS/RamSccRows.lean#L31-L36) | [indexedsplit L19](indexedsplit.tex#L19) |
+| [`RamScc.tables`](../DFVS/RamSccRows.lean#L38-L39) | §14 |
+| [`RamScc.cleared`](../DFVS/RamSccRows.lean#L41-L50) (private) · [statement](../DFVS/RamSccRows.lean#L41-L43) · [proof](../DFVS/RamSccRows.lean#L44-L50) | §14 |
+| [`RamScc.clear_eq`](../DFVS/RamSccRows.lean#L52-L60) · [statement](../DFVS/RamSccRows.lean#L52-L53) · [proof](../DFVS/RamSccRows.lean#L54-L60) | §14 |
+| [`RamScc.Represents.mk`](../DFVS/RamSccRows.lean#L64) | §14 |
+| [`RamScc.Represents`](../DFVS/RamSccRows.lean#L64-L68) | §14 |
+| [`RamScc.Represents.casesOn`](../DFVS/RamSccRows.lean#L64-L68) | §14 |
+| [`RamScc.Represents.rec`](../DFVS/RamSccRows.lean#L64-L68) | §14 |
+| [`RamScc.Represents.recOn`](../DFVS/RamSccRows.lean#L64-L68) | §14 |
+| [`RamScc.Represents.fwd`](../DFVS/RamSccRows.lean#L65) | §14 |
+| [`RamScc.Represents.rev`](../DFVS/RamSccRows.lean#L66) | §14 |
+| [`RamScc.Represents.fwd_len`](../DFVS/RamSccRows.lean#L67) | §14 |
+| [`RamScc.Represents.rev_len`](../DFVS/RamSccRows.lean#L68) | §14 |
+| [`RamScc.prepend_length`](../DFVS/RamSccRows.lean#L70-L79) (private) · [statement](../DFVS/RamSccRows.lean#L70-L71) · [proof](../DFVS/RamSccRows.lean#L72-L79) | §14 |
+| [`RamScc.Represents.add`](../DFVS/RamSccRows.lean#L83-L99) (private) · [statement](../DFVS/RamSccRows.lean#L83-L84) · [proof](../DFVS/RamSccRows.lean#L85-L99) | §14 |
+| [`RamScc.Represents.weaken`](../DFVS/RamSccRows.lean#L102-L103) (private) · [statement](../DFVS/RamSccRows.lean#L102) · [proof](../DFVS/RamSccRows.lean#L103) | §14 |
+| [`RamScc.Represents.conditional`](../DFVS/RamSccRows.lean#L105-L111) (private) · [statement](../DFVS/RamSccRows.lean#L105-L108) · [proof](../DFVS/RamSccRows.lean#L109-L111) | §14 |
+| [`RamScc.relation`](../DFVS/RamSccRows.lean#L113-L115) | §14 |
+| [`RamScc.tables_spec`](../DFVS/RamSccRows.lean#L117-L134) · [statement](../DFVS/RamSccRows.lean#L117-L118) · [proof](../DFVS/RamSccRows.lean#L119-L134) | [indexedsplit L26](indexedsplit.tex#L26) |
+| [`RamScc.residualRows`](../DFVS/RamSccRows.lean#L138-L146) · [statement](../DFVS/RamSccRows.lean#L138-L140) · [proof](../DFVS/RamSccRows.lean#L141-L146) | §14 |
+| [`RamScc.residualNumbering`](../DFVS/RamSccRows.lean#L150-L154) | §14 |
+
+### [RamScc](../DFVS/RamScc.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamScc.programFrom`](../DFVS/RamScc.lean#L17-L25) | [indexedsplit L19](indexedsplit.tex#L19) |
+| [`RamScc.program`](../DFVS/RamScc.lean#L27-L28) | §14 |
+| [`RamScc.time_programFrom`](../DFVS/RamScc.lean#L30-L34) · [statement](../DFVS/RamScc.lean#L30-L32) · [proof](../DFVS/RamScc.lean#L33-L34) | [indexedsplit L106](indexedsplit.tex#L106) |
+| [`RamScc.programFrom_spec`](../DFVS/RamScc.lean#L38-L51) · [statement](../DFVS/RamScc.lean#L38-L42) · [proof](../DFVS/RamScc.lean#L43-L51) | [indexedsplit L52](indexedsplit.tex#L52), [indexedsplit L60](indexedsplit.tex#L60) |
+| [`RamScc.program_spec`](../DFVS/RamScc.lean#L53-L58) · [statement](../DFVS/RamScc.lean#L53-L57) · [proof](../DFVS/RamScc.lean#L58) | §14 |
+
+### [RamSccBounds](../DFVS/RamSccBounds.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamScc.Linked`](../DFVS/RamSccBounds.lean#L9-L10) | §14 |
+| [`RamScc.Linked.test`](../DFVS/RamSccBounds.lean#L14-L22) · [statement](../DFVS/RamSccBounds.lean#L14) · [proof](../DFVS/RamSccBounds.lean#L15-L22) | §14 |
+| [`RamScc.Linked.step`](../DFVS/RamSccBounds.lean#L24-L41) · [statement](../DFVS/RamSccBounds.lean#L24) · [proof](../DFVS/RamSccBounds.lean#L25-L41) | §14 |
+| [`RamScc.clock_linked`](../DFVS/RamSccBounds.lean#L43-L48) · [statement](../DFVS/RamSccBounds.lean#L43-L44) · [proof](../DFVS/RamSccBounds.lean#L45-L48) | §14 |
+| [`RamScc.Safe.mk`](../DFVS/RamSccBounds.lean#L52) | §14 |
+| [`RamScc.Safe`](../DFVS/RamSccBounds.lean#L52-L57) | §14 |
+| [`RamScc.Safe.casesOn`](../DFVS/RamSccBounds.lean#L52-L57) | §14 |
+| [`RamScc.Safe.rec`](../DFVS/RamSccBounds.lean#L52-L57) | §14 |
+| [`RamScc.Safe.recOn`](../DFVS/RamSccBounds.lean#L52-L57) | §14 |
+| [`RamScc.Safe.roots`](../DFVS/RamSccBounds.lean#L53) | §14 |
+| [`RamScc.Safe.increment`](../DFVS/RamSccBounds.lean#L54) | §14 |
+| [`RamScc.Safe.stack`](../DFVS/RamSccBounds.lean#L55) | §14 |
+| [`RamScc.Safe.label`](../DFVS/RamSccBounds.lean#L56) | §14 |
+| [`RamScc.Safe.pointers`](../DFVS/RamSccBounds.lean#L57) | §14 |
+| [`RamScc.safe`](../DFVS/RamSccBounds.lean#L61-L73) · [statement](../DFVS/RamSccBounds.lean#L61-L62) · [proof](../DFVS/RamSccBounds.lean#L63-L73) | §14 |
+| [`RamScc.safe_passes`](../DFVS/RamSccBounds.lean#L75-L81) · [statement](../DFVS/RamSccBounds.lean#L75-L79) · [proof](../DFVS/RamSccBounds.lean#L80-L81) | [indexedsplit L110](indexedsplit.tex#L110), [indexedsplit L117](indexedsplit.tex#L117) |
+| [`RamScc.table_prefix`](../DFVS/RamSccBounds.lean#L84-L89) · [statement](../DFVS/RamSccBounds.lean#L84-L87) · [proof](../DFVS/RamSccBounds.lean#L88-L89) | [indexedsplit L28](indexedsplit.tex#L28) |
+
+### [RamGraphSearch](../DFVS/RamGraphSearch.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.walkWire`](../DFVS/RamGraphSearch.lean#L17-L21) | [indexedsplit L128](indexedsplit.tex#L128) |
+| [`Indexed.Data.walkNet`](../DFVS/RamGraphSearch.lean#L23-L25) | §14 |
+| [`Indexed.Data.live`](../DFVS/RamGraphSearch.lean#L27) | §14 |
+| [`Indexed.Data.step_arc`](../DFVS/RamGraphSearch.lean#L29-L35) (private) · [statement](../DFVS/RamGraphSearch.lean#L29-L30) · [proof](../DFVS/RamGraphSearch.lean#L31-L35) | §14 |
+| [`Indexed.Data.arc_cases`](../DFVS/RamGraphSearch.lean#L37-L57) (private) · [statement](../DFVS/RamGraphSearch.lean#L37-L39) · [proof](../DFVS/RamGraphSearch.lean#L40-L57) | §14 |
+| [`Indexed.Data.walk_orig`](../DFVS/RamGraphSearch.lean#L59-L69) (private) · [statement](../DFVS/RamGraphSearch.lean#L59-L61) · [proof](../DFVS/RamGraphSearch.lean#L62-L69) | §14 |
+| [`Indexed.Data.walk_src`](../DFVS/RamGraphSearch.lean#L71-L83) (private) · [statement](../DFVS/RamGraphSearch.lean#L71-L73) · [proof](../DFVS/RamGraphSearch.lean#L74-L83) | §14 |
+| [`Indexed.Data.walk_iff`](../DFVS/RamGraphSearch.lean#L85-L104) · [statement](../DFVS/RamGraphSearch.lean#L85-L86) · [proof](../DFVS/RamGraphSearch.lean#L87-L104) | §14 |
+| [`Indexed.Data.reach`](../DFVS/RamGraphSearch.lean#L110-L117) | §14 |
+| [`Indexed.Data.labels`](../DFVS/RamGraphSearch.lean#L119-L125) | §14 |
+| [`Indexed.Data.internalEdge`](../DFVS/RamGraphSearch.lean#L127-L128) | §14 |
+| [`Indexed.Data.pivot`](../DFVS/RamGraphSearch.lean#L130-L132) | [indexedsplit L128](indexedsplit.tex#L128) |
+| [`Indexed.Data.time_reach`](../DFVS/RamGraphSearch.lean#L134-L140) · [statement](../DFVS/RamGraphSearch.lean#L134) · [proof](../DFVS/RamGraphSearch.lean#L135-L140) | [indexedsweep L87](indexedsweep.tex#L87) |
+| [`Indexed.Data.time_labels`](../DFVS/RamGraphSearch.lean#L142-L149) · [statement](../DFVS/RamGraphSearch.lean#L142-L143) · [proof](../DFVS/RamGraphSearch.lean#L144-L149) | §14 |
+| [`Indexed.Data.time_pivot`](../DFVS/RamGraphSearch.lean#L151-L155) · [statement](../DFVS/RamGraphSearch.lean#L151) · [proof](../DFVS/RamGraphSearch.lean#L152-L155) | [indexedsplit L137](indexedsplit.tex#L137), [indexedsplit L143](indexedsplit.tex#L143) |
+| [`Indexed.Data.Valid.reach`](../DFVS/RamGraphSearch.lean#L158-L163) · [statement](../DFVS/RamGraphSearch.lean#L158-L159) · [proof](../DFVS/RamGraphSearch.lean#L160-L163) | [indexedsweep L87](indexedsweep.tex#L87) |
+| [`Indexed.Data.Valid.labels`](../DFVS/RamGraphSearch.lean#L165-L169) · [statement](../DFVS/RamGraphSearch.lean#L165-L166) · [proof](../DFVS/RamGraphSearch.lean#L167-L169) | §14 |
+| [`Indexed.Data.pivot_fold`](../DFVS/RamGraphSearch.lean#L173-L178) (private) · [statement](../DFVS/RamGraphSearch.lean#L173-L175) · [proof](../DFVS/RamGraphSearch.lean#L176-L178) | §14 |
+| [`Indexed.Data.forward`](../DFVS/RamGraphSearch.lean#L181-L185) (private) · [statement](../DFVS/RamGraphSearch.lean#L181-L182) · [proof](../DFVS/RamGraphSearch.lean#L183-L185) | §14 |
+| [`Indexed.Data.closed`](../DFVS/RamGraphSearch.lean#L188-L194) (private) · [statement](../DFVS/RamGraphSearch.lean#L188-L189) · [proof](../DFVS/RamGraphSearch.lean#L190-L194) | §14 |
+| [`Indexed.Data.Valid.pivot`](../DFVS/RamGraphSearch.lean#L196-L226) · [statement](../DFVS/RamGraphSearch.lean#L196-L198) · [proof](../DFVS/RamGraphSearch.lean#L199-L226) | [indexedsplit L137](indexedsplit.tex#L137), [indexedsplit L143](indexedsplit.tex#L143) |
+
+### [RamMedianProgram](../DFVS/RamMedianProgram.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamMedian.entry`](../DFVS/RamMedianProgram.lean#L17-L19) | §14 |
+| [`RamMedian.Bins`](../DFVS/RamMedianProgram.lean#L21) | §14 |
+| [`RamMedian.clear`](../DFVS/RamMedianProgram.lean#L23) | §14 |
+| [`RamMedian.add`](../DFVS/RamMedianProgram.lean#L25-L26) | §14 |
+| [`RamMedian.arcTime`](../DFVS/RamMedianProgram.lean#L28) | §14 |
+| [`RamMedian.fill`](../DFVS/RamMedianProgram.lean#L30-L33) | §14 |
+| [`RamMedian.Prefix`](../DFVS/RamMedianProgram.lean#L35) | §14 |
+| [`RamMedian.advance`](../DFVS/RamMedianProgram.lean#L38-L40) | §14 |
+| [`RamMedian.side`](../DFVS/RamMedianProgram.lean#L42) | §14 |
+| [`RamMedian.pair`](../DFVS/RamMedianProgram.lean#L44-L47) | §14 |
+| [`RamMedian.program`](../DFVS/RamMedianProgram.lean#L51-L62) | §14 |
+| [`RamMedian.time_eq`](../DFVS/RamMedianProgram.lean#L64-L68) · [statement](../DFVS/RamMedianProgram.lean#L64-L65) · [proof](../DFVS/RamMedianProgram.lean#L66-L68) | [indexedsplit L168](indexedsplit.tex#L168), [indexedsplit L175](indexedsplit.tex#L175) |
+| [`RamMedian.time_program`](../DFVS/RamMedianProgram.lean#L70-L73) · [statement](../DFVS/RamMedianProgram.lean#L70-L71) · [proof](../DFVS/RamMedianProgram.lean#L72-L73) | §14 |
+| [`RamMedian.clear_eq`](../DFVS/RamMedianProgram.lean#L76-L81) · [statement](../DFVS/RamMedianProgram.lean#L76) · [proof](../DFVS/RamMedianProgram.lean#L77-L81) | §14 |
+| [`RamMedian.events`](../DFVS/RamMedianProgram.lean#L84) | §14 |
+| [`RamMedian.fill_eq`](../DFVS/RamMedianProgram.lean#L87-L90) · [statement](../DFVS/RamMedianProgram.lean#L87-L88) · [proof](../DFVS/RamMedianProgram.lean#L89-L90) | [indexedsplit L201](indexedsplit.tex#L201) |
+| [`RamMedian.bin_count`](../DFVS/RamMedianProgram.lean#L94-L102) · [statement](../DFVS/RamMedianProgram.lean#L94-L95) · [proof](../DFVS/RamMedianProgram.lean#L96-L102) | §14 |
+| [`RamMedian.scan_eq`](../DFVS/RamMedianProgram.lean#L104-L112) · [statement](../DFVS/RamMedianProgram.lean#L104-L106) · [proof](../DFVS/RamMedianProgram.lean#L107-L112) | [indexedsplit L210](indexedsplit.tex#L210) |
+| [`RamMedian.counter_bounds`](../DFVS/RamMedianProgram.lean#L117-L124) · [statement](../DFVS/RamMedianProgram.lean#L117-L119) · [proof](../DFVS/RamMedianProgram.lean#L120-L124) | §14 |
+| [`RamMedian.events_count`](../DFVS/RamMedianProgram.lean#L129-L157) · [statement](../DFVS/RamMedianProgram.lean#L129-L131) · [proof](../DFVS/RamMedianProgram.lean#L132-L157) | [indexedsplit L207](indexedsplit.tex#L207) |
+| [`RamMedian.total_mass`](../DFVS/RamMedianProgram.lean#L159-L164) · [statement](../DFVS/RamMedianProgram.lean#L159) · [proof](../DFVS/RamMedianProgram.lean#L160-L164) | §14 |
+| [`RamMedian.program_value`](../DFVS/RamMedianProgram.lean#L166-L176) · [statement](../DFVS/RamMedianProgram.lean#L166-L170) · [proof](../DFVS/RamMedianProgram.lean#L171-L176) | §14 |
+
+### [RamMedianOrder](../DFVS/RamMedianOrder.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamMedian.net`](../DFVS/RamMedianOrder.lean#L10-L11) | §14 |
+| [`RamMedian.classicalEq`](../DFVS/RamMedianOrder.lean#L13-L14) (private) | §14 |
+| [`RamMedian.net_eq`](../DFVS/RamMedianOrder.lean#L16-L19) · [statement](../DFVS/RamMedianOrder.lean#L16-L17) · [proof](../DFVS/RamMedianOrder.lean#L18-L19) | §14 |
+| [`RamMedian.allowed_eq`](../DFVS/RamMedianOrder.lean#L21-L26) · [statement](../DFVS/RamMedianOrder.lean#L21-L22) · [proof](../DFVS/RamMedianOrder.lean#L23-L26) | §14 |
+| [`RamMedian.encoded_side`](../DFVS/RamMedianOrder.lean#L28-L33) (private) · [statement](../DFVS/RamMedianOrder.lean#L28-L30) · [proof](../DFVS/RamMedianOrder.lean#L31-L33) | §14 |
+| [`RamMedian.Chain.mk`](../DFVS/RamMedianOrder.lean#L35) | §14 |
+| [`RamMedian.Chain`](../DFVS/RamMedianOrder.lean#L35-L42) | §14 |
+| [`RamMedian.Chain.casesOn`](../DFVS/RamMedianOrder.lean#L35-L42) | §14 |
+| [`RamMedian.Chain.rec`](../DFVS/RamMedianOrder.lean#L35-L42) | §14 |
+| [`RamMedian.Chain.recOn`](../DFVS/RamMedianOrder.lean#L35-L42) | §14 |
+| [`RamMedian.Chain.opt`](../DFVS/RamMedianOrder.lean#L37) | §14 |
+| [`RamMedian.Chain.ordered`](../DFVS/RamMedianOrder.lean#L38) | §14 |
+| [`RamMedian.Chain.extreme`](../DFVS/RamMedianOrder.lean#L39) | §14 |
+| [`RamMedian.Chain.adj`](../DFVS/RamMedianOrder.lean#L41) | §14 |
+| [`RamMedian.lower`](../DFVS/RamMedianOrder.lean#L46-L49) · [statement](../DFVS/RamMedianOrder.lean#L46-L47) · [proof](../DFVS/RamMedianOrder.lean#L48-L49) | §14 |
+| [`RamMedian.chain`](../DFVS/RamMedianOrder.lean#L51-L83) · [statement](../DFVS/RamMedianOrder.lean#L51-L54) · [proof](../DFVS/RamMedianOrder.lean#L55-L83) | §14 |
+
+### [RamMedian](../DFVS/RamMedian.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamMedian.entry_spec`](../DFVS/RamMedian.lean#L17-L27) · [statement](../DFVS/RamMedian.lean#L17-L22) · [proof](../DFVS/RamMedian.lean#L23-L27) | [indexedsplit L196](indexedsplit.tex#L196) |
+| [`RamMedian.entry_le`](../DFVS/RamMedian.lean#L30-L35) · [statement](../DFVS/RamMedian.lean#L30-L32) · [proof](../DFVS/RamMedian.lean#L33-L35) | §14 |
+| [`RamMedian.pair_spec`](../DFVS/RamMedian.lean#L37-L75) · [statement](../DFVS/RamMedian.lean#L37-L43) · [proof](../DFVS/RamMedian.lean#L44-L75) | §14 |
+| [`RamMedian.program_of_eq`](../DFVS/RamMedian.lean#L79-L95) · [statement](../DFVS/RamMedian.lean#L79-L89) · [proof](../DFVS/RamMedian.lean#L90-L95) | §14 |
+| [`RamMedian.root`](../DFVS/RamMedian.lean#L97-L99) | §14 |
+| [`RamMedian.program_spec`](../DFVS/RamMedian.lean#L101-L111) · [statement](../DFVS/RamMedian.lean#L101-L110) · [proof](../DFVS/RamMedian.lean#L111) | [indexedsplit L168](indexedsplit.tex#L168), [indexedsplit L175](indexedsplit.tex#L175) |
+
+### [RamMedianBounds](../DFVS/RamMedianBounds.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamMedian.outside_bin`](../DFVS/RamMedianBounds.lean#L7-L15) · [statement](../DFVS/RamMedianBounds.lean#L7-L8) · [proof](../DFVS/RamMedianBounds.lean#L9-L15) | §14 |
+| [`RamMedian.partial_bin`](../DFVS/RamMedianBounds.lean#L21-L30) · [statement](../DFVS/RamMedianBounds.lean#L21-L22) · [proof](../DFVS/RamMedianBounds.lean#L23-L30) | [indexedsplit L222](indexedsplit.tex#L222), [indexedsplit L229](indexedsplit.tex#L229) |
+| [`RamMedian.prefix_bounds`](../DFVS/RamMedianBounds.lean#L32-L61) · [statement](../DFVS/RamMedianBounds.lean#L32-L36) · [proof](../DFVS/RamMedianBounds.lean#L37-L61) | [indexedsplit L222](indexedsplit.tex#L222), [indexedsplit L229](indexedsplit.tex#L229) |
+| [`RamMedian.event_bounds`](../DFVS/RamMedianBounds.lean#L65-L75) · [statement](../DFVS/RamMedianBounds.lean#L65-L69) · [proof](../DFVS/RamMedianBounds.lean#L70-L75) | [indexedsplit L231](indexedsplit.tex#L231) |
+
+### [RamDivision](../DFVS/RamDivision.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Division.mk`](../DFVS/RamDivision.lean#L6) | §14 |
+| [`Indexed.Division.mk.noConfusion`](../DFVS/RamDivision.lean#L6) | §14 |
+| [`Indexed.Division`](../DFVS/RamDivision.lean#L6-L10) | §14 |
+| [`Indexed.Division.casesOn`](../DFVS/RamDivision.lean#L6-L10) | §14 |
+| [`Indexed.Division.noConfusion`](../DFVS/RamDivision.lean#L6-L10) | §14 |
+| [`Indexed.Division.rec`](../DFVS/RamDivision.lean#L6-L10) | §14 |
+| [`Indexed.Division.recOn`](../DFVS/RamDivision.lean#L6-L10) | §14 |
+| [`Indexed.Division.S`](../DFVS/RamDivision.lean#L7) | §14 |
+| [`Indexed.Division.A`](../DFVS/RamDivision.lean#L8) | §14 |
+| [`Indexed.Division.B`](../DFVS/RamDivision.lean#L9) | §14 |
+| [`Indexed.Division.budget`](../DFVS/RamDivision.lean#L10) | §14 |
+| [`Indexed.Division.plan`](../DFVS/RamDivision.lean#L12-L14) | §14 |
+
+### [RamDivideRoot](../DFVS/RamDivideRoot.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.AtRoot`](../DFVS/RamDivideRoot.lean#L13-L20) | §14 |
+| [`Indexed.Data.rootPair`](../DFVS/RamDivideRoot.lean#L25-L36) | [indexedsplit L242](indexedsplit.tex#L242) |
+| [`Indexed.Data.rootPair_time`](../DFVS/RamDivideRoot.lean#L38-L58) · [statement](../DFVS/RamDivideRoot.lean#L38-L39) · [proof](../DFVS/RamDivideRoot.lean#L40-L58) | [indexedsplit L309](indexedsplit.tex#L309) |
+| [`Indexed.Data.failed`](../DFVS/RamDivideRoot.lean#L60-L70) (private) · [statement](../DFVS/RamDivideRoot.lean#L60-L62) · [proof](../DFVS/RamDivideRoot.lean#L63-L70) | §14 |
+| [`Indexed.Data.fail_post`](../DFVS/RamDivideRoot.lean#L72-L77) (private) · [statement](../DFVS/RamDivideRoot.lean#L72-L74) · [proof](../DFVS/RamDivideRoot.lean#L75-L77) | §14 |
+| [`Indexed.Data.pair_post`](../DFVS/RamDivideRoot.lean#L79-L89) (private) · [statement](../DFVS/RamDivideRoot.lean#L79-L83) · [proof](../DFVS/RamDivideRoot.lean#L84-L89) | §14 |
+| [`Indexed.Data.Valid.rootPair`](../DFVS/RamDivideRoot.lean#L91-L112) · [statement](../DFVS/RamDivideRoot.lean#L91-L92) · [proof](../DFVS/RamDivideRoot.lean#L93-L112) | [indexedsplit L249](indexedsplit.tex#L249) |
+
+### [RamDivideRegion](../DFVS/RamDivideRegion.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.outside_iff`](../DFVS/RamDivideRegion.lean#L15-L27) · [statement](../DFVS/RamDivideRegion.lean#L15-L16) · [proof](../DFVS/RamDivideRegion.lean#L17-L27) | §14 |
+| [`Indexed.Data.acyclicRegion`](../DFVS/RamDivideRegion.lean#L32-L35) | §14 |
+| [`Indexed.Data.Valid.acyclicRegion`](../DFVS/RamDivideRegion.lean#L37-L41) · [statement](../DFVS/RamDivideRegion.lean#L37-L38) · [proof](../DFVS/RamDivideRegion.lean#L39-L41) | §14 |
+| [`Indexed.Data.time_acyclicRegion`](../DFVS/RamDivideRegion.lean#L43-L48) · [statement](../DFVS/RamDivideRegion.lean#L43-L44) · [proof](../DFVS/RamDivideRegion.lean#L45-L48) | §14 |
+| [`Indexed.Data.finishRegion`](../DFVS/RamDivideRegion.lean#L50-L52) | §14 |
+| [`Indexed.Data.Valid.finishRegion`](../DFVS/RamDivideRegion.lean#L55-L62) · [statement](../DFVS/RamDivideRegion.lean#L55-L58) · [proof](../DFVS/RamDivideRegion.lean#L59-L62) | §14 |
+| [`Indexed.Data.time_finishRegion`](../DFVS/RamDivideRegion.lean#L64-L69) · [statement](../DFVS/RamDivideRegion.lean#L64-L65) · [proof](../DFVS/RamDivideRegion.lean#L66-L69) | §14 |
+| [`Indexed.Data.regions`](../DFVS/RamDivideRegion.lean#L71-L86) | [indexedsplit L242](indexedsplit.tex#L242) |
+| [`Indexed.Data.time_regions`](../DFVS/RamDivideRegion.lean#L88-L103) · [statement](../DFVS/RamDivideRegion.lean#L88-L89) · [proof](../DFVS/RamDivideRegion.lean#L90-L103) | [indexedsplit L252](indexedsplit.tex#L252), [indexedsplit L259](indexedsplit.tex#L259) |
+| [`Indexed.Data.Valid.regions`](../DFVS/RamDivideRegion.lean#L105-L140) · [statement](../DFVS/RamDivideRegion.lean#L105-L109) · [proof](../DFVS/RamDivideRegion.lean#L110-L140) | [indexedsplit L252](indexedsplit.tex#L252), [indexedsplit L259](indexedsplit.tex#L259) |
+
+### [RamDivide](../DFVS/RamDivide.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.continue_round`](../DFVS/RamDivide.lean#L21-L49) (private) · [statement](../DFVS/RamDivide.lean#L21-L28) · [proof](../DFVS/RamDivide.lean#L29-L49) | §14 |
+| [`Indexed.Data.smaller`](../DFVS/RamDivide.lean#L56) | §14 |
+| [`Indexed.Data.rounds`](../DFVS/RamDivide.lean#L58-L68) | §14 |
+| [`Indexed.Data.smaller_plan`](../DFVS/RamDivide.lean#L71-L75) · [statement](../DFVS/RamDivide.lean#L71-L72) · [proof](../DFVS/RamDivide.lean#L73-L75) | §14 |
+| [`Indexed.Data.Valid.rounds`](../DFVS/RamDivide.lean#L77-L111) · [statement](../DFVS/RamDivide.lean#L77-L79) · [proof](../DFVS/RamDivide.lean#L80-L111) | §14 |
+| [`Indexed.Data.rounds_time`](../DFVS/RamDivide.lean#L113-L135) · [statement](../DFVS/RamDivide.lean#L113-L114) · [proof](../DFVS/RamDivide.lean#L115-L135) | [indexedsplit L311](indexedsplit.tex#L311) |
+| [`Indexed.Data.split`](../DFVS/RamDivide.lean#L139-L150) | [indexedsplit L286](indexedsplit.tex#L286) |
+| [`Indexed.Data.empty_good`](../DFVS/RamDivide.lean#L153-L162) (private) · [statement](../DFVS/RamDivide.lean#L153-L154) · [proof](../DFVS/RamDivide.lean#L155-L162) | §14 |
+| [`Indexed.Data.Valid.split_spec`](../DFVS/RamDivide.lean#L164-L192) · [statement](../DFVS/RamDivide.lean#L164-L166) · [proof](../DFVS/RamDivide.lean#L167-L192) | [indexedsplit L285](indexedsplit.tex#L285), [indexedsplit L291](indexedsplit.tex#L291) |
+| [`Indexed.Data.Valid.split_time`](../DFVS/RamDivide.lean#L194-L214) · [statement](../DFVS/RamDivide.lean#L194-L195) · [proof](../DFVS/RamDivide.lean#L196-L214) | [indexedsplit L285](indexedsplit.tex#L285), [indexedsplit L291](indexedsplit.tex#L291) |
+
+### [RamDivideBounds](../DFVS/RamDivideBounds.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.dimensions`](../DFVS/RamDivideBounds.lean#L20-L34) · [statement](../DFVS/RamDivideBounds.lean#L20-L24) · [proof](../DFVS/RamDivideBounds.lean#L25-L34) | [indexedsplit L317](indexedsplit.tex#L317), [indexedsplit L324](indexedsplit.tex#L324) |
+| [`Indexed.Data.Active`](../DFVS/RamDivideBounds.lean#L39-L45) | §14 |
+| [`Indexed.Data.Active.casesOn`](../DFVS/RamDivideBounds.lean#L39-L45) | §14 |
+| [`Indexed.Data.Active.rec`](../DFVS/RamDivideBounds.lean#L39-L45) | §14 |
+| [`Indexed.Data.Active.recOn`](../DFVS/RamDivideBounds.lean#L39-L45) | §14 |
+| [`Indexed.Data.Active.first`](../DFVS/RamDivideBounds.lean#L40-L41) | §14 |
+| [`Indexed.Data.Active.retry`](../DFVS/RamDivideBounds.lean#L42-L45) | §14 |
+| [`Indexed.Data.Active.counter`](../DFVS/RamDivideBounds.lean#L47-L50) · [statement](../DFVS/RamDivideBounds.lean#L47) · [proof](../DFVS/RamDivideBounds.lean#L48-L50) | §14 |
+| [`Indexed.Data.Active.tables`](../DFVS/RamDivideBounds.lean#L54-L83) · [statement](../DFVS/RamDivideBounds.lean#L54-L62) · [proof](../DFVS/RamDivideBounds.lean#L63-L83) | [indexedsplit L317](indexedsplit.tex#L317), [indexedsplit L324](indexedsplit.tex#L324) |
+| [`Indexed.Data.split_budget`](../DFVS/RamDivideBounds.lean#L85-L89) · [statement](../DFVS/RamDivideBounds.lean#L85-L86) · [proof](../DFVS/RamDivideBounds.lean#L87-L89) | [indexedsplit L330](indexedsplit.tex#L330) |
+
+## [15. Generating the branches in order](indexedticket.tex)
+
+### [RamTicketCode](../DFVS/RamTicketCode.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.binom`](../DFVS/RamTicketCode.lean#L22-L26) | §15 |
+| [`RamTicket.binom_eq`](../DFVS/RamTicketCode.lean#L28-L33) · [statement](../DFVS/RamTicketCode.lean#L28) · [proof](../DFVS/RamTicketCode.lean#L29-L33) | §15 |
+| [`RamTicket.binom_numerator`](../DFVS/RamTicketCode.lean#L35-L38) · [statement](../DFVS/RamTicketCode.lean#L35) · [proof](../DFVS/RamTicketCode.lean#L36-L38) | §15 |
+| [`RamTicket.radixOptions`](../DFVS/RamTicketCode.lean#L40-L42) | §15 |
+| [`RamTicket.radixOptions_eq`](../DFVS/RamTicketCode.lean#L44-L45) · [statement](../DFVS/RamTicketCode.lean#L44) · [proof](../DFVS/RamTicketCode.lean#L45) | §15 |
+| [`RamTicket.Index.mk`](../DFVS/RamTicketCode.lean#L47) | §15 |
+| [`RamTicket.Index.mk.noConfusion`](../DFVS/RamTicketCode.lean#L47) | §15 |
+| [`RamTicket.Index`](../DFVS/RamTicketCode.lean#L47-L53) | [indexedticket L133](indexedticket.tex#L133) |
+| [`RamTicket.Index.casesOn`](../DFVS/RamTicketCode.lean#L47-L53) | §15 |
+| [`RamTicket.Index.noConfusion`](../DFVS/RamTicketCode.lean#L47-L53) | §15 |
+| [`RamTicket.Index.rec`](../DFVS/RamTicketCode.lean#L47-L53) | §15 |
+| [`RamTicket.Index.recOn`](../DFVS/RamTicketCode.lean#L47-L53) | §15 |
+| [`RamTicket.Index.limit`](../DFVS/RamTicketCode.lean#L48) | §15 |
+| [`RamTicket.Index.decode`](../DFVS/RamTicketCode.lean#L49) | §15 |
+| [`RamTicket.Index.nodes`](../DFVS/RamTicketCode.lean#L50) | §15 |
+| [`RamTicket.Index.setup`](../DFVS/RamTicketCode.lean#L51) | §15 |
+| [`RamTicket.Index.bij`](../DFVS/RamTicketCode.lean#L52) | §15 |
+| [`RamTicket.Index.charge`](../DFVS/RamTicketCode.lean#L53) | §15 |
+| [`RamTicket.Index.limit_eq`](../DFVS/RamTicketCode.lean#L58-L59) · [statement](../DFVS/RamTicketCode.lean#L58) · [proof](../DFVS/RamTicketCode.lean#L59) | §15 |
+| [`RamTicket.Index.digit`](../DFVS/RamTicketCode.lean#L61-L67) | §15 |
+| [`RamTicket.Index.prepared`](../DFVS/RamTicketCode.lean#L71-L77) | §15 |
+| [`RamTicket.Index.change`](../DFVS/RamTicketCode.lean#L79-L87) | §15 |
+| [`RamTicket.Index.pair`](../DFVS/RamTicketCode.lean#L89-L101) | §15 |
+| [`RamTicket.Index.Table`](../DFVS/RamTicketCode.lean#L107) | §15 |
+| [`RamTicket.Index.nilTable`](../DFVS/RamTicketCode.lean#L109-L118) | §15 |
+| [`RamTicket.Index.addCell`](../DFVS/RamTicketCode.lean#L120-L137) | [indexedticket L146](indexedticket.tex#L146), [indexedticket L252](indexedticket.tex#L252) |
+| [`RamTicket.Index.cells`](../DFVS/RamTicketCode.lean#L139-L144) | §15 |
+| [`RamTicket.Index.cells_bound`](../DFVS/RamTicketCode.lean#L146-L154) (private) · [statement](../DFVS/RamTicketCode.lean#L146-L147) · [proof](../DFVS/RamTicketCode.lean#L148-L154) | §15 |
+| [`RamTicket.Index.cells_setup`](../DFVS/RamTicketCode.lean#L156-L164) (private) · [statement](../DFVS/RamTicketCode.lean#L156-L157) · [proof](../DFVS/RamTicketCode.lean#L158-L164) | §15 |
+| [`RamTicket.Index.allCells`](../DFVS/RamTicketCode.lean#L166-L170) | §15 |
+| [`RamTicket.Index.table`](../DFVS/RamTicketCode.lean#L174-L176) | §15 |
+| [`RamTicket.Index.table_bound`](../DFVS/RamTicketCode.lean#L178-L182) · [statement](../DFVS/RamTicketCode.lean#L178-L179) · [proof](../DFVS/RamTicketCode.lean#L180-L182) | §15 |
+| [`RamTicket.Index.table_setup`](../DFVS/RamTicketCode.lean#L184-L188) · [statement](../DFVS/RamTicketCode.lean#L184-L185) · [proof](../DFVS/RamTicketCode.lean#L186-L188) | §15 |
+| [`RamTicket.masks`](../DFVS/RamTicketCode.lean#L195-L197) | §15 |
+| [`RamTicket.cuts`](../DFVS/RamTicketCode.lean#L199-L200) | §15 |
+| [`RamTicket.options`](../DFVS/RamTicketCode.lean#L202-L204) | §15 |
+| [`RamTicket.split`](../DFVS/RamTicketCode.lean#L206-L208) | §15 |
+| [`RamTicket.plan`](../DFVS/RamTicketCode.lean#L210-L211) | §15 |
+| [`RamTicket.ticket`](../DFVS/RamTicketCode.lean#L214) | [indexedticket L133](indexedticket.tex#L133) |
+| [`RamTicket.ticket_limit`](../DFVS/RamTicketCode.lean#L216-L217) · [statement](../DFVS/RamTicketCode.lean#L216) · [proof](../DFVS/RamTicketCode.lean#L217) | [indexedticket L168](indexedticket.tex#L168) |
+| [`RamTicket.ticket_bound`](../DFVS/RamTicketCode.lean#L219-L222) · [statement](../DFVS/RamTicketCode.lean#L219-L220) · [proof](../DFVS/RamTicketCode.lean#L221-L222) | §15 |
+| [`RamTicket.level_bound`](../DFVS/RamTicketCode.lean#L224-L225) · [statement](../DFVS/RamTicketCode.lean#L224) · [proof](../DFVS/RamTicketCode.lean#L225) | §15 |
+| [`RamTicket.period_bound`](../DFVS/RamTicketCode.lean#L229-L236) · [statement](../DFVS/RamTicketCode.lean#L229) · [proof](../DFVS/RamTicketCode.lean#L230-L236) | §15 |
+| [`RamTicket.mask_size`](../DFVS/RamTicketCode.lean#L238-L240) · [statement](../DFVS/RamTicketCode.lean#L238) · [proof](../DFVS/RamTicketCode.lean#L239-L240) | §15 |
+| [`RamTicket.size_bound`](../DFVS/RamTicketCode.lean#L242-L244) · [statement](../DFVS/RamTicketCode.lean#L242) · [proof](../DFVS/RamTicketCode.lean#L243-L244) | §15 |
+| [`RamTicket.budget_bound`](../DFVS/RamTicketCode.lean#L246-L248) · [statement](../DFVS/RamTicketCode.lean#L246) · [proof](../DFVS/RamTicketCode.lean#L247-L248) | §15 |
+| [`RamTicket.width_bound`](../DFVS/RamTicketCode.lean#L250-L251) · [statement](../DFVS/RamTicketCode.lean#L250) · [proof](../DFVS/RamTicketCode.lean#L251) | §15 |
+| [`RamTicket.options_bound`](../DFVS/RamTicketCode.lean#L253-L260) · [statement](../DFVS/RamTicketCode.lean#L253-L254) · [proof](../DFVS/RamTicketCode.lean#L255-L260) | §15 |
+| [`RamTicket.starts_bound`](../DFVS/RamTicketCode.lean#L262-L264) (private) · [statement](../DFVS/RamTicketCode.lean#L262) · [proof](../DFVS/RamTicketCode.lean#L263-L264) | §15 |
+| [`RamTicket.split_nodes`](../DFVS/RamTicketCode.lean#L266-L273) · [statement](../DFVS/RamTicketCode.lean#L266-L267) · [proof](../DFVS/RamTicketCode.lean#L268-L273) | §15 |
+| [`RamTicket.plan_nodes`](../DFVS/RamTicketCode.lean#L275-L282) · [statement](../DFVS/RamTicketCode.lean#L275-L276) · [proof](../DFVS/RamTicketCode.lean#L277-L282) | §15 |
+| [`RamTicket.masks_nodes`](../DFVS/RamTicketCode.lean#L284-L287) · [statement](../DFVS/RamTicketCode.lean#L284) · [proof](../DFVS/RamTicketCode.lean#L285-L287) | §15 |
+| [`RamTicket.cuts_nodes`](../DFVS/RamTicketCode.lean#L289-L292) · [statement](../DFVS/RamTicketCode.lean#L289) · [proof](../DFVS/RamTicketCode.lean#L290-L292) | §15 |
+| [`RamTicket.ticket_nodes`](../DFVS/RamTicketCode.lean#L295-L301) · [statement](../DFVS/RamTicketCode.lean#L295) · [proof](../DFVS/RamTicketCode.lean#L296-L301) | [indexedticket L202](indexedticket.tex#L202) |
+| [`RamTicket.split_setup`](../DFVS/RamTicketCode.lean#L303-L310) · [statement](../DFVS/RamTicketCode.lean#L303-L304) · [proof](../DFVS/RamTicketCode.lean#L305-L310) | §15 |
+| [`RamTicket.plan_setup`](../DFVS/RamTicketCode.lean#L312-L319) · [statement](../DFVS/RamTicketCode.lean#L312-L313) · [proof](../DFVS/RamTicketCode.lean#L314-L319) | §15 |
+| [`RamTicket.masks_setup`](../DFVS/RamTicketCode.lean#L321-L327) · [statement](../DFVS/RamTicketCode.lean#L321) · [proof](../DFVS/RamTicketCode.lean#L322-L327) | §15 |
+| [`RamTicket.cuts_setup`](../DFVS/RamTicketCode.lean#L329-L332) · [statement](../DFVS/RamTicketCode.lean#L329) · [proof](../DFVS/RamTicketCode.lean#L330-L332) | §15 |
+| [`RamTicket.ticket_setup`](../DFVS/RamTicketCode.lean#L335-L341) · [statement](../DFVS/RamTicketCode.lean#L335) · [proof](../DFVS/RamTicketCode.lean#L336-L341) | [indexedticket L201](indexedticket.tex#L201) |
+| [`RamTicket.ticket_nodes_exp`](../DFVS/RamTicketCode.lean#L343-L347) · [statement](../DFVS/RamTicketCode.lean#L343) · [proof](../DFVS/RamTicketCode.lean#L344-L347) | §15 |
+
+### [RamTicketProfile](../DFVS/RamTicketProfile.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.bump`](../DFVS/RamTicketProfile.lean#L15-L17) | §15 |
+| [`RamTicket.unpack`](../DFVS/RamTicketProfile.lean#L21-L25) | §15 |
+| [`RamTicket.unpack_cost`](../DFVS/RamTicketProfile.lean#L27-L30) · [statement](../DFVS/RamTicketProfile.lean#L27) · [proof](../DFVS/RamTicketProfile.lean#L28-L30) | §15 |
+| [`RamTicket.unpack_length`](../DFVS/RamTicketProfile.lean#L32-L39) · [statement](../DFVS/RamTicketProfile.lean#L32) · [proof](../DFVS/RamTicketProfile.lean#L33-L39) | §15 |
+| [`RamTicket.digits`](../DFVS/RamTicketProfile.lean#L41-L43) | §15 |
+| [`RamTicket.pack`](../DFVS/RamTicketProfile.lean#L45-L47) | §15 |
+| [`RamTicket.pack_bound`](../DFVS/RamTicketProfile.lean#L49-L54) · [statement](../DFVS/RamTicketProfile.lean#L49) · [proof](../DFVS/RamTicketProfile.lean#L50-L54) | §15 |
+| [`RamTicket.pack_bump`](../DFVS/RamTicketProfile.lean#L56-L59) (private) · [statement](../DFVS/RamTicketProfile.lean#L56) · [proof](../DFVS/RamTicketProfile.lean#L57-L59) | §15 |
+| [`RamTicket.pack_unpack`](../DFVS/RamTicketProfile.lean#L61-L74) · [statement](../DFVS/RamTicketProfile.lean#L61) · [proof](../DFVS/RamTicketProfile.lean#L62-L74) | [indexedticket L54](indexedticket.tex#L54) |
+| [`RamTicket.unpack_pack`](../DFVS/RamTicketProfile.lean#L76-L99) · [statement](../DFVS/RamTicketProfile.lean#L76-L77) · [proof](../DFVS/RamTicketProfile.lean#L78-L99) | [indexedticket L53](indexedticket.tex#L53) |
+| [`RamTicket.sample`](../DFVS/RamTicketProfile.lean#L101-L102) (private) | §15 |
+| [`RamTicket.read`](../DFVS/RamTicketProfile.lean#L104-L105) | §15 |
+| [`RamTicket.sample_length`](../DFVS/RamTicketProfile.lean#L107-L108) (private) · [statement](../DFVS/RamTicketProfile.lean#L107) · [proof](../DFVS/RamTicketProfile.lean#L108) | §15 |
+| [`RamTicket.read_sample`](../DFVS/RamTicketProfile.lean#L110-L121) (private) · [statement](../DFVS/RamTicketProfile.lean#L110-L112) · [proof](../DFVS/RamTicketProfile.lean#L113-L121) | §15 |
+| [`RamTicket.sample_read`](../DFVS/RamTicketProfile.lean#L123-L128) (private) · [statement](../DFVS/RamTicketProfile.lean#L123-L124) · [proof](../DFVS/RamTicketProfile.lean#L125-L128) | §15 |
+| [`RamTicket.digits_append`](../DFVS/RamTicketProfile.lean#L130-L133) (private) · [statement](../DFVS/RamTicketProfile.lean#L130) · [proof](../DFVS/RamTicketProfile.lean#L131-L133) | §15 |
+| [`RamTicket.sample_digits`](../DFVS/RamTicketProfile.lean#L135-L142) (private) · [statement](../DFVS/RamTicketProfile.lean#L135-L136) · [proof](../DFVS/RamTicketProfile.lean#L137-L142) | §15 |
+| [`RamTicket.parse`](../DFVS/RamTicketProfile.lean#L146-L169) | §15 |
+| [`RamTicket.widths`](../DFVS/RamTicketProfile.lean#L172) (private) | §15 |
+| [`RamTicket.sizes`](../DFVS/RamTicketProfile.lean#L173) (private) | §15 |
+| [`RamTicket.widths_bits`](../DFVS/RamTicketProfile.lean#L175-L177) (private) · [statement](../DFVS/RamTicketProfile.lean#L175) · [proof](../DFVS/RamTicketProfile.lean#L176-L177) | §15 |
+| [`RamTicket.sizes_bits`](../DFVS/RamTicketProfile.lean#L179-L183) (private) · [statement](../DFVS/RamTicketProfile.lean#L179) · [proof](../DFVS/RamTicketProfile.lean#L180-L183) | §15 |
+| [`RamTicket.parse_profile`](../DFVS/RamTicketProfile.lean#L185-L193) (private) · [statement](../DFVS/RamTicketProfile.lean#L185-L186) · [proof](../DFVS/RamTicketProfile.lean#L187-L193) | §15 |
+| [`RamTicket.parse_vectors`](../DFVS/RamTicketProfile.lean#L195-L202) (private) · [statement](../DFVS/RamTicketProfile.lean#L195-L196) · [proof](../DFVS/RamTicketProfile.lean#L197-L202) | §15 |
+| [`RamTicket.Outer`](../DFVS/RamTicketProfile.lean#L205) | [indexedticket L20](indexedticket.tex#L20) |
+| [`RamTicket.parseOuter`](../DFVS/RamTicketProfile.lean#L207-L210) | §15 |
+| [`RamTicket.parse_cost`](../DFVS/RamTicketProfile.lean#L212-L214) · [statement](../DFVS/RamTicketProfile.lean#L212) · [proof](../DFVS/RamTicketProfile.lean#L213-L214) | §15 |
+| [`RamTicket.encode`](../DFVS/RamTicketProfile.lean#L216-L218) | §15 |
+| [`RamTicket.parse_encode`](../DFVS/RamTicketProfile.lean#L220-L222) · [statement](../DFVS/RamTicketProfile.lean#L220) · [proof](../DFVS/RamTicketProfile.lean#L221-L222) | [indexedticket L32](indexedticket.tex#L32), [indexedticket L39](indexedticket.tex#L39) |
+| [`RamTicket.encode_parse`](../DFVS/RamTicketProfile.lean#L224-L228) · [statement](../DFVS/RamTicketProfile.lean#L224-L225) · [proof](../DFVS/RamTicketProfile.lean#L226-L228) | [indexedticket L32](indexedticket.tex#L32), [indexedticket L39](indexedticket.tex#L39) |
+
+### [RamTicket](../DFVS/RamTicket.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.Index.down`](../DFVS/RamTicket.lean#L23-L25) (private) | §15 |
+| [`RamTicket.Index.down_list`](../DFVS/RamTicket.lean#L27-L34) (private) · [statement](../DFVS/RamTicket.lean#L27-L29) · [proof](../DFVS/RamTicket.lean#L30-L34) | §15 |
+| [`RamTicket.Index.order`](../DFVS/RamTicket.lean#L37-L38) | §15 |
+| [`RamTicket.Index.order_mem`](../DFVS/RamTicket.lean#L40-L42) · [statement](../DFVS/RamTicket.lean#L40) · [proof](../DFVS/RamTicket.lean#L41-L42) | §15 |
+| [`RamTicket.Index.order_nodup`](../DFVS/RamTicket.lean#L44-L45) · [statement](../DFVS/RamTicket.lean#L44) · [proof](../DFVS/RamTicket.lean#L45) | [indexedticket L168](indexedticket.tex#L168) |
+| [`RamTicket.Index.order_length`](../DFVS/RamTicket.lean#L47) · [statement](../DFVS/RamTicket.lean#L47) · [proof](../DFVS/RamTicket.lean#L47) | §15 |
+| [`RamTicket.Index.walk`](../DFVS/RamTicket.lean#L52-L56) | §15 |
+| [`RamTicket.Index.walk_list`](../DFVS/RamTicket.lean#L58-L63) (private) · [statement](../DFVS/RamTicket.lean#L58-L60) · [proof](../DFVS/RamTicket.lean#L61-L63) | §15 |
+| [`RamTicket.Index.walk_result`](../DFVS/RamTicket.lean#L65-L75) · [statement](../DFVS/RamTicket.lean#L65-L66) · [proof](../DFVS/RamTicket.lean#L67-L75) | §15 |
+| [`RamTicket.Index.walk_bound`](../DFVS/RamTicket.lean#L77-L93) · [statement](../DFVS/RamTicket.lean#L77-L79) · [proof](../DFVS/RamTicket.lean#L80-L93) | §15 |
+| [`RamTicket.outer`](../DFVS/RamTicket.lean#L97-L98) | §15 |
+| [`RamTicket.outer_limit`](../DFVS/RamTicket.lean#L100-L102) · [statement](../DFVS/RamTicket.lean#L100) · [proof](../DFVS/RamTicket.lean#L101-L102) | §15 |
+| [`RamTicket.group`](../DFVS/RamTicket.lean#L105-L108) | §15 |
+| [`RamTicket.schedule`](../DFVS/RamTicket.lean#L110-L111) | §15 |
+| [`RamTicket.group_mem`](../DFVS/RamTicket.lean#L113-L128) · [statement](../DFVS/RamTicket.lean#L113-L114) · [proof](../DFVS/RamTicket.lean#L115-L128) | §15 |
+| [`RamTicket.schedule_mem`](../DFVS/RamTicket.lean#L130-L132) · [statement](../DFVS/RamTicket.lean#L130) · [proof](../DFVS/RamTicket.lean#L131-L132) | §15 |
+| [`RamTicket.schedule_nodup`](../DFVS/RamTicket.lean#L134-L149) · [statement](../DFVS/RamTicket.lean#L134) · [proof](../DFVS/RamTicket.lean#L135-L149) | §15 |
+| [`RamTicket.schedule_perm`](../DFVS/RamTicket.lean#L151-L155) · [statement](../DFVS/RamTicket.lean#L151-L152) · [proof](../DFVS/RamTicket.lean#L153-L155) | [indexedticket L152](indexedticket.tex#L152), [indexedticket L160](indexedticket.tex#L160) |
+| [`RamTicket.schedule_length`](../DFVS/RamTicket.lean#L157-L159) · [statement](../DFVS/RamTicket.lean#L157-L158) · [proof](../DFVS/RamTicket.lean#L159) | §15 |
+| [`RamTicket.schedule_sharp`](../DFVS/RamTicket.lean#L161-L163) · [statement](../DFVS/RamTicket.lean#L161-L162) · [proof](../DFVS/RamTicket.lean#L163) | [indexedticket L152](indexedticket.tex#L152), [indexedticket L160](indexedticket.tex#L160) |
+| [`RamTicket.emit`](../DFVS/RamTicket.lean#L165-L171) (private) | §15 |
+| [`RamTicket.countedFold`](../DFVS/RamTicket.lean#L173-L174) | §15 |
+| [`RamTicket.fold`](../DFVS/RamTicket.lean#L176-L177) | §15 |
+| [`RamTicket.emit_result`](../DFVS/RamTicket.lean#L179-L185) (private) · [statement](../DFVS/RamTicket.lean#L179-L180) · [proof](../DFVS/RamTicket.lean#L181-L185) | §15 |
+| [`RamTicket.fold_eq`](../DFVS/RamTicket.lean#L189-L191) · [statement](../DFVS/RamTicket.lean#L189-L190) · [proof](../DFVS/RamTicket.lean#L191) | [indexedticket L193](indexedticket.tex#L193) |
+| [`RamTicket.price`](../DFVS/RamTicket.lean#L195) | §15 |
+| [`RamTicket.emit_bound`](../DFVS/RamTicket.lean#L197-L216) (private) · [statement](../DFVS/RamTicket.lean#L197-L198) · [proof](../DFVS/RamTicket.lean#L199-L216) | §15 |
+| [`RamTicket.total_price`](../DFVS/RamTicket.lean#L218-L227) (private) · [statement](../DFVS/RamTicket.lean#L218-L220) · [proof](../DFVS/RamTicket.lean#L221-L227) | §15 |
+| [`RamTicket.countedFold_bound`](../DFVS/RamTicket.lean#L231-L237) · [statement](../DFVS/RamTicket.lean#L231-L233) · [proof](../DFVS/RamTicket.lean#L234-L237) | [indexedticket L194](indexedticket.tex#L194) |
+| [`RamTicket.price_exp`](../DFVS/RamTicket.lean#L239-L251) · [statement](../DFVS/RamTicket.lean#L239) · [proof](../DFVS/RamTicket.lean#L240-L251) | §15 |
+| [`RamTicket.countedFold_le`](../DFVS/RamTicket.lean#L254-L268) · [statement](../DFVS/RamTicket.lean#L254-L255) · [proof](../DFVS/RamTicket.lean#L256-L268) | §15 |
+
+### [RamTicketLoop](../DFVS/RamTicketLoop.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.attach`](../DFVS/RamTicketLoop.lean#L19-L24) | §15 |
+| [`RamTicket.val_attach`](../DFVS/RamTicketLoop.lean#L26) · [statement](../DFVS/RamTicketLoop.lean#L26) · [proof](../DFVS/RamTicketLoop.lean#L26) | §15 |
+| [`RamTicket.time_attach`](../DFVS/RamTicketLoop.lean#L28-L37) · [statement](../DFVS/RamTicketLoop.lean#L28) · [proof](../DFVS/RamTicketLoop.lean#L29-L37) | §15 |
+| [`RamTicket.Index.order_pair`](../DFVS/RamTicketLoop.lean#L40-L57) · [statement](../DFVS/RamTicketLoop.lean#L40-L41) · [proof](../DFVS/RamTicketLoop.lean#L42-L57) | [indexedticket L139](indexedticket.tex#L139) |
+| [`RamTicket.Index.order_change`](../DFVS/RamTicketLoop.lean#L59-L61) · [statement](../DFVS/RamTicketLoop.lean#L59-L60) · [proof](../DFVS/RamTicketLoop.lean#L61) | §15 |
+| [`RamTicket.Gen`](../DFVS/RamTicketLoop.lean#L63) | [indexedticket L208](indexedticket.tex#L208) |
+| [`RamTicket.Spec.mk`](../DFVS/RamTicketLoop.lean#L67) | §15 |
+| [`RamTicket.Spec`](../DFVS/RamTicketLoop.lean#L67-L72) | [indexedticket L208](indexedticket.tex#L208) |
+| [`RamTicket.Spec.casesOn`](../DFVS/RamTicketLoop.lean#L67-L72) | §15 |
+| [`RamTicket.Spec.rec`](../DFVS/RamTicketLoop.lean#L67-L72) | §15 |
+| [`RamTicket.Spec.recOn`](../DFVS/RamTicketLoop.lean#L67-L72) | §15 |
+| [`RamTicket.Spec.pos`](../DFVS/RamTicketLoop.lean#L68) | §15 |
+| [`RamTicket.Spec.val`](../DFVS/RamTicketLoop.lean#L69) | §15 |
+| [`RamTicket.Spec.time`](../DFVS/RamTicketLoop.lean#L71) | §15 |
+| [`RamTicket.Gen.map`](../DFVS/RamTicketLoop.lean#L77-L78) | §15 |
+| [`RamTicket.Gen.map_spec`](../DFVS/RamTicketLoop.lean#L80-L89) · [statement](../DFVS/RamTicketLoop.lean#L80) · [proof](../DFVS/RamTicketLoop.lean#L81-L89) | §15 |
+| [`RamTicket.Gen.pair`](../DFVS/RamTicketLoop.lean#L91-L92) | §15 |
+| [`RamTicket.Gen.pair_spec`](../DFVS/RamTicketLoop.lean#L94-L111) · [statement](../DFVS/RamTicketLoop.lean#L94-L95) · [proof](../DFVS/RamTicketLoop.lean#L96-L111) | [indexedticket L239](indexedticket.tex#L239) |
+| [`RamTicket.Gen.down`](../DFVS/RamTicketLoop.lean#L113-L118) (private) | §15 |
+| [`RamTicket.Gen.down_val`](../DFVS/RamTicketLoop.lean#L120-L128) (private) · [statement](../DFVS/RamTicketLoop.lean#L120-L123) · [proof](../DFVS/RamTicketLoop.lean#L124-L128) | §15 |
+| [`RamTicket.Gen.down_time`](../DFVS/RamTicketLoop.lean#L130-L138) (private) · [statement](../DFVS/RamTicketLoop.lean#L130-L131) · [proof](../DFVS/RamTicketLoop.lean#L132-L138) | §15 |
+| [`RamTicket.Gen.digit`](../DFVS/RamTicketLoop.lean#L140) | §15 |
+| [`RamTicket.Gen.digit_spec`](../DFVS/RamTicketLoop.lean#L142-L154) · [statement](../DFVS/RamTicketLoop.lean#L142) · [proof](../DFVS/RamTicketLoop.lean#L143-L154) | [indexedticket L227](indexedticket.tex#L227) |
+| [`RamTicket.Spec.relax`](../DFVS/RamTicketLoop.lean#L158-L161) · [statement](../DFVS/RamTicketLoop.lean#L158-L159) · [proof](../DFVS/RamTicketLoop.lean#L160-L161) | §15 |
+| [`RamTicket.Gen.load`](../DFVS/RamTicketLoop.lean#L165-L167) | §15 |
+| [`RamTicket.Gen.load_spec`](../DFVS/RamTicketLoop.lean#L169-L183) · [statement](../DFVS/RamTicketLoop.lean#L169-L171) · [proof](../DFVS/RamTicketLoop.lean#L172-L183) | §15 |
+| [`RamTicket.Gen.radix`](../DFVS/RamTicketLoop.lean#L187-L188) | §15 |
+| [`RamTicket.Gen.radix_spec`](../DFVS/RamTicketLoop.lean#L190-L194) · [statement](../DFVS/RamTicketLoop.lean#L190-L191) · [proof](../DFVS/RamTicketLoop.lean#L192-L194) | §15 |
+| [`RamTicket.Gen.prepared_spec`](../DFVS/RamTicketLoop.lean#L196-L200) · [statement](../DFVS/RamTicketLoop.lean#L196-L198) · [proof](../DFVS/RamTicketLoop.lean#L199-L200) | §15 |
+| [`RamTicket.Gen.cells`](../DFVS/RamTicketLoop.lean#L205-L210) | §15 |
+| [`RamTicket.Gen.cells_spec`](../DFVS/RamTicketLoop.lean#L212-L232) · [statement](../DFVS/RamTicketLoop.lean#L212-L214) · [proof](../DFVS/RamTicketLoop.lean#L215-L232) | §15 |
+| [`RamTicket.Gen.table`](../DFVS/RamTicketLoop.lean#L238-L243) | §15 |
+| [`RamTicket.Gen.table_spec`](../DFVS/RamTicketLoop.lean#L245-L260) · [statement](../DFVS/RamTicketLoop.lean#L245-L248) · [proof](../DFVS/RamTicketLoop.lean#L249-L260) | [indexedticket L250](indexedticket.tex#L250) |
+
+### [RamTicketScalar](../DFVS/RamTicketScalar.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.power`](../DFVS/RamTicketScalar.lean#L13) | §15 |
+| [`RamTicket.power_eq`](../DFVS/RamTicketScalar.lean#L15) · [statement](../DFVS/RamTicketScalar.lean#L15) · [proof](../DFVS/RamTicketScalar.lean#L15) | §15 |
+| [`RamTicket.towerAt`](../DFVS/RamTicketScalar.lean#L17) | §15 |
+| [`RamTicket.towerAt_val`](../DFVS/RamTicketScalar.lean#L19-L23) · [statement](../DFVS/RamTicketScalar.lean#L19) · [proof](../DFVS/RamTicketScalar.lean#L20-L23) | §15 |
+| [`RamTicket.towerAt_time`](../DFVS/RamTicketScalar.lean#L25) · [statement](../DFVS/RamTicketScalar.lean#L25) · [proof](../DFVS/RamTicketScalar.lean#L25) | §15 |
+| [`RamTicket.periodAt`](../DFVS/RamTicketScalar.lean#L27-L29) | §15 |
+| [`RamTicket.periodAt_val`](../DFVS/RamTicketScalar.lean#L31-L32) · [statement](../DFVS/RamTicketScalar.lean#L31) · [proof](../DFVS/RamTicketScalar.lean#L32) | §15 |
+| [`RamTicket.periodAt_time`](../DFVS/RamTicketScalar.lean#L34-L35) · [statement](../DFVS/RamTicketScalar.lean#L34) · [proof](../DFVS/RamTicketScalar.lean#L35) | §15 |
+| [`RamTicket.climb`](../DFVS/RamTicketScalar.lean#L37-L39) | §15 |
+| [`RamTicket.climb_spec`](../DFVS/RamTicketScalar.lean#L41-L57) (private) · [statement](../DFVS/RamTicketScalar.lean#L41-L43) · [proof](../DFVS/RamTicketScalar.lean#L44-L57) | §15 |
+| [`RamTicket.height`](../DFVS/RamTicketScalar.lean#L59) | §15 |
+| [`RamTicket.height_spec`](../DFVS/RamTicketScalar.lean#L61-L64) · [statement](../DFVS/RamTicketScalar.lean#L61) · [proof](../DFVS/RamTicketScalar.lean#L62-L64) | [indexedticket L98](indexedticket.tex#L98) |
+| [`RamTicket.chooseAt`](../DFVS/RamTicketScalar.lean#L68-L72) | §15 |
+| [`RamTicket.chooseAt_val`](../DFVS/RamTicketScalar.lean#L74-L79) · [statement](../DFVS/RamTicketScalar.lean#L74) · [proof](../DFVS/RamTicketScalar.lean#L75-L79) | [indexedticket L263](indexedticket.tex#L263) |
+| [`RamTicket.chooseAt_time`](../DFVS/RamTicketScalar.lean#L81-L83) · [statement](../DFVS/RamTicketScalar.lean#L81) · [proof](../DFVS/RamTicketScalar.lean#L82-L83) | [indexedticket L263](indexedticket.tex#L263) |
+| [`RamTicket.span`](../DFVS/RamTicketScalar.lean#L85-L90) | §15 |
+| [`RamTicket.span_range`](../DFVS/RamTicketScalar.lean#L92-L96) · [statement](../DFVS/RamTicketScalar.lean#L92-L93) · [proof](../DFVS/RamTicketScalar.lean#L94-L96) | §15 |
+| [`RamTicket.span_Icc`](../DFVS/RamTicketScalar.lean#L98-L104) · [statement](../DFVS/RamTicketScalar.lean#L98-L99) · [proof](../DFVS/RamTicketScalar.lean#L100-L104) | §15 |
+| [`RamTicket.span_time`](../DFVS/RamTicketScalar.lean#L106-L115) · [statement](../DFVS/RamTicketScalar.lean#L106-L108) · [proof](../DFVS/RamTicketScalar.lean#L109-L115) | §15 |
+| [`RamTicket.anchorAt`](../DFVS/RamTicketScalar.lean#L117-L119) | §15 |
+| [`RamTicket.anchorAt_val`](../DFVS/RamTicketScalar.lean#L121-L128) · [statement](../DFVS/RamTicketScalar.lean#L121-L122) · [proof](../DFVS/RamTicketScalar.lean#L123-L128) | §15 |
+| [`RamTicket.anchorAt_time`](../DFVS/RamTicketScalar.lean#L130-L135) · [statement](../DFVS/RamTicketScalar.lean#L130-L131) · [proof](../DFVS/RamTicketScalar.lean#L132-L135) | §15 |
+| [`RamTicket.score`](../DFVS/RamTicketScalar.lean#L137-L141) | §15 |
+| [`RamTicket.score_val`](../DFVS/RamTicketScalar.lean#L143-L145) · [statement](../DFVS/RamTicketScalar.lean#L143-L144) · [proof](../DFVS/RamTicketScalar.lean#L145) | §15 |
+| [`RamTicket.score_time`](../DFVS/RamTicketScalar.lean#L147-L154) · [statement](../DFVS/RamTicketScalar.lean#L147-L148) · [proof](../DFVS/RamTicketScalar.lean#L149-L154) | [indexedticket L105](indexedticket.tex#L105) |
+| [`RamTicket.best`](../DFVS/RamTicketScalar.lean#L157-L164) | §15 |
+| [`RamTicket.best_spec`](../DFVS/RamTicketScalar.lean#L166-L190) (private) · [statement](../DFVS/RamTicketScalar.lean#L166-L169) · [proof](../DFVS/RamTicketScalar.lean#L170-L190) | §15 |
+| [`RamTicket.best_time`](../DFVS/RamTicketScalar.lean#L192-L202) · [statement](../DFVS/RamTicketScalar.lean#L192-L193) · [proof](../DFVS/RamTicketScalar.lean#L194-L202) | §15 |
+| [`RamTicket.first_min`](../DFVS/RamTicketScalar.lean#L204-L215) (private) · [statement](../DFVS/RamTicketScalar.lean#L204-L206) · [proof](../DFVS/RamTicketScalar.lean#L207-L215) | §15 |
+| [`RamTicket.best_offset`](../DFVS/RamTicketScalar.lean#L217-L223) (private) · [statement](../DFVS/RamTicketScalar.lean#L217-L218) · [proof](../DFVS/RamTicketScalar.lean#L219-L223) | [indexedticket L108](indexedticket.tex#L108) |
+| [`RamTicket.layout`](../DFVS/RamTicketScalar.lean#L229-L233) | §15 |
+| [`RamTicket.layout_val`](../DFVS/RamTicketScalar.lean#L235-L237) · [statement](../DFVS/RamTicketScalar.lean#L235) · [proof](../DFVS/RamTicketScalar.lean#L236-L237) | [indexedticket L84](indexedticket.tex#L84), [indexedticket L93](indexedticket.tex#L93) |
+| [`RamTicket.layout_time`](../DFVS/RamTicketScalar.lean#L239-L257) · [statement](../DFVS/RamTicketScalar.lean#L239-L240) · [proof](../DFVS/RamTicketScalar.lean#L241-L257) | §15 |
+| [`RamTicket.Meta.mk`](../DFVS/RamTicketScalar.lean#L259) | §15 |
+| [`RamTicket.Meta.mk.noConfusion`](../DFVS/RamTicketScalar.lean#L259) | §15 |
+| [`RamTicket.Meta`](../DFVS/RamTicketScalar.lean#L259-L263) | [indexedticket L77](indexedticket.tex#L77) |
+| [`RamTicket.Meta.casesOn`](../DFVS/RamTicketScalar.lean#L259-L263) | §15 |
+| [`RamTicket.Meta.noConfusion`](../DFVS/RamTicketScalar.lean#L259-L263) | §15 |
+| [`RamTicket.Meta.rec`](../DFVS/RamTicketScalar.lean#L259-L263) | §15 |
+| [`RamTicket.Meta.recOn`](../DFVS/RamTicketScalar.lean#L259-L263) | §15 |
+| [`RamTicket.Meta.L`](../DFVS/RamTicketScalar.lean#L260) | §15 |
+| [`RamTicket.Meta.r`](../DFVS/RamTicketScalar.lean#L261) | §15 |
+| [`RamTicket.Meta.levels_eq`](../DFVS/RamTicketScalar.lean#L262) | §15 |
+| [`RamTicket.Meta.offset_eq`](../DFVS/RamTicketScalar.lean#L263) | §15 |
+| [`RamTicket.metadata`](../DFVS/RamTicketScalar.lean#L265-L267) | §15 |
+
+### [RamTicketHierarchy](../DFVS/RamTicketHierarchy.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.prepare`](../DFVS/RamTicketHierarchy.lean#L16-L18) | [indexedticket L77](indexedticket.tex#L77) |
+| [`RamTicket.prepare_time`](../DFVS/RamTicketHierarchy.lean#L20-L29) · [statement](../DFVS/RamTicketHierarchy.lean#L20) · [proof](../DFVS/RamTicketHierarchy.lean#L21-L29) | [indexedticket L84](indexedticket.tex#L84), [indexedticket L93](indexedticket.tex#L93) |
+| [`RamTicket.Meta.begins`](../DFVS/RamTicketHierarchy.lean#L34-L35) | §15 |
+| [`RamTicket.Meta.begins_iff`](../DFVS/RamTicketHierarchy.lean#L37-L39) · [statement](../DFVS/RamTicketHierarchy.lean#L37-L38) · [proof](../DFVS/RamTicketHierarchy.lean#L39) | §15 |
+| [`RamTicket.Meta.start`](../DFVS/RamTicketHierarchy.lean#L41-L43) | §15 |
+| [`RamTicket.Meta.start_val`](../DFVS/RamTicketHierarchy.lean#L45-L48) · [statement](../DFVS/RamTicketHierarchy.lean#L45-L46) · [proof](../DFVS/RamTicketHierarchy.lean#L47-L48) | §15 |
+| [`RamTicket.Meta.start_time`](../DFVS/RamTicketHierarchy.lean#L50-L52) · [statement](../DFVS/RamTicketHierarchy.lean#L50) · [proof](../DFVS/RamTicketHierarchy.lean#L51-L52) | §15 |
+| [`RamTicket.Meta.least`](../DFVS/RamTicketHierarchy.lean#L54-L58) (private) | §15 |
+| [`RamTicket.Meta.least_time`](../DFVS/RamTicketHierarchy.lean#L60-L63) (private) · [statement](../DFVS/RamTicketHierarchy.lean#L60-L61) · [proof](../DFVS/RamTicketHierarchy.lean#L62-L63) | §15 |
+| [`RamTicket.Meta.least_val`](../DFVS/RamTicketHierarchy.lean#L65-L93) (private) · [statement](../DFVS/RamTicketHierarchy.lean#L65-L68) · [proof](../DFVS/RamTicketHierarchy.lean#L69-L93) | §15 |
+| [`RamTicket.Meta.last`](../DFVS/RamTicketHierarchy.lean#L95-L98) | §15 |
+| [`RamTicket.Meta.last_val`](../DFVS/RamTicketHierarchy.lean#L100-L116) · [statement](../DFVS/RamTicketHierarchy.lean#L100) · [proof](../DFVS/RamTicketHierarchy.lean#L101-L116) | [indexedticket L119](indexedticket.tex#L119) |
+| [`RamTicket.Meta.last_exact`](../DFVS/RamTicketHierarchy.lean#L118-L120) (private) · [statement](../DFVS/RamTicketHierarchy.lean#L118) · [proof](../DFVS/RamTicketHierarchy.lean#L119-L120) | §15 |
+| [`RamTicket.Meta.last_time`](../DFVS/RamTicketHierarchy.lean#L122-L125) · [statement](../DFVS/RamTicketHierarchy.lean#L122) · [proof](../DFVS/RamTicketHierarchy.lean#L123-L125) | §15 |
+| [`RamTicket.Meta.pos`](../DFVS/RamTicketHierarchy.lean#L127-L134) | §15 |
+| [`RamTicket.Meta.pos_val`](../DFVS/RamTicketHierarchy.lean#L136-L137) · [statement](../DFVS/RamTicketHierarchy.lean#L136) · [proof](../DFVS/RamTicketHierarchy.lean#L137) | [indexedticket L122](indexedticket.tex#L122) |
+| [`RamTicket.Meta.pos_time`](../DFVS/RamTicketHierarchy.lean#L139-L141) · [statement](../DFVS/RamTicketHierarchy.lean#L139) · [proof](../DFVS/RamTicketHierarchy.lean#L140-L141) | §15 |
+| [`RamTicket.Meta.cnt`](../DFVS/RamTicketHierarchy.lean#L143) | §15 |
+| [`RamTicket.Meta.cnt_val`](../DFVS/RamTicketHierarchy.lean#L145-L146) · [statement](../DFVS/RamTicketHierarchy.lean#L145) · [proof](../DFVS/RamTicketHierarchy.lean#L146) | §15 |
+| [`RamTicket.Meta.cnt_time`](../DFVS/RamTicketHierarchy.lean#L148-L151) · [statement](../DFVS/RamTicketHierarchy.lean#L148) · [proof](../DFVS/RamTicketHierarchy.lean#L149-L151) | §15 |
+| [`RamTicket.Meta.del`](../DFVS/RamTicketHierarchy.lean#L153) | §15 |
+| [`RamTicket.Meta.del_val`](../DFVS/RamTicketHierarchy.lean#L155) · [statement](../DFVS/RamTicketHierarchy.lean#L155) · [proof](../DFVS/RamTicketHierarchy.lean#L155) | §15 |
+| [`RamTicket.Meta.del_time`](../DFVS/RamTicketHierarchy.lean#L157-L159) · [statement](../DFVS/RamTicketHierarchy.lean#L157) · [proof](../DFVS/RamTicketHierarchy.lean#L158-L159) | §15 |
+| [`RamTicket.Meta.interval`](../DFVS/RamTicketHierarchy.lean#L162-L165) (private) | §15 |
+| [`RamTicket.Meta.interval_val`](../DFVS/RamTicketHierarchy.lean#L167-L180) (private) · [statement](../DFVS/RamTicketHierarchy.lean#L167-L168) · [proof](../DFVS/RamTicketHierarchy.lean#L169-L180) | §15 |
+| [`RamTicket.Meta.interval_time`](../DFVS/RamTicketHierarchy.lean#L182-L192) (private) · [statement](../DFVS/RamTicketHierarchy.lean#L182-L183) · [proof](../DFVS/RamTicketHierarchy.lean#L184-L192) | §15 |
+| [`RamTicket.Meta.width`](../DFVS/RamTicketHierarchy.lean#L194-L196) | §15 |
+| [`RamTicket.Meta.width_val`](../DFVS/RamTicketHierarchy.lean#L198-L201) · [statement](../DFVS/RamTicketHierarchy.lean#L198) · [proof](../DFVS/RamTicketHierarchy.lean#L199-L201) | §15 |
+| [`RamTicket.Meta.width_time`](../DFVS/RamTicketHierarchy.lean#L203-L206) · [statement](../DFVS/RamTicketHierarchy.lean#L203) · [proof](../DFVS/RamTicketHierarchy.lean#L204-L206) | [indexedticket L127](indexedticket.tex#L127) |
+| [`RamTicket.Meta.budget`](../DFVS/RamTicketHierarchy.lean#L208) | §15 |
+| [`RamTicket.Meta.budget_val`](../DFVS/RamTicketHierarchy.lean#L210-L211) · [statement](../DFVS/RamTicketHierarchy.lean#L210) · [proof](../DFVS/RamTicketHierarchy.lean#L211) | §15 |
+| [`RamTicket.Meta.budget_time`](../DFVS/RamTicketHierarchy.lean#L213-L215) · [statement](../DFVS/RamTicketHierarchy.lean#L213) · [proof](../DFVS/RamTicketHierarchy.lean#L214-L215) | §15 |
+
+### [RamTicketRows](../DFVS/RamTicketRows.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.gather`](../DFVS/RamTicketRows.lean#L13-L16) | §15 |
+| [`RamTicket.gather_val`](../DFVS/RamTicketRows.lean#L18-L24) · [statement](../DFVS/RamTicketRows.lean#L18-L19) · [proof](../DFVS/RamTicketRows.lean#L20-L24) | §15 |
+| [`RamTicket.gather_time`](../DFVS/RamTicketRows.lean#L26-L30) · [statement](../DFVS/RamTicketRows.lean#L26-L27) · [proof](../DFVS/RamTicketRows.lean#L28-L30) | §15 |
+| [`RamTicket.keys_sorted`](../DFVS/RamTicketRows.lean#L32-L40) (private) · [statement](../DFVS/RamTicketRows.lean#L32-L35) · [proof](../DFVS/RamTicketRows.lean#L36-L40) | §15 |
+| [`RamTicket.setKeys`](../DFVS/RamTicketRows.lean#L42-L43) | §15 |
+| [`RamTicket.setKeys_val`](../DFVS/RamTicketRows.lean#L45-L55) · [statement](../DFVS/RamTicketRows.lean#L45-L47) · [proof](../DFVS/RamTicketRows.lean#L48-L55) | §15 |
+| [`RamTicket.setKeys_time`](../DFVS/RamTicketRows.lean#L57-L58) · [statement](../DFVS/RamTicketRows.lean#L57-L58) · [proof](../DFVS/RamTicketRows.lean#L58) | §15 |
+| [`RamTicket.fromZero`](../DFVS/RamTicketRows.lean#L60-L61) | §15 |
+| [`RamTicket.fromZero_val`](../DFVS/RamTicketRows.lean#L63-L65) · [statement](../DFVS/RamTicketRows.lean#L63-L64) · [proof](../DFVS/RamTicketRows.lean#L65) | §15 |
+| [`RamTicket.fromZero_time`](../DFVS/RamTicketRows.lean#L67-L68) · [statement](../DFVS/RamTicketRows.lean#L67-L68) · [proof](../DFVS/RamTicketRows.lean#L68) | §15 |
+| [`RamTicket.fromOne`](../DFVS/RamTicketRows.lean#L70-L71) | §15 |
+| [`RamTicket.fromOne_val`](../DFVS/RamTicketRows.lean#L73-L75) · [statement](../DFVS/RamTicketRows.lean#L73-L74) · [proof](../DFVS/RamTicketRows.lean#L75) | §15 |
+| [`RamTicket.fromOne_time`](../DFVS/RamTicketRows.lean#L77) · [statement](../DFVS/RamTicketRows.lean#L77) · [proof](../DFVS/RamTicketRows.lean#L77) | §15 |
+| [`RamTicket.finKeys`](../DFVS/RamTicketRows.lean#L79-L82) | §15 |
+| [`RamTicket.finKeys_val`](../DFVS/RamTicketRows.lean#L84-L95) · [statement](../DFVS/RamTicketRows.lean#L84-L85) · [proof](../DFVS/RamTicketRows.lean#L86-L95) | §15 |
+| [`RamTicket.finKeys_time`](../DFVS/RamTicketRows.lean#L97-L99) · [statement](../DFVS/RamTicketRows.lean#L97-L98) · [proof](../DFVS/RamTicketRows.lean#L99) | §15 |
+| [`RamTicket.Meta.rowKeys`](../DFVS/RamTicketRows.lean#L104-L107) | §15 |
+| [`RamTicket.Meta.rowKeys_val`](../DFVS/RamTicketRows.lean#L109-L112) · [statement](../DFVS/RamTicketRows.lean#L109-L110) · [proof](../DFVS/RamTicketRows.lean#L111-L112) | §15 |
+| [`RamTicket.Meta.rowKeys_time`](../DFVS/RamTicketRows.lean#L114-L115) · [statement](../DFVS/RamTicketRows.lean#L114) · [proof](../DFVS/RamTicketRows.lean#L115) | §15 |
+
+### [RamTicketInner](../DFVS/RamTicketInner.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.unitCost`](../DFVS/RamTicketInner.lean#L14) (private) | §15 |
+| [`RamTicket.tabCost`](../DFVS/RamTicketInner.lean#L15) (private) | §15 |
+| [`RamTicket.tab_spec`](../DFVS/RamTicketInner.lean#L17-L26) (private) · [statement](../DFVS/RamTicketInner.lean#L17-L22) · [proof](../DFVS/RamTicketInner.lean#L23-L26) | §15 |
+| [`RamTicket.Meta.maskRadix`](../DFVS/RamTicketInner.lean#L31-L34) | §15 |
+| [`RamTicket.Meta.maskRadix_val`](../DFVS/RamTicketInner.lean#L36-L38) · [statement](../DFVS/RamTicketInner.lean#L36-L37) · [proof](../DFVS/RamTicketInner.lean#L38) | §15 |
+| [`RamTicket.Meta.maskLoops`](../DFVS/RamTicketInner.lean#L40-L42) | §15 |
+| [`RamTicket.Meta.maskLoops_spec`](../DFVS/RamTicketInner.lean#L44-L57) · [statement](../DFVS/RamTicketInner.lean#L44) · [proof](../DFVS/RamTicketInner.lean#L45-L57) | §15 |
+| [`RamTicket.Meta.cutRadix`](../DFVS/RamTicketInner.lean#L59-L61) | §15 |
+| [`RamTicket.Meta.cutRadix_val`](../DFVS/RamTicketInner.lean#L63-L65) · [statement](../DFVS/RamTicketInner.lean#L63) · [proof](../DFVS/RamTicketInner.lean#L64-L65) | §15 |
+| [`RamTicket.Meta.cutLoops`](../DFVS/RamTicketInner.lean#L67-L69) | §15 |
+| [`RamTicket.Meta.cutLoops_spec`](../DFVS/RamTicketInner.lean#L71-L79) · [statement](../DFVS/RamTicketInner.lean#L71) · [proof](../DFVS/RamTicketInner.lean#L72-L79) | §15 |
+| [`RamTicket.Meta.optionRadix`](../DFVS/RamTicketInner.lean#L81-L86) | §15 |
+| [`RamTicket.Meta.optionRadix_val`](../DFVS/RamTicketInner.lean#L88-L94) · [statement](../DFVS/RamTicketInner.lean#L88) · [proof](../DFVS/RamTicketInner.lean#L89-L94) | §15 |
+| [`RamTicket.Meta.options_pos`](../DFVS/RamTicketInner.lean#L96-L101) (private) · [statement](../DFVS/RamTicketInner.lean#L96) · [proof](../DFVS/RamTicketInner.lean#L97-L101) | §15 |
+| [`RamTicket.Meta.slotLoop`](../DFVS/RamTicketInner.lean#L106-L111) (private) | §15 |
+| [`RamTicket.Meta.splitLoop`](../DFVS/RamTicketInner.lean#L113-L115) | §15 |
+| [`RamTicket.Meta.splitCost`](../DFVS/RamTicketInner.lean#L117) (private) | §15 |
+| [`RamTicket.Meta.splitLoop_spec`](../DFVS/RamTicketInner.lean#L119-L140) · [statement](../DFVS/RamTicketInner.lean#L119-L120) · [proof](../DFVS/RamTicketInner.lean#L121-L140) | §15 |
+| [`RamTicket.Meta.rowLoop`](../DFVS/RamTicketInner.lean#L142-L143) | §15 |
+| [`RamTicket.Meta.rowLoop_spec`](../DFVS/RamTicketInner.lean#L145-L153) · [statement](../DFVS/RamTicketInner.lean#L145-L147) · [proof](../DFVS/RamTicketInner.lean#L148-L153) | §15 |
+| [`RamTicket.Meta.planLoops`](../DFVS/RamTicketInner.lean#L155-L156) | §15 |
+| [`RamTicket.Meta.planLoops_spec`](../DFVS/RamTicketInner.lean#L158-L166) · [statement](../DFVS/RamTicketInner.lean#L158-L159) · [proof](../DFVS/RamTicketInner.lean#L160-L166) | §15 |
+| [`RamTicket.Meta.loops`](../DFVS/RamTicketInner.lean#L168-L169) | §15 |
+| [`RamTicket.Meta.loops_spec`](../DFVS/RamTicketInner.lean#L171-L176) · [statement](../DFVS/RamTicketInner.lean#L171) · [proof](../DFVS/RamTicketInner.lean#L172-L176) | [indexedticket L217](indexedticket.tex#L217), [indexedticket L223](indexedticket.tex#L223) |
+| [`RamTicket.tickets`](../DFVS/RamTicketInner.lean#L180-L182) | §15 |
+| [`RamTicket.tickets_spec`](../DFVS/RamTicketInner.lean#L184-L207) · [statement](../DFVS/RamTicketInner.lean#L184-L185) · [proof](../DFVS/RamTicketInner.lean#L186-L207) | [indexedticket L217](indexedticket.tex#L217), [indexedticket L223](indexedticket.tex#L223) |
+
+### [RamTicketParse](../DFVS/RamTicketParse.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.parseBits`](../DFVS/RamTicketParse.lean#L14-L18) | §15 |
+| [`RamTicket.parseBits_val`](../DFVS/RamTicketParse.lean#L20-L21) · [statement](../DFVS/RamTicketParse.lean#L20) · [proof](../DFVS/RamTicketParse.lean#L21) | §15 |
+| [`RamTicket.parseBits_time`](../DFVS/RamTicketParse.lean#L23-L25) · [statement](../DFVS/RamTicketParse.lean#L23) · [proof](../DFVS/RamTicketParse.lean#L24-L25) | §15 |
+| [`RamTicket.store`](../DFVS/RamTicketParse.lean#L27-L28) | §15 |
+| [`RamTicket.store_val`](../DFVS/RamTicketParse.lean#L30-L38) · [statement](../DFVS/RamTicketParse.lean#L30-L31) · [proof](../DFVS/RamTicketParse.lean#L32-L38) | §15 |
+| [`RamTicket.store_size`](../DFVS/RamTicketParse.lean#L40-L41) · [statement](../DFVS/RamTicketParse.lean#L40) · [proof](../DFVS/RamTicketParse.lean#L41) | §15 |
+| [`RamTicket.store_time`](../DFVS/RamTicketParse.lean#L43-L44) · [statement](../DFVS/RamTicketParse.lean#L43) · [proof](../DFVS/RamTicketParse.lean#L44) | §15 |
+| [`RamTicket.cell`](../DFVS/RamTicketParse.lean#L46-L47) | §15 |
+| [`RamTicket.cell_store`](../DFVS/RamTicketParse.lean#L49-L56) · [statement](../DFVS/RamTicketParse.lean#L49-L50) · [proof](../DFVS/RamTicketParse.lean#L51-L56) | §15 |
+| [`RamTicket.total`](../DFVS/RamTicketParse.lean#L58-L59) (private) | §15 |
+| [`RamTicket.total_val`](../DFVS/RamTicketParse.lean#L61-L65) (private) · [statement](../DFVS/RamTicketParse.lean#L61-L62) · [proof](../DFVS/RamTicketParse.lean#L63-L65) | §15 |
+| [`RamTicket.total_time`](../DFVS/RamTicketParse.lean#L67-L68) (private) · [statement](../DFVS/RamTicketParse.lean#L67) · [proof](../DFVS/RamTicketParse.lean#L68) | §15 |
+| [`RamTicket.validate`](../DFVS/RamTicketParse.lean#L70-L90) (private) | §15 |
+| [`RamTicket.validate_val`](../DFVS/RamTicketParse.lean#L92-L101) (private) · [statement](../DFVS/RamTicketParse.lean#L92-L95) · [proof](../DFVS/RamTicketParse.lean#L96-L101) | §15 |
+| [`RamTicket.validate_time`](../DFVS/RamTicketParse.lean#L103-L109) (private) · [statement](../DFVS/RamTicketParse.lean#L103-L105) · [proof](../DFVS/RamTicketParse.lean#L106-L109) | §15 |
+| [`RamTicket.parser`](../DFVS/RamTicketParse.lean#L111-L120) | [indexedticket L20](indexedticket.tex#L20) |
+| [`RamTicket.parser_val`](../DFVS/RamTicketParse.lean#L122-L125) · [statement](../DFVS/RamTicketParse.lean#L122) · [proof](../DFVS/RamTicketParse.lean#L123-L125) | §15 |
+| [`RamTicket.parser_time`](../DFVS/RamTicketParse.lean#L127-L142) · [statement](../DFVS/RamTicketParse.lean#L127) · [proof](../DFVS/RamTicketParse.lean#L128-L142) | §15 |
+
+### [RamTicketProgram](../DFVS/RamTicketProgram.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.fields`](../DFVS/RamTicketProgram.lean#L20-L27) (private) | §15 |
+| [`RamTicket.fields_eq`](../DFVS/RamTicketProgram.lean#L29-L31) (private) · [statement](../DFVS/RamTicketProgram.lean#L29-L30) · [proof](../DFVS/RamTicketProgram.lean#L31) | §15 |
+| [`RamTicket.batch`](../DFVS/RamTicketProgram.lean#L33-L37) (private) | §15 |
+| [`RamTicket.batch_val`](../DFVS/RamTicketProgram.lean#L39-L46) (private) · [statement](../DFVS/RamTicketProgram.lean#L39-L40) · [proof](../DFVS/RamTicketProgram.lean#L41-L46) | §15 |
+| [`RamTicket.batch_time`](../DFVS/RamTicketProgram.lean#L48-L62) (private) · [statement](../DFVS/RamTicketProgram.lean#L48-L51) · [proof](../DFVS/RamTicketProgram.lean#L52-L62) | §15 |
+| [`RamTicket.countdown`](../DFVS/RamTicketProgram.lean#L66-L71) (private) | §15 |
+| [`RamTicket.block`](../DFVS/RamTicketProgram.lean#L73-L74) (private) | §15 |
+| [`RamTicket.block_succ`](../DFVS/RamTicketProgram.lean#L76-L80) (private) · [statement](../DFVS/RamTicketProgram.lean#L76-L78) · [proof](../DFVS/RamTicketProgram.lean#L79-L80) | §15 |
+| [`RamTicket.block_all`](../DFVS/RamTicketProgram.lean#L82-L84) (private) · [statement](../DFVS/RamTicketProgram.lean#L82-L83) · [proof](../DFVS/RamTicketProgram.lean#L84) | §15 |
+| [`RamTicket.countdown_val`](../DFVS/RamTicketProgram.lean#L86-L91) (private) · [statement](../DFVS/RamTicketProgram.lean#L86-L88) · [proof](../DFVS/RamTicketProgram.lean#L89-L91) | §15 |
+| [`RamTicket.countdown_time`](../DFVS/RamTicketProgram.lean#L93-L105) (private) · [statement](../DFVS/RamTicketProgram.lean#L93-L97) · [proof](../DFVS/RamTicketProgram.lean#L98-L105) | §15 |
+| [`RamTicket.program`](../DFVS/RamTicketProgram.lean#L107-L108) | §15 |
+| [`RamTicket.program_val`](../DFVS/RamTicketProgram.lean#L110-L114) · [statement](../DFVS/RamTicketProgram.lean#L110-L111) · [proof](../DFVS/RamTicketProgram.lean#L112-L114) | [indexedticket L286](indexedticket.tex#L286), [indexedticket L295](indexedticket.tex#L295) |
+| [`RamTicket.program_exact_bound`](../DFVS/RamTicketProgram.lean#L118-L128) · [statement](../DFVS/RamTicketProgram.lean#L118-L121) · [proof](../DFVS/RamTicketProgram.lean#L122-L128) | §15 |
+| [`RamTicket.overhead`](../DFVS/RamTicketProgram.lean#L130-L149) (private) · [statement](../DFVS/RamTicketProgram.lean#L130-L132) · [proof](../DFVS/RamTicketProgram.lean#L133-L149) | §15 |
+| [`RamTicket.program_time`](../DFVS/RamTicketProgram.lean#L151-L158) · [statement](../DFVS/RamTicketProgram.lean#L151-L154) · [proof](../DFVS/RamTicketProgram.lean#L155-L158) | [indexedticket L286](indexedticket.tex#L286), [indexedticket L295](indexedticket.tex#L295) |
+
+### [RamTicketWords](../DFVS/RamTicketWords.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamTicket.wordBits`](../DFVS/RamTicketWords.lean#L17) | [indexedticket L317](indexedticket.tex#L317) |
+| [`RamTicket.Fits`](../DFVS/RamTicketWords.lean#L19) | [indexedticket L317](indexedticket.tex#L317) |
+| [`RamTicket.Fits.down`](../DFVS/RamTicketWords.lean#L21) · [statement](../DFVS/RamTicketWords.lean#L21) · [proof](../DFVS/RamTicketWords.lean#L21) | §15 |
+| [`RamTicket.small`](../DFVS/RamTicketWords.lean#L23-L24) (private) · [statement](../DFVS/RamTicketWords.lean#L23) · [proof](../DFVS/RamTicketWords.lean#L24) | §15 |
+| [`RamTicket.power_fits`](../DFVS/RamTicketWords.lean#L26-L27) (private) · [statement](../DFVS/RamTicketWords.lean#L26) · [proof](../DFVS/RamTicketWords.lean#L27) | §15 |
+| [`RamTicket.counter_fits`](../DFVS/RamTicketWords.lean#L29-L33) · [statement](../DFVS/RamTicketWords.lean#L29-L30) · [proof](../DFVS/RamTicketWords.lean#L31-L33) | [indexedticket L333](indexedticket.tex#L333) |
+| [`RamTicket.unpack_digits`](../DFVS/RamTicketWords.lean#L36-L49) · [statement](../DFVS/RamTicketWords.lean#L36) · [proof](../DFVS/RamTicketWords.lean#L37-L49) | §15 |
+| [`RamTicket.read_sum`](../DFVS/RamTicketWords.lean#L51-L69) (private) · [statement](../DFVS/RamTicketWords.lean#L51-L52) · [proof](../DFVS/RamTicketWords.lean#L53-L69) | §15 |
+| [`RamTicket.validation_fits`](../DFVS/RamTicketWords.lean#L72-L77) · [statement](../DFVS/RamTicketWords.lean#L72-L74) · [proof](../DFVS/RamTicketWords.lean#L75-L77) | [indexedticket L336](indexedticket.tex#L336) |
+| [`RamTicket.tower_fits`](../DFVS/RamTicketWords.lean#L81-L84) · [statement](../DFVS/RamTicketWords.lean#L81-L82) · [proof](../DFVS/RamTicketWords.lean#L83-L84) | [indexedticket L325](indexedticket.tex#L325), [indexedticket L331](indexedticket.tex#L331) |
+| [`RamTicket.score_bound`](../DFVS/RamTicketWords.lean#L88-L98) · [statement](../DFVS/RamTicketWords.lean#L88) · [proof](../DFVS/RamTicketWords.lean#L89-L98) | [indexedticket L346](indexedticket.tex#L346) |
+| [`RamTicket.score_fits`](../DFVS/RamTicketWords.lean#L100-L105) · [statement](../DFVS/RamTicketWords.lean#L100) · [proof](../DFVS/RamTicketWords.lean#L101-L105) | §15 |
+| [`RamTicket.choose_fits`](../DFVS/RamTicketWords.lean#L107-L112) · [statement](../DFVS/RamTicketWords.lean#L107-L108) · [proof](../DFVS/RamTicketWords.lean#L109-L112) | §15 |
+| [`RamTicket.mask_fits`](../DFVS/RamTicketWords.lean#L114-L116) · [statement](../DFVS/RamTicketWords.lean#L114) · [proof](../DFVS/RamTicketWords.lean#L115-L116) | [indexedticket L348](indexedticket.tex#L348) |
+| [`RamTicket.cut_fits`](../DFVS/RamTicketWords.lean#L118-L121) · [statement](../DFVS/RamTicketWords.lean#L118) · [proof](../DFVS/RamTicketWords.lean#L119-L121) | [indexedticket L348](indexedticket.tex#L348) |
+| [`RamTicket.option_fits`](../DFVS/RamTicketWords.lean#L124-L137) · [statement](../DFVS/RamTicketWords.lean#L124-L128) · [proof](../DFVS/RamTicketWords.lean#L129-L137) | [indexedticket L325](indexedticket.tex#L325), [indexedticket L331](indexedticket.tex#L331) |
+| [`RamTicket.wordBits_le`](../DFVS/RamTicketWords.lean#L139-L142) · [statement](../DFVS/RamTicketWords.lean#L139-L140) · [proof](../DFVS/RamTicketWords.lean#L141-L142) | [indexedticket L354](indexedticket.tex#L354) |
+
+## [16. Executing one branch](indexedsweep.tex)
+
+### [RamSides](../DFVS/RamSides.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.path`](../DFVS/RamSides.lean#L18-L35) | [indexedsweep L12](indexedsweep.tex#L12) |
+| [`Indexed.Data.pivotOf`](../DFVS/RamSides.lean#L37) | §16 |
+| [`Indexed.Data.tree`](../DFVS/RamSides.lean#L39-L41) | §16 |
+| [`Indexed.Data.side`](../DFVS/RamSides.lean#L43) | [indexedsweep L12](indexedsweep.tex#L12) |
+| [`Indexed.Data.leaves`](../DFVS/RamSides.lean#L45) | §16 |
+| [`Indexed.Data.Valid.pivotOf`](../DFVS/RamSides.lean#L49-L51) · [statement](../DFVS/RamSides.lean#L49-L50) · [proof](../DFVS/RamSides.lean#L51) | §16 |
+| [`Indexed.Data.pick_eq`](../DFVS/RamSides.lean#L53-L56) (private) · [statement](../DFVS/RamSides.lean#L53-L55) · [proof](../DFVS/RamSides.lean#L56) | §16 |
+| [`Indexed.Data.Valid.path_time`](../DFVS/RamSides.lean#L58-L88) · [statement](../DFVS/RamSides.lean#L58-L59) · [proof](../DFVS/RamSides.lean#L60-L88) | §16 |
+| [`Indexed.Data.Valid.tree_iff`](../DFVS/RamSides.lean#L90-L123) · [statement](../DFVS/RamSides.lean#L90-L92) · [proof](../DFVS/RamSides.lean#L93-L123) | §16 |
+| [`Indexed.Data.Valid.side_iff`](../DFVS/RamSides.lean#L126-L130) · [statement](../DFVS/RamSides.lean#L126-L128) · [proof](../DFVS/RamSides.lean#L129-L130) | [indexedsweep L25](indexedsweep.tex#L25), [indexedsweep L32](indexedsweep.tex#L32) |
+| [`Indexed.Data.leaves_card`](../DFVS/RamSides.lean#L132-L136) · [statement](../DFVS/RamSides.lean#L132) · [proof](../DFVS/RamSides.lean#L133-L136) | §16 |
+| [`Indexed.Data.Valid.cover`](../DFVS/RamSides.lean#L138-L148) · [statement](../DFVS/RamSides.lean#L138-L140) · [proof](../DFVS/RamSides.lean#L141-L148) | [indexedsweep L25](indexedsweep.tex#L25), [indexedsweep L32](indexedsweep.tex#L32) |
+| [`Indexed.Data.Valid.side_time`](../DFVS/RamSides.lean#L150-L159) · [statement](../DFVS/RamSides.lean#L150-L151) · [proof](../DFVS/RamSides.lean#L152-L159) | [indexedsweep L25](indexedsweep.tex#L25), [indexedsweep L32](indexedsweep.tex#L32) |
+
+### [RamPool](../DFVS/RamPool.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.chooseCut`](../DFVS/RamPool.lean#L17-L22) | §16 |
+| [`Indexed.Data.vol_pos`](../DFVS/RamPool.lean#L26) · [statement](../DFVS/RamPool.lean#L26) · [proof](../DFVS/RamPool.lean#L26) | §16 |
+| [`Indexed.Data.small`](../DFVS/RamPool.lean#L28-L29) · [statement](../DFVS/RamPool.lean#L28) · [proof](../DFVS/RamPool.lean#L29) | §16 |
+| [`Indexed.Data.unit_cost`](../DFVS/RamPool.lean#L31-L32) · [statement](../DFVS/RamPool.lean#L31) · [proof](../DFVS/RamPool.lean#L32) | §16 |
+| [`Indexed.Data.Valid.chooseCut_time`](../DFVS/RamPool.lean#L36-L47) · [statement](../DFVS/RamPool.lean#L36-L37) · [proof](../DFVS/RamPool.lean#L38-L47) | [indexedsweep L49](indexedsweep.tex#L49), [indexedsweep L55](indexedsweep.tex#L55) |
+| [`Indexed.Data.Valid.chooseCut_exists`](../DFVS/RamPool.lean#L49-L62) · [statement](../DFVS/RamPool.lean#L49-L52) · [proof](../DFVS/RamPool.lean#L53-L62) | [indexedsweep L49](indexedsweep.tex#L49), [indexedsweep L55](indexedsweep.tex#L55) |
+| [`Indexed.Data.anyPath`](../DFVS/RamPool.lean#L64-L68) | §16 |
+| [`Indexed.Data.anyPath_spec`](../DFVS/RamPool.lean#L70-L80) · [statement](../DFVS/RamPool.lean#L70-L71) · [proof](../DFVS/RamPool.lean#L72-L80) | §16 |
+| [`Indexed.Data.anyPath_time`](../DFVS/RamPool.lean#L82-L91) · [statement](../DFVS/RamPool.lean#L82-L83) · [proof](../DFVS/RamPool.lean#L84-L91) | §16 |
+| [`Indexed.Data.radix`](../DFVS/RamPool.lean#L93) | §16 |
+| [`Indexed.Data.val_radix`](../DFVS/RamPool.lean#L95-L99) · [statement](../DFVS/RamPool.lean#L95) · [proof](../DFVS/RamPool.lean#L96-L99) | §16 |
+| [`Indexed.Data.witness`](../DFVS/RamPool.lean#L102-L109) | [indexedsweep L73](indexedsweep.tex#L73) |
+| [`Indexed.Data.test`](../DFVS/RamPool.lean#L111-L116) | [indexedsweep L73](indexedsweep.tex#L73) |
+| [`Indexed.Data.Valid.witness_iff`](../DFVS/RamPool.lean#L121-L136) · [statement](../DFVS/RamPool.lean#L121-L123) · [proof](../DFVS/RamPool.lean#L124-L136) | §16 |
+| [`Indexed.Data.Valid.test_iff`](../DFVS/RamPool.lean#L138-L156) · [statement](../DFVS/RamPool.lean#L138-L140) · [proof](../DFVS/RamPool.lean#L141-L156) | [indexedsweep L96](indexedsweep.tex#L96), [indexedsweep L101](indexedsweep.tex#L101) |
+| [`Indexed.Data.Valid.trace_family`](../DFVS/RamPool.lean#L158-L170) · [statement](../DFVS/RamPool.lean#L158-L160) · [proof](../DFVS/RamPool.lean#L161-L170) | [indexedsweep L96](indexedsweep.tex#L96), [indexedsweep L101](indexedsweep.tex#L101) |
+| [`Indexed.Data.Valid.witness_time`](../DFVS/RamPool.lean#L172-L185) · [statement](../DFVS/RamPool.lean#L172-L173) · [proof](../DFVS/RamPool.lean#L174-L185) | §16 |
+| [`Indexed.Data.Valid.test_time`](../DFVS/RamPool.lean#L187-L209) · [statement](../DFVS/RamPool.lean#L187-L188) · [proof](../DFVS/RamPool.lean#L189-L209) | [indexedsweep L134](indexedsweep.tex#L134) |
+| [`Indexed.Data.traceChoice`](../DFVS/RamPool.lean#L216-L221) | §16 |
+| [`Indexed.Data.Valid.trace_exists`](../DFVS/RamPool.lean#L225-L236) · [statement](../DFVS/RamPool.lean#L225-L228) · [proof](../DFVS/RamPool.lean#L229-L236) | [indexedsweep L117](indexedsweep.tex#L117), [indexedsweep L126](indexedsweep.tex#L126) |
+| [`Indexed.Data.Valid.trace_time`](../DFVS/RamPool.lean#L238-L264) · [statement](../DFVS/RamPool.lean#L238-L239) · [proof](../DFVS/RamPool.lean#L240-L264) | [indexedsweep L117](indexedsweep.tex#L117), [indexedsweep L126](indexedsweep.tex#L126) |
+
+### [RamColor](../DFVS/RamColor.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.hasSize`](../DFVS/RamColor.lean#L13-L15) | §16 |
+| [`Indexed.Data.thin`](../DFVS/RamColor.lean#L17-L19) | §16 |
+| [`Indexed.Data.hasSize_time`](../DFVS/RamColor.lean#L22-L23) · [statement](../DFVS/RamColor.lean#L22-L23) · [proof](../DFVS/RamColor.lean#L23) | §16 |
+| [`Indexed.Data.thin_time`](../DFVS/RamColor.lean#L25-L39) · [statement](../DFVS/RamColor.lean#L25-L26) · [proof](../DFVS/RamColor.lean#L27-L39) | [indexedsweep L148](indexedsweep.tex#L148) |
+| [`Indexed.Data.rankStep`](../DFVS/RamColor.lean#L41-L42) | §16 |
+| [`Indexed.Data.ranks`](../DFVS/RamColor.lean#L44) | §16 |
+| [`Indexed.Data.ranks_count`](../DFVS/RamColor.lean#L46-L49) · [statement](../DFVS/RamColor.lean#L46) · [proof](../DFVS/RamColor.lean#L47-L49) | §16 |
+| [`Indexed.Data.ranks_key`](../DFVS/RamColor.lean#L51-L65) · [statement](../DFVS/RamColor.lean#L51-L52) · [proof](../DFVS/RamColor.lean#L53-L65) | §16 |
+| [`Indexed.Data.color`](../DFVS/RamColor.lean#L67-L71) | [indexedsweep L142](indexedsweep.tex#L142) |
+| [`Indexed.Data.color_time`](../DFVS/RamColor.lean#L73-L78) · [statement](../DFVS/RamColor.lean#L73-L74) · [proof](../DFVS/RamColor.lean#L75-L78) | [indexedsweep L156](indexedsweep.tex#L156) |
+| [`Indexed.Data.Valid.thin_exists`](../DFVS/RamColor.lean#L82-L92) · [statement](../DFVS/RamColor.lean#L82-L84) · [proof](../DFVS/RamColor.lean#L85-L92) | [indexedsweep L159](indexedsweep.tex#L159), [indexedsweep L166](indexedsweep.tex#L166) |
+| [`Indexed.Data.Valid.color_exists`](../DFVS/RamColor.lean#L94-L122) · [statement](../DFVS/RamColor.lean#L94-L96) · [proof](../DFVS/RamColor.lean#L97-L122) | [indexedsweep L159](indexedsweep.tex#L159), [indexedsweep L166](indexedsweep.tex#L166) |
+
+### [RamWalk](../DFVS/RamWalk.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.children`](../DFVS/RamWalk.lean#L17-L24) | §16 |
+| [`Indexed.children_val`](../DFVS/RamWalk.lean#L26-L34) · [statement](../DFVS/RamWalk.lean#L26-L27) · [proof](../DFVS/RamWalk.lean#L28-L34) | §16 |
+| [`Indexed.children_time`](../DFVS/RamWalk.lean#L36-L69) · [statement](../DFVS/RamWalk.lean#L36-L41) · [proof](../DFVS/RamWalk.lean#L42-L69) | [indexedsweep L246](indexedsweep.tex#L246) |
+| [`Indexed.State`](../DFVS/RamWalk.lean#L71) | §16 |
+| [`Indexed.Data.nested`](../DFVS/RamWalk.lean#L75-L82) | [indexedsweep L142](indexedsweep.tex#L142) |
+| [`Indexed.Data.bottom`](../DFVS/RamWalk.lean#L84-L91) | [indexedsweep L176](indexedsweep.tex#L176) |
+| [`Indexed.Data.divideAt`](../DFVS/RamWalk.lean#L93-L99) | [indexedsweep L176](indexedsweep.tex#L176) |
+| [`Indexed.Data.traverse`](../DFVS/RamWalk.lean#L101-L115) | [indexedsweep L176](indexedsweep.tex#L176) |
+| [`Indexed.Data.run`](../DFVS/RamWalk.lean#L117) | §16 |
+
+### [RamFaithful](../DFVS/RamFaithful.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.Valid.divideAt_val`](../DFVS/RamFaithful.lean#L12-L24) · [statement](../DFVS/RamFaithful.lean#L12-L17) · [proof](../DFVS/RamFaithful.lean#L18-L24) | §16 |
+| [`Indexed.Data.traverse_succ`](../DFVS/RamFaithful.lean#L26-L35) · [statement](../DFVS/RamFaithful.lean#L26-L32) · [proof](../DFVS/RamFaithful.lean#L33-L35) | §16 |
+| [`Indexed.Realize.atLayer`](../DFVS/RamFaithful.lean#L42) | §16 |
+| [`Indexed.Realize.nested_exists`](../DFVS/RamFaithful.lean#L45-L69) · [statement](../DFVS/RamFaithful.lean#L45-L46) · [proof](../DFVS/RamFaithful.lean#L47-L69) | [indexedsweep L195](indexedsweep.tex#L195) |
+| [`Indexed.Realize.oneCut`](../DFVS/RamFaithful.lean#L72-L81) · [statement](../DFVS/RamFaithful.lean#L72-L75) · [proof](../DFVS/RamFaithful.lean#L76-L81) | §16 |
+| [`Indexed.Realize.bottom_exists`](../DFVS/RamFaithful.lean#L84-L101) · [statement](../DFVS/RamFaithful.lean#L84-L85) · [proof](../DFVS/RamFaithful.lean#L86-L101) | [indexedsweep L199](indexedsweep.tex#L199) |
+| [`Indexed.Realize.Covers`](../DFVS/RamFaithful.lean#L104-L109) | §16 |
+| [`Indexed.Realize.split_exists`](../DFVS/RamFaithful.lean#L112-L182) · [statement](../DFVS/RamFaithful.lean#L112-L113) · [proof](../DFVS/RamFaithful.lean#L114-L182) | [indexedsweep L210](indexedsweep.tex#L210) |
+| [`Indexed.Realize.Faithful.mk`](../DFVS/RamFaithful.lean#L185) | §16 |
+| [`Indexed.Realize.Faithful`](../DFVS/RamFaithful.lean#L185-L189) | §16 |
+| [`Indexed.Realize.Faithful.casesOn`](../DFVS/RamFaithful.lean#L185-L189) | §16 |
+| [`Indexed.Realize.Faithful.rec`](../DFVS/RamFaithful.lean#L185-L189) | §16 |
+| [`Indexed.Realize.Faithful.recOn`](../DFVS/RamFaithful.lean#L185-L189) | §16 |
+| [`Indexed.Realize.Faithful.masks`](../DFVS/RamFaithful.lean#L186) | §16 |
+| [`Indexed.Realize.Faithful.cuts`](../DFVS/RamFaithful.lean#L187) | §16 |
+| [`Indexed.Realize.Faithful.splits`](../DFVS/RamFaithful.lean#L189) | §16 |
+| [`Indexed.Realize.faithful_exists`](../DFVS/RamFaithful.lean#L192-L196) · [statement](../DFVS/RamFaithful.lean#L192) · [proof](../DFVS/RamFaithful.lean#L193-L196) | [indexedsweep L187](indexedsweep.tex#L187), [indexedsweep L192](indexedsweep.tex#L192) |
+| [`Indexed.Realize.traverse_correct`](../DFVS/RamFaithful.lean#L198-L217) · [statement](../DFVS/RamFaithful.lean#L198-L201) · [proof](../DFVS/RamFaithful.lean#L202-L217) | [indexedsweep L216](indexedsweep.tex#L216) |
+| [`Indexed.Realize.run_correct`](../DFVS/RamFaithful.lean#L220-L248) · [statement](../DFVS/RamFaithful.lean#L220) · [proof](../DFVS/RamFaithful.lean#L221-L248) | [indexedsweep L187](indexedsweep.tex#L187), [indexedsweep L192](indexedsweep.tex#L192) |
+
+### [RamWalkTime](../DFVS/RamWalkTime.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.parameter`](../DFVS/RamWalkTime.lean#L10-L12) · [statement](../DFVS/RamWalkTime.lean#L10) · [proof](../DFVS/RamWalkTime.lean#L11-L12) | §16 |
+| [`Indexed.Data.nested_time`](../DFVS/RamWalkTime.lean#L15-L37) · [statement](../DFVS/RamWalkTime.lean#L15-L16) · [proof](../DFVS/RamWalkTime.lean#L17-L37) | §16 |
+| [`Indexed.Data.bottom_time`](../DFVS/RamWalkTime.lean#L40-L56) · [statement](../DFVS/RamWalkTime.lean#L40-L41) · [proof](../DFVS/RamWalkTime.lean#L42-L56) | §16 |
+| [`Indexed.Data.divideAt_time`](../DFVS/RamWalkTime.lean#L59-L74) · [statement](../DFVS/RamWalkTime.lean#L59-L60) · [proof](../DFVS/RamWalkTime.lean#L61-L74) | §16 |
+| [`Indexed.Data.combine`](../DFVS/RamWalkTime.lean#L77-L83) (private) · [statement](../DFVS/RamWalkTime.lean#L77-L78) · [proof](../DFVS/RamWalkTime.lean#L79-L83) | §16 |
+| [`Indexed.Data.traverse_time`](../DFVS/RamWalkTime.lean#L85-L133) · [statement](../DFVS/RamWalkTime.lean#L85-L88) · [proof](../DFVS/RamWalkTime.lean#L89-L133) | [indexedsweep L225](indexedsweep.tex#L225), [indexedsweep L231](indexedsweep.tex#L231) |
+| [`Indexed.Data.run_time`](../DFVS/RamWalkTime.lean#L136-L152) · [statement](../DFVS/RamWalkTime.lean#L136-L137) · [proof](../DFVS/RamWalkTime.lean#L138-L152) | [indexedsweep L225](indexedsweep.tex#L225), [indexedsweep L231](indexedsweep.tex#L231) |
+
+### [RamDisjoint](../DFVS/RamDisjoint.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.checkSet`](../DFVS/RamDisjoint.lean#L18-L22) | §16 |
+| [`Indexed.Data.visit`](../DFVS/RamDisjoint.lean#L24-L30) | §16 |
+| [`Indexed.Data.disjoint`](../DFVS/RamDisjoint.lean#L32-L34) | §16 |
+| [`Indexed.Data.GoodSet`](../DFVS/RamDisjoint.lean#L36-L37) | §16 |
+| [`Indexed.Data.Valid.checkSet`](../DFVS/RamDisjoint.lean#L40-L56) · [statement](../DFVS/RamDisjoint.lean#L40-L41) · [proof](../DFVS/RamDisjoint.lean#L42-L56) | §16 |
+| [`Indexed.Data.checkSet_time`](../DFVS/RamDisjoint.lean#L58-L62) · [statement](../DFVS/RamDisjoint.lean#L58-L59) · [proof](../DFVS/RamDisjoint.lean#L60-L62) | §16 |
+| [`Indexed.Data.proposal`](../DFVS/RamDisjoint.lean#L64-L65) | §16 |
+| [`Indexed.Data.Valid.visit_time`](../DFVS/RamDisjoint.lean#L67-L84) · [statement](../DFVS/RamDisjoint.lean#L67-L69) · [proof](../DFVS/RamDisjoint.lean#L70-L84) | §16 |
+| [`Indexed.Data.Valid.fold_spec`](../DFVS/RamDisjoint.lean#L86-L107) · [statement](../DFVS/RamDisjoint.lean#L86-L90) · [proof](../DFVS/RamDisjoint.lean#L91-L107) | [indexedsweep L272](indexedsweep.tex#L272) |
+| [`Indexed.Data.Valid.disjoint_time`](../DFVS/RamDisjoint.lean#L109-L126) · [statement](../DFVS/RamDisjoint.lean#L109-L110) · [proof](../DFVS/RamDisjoint.lean#L111-L126) | [indexedsweep L253](indexedsweep.tex#L253), [indexedsweep L262](indexedsweep.tex#L262) |
+| [`Indexed.Data.disjoint_spec`](../DFVS/RamDisjoint.lean#L128-L143) · [statement](../DFVS/RamDisjoint.lean#L128) · [proof](../DFVS/RamDisjoint.lean#L129-L143) | [indexedsweep L253](indexedsweep.tex#L253), [indexedsweep L262](indexedsweep.tex#L262) |
+
+## [17. From the arc list to a minimum feedback vertex set](indexedsearch.tex)
+
+### [RamRestoreBase](../DFVS/RamRestoreBase.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.DataDisjoint`](../DFVS/RamRestoreBase.lean#L9-L16) | [indexedsearch L20](indexedsearch.tex#L20) |
+
+### [RamRestoreGuess](../DFVS/RamRestoreGuess.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.joinGuess`](../DFVS/RamRestoreGuess.lean#L16-L20) (private) | §17 |
+| [`Indexed.Data.tryGuess`](../DFVS/RamRestoreGuess.lean#L22-L32) | [indexedsearch L35](indexedsearch.tex#L35) |
+| [`Indexed.Data.saveFirst`](../DFVS/RamRestoreGuess.lean#L34-L36) | §17 |
+| [`Indexed.Data.compressKnown`](../DFVS/RamRestoreGuess.lean#L38-L39) | [indexedsearch L35](indexedsearch.tex#L35) |
+| [`Indexed.Data.saved`](../DFVS/RamRestoreGuess.lean#L41-L45) (private) · [statement](../DFVS/RamRestoreGuess.lean#L41-L42) · [proof](../DFVS/RamRestoreGuess.lean#L43-L45) | §17 |
+| [`Indexed.Data.saved_spec`](../DFVS/RamRestoreGuess.lean#L47-L67) (private) · [statement](../DFVS/RamRestoreGuess.lean#L47-L50) · [proof](../DFVS/RamRestoreGuess.lean#L51-L67) | [indexedsearch L72](indexedsearch.tex#L72) |
+| [`Indexed.Data.reduced`](../DFVS/RamRestoreGuess.lean#L71-L74) (private) · [statement](../DFVS/RamRestoreGuess.lean#L71-L72) · [proof](../DFVS/RamRestoreGuess.lean#L73-L74) | §17 |
+| [`Indexed.Data.validGuess`](../DFVS/RamRestoreGuess.lean#L76-L103) (private) · [statement](../DFVS/RamRestoreGuess.lean#L76-L78) · [proof](../DFVS/RamRestoreGuess.lean#L79-L103) | §17 |
+| [`Indexed.Data.emptyGuess`](../DFVS/RamRestoreGuess.lean#L105-L121) (private) · [statement](../DFVS/RamRestoreGuess.lean#L105-L109) · [proof](../DFVS/RamRestoreGuess.lean#L110-L121) | §17 |
+| [`Indexed.Data.Valid.compress_correct`](../DFVS/RamRestoreGuess.lean#L123-L140) · [statement](../DFVS/RamRestoreGuess.lean#L123-L125) · [proof](../DFVS/RamRestoreGuess.lean#L126-L140) | [indexedsearch L48](indexedsearch.tex#L48), [indexedsearch L54](indexedsearch.tex#L54) |
+| [`Indexed.Data.guessFactor`](../DFVS/RamRestoreGuess.lean#L144) | §17 |
+| [`Indexed.Data.guessFactor_pos`](../DFVS/RamRestoreGuess.lean#L146-L147) · [statement](../DFVS/RamRestoreGuess.lean#L146) · [proof](../DFVS/RamRestoreGuess.lean#L147) | §17 |
+| [`Indexed.Data.exponent_le`](../DFVS/RamRestoreGuess.lean#L149-L155) (private) · [statement](../DFVS/RamRestoreGuess.lean#L149-L150) · [proof](../DFVS/RamRestoreGuess.lean#L151-L155) | §17 |
+| [`Indexed.Data.join_time`](../DFVS/RamRestoreGuess.lean#L158-L160) (private) · [statement](../DFVS/RamRestoreGuess.lean#L158-L159) · [proof](../DFVS/RamRestoreGuess.lean#L160) | §17 |
+| [`Indexed.Data.guess_time`](../DFVS/RamRestoreGuess.lean#L162-L186) (private) · [statement](../DFVS/RamRestoreGuess.lean#L162-L164) · [proof](../DFVS/RamRestoreGuess.lean#L165-L186) | [indexedsearch L87](indexedsearch.tex#L87) |
+| [`Indexed.Data.roundFactor`](../DFVS/RamRestoreGuess.lean#L188) | §17 |
+| [`Indexed.Data.roundFactor_pos`](../DFVS/RamRestoreGuess.lean#L190-L191) · [statement](../DFVS/RamRestoreGuess.lean#L190) · [proof](../DFVS/RamRestoreGuess.lean#L191) | §17 |
+| [`Indexed.Data.Valid.compress_time`](../DFVS/RamRestoreGuess.lean#L193-L208) · [statement](../DFVS/RamRestoreGuess.lean#L193-L195) · [proof](../DFVS/RamRestoreGuess.lean#L196-L208) | [indexedsearch L48](indexedsearch.tex#L48), [indexedsearch L54](indexedsearch.tex#L54) |
+
+### [RamRestore](../DFVS/RamRestore.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.restoreOne`](../DFVS/RamRestore.lean#L18-L22) | §17 |
+| [`Indexed.Data.restoreList`](../DFVS/RamRestore.lean#L24-L31) | [indexedsearch L97](indexedsearch.tex#L97) |
+| [`Indexed.Data.tryBudgets`](../DFVS/RamRestore.lean#L33-L39) | [indexedsearch L97](indexedsearch.tex#L97) |
+| [`Indexed.Data.restore`](../DFVS/RamRestore.lean#L41-L43) | [indexedsearch L109](indexedsearch.tex#L109) |
+| [`Indexed.Data.result`](../DFVS/RamRestore.lean#L47) (private) | §17 |
+| [`Indexed.Data.plus_vertex`](../DFVS/RamRestore.lean#L49-L52) (private) · [statement](../DFVS/RamRestore.lean#L49-L50) · [proof](../DFVS/RamRestore.lean#L51-L52) | §17 |
+| [`Indexed.Data.Valid.restoreOne_correct`](../DFVS/RamRestore.lean#L54-L65) · [statement](../DFVS/RamRestore.lean#L54-L56) · [proof](../DFVS/RamRestore.lean#L57-L65) | §17 |
+| [`Indexed.Data.tail_known`](../DFVS/RamRestore.lean#L67-L70) (private) · [statement](../DFVS/RamRestore.lean#L67-L68) · [proof](../DFVS/RamRestore.lean#L69-L70) | §17 |
+| [`Indexed.Data.Valid.restoreList_correct`](../DFVS/RamRestore.lean#L72-L91) · [statement](../DFVS/RamRestore.lean#L72-L74) · [proof](../DFVS/RamRestore.lean#L75-L91) | [indexedsearch L128](indexedsearch.tex#L128) |
+| [`Indexed.Data.Valid.tryBudgets_min`](../DFVS/RamRestore.lean#L93-L118) · [statement](../DFVS/RamRestore.lean#L93-L95) · [proof](../DFVS/RamRestore.lean#L96-L118) | [indexedsearch L131](indexedsearch.tex#L131) |
+| [`Indexed.Data.one_time`](../DFVS/RamRestore.lean#L120-L133) (private) · [statement](../DFVS/RamRestore.lean#L120-L123) · [proof](../DFVS/RamRestore.lean#L124-L133) | §17 |
+| [`Indexed.Data.list_time`](../DFVS/RamRestore.lean#L135-L163) (private) · [statement](../DFVS/RamRestore.lean#L135-L137) · [proof](../DFVS/RamRestore.lean#L138-L163) | §17 |
+| [`Indexed.Data.budgets_time`](../DFVS/RamRestore.lean#L165-L186) (private) · [statement](../DFVS/RamRestore.lean#L165-L167) · [proof](../DFVS/RamRestore.lean#L168-L186) | [indexedsearch L139](indexedsearch.tex#L139) |
+| [`Indexed.Data.factor_le`](../DFVS/RamRestore.lean#L188-L195) (private) · [statement](../DFVS/RamRestore.lean#L188-L189) · [proof](../DFVS/RamRestore.lean#L190-L195) | §17 |
+| [`Indexed.Data.Valid.restore_spec`](../DFVS/RamRestore.lean#L199-L223) · [statement](../DFVS/RamRestore.lean#L199-L203) · [proof](../DFVS/RamRestore.lean#L204-L223) | [indexedsearch L107](indexedsearch.tex#L107), [indexedsearch L113](indexedsearch.tex#L113) |
+
+### [RamInduce](../DFVS/RamInduce.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.keepVertex`](../DFVS/RamInduce.lean#L16-L17) (private) | §17 |
+| [`Indexed.Data.keepArc`](../DFVS/RamInduce.lean#L19-L22) (private) | §17 |
+| [`Indexed.Data.induce`](../DFVS/RamInduce.lean#L24-L27) | [indexedsearch L152](indexedsearch.tex#L152) |
+| [`Indexed.Data.induce_time`](../DFVS/RamInduce.lean#L29-L31) · [statement](../DFVS/RamInduce.lean#L29) · [proof](../DFVS/RamInduce.lean#L30-L31) | §17 |
+| [`Indexed.Data.keepVertex_iff`](../DFVS/RamInduce.lean#L33-L41) (private) · [statement](../DFVS/RamInduce.lean#L33-L34) · [proof](../DFVS/RamInduce.lean#L35-L41) | §17 |
+| [`Indexed.Data.keepArc_iff`](../DFVS/RamInduce.lean#L43-L51) (private) · [statement](../DFVS/RamInduce.lean#L43-L44) · [proof](../DFVS/RamInduce.lean#L45-L51) | §17 |
+| [`Indexed.Data.induce_rel`](../DFVS/RamInduce.lean#L53-L56) · [statement](../DFVS/RamInduce.lean#L53-L54) · [proof](../DFVS/RamInduce.lean#L55-L56) | §17 |
+| [`Indexed.Data.induce_graph`](../DFVS/RamInduce.lean#L58-L61) · [statement](../DFVS/RamInduce.lean#L58) · [proof](../DFVS/RamInduce.lean#L59-L61) | [indexedsearch L160](indexedsearch.tex#L160) |
+| [`Indexed.Data.Valid.induce`](../DFVS/RamInduce.lean#L63-L74) · [statement](../DFVS/RamInduce.lean#L63) · [proof](../DFVS/RamInduce.lean#L64-L74) | [indexedsearch L159](indexedsearch.tex#L159) |
+| [`Indexed.Data.promote`](../DFVS/RamInduce.lean#L78-L79) | [indexedsearch L152](indexedsearch.tex#L152) |
+| [`Indexed.Data.promote_time`](../DFVS/RamInduce.lean#L81-L83) · [statement](../DFVS/RamInduce.lean#L81) · [proof](../DFVS/RamInduce.lean#L82-L83) | §17 |
+| [`Indexed.Data.Valid.promote`](../DFVS/RamInduce.lean#L85-L99) · [statement](../DFVS/RamInduce.lean#L85-L86) · [proof](../DFVS/RamInduce.lean#L87-L99) | [indexedsearch L163](indexedsearch.tex#L163) |
+
+### [RamSolveBound](../DFVS/RamSolveBound.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Subroutine`](../DFVS/RamSolveBound.lean#L9-L10) | §17 |
+| [`Indexed.Subroutine.Spec`](../DFVS/RamSolveBound.lean#L12-L13) | [indexedsearch L20](indexedsearch.tex#L20) |
+| [`Indexed.Budget.coefficient`](../DFVS/RamSolveBound.lean#L17-L18) | §17 |
+| [`Indexed.Budget.cost`](../DFVS/RamSolveBound.lean#L20) | §17 |
+| [`Indexed.Budget.covers`](../DFVS/RamSolveBound.lean#L24-L25) · [statement](../DFVS/RamSolveBound.lean#L24) · [proof](../DFVS/RamSolveBound.lean#L25) | §17 |
+| [`Indexed.Budget.volume`](../DFVS/RamSolveBound.lean#L27-L28) · [statement](../DFVS/RamSolveBound.lean#L27) · [proof](../DFVS/RamSolveBound.lean#L28) | §17 |
+| [`Indexed.Budget.doubles`](../DFVS/RamSolveBound.lean#L30-L37) · [statement](../DFVS/RamSolveBound.lean#L30) · [proof](../DFVS/RamSolveBound.lean#L31-L37) | §17 |
+| [`Indexed.Budget.children`](../DFVS/RamSolveBound.lean#L39-L47) · [statement](../DFVS/RamSolveBound.lean#L39-L40) · [proof](../DFVS/RamSolveBound.lean#L41-L47) | [indexedsearch L239](indexedsearch.tex#L239) |
+| [`Indexed.Budget.decrease`](../DFVS/RamSolveBound.lean#L49-L52) · [statement](../DFVS/RamSolveBound.lean#L49-L50) · [proof](../DFVS/RamSolveBound.lean#L51-L52) | §17 |
+| [`Indexed.Budget.restore`](../DFVS/RamSolveBound.lean#L54-L60) · [statement](../DFVS/RamSolveBound.lean#L54-L55) · [proof](../DFVS/RamSolveBound.lean#L56-L60) | §17 |
+| [`Indexed.Budget.merge`](../DFVS/RamSolveBound.lean#L62-L74) · [statement](../DFVS/RamSolveBound.lean#L62-L66) · [proof](../DFVS/RamSolveBound.lean#L67-L74) | §17 |
+| [`Indexed.Budget.final`](../DFVS/RamSolveBound.lean#L76-L88) · [statement](../DFVS/RamSolveBound.lean#L76-L77) · [proof](../DFVS/RamSolveBound.lean#L78-L88) | [indexedsearch L254](indexedsearch.tex#L254) |
+| [`Indexed.reassemble`](../DFVS/RamSolveBound.lean#L96-L114) · [statement](../DFVS/RamSolveBound.lean#L96-L101) · [proof](../DFVS/RamSolveBound.lean#L102-L114) | [indexedsearch L175](indexedsearch.tex#L175), [indexedsearch L182](indexedsearch.tex#L182) |
+| [`Indexed.Data.Accept`](../DFVS/RamSolveBound.lean#L119-L120) | §17 |
+| [`Indexed.Data.reject`](../DFVS/RamSolveBound.lean#L122-L123) · [statement](../DFVS/RamSolveBound.lean#L122) · [proof](../DFVS/RamSolveBound.lean#L123) | §17 |
+| [`Indexed.Data.Accept.impossible`](../DFVS/RamSolveBound.lean#L125-L127) · [statement](../DFVS/RamSolveBound.lean#L125) · [proof](../DFVS/RamSolveBound.lean#L126-L127) | §17 |
+| [`Indexed.Data.Accept.success`](../DFVS/RamSolveBound.lean#L129-L131) · [statement](../DFVS/RamSolveBound.lean#L129-L130) · [proof](../DFVS/RamSolveBound.lean#L131) | §17 |
+| [`Indexed.Data.nil_spec`](../DFVS/RamSolveBound.lean#L133-L141) · [statement](../DFVS/RamSolveBound.lean#L133) · [proof](../DFVS/RamSolveBound.lean#L134-L141) | §17 |
+| [`Indexed.Data.nil_iff`](../DFVS/RamSolveBound.lean#L143-L155) · [statement](../DFVS/RamSolveBound.lean#L143) · [proof](../DFVS/RamSolveBound.lean#L144-L155) | §17 |
+
+### [RamSolveJoin](../DFVS/RamSolveJoin.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.join`](../DFVS/RamSolveJoin.lean#L14-L23) | [indexedsearch L178](indexedsearch.tex#L178) |
+| [`Indexed.Data.restore_pair`](../DFVS/RamSolveJoin.lean#L25-L36) (private) · [statement](../DFVS/RamSolveJoin.lean#L25-L30) · [proof](../DFVS/RamSolveJoin.lean#L31-L36) | §17 |
+| [`Indexed.Data.Valid.join_spec`](../DFVS/RamSolveJoin.lean#L38-L65) · [statement](../DFVS/RamSolveJoin.lean#L38-L43) · [proof](../DFVS/RamSolveJoin.lean#L44-L65) | [indexedsearch L175](indexedsearch.tex#L175), [indexedsearch L182](indexedsearch.tex#L182) |
+
+### [RamSolve](../DFVS/RamSolve.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Data.search`](../DFVS/RamSolve.lean#L17-L32) | [indexedsearch L201](indexedsearch.tex#L201) |
+| [`Indexed.Data.solve`](../DFVS/RamSolve.lean#L40-L43) | [indexedsearch L201](indexedsearch.tex#L201) |
+| [`Indexed.Data.search_spec`](../DFVS/RamSolve.lean#L45-L92) · [statement](../DFVS/RamSolve.lean#L45-L48) · [proof](../DFVS/RamSolve.lean#L49-L92) | [indexedsearch L212](indexedsearch.tex#L212), [indexedsearch L222](indexedsearch.tex#L222) |
+| [`Indexed.Data.Valid.solve_spec`](../DFVS/RamSolve.lean#L94-L104) · [statement](../DFVS/RamSolve.lean#L94-L96) · [proof](../DFVS/RamSolve.lean#L97-L104) | [indexedsearch L212](indexedsearch.tex#L212), [indexedsearch L222](indexedsearch.tex#L222) |
+
+### [RamSolveValid](../DFVS/RamSolveValid.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Code.certify`](../DFVS/RamSolveValid.lean#L20-L25) | §17 |
+| [`Indexed.Code.certify_spec`](../DFVS/RamSolveValid.lean#L27-L43) · [statement](../DFVS/RamSolveValid.lean#L27-L28) · [proof](../DFVS/RamSolveValid.lean#L29-L43) | [indexedsearch L267](indexedsearch.tex#L267), [indexedsearch L274](indexedsearch.tex#L274) |
+| [`Indexed.Data.Valid.dictionary`](../DFVS/RamSolveValid.lean#L51-L53) | [indexedsearch L264](indexedsearch.tex#L264) |
+| [`Indexed.Data.searchValid`](../DFVS/RamSolveValid.lean#L55-L70) | §17 |
+| [`Indexed.Data.solveValid`](../DFVS/RamSolveValid.lean#L74-L78) | §17 |
+| [`Indexed.Data.searchValid_eq`](../DFVS/RamSolveValid.lean#L80-L110) · [statement](../DFVS/RamSolveValid.lean#L80-L82) · [proof](../DFVS/RamSolveValid.lean#L83-L110) | [indexedsearch L289](indexedsearch.tex#L289) |
+| [`Indexed.Data.solveValid_eq`](../DFVS/RamSolveValid.lean#L112-L118) · [statement](../DFVS/RamSolveValid.lean#L112-L114) · [proof](../DFVS/RamSolveValid.lean#L115-L118) | [indexedsearch L267](indexedsearch.tex#L267), [indexedsearch L274](indexedsearch.tex#L274) |
+| [`Indexed.Data.Valid.solveValid_spec`](../DFVS/RamSolveValid.lean#L120-L125) · [statement](../DFVS/RamSolveValid.lean#L120-L123) · [proof](../DFVS/RamSolveValid.lean#L124-L125) | [indexedsearch L322](indexedsearch.tex#L322) |
+
+### [RamEnd](../DFVS/RamEnd.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.oracleFree`](../DFVS/RamEnd.lean#L16) | §17 |
+| [`Indexed.oracleFree_spec`](../DFVS/RamEnd.lean#L18-L19) · [statement](../DFVS/RamEnd.lean#L18) · [proof](../DFVS/RamEnd.lean#L19) | [indexedsearch L318](indexedsearch.tex#L318) |
+| [`Indexed.dfvs`](../DFVS/RamEnd.lean#L24-L26) | [guide L126](guide.tex#L126), [indexedsearch L296](indexedsearch.tex#L296), [words L284](words.tex#L284) |
+| [`Indexed.relation`](../DFVS/RamEnd.lean#L28) | [indexedsearch L296](indexedsearch.tex#L296) |
+| [`Indexed.bound`](../DFVS/RamEnd.lean#L30) | §17 |
+| [`Indexed.dfvs_spec`](../DFVS/RamEnd.lean#L32-L59) · [statement](../DFVS/RamEnd.lean#L32-L34) · [proof](../DFVS/RamEnd.lean#L35-L59) | [indexedsearch L304](indexedsearch.tex#L304), [indexedsearch L315](indexedsearch.tex#L315) |
+| [`Indexed.first_halt`](../DFVS/RamEnd.lean#L63-L74) · [statement](../DFVS/RamEnd.lean#L63-L69) · [proof](../DFVS/RamEnd.lean#L70-L74) | [indexedsearch L304](indexedsearch.tex#L304), [indexedsearch L315](indexedsearch.tex#L315) |
+| [`Indexed.linear`](../DFVS/RamEnd.lean#L76-L82) · [statement](../DFVS/RamEnd.lean#L76-L77) · [proof](../DFVS/RamEnd.lean#L78-L82) | [indexedsearch L334](indexedsearch.tex#L334), [indexedsearch L339](indexedsearch.tex#L339) |
+
+## [18. Words, addresses and the first halt](words.tex)
+
+### [RamStack](../DFVS/RamStack.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Control.Word`](../DFVS/RamStack.lean#L17) | §18 |
+| [`Indexed.Control.Frame.mk`](../DFVS/RamStack.lean#L19) | §18 |
+| [`Indexed.Control.Frame.mk.noConfusion`](../DFVS/RamStack.lean#L19) | §18 |
+| [`Indexed.Control.Frame`](../DFVS/RamStack.lean#L19-L22) | §18 |
+| [`Indexed.Control.Frame.casesOn`](../DFVS/RamStack.lean#L19-L22) | §18 |
+| [`Indexed.Control.Frame.noConfusion`](../DFVS/RamStack.lean#L19-L22) | §18 |
+| [`Indexed.Control.Frame.rec`](../DFVS/RamStack.lean#L19-L22) | §18 |
+| [`Indexed.Control.Frame.recOn`](../DFVS/RamStack.lean#L19-L22) | §18 |
+| [`Indexed.Control.Frame.arg`](../DFVS/RamStack.lean#L20) | §18 |
+| [`Indexed.Control.Frame.out`](../DFVS/RamStack.lean#L21) | §18 |
+| [`Indexed.Control.Frame.jump`](../DFVS/RamStack.lean#L22) | §18 |
+| [`Indexed.Control.Bank`](../DFVS/RamStack.lean#L24) | §18 |
+| [`Indexed.Control.frame`](../DFVS/RamStack.lean#L27) | §18 |
+| [`Indexed.Control.Stores`](../DFVS/RamStack.lean#L29-L31) | [words L179](words.tex#L179) |
+| [`Indexed.Control.Stores.keep`](../DFVS/RamStack.lean#L33-L40) · [statement](../DFVS/RamStack.lean#L33-L34) · [proof](../DFVS/RamStack.lean#L35-L40) | [words L201](words.tex#L201) |
+| [`Indexed.Control.Typed`](../DFVS/RamStack.lean#L42-L43) | §18 |
+| [`Indexed.Control.Typed.base`](../DFVS/RamStack.lean#L45-L52) · [statement](../DFVS/RamStack.lean#L45-L46) · [proof](../DFVS/RamStack.lean#L47-L52) | §18 |
+| [`Indexed.Control.Typed.prev`](../DFVS/RamStack.lean#L54-L65) · [statement](../DFVS/RamStack.lean#L54-L56) · [proof](../DFVS/RamStack.lean#L57-L65) | §18 |
+| [`Indexed.Control.Typed.save`](../DFVS/RamStack.lean#L67-L71) · [statement](../DFVS/RamStack.lean#L67-L69) · [proof](../DFVS/RamStack.lean#L70-L71) | §18 |
+| [`Indexed.Control.Machine`](../DFVS/RamStack.lean#L73-L76) | [words L179](words.tex#L179) |
+| [`Indexed.Control.Machine.casesOn`](../DFVS/RamStack.lean#L73-L76) | §18 |
+| [`Indexed.Control.Machine.ctorElim`](../DFVS/RamStack.lean#L73-L76) | §18 |
+| [`Indexed.Control.Machine.noConfusion`](../DFVS/RamStack.lean#L73-L76) | §18 |
+| [`Indexed.Control.Machine.rec`](../DFVS/RamStack.lean#L73-L76) | §18 |
+| [`Indexed.Control.Machine.recOn`](../DFVS/RamStack.lean#L73-L76) | §18 |
+| [`Indexed.Control.Machine.run`](../DFVS/RamStack.lean#L74) | §18 |
+| [`Indexed.Control.Machine.run.elim`](../DFVS/RamStack.lean#L74) | §18 |
+| [`Indexed.Control.Machine.run.noConfusion`](../DFVS/RamStack.lean#L74) | §18 |
+| [`Indexed.Control.Machine.done`](../DFVS/RamStack.lean#L75) | §18 |
+| [`Indexed.Control.Machine.done.elim`](../DFVS/RamStack.lean#L75) | §18 |
+| [`Indexed.Control.Machine.done.noConfusion`](../DFVS/RamStack.lean#L75) | §18 |
+| [`Indexed.Control.Machine.overflow`](../DFVS/RamStack.lean#L76) | §18 |
+| [`Indexed.Control.Machine.overflow.elim`](../DFVS/RamStack.lean#L76) | §18 |
+| [`Indexed.Control.start`](../DFVS/RamStack.lean#L78-L79) | §18 |
+| [`Indexed.Control.pop`](../DFVS/RamStack.lean#L81-L83) | §18 |
+| [`Indexed.Control.Last`](../DFVS/RamStack.lean#L87) | §18 |
+| [`Indexed.Control.ones`](../DFVS/RamStack.lean#L89-L91) | §18 |
+| [`Indexed.Control.tickAt`](../DFVS/RamStack.lean#L93-L106) | §18 |
+| [`Indexed.Control.tick`](../DFVS/RamStack.lean#L109) | §18 |
+| [`Indexed.Control.tickAt_eq`](../DFVS/RamStack.lean#L111-L116) · [statement](../DFVS/RamStack.lean#L111) · [proof](../DFVS/RamStack.lean#L112-L116) | §18 |
+| [`Indexed.Control.Matches`](../DFVS/RamStack.lean#L118-L122) | §18 |
+| [`Indexed.Control.Matches.casesOn`](../DFVS/RamStack.lean#L118-L122) | §18 |
+| [`Indexed.Control.Matches.rec`](../DFVS/RamStack.lean#L118-L122) | §18 |
+| [`Indexed.Control.Matches.recOn`](../DFVS/RamStack.lean#L118-L122) | §18 |
+| [`Indexed.Control.Matches.run`](../DFVS/RamStack.lean#L119-L121) | §18 |
+| [`Indexed.Control.Matches.done`](../DFVS/RamStack.lean#L122) | §18 |
+| [`Indexed.Control.return_to`](../DFVS/RamStack.lean#L124-L129) (private) · [statement](../DFVS/RamStack.lean#L124-L127) · [proof](../DFVS/RamStack.lean#L128-L129) | §18 |
+| [`Indexed.Control.Matches.advance`](../DFVS/RamStack.lean#L131-L152) · [statement](../DFVS/RamStack.lean#L131-L132) · [proof](../DFVS/RamStack.lean#L133-L152) | [words L188](words.tex#L188), [words L195](words.tex#L195) |
+| [`Indexed.Control.simulate`](../DFVS/RamStack.lean#L154-L160) · [statement](../DFVS/RamStack.lean#L154-L155) · [proof](../DFVS/RamStack.lean#L156-L160) | §18 |
+| [`Indexed.Control.first`](../DFVS/RamStack.lean#L162-L179) · [statement](../DFVS/RamStack.lean#L162-L165) · [proof](../DFVS/RamStack.lean#L166-L179) | [words L188](words.tex#L188), [words L195](words.tex#L195) |
+
+### [RamAddress](../DFVS/RamAddress.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamAddress.stride`](../DFVS/RamAddress.lean#L22) | §18 |
+| [`RamAddress.span`](../DFVS/RamAddress.lean#L25) | §18 |
+| [`RamAddress.Addr`](../DFVS/RamAddress.lean#L27) | §18 |
+| [`RamAddress.span_eq`](../DFVS/RamAddress.lean#L29-L30) · [statement](../DFVS/RamAddress.lean#L29) · [proof](../DFVS/RamAddress.lean#L30) | §18 |
+| [`RamAddress.span_mono`](../DFVS/RamAddress.lean#L32-L35) · [statement](../DFVS/RamAddress.lean#L32) · [proof](../DFVS/RamAddress.lean#L33-L35) | §18 |
+| [`RamAddress.widen`](../DFVS/RamAddress.lean#L38-L39) | §18 |
+| [`RamAddress.widen_val`](../DFVS/RamAddress.lean#L41-L42) · [statement](../DFVS/RamAddress.lean#L41-L42) · [proof](../DFVS/RamAddress.lean#L42) | §18 |
+| [`RamAddress.root`](../DFVS/RamAddress.lean#L44) | §18 |
+| [`RamAddress.restrict`](../DFVS/RamAddress.lean#L47-L48) | §18 |
+| [`RamAddress.restrict_apply`](../DFVS/RamAddress.lean#L50-L51) · [statement](../DFVS/RamAddress.lean#L50-L51) · [proof](../DFVS/RamAddress.lean#L51) | §18 |
+| [`RamAddress.slot_lt`](../DFVS/RamAddress.lean#L53-L58) (private) · [statement](../DFVS/RamAddress.lean#L53-L54) · [proof](../DFVS/RamAddress.lean#L55-L58) | §18 |
+| [`RamAddress.slot_eq`](../DFVS/RamAddress.lean#L60-L67) (private) · [statement](../DFVS/RamAddress.lean#L60-L61) · [proof](../DFVS/RamAddress.lean#L62-L67) | §18 |
+| [`RamAddress.digit`](../DFVS/RamAddress.lean#L69-L73) | §18 |
+| [`RamAddress.digits`](../DFVS/RamAddress.lean#L75-L82) | §18 |
+| [`RamAddress.intermediate_bounds`](../DFVS/RamAddress.lean#L86-L96) · [statement](../DFVS/RamAddress.lean#L86-L89) · [proof](../DFVS/RamAddress.lean#L90-L96) | [words L44](words.tex#L44), [words L51](words.tex#L51) |
+| [`RamAddress.Layout`](../DFVS/RamAddress.lean#L99) | §18 |
+| [`RamAddress.Layout.single`](../DFVS/RamAddress.lean#L104-L106) | §18 |
+| [`RamAddress.Layout.sum`](../DFVS/RamAddress.lean#L108-L118) | §18 |
+| [`RamAddress.Layout.nullable`](../DFVS/RamAddress.lean#L120-L133) | §18 |
+| [`RamAddress.Layout.place`](../DFVS/RamAddress.lean#L136-L143) | §18 |
+| [`RamAddress.Layout.place_bounds`](../DFVS/RamAddress.lean#L145-L148) · [statement](../DFVS/RamAddress.lean#L145-L146) · [proof](../DFVS/RamAddress.lean#L147-L148) | §18 |
+| [`RamAddress.vertex`](../DFVS/RamAddress.lean#L155) | §18 |
+| [`RamAddress.pair`](../DFVS/RamAddress.lean#L157) | §18 |
+| [`RamAddress.nodeLayout`](../DFVS/RamAddress.lean#L159-L161) | §18 |
+| [`RamAddress.node`](../DFVS/RamAddress.lean#L163) | §18 |
+| [`RamAddress.vertex_val`](../DFVS/RamAddress.lean#L165-L166) · [statement](../DFVS/RamAddress.lean#L165-L166) · [proof](../DFVS/RamAddress.lean#L166) | §18 |
+| [`RamAddress.pair_val`](../DFVS/RamAddress.lean#L168-L169) · [statement](../DFVS/RamAddress.lean#L168-L169) · [proof](../DFVS/RamAddress.lean#L169) | §18 |
+| [`RamAddress.source_val`](../DFVS/RamAddress.lean#L171) · [statement](../DFVS/RamAddress.lean#L171) · [proof](../DFVS/RamAddress.lean#L171) | §18 |
+| [`RamAddress.sink_val`](../DFVS/RamAddress.lean#L172) · [statement](../DFVS/RamAddress.lean#L172) · [proof](../DFVS/RamAddress.lean#L172) | §18 |
+| [`RamAddress.orig_val`](../DFVS/RamAddress.lean#L173-L174) · [statement](../DFVS/RamAddress.lean#L173-L174) · [proof](../DFVS/RamAddress.lean#L174) | §18 |
+| [`RamAddress.gate_val`](../DFVS/RamAddress.lean#L175-L176) · [statement](../DFVS/RamAddress.lean#L175-L176) · [proof](../DFVS/RamAddress.lean#L176) | §18 |
+| [`RamAddress.wireLayout`](../DFVS/RamAddress.lean#L182-L186) | §18 |
+| [`RamAddress.wire`](../DFVS/RamAddress.lean#L188) | §18 |
+| [`RamAddress.signed`](../DFVS/RamAddress.lean#L190-L194) (private) | §18 |
+| [`RamAddress.dartLayout`](../DFVS/RamAddress.lean#L196-L197) | §18 |
+| [`RamAddress.dart`](../DFVS/RamAddress.lean#L199) | §18 |
+| [`RamAddress.Key`](../DFVS/RamAddress.lean#L202) | §18 |
+| [`RamAddress.keyLayout`](../DFVS/RamAddress.lean#L204-L206) | §18 |
+| [`RamAddress.key`](../DFVS/RamAddress.lean#L208) | [words L21](words.tex#L21), [words L54](words.tex#L54) |
+| [`RamAddress.key_vertex`](../DFVS/RamAddress.lean#L210) · [statement](../DFVS/RamAddress.lean#L210) · [proof](../DFVS/RamAddress.lean#L210) | §18 |
+| [`RamAddress.key_pair`](../DFVS/RamAddress.lean#L211) · [statement](../DFVS/RamAddress.lean#L211) · [proof](../DFVS/RamAddress.lean#L211) | §18 |
+| [`RamAddress.key_node`](../DFVS/RamAddress.lean#L212-L213) · [statement](../DFVS/RamAddress.lean#L212-L213) · [proof](../DFVS/RamAddress.lean#L213) | §18 |
+| [`RamAddress.key_wire`](../DFVS/RamAddress.lean#L214-L215) · [statement](../DFVS/RamAddress.lean#L214-L215) · [proof](../DFVS/RamAddress.lean#L215) | §18 |
+| [`RamAddress.key_dart`](../DFVS/RamAddress.lean#L216-L217) · [statement](../DFVS/RamAddress.lean#L216-L217) · [proof](../DFVS/RamAddress.lean#L217) | §18 |
+| [`RamAddress.key_bounds`](../DFVS/RamAddress.lean#L219-L221) · [statement](../DFVS/RamAddress.lean#L219-L220) · [proof](../DFVS/RamAddress.lean#L221) | [words L44](words.tex#L44), [words L51](words.tex#L51) |
+| [`RamAddress.mark`](../DFVS/RamAddress.lean#L224-L228) | [words L21](words.tex#L21) |
+| [`RamAddress.unmarked_val`](../DFVS/RamAddress.lean#L230-L232) · [statement](../DFVS/RamAddress.lean#L230) · [proof](../DFVS/RamAddress.lean#L231-L232) | §18 |
+| [`RamAddress.marked_root_val`](../DFVS/RamAddress.lean#L234-L236) · [statement](../DFVS/RamAddress.lean#L234) · [proof](../DFVS/RamAddress.lean#L235-L236) | §18 |
+| [`RamAddress.marked_dart`](../DFVS/RamAddress.lean#L238-L239) · [statement](../DFVS/RamAddress.lean#L238-L239) · [proof](../DFVS/RamAddress.lean#L239) | §18 |
+| [`RamAddress.wire_source_val`](../DFVS/RamAddress.lean#L241-L242) · [statement](../DFVS/RamAddress.lean#L241-L242) · [proof](../DFVS/RamAddress.lean#L242) | §18 |
+| [`RamAddress.wire_forbid_val`](../DFVS/RamAddress.lean#L243-L244) · [statement](../DFVS/RamAddress.lean#L243-L244) · [proof](../DFVS/RamAddress.lean#L244) | §18 |
+| [`RamAddress.wire_arc_val`](../DFVS/RamAddress.lean#L245-L247) · [statement](../DFVS/RamAddress.lean#L245-L247) · [proof](../DFVS/RamAddress.lean#L247) | §18 |
+| [`RamAddress.wire_gate_val`](../DFVS/RamAddress.lean#L248-L250) · [statement](../DFVS/RamAddress.lean#L248-L250) · [proof](../DFVS/RamAddress.lean#L250) | §18 |
+| [`RamAddress.wire_terminal_val`](../DFVS/RamAddress.lean#L251-L253) · [statement](../DFVS/RamAddress.lean#L251-L253) · [proof](../DFVS/RamAddress.lean#L253) | §18 |
+| [`RamAddress.dart_val`](../DFVS/RamAddress.lean#L255-L266) · [statement](../DFVS/RamAddress.lean#L255-L257) · [proof](../DFVS/RamAddress.lean#L258-L266) | §18 |
+| [`RamAddress.vertex_restrict`](../DFVS/RamAddress.lean#L274-L275) · [statement](../DFVS/RamAddress.lean#L274-L275) · [proof](../DFVS/RamAddress.lean#L275) | §18 |
+| [`RamAddress.pair_restrict`](../DFVS/RamAddress.lean#L277-L278) · [statement](../DFVS/RamAddress.lean#L277-L278) · [proof](../DFVS/RamAddress.lean#L278) | §18 |
+| [`RamAddress.liftNode`](../DFVS/RamAddress.lean#L280-L281) | §18 |
+| [`RamAddress.node_restrict`](../DFVS/RamAddress.lean#L283-L285) · [statement](../DFVS/RamAddress.lean#L283-L284) · [proof](../DFVS/RamAddress.lean#L285) | [words L60](words.tex#L60) |
+| [`RamAddress.liftWire`](../DFVS/RamAddress.lean#L291-L298) | §18 |
+| [`RamAddress.wire_restrict`](../DFVS/RamAddress.lean#L300-L302) · [statement](../DFVS/RamAddress.lean#L300-L301) · [proof](../DFVS/RamAddress.lean#L302) | [words L60](words.tex#L60) |
+| [`RamAddress.dart_restrict`](../DFVS/RamAddress.lean#L304-L308) · [statement](../DFVS/RamAddress.lean#L304-L305) · [proof](../DFVS/RamAddress.lean#L306-L308) | [words L44](words.tex#L44), [words L51](words.tex#L51) |
+| [`RamAddress.Bank`](../DFVS/RamAddress.lean#L317) | §18 |
+| [`RamAddress.lookup`](../DFVS/RamAddress.lean#L319) | §18 |
+| [`RamAddress.write`](../DFVS/RamAddress.lean#L321) | §18 |
+| [`RamAddress.write_other`](../DFVS/RamAddress.lean#L323-L324) · [statement](../DFVS/RamAddress.lean#L323-L324) · [proof](../DFVS/RamAddress.lean#L324) | §18 |
+| [`RamAddress.lookup_write`](../DFVS/RamAddress.lean#L327-L333) · [statement](../DFVS/RamAddress.lean#L327-L328) · [proof](../DFVS/RamAddress.lean#L329-L333) | [words L64](words.tex#L64), [words L72](words.tex#L72) |
+| [`RamAddress.bank_write`](../DFVS/RamAddress.lean#L336-L342) · [statement](../DFVS/RamAddress.lean#L336-L338) · [proof](../DFVS/RamAddress.lean#L339-L342) | §18 |
+| [`RamAddress.lookup_global`](../DFVS/RamAddress.lean#L344-L347) · [statement](../DFVS/RamAddress.lean#L344-L346) · [proof](../DFVS/RamAddress.lean#L347) | §18 |
+| [`RamAddress.lookup_separate`](../DFVS/RamAddress.lean#L350-L353) · [statement](../DFVS/RamAddress.lean#L350-L352) · [proof](../DFVS/RamAddress.lean#L353) | §18 |
+| [`RamAddress.Represents`](../DFVS/RamAddress.lean#L357-L358) | §18 |
+| [`RamAddress.Represents.read_iff`](../DFVS/RamAddress.lean#L363-L365) · [statement](../DFVS/RamAddress.lean#L363-L364) · [proof](../DFVS/RamAddress.lean#L365) | §18 |
+| [`RamAddress.Represents.store`](../DFVS/RamAddress.lean#L367-L373) · [statement](../DFVS/RamAddress.lean#L367-L368) · [proof](../DFVS/RamAddress.lean#L369-L373) | [words L79](words.tex#L79) |
+| [`RamAddress.tabulate`](../DFVS/RamAddress.lean#L378-L379) | §18 |
+| [`RamAddress.tabulate_time`](../DFVS/RamAddress.lean#L381-L382) · [statement](../DFVS/RamAddress.lean#L381-L382) · [proof](../DFVS/RamAddress.lean#L382) | §18 |
+| [`RamAddress.tabulate_lookup`](../DFVS/RamAddress.lean#L384-L395) · [statement](../DFVS/RamAddress.lean#L384-L385) · [proof](../DFVS/RamAddress.lean#L386-L395) | §18 |
+| [`RamAddress.tabulate_outside`](../DFVS/RamAddress.lean#L397-L404) · [statement](../DFVS/RamAddress.lean#L397-L398) · [proof](../DFVS/RamAddress.lean#L399-L404) | §18 |
+| [`RamAddress.tabulate_represents`](../DFVS/RamAddress.lean#L406-L409) · [statement](../DFVS/RamAddress.lean#L406-L408) · [proof](../DFVS/RamAddress.lean#L409) | §18 |
+| [`RamAddress.touch`](../DFVS/RamAddress.lean#L413-L417) | §18 |
+| [`RamAddress.scan_refines`](../DFVS/RamAddress.lean#L419-L432) · [statement](../DFVS/RamAddress.lean#L419-L423) · [proof](../DFVS/RamAddress.lean#L424-L432) | [words L64](words.tex#L64), [words L72](words.tex#L72) |
+| [`RamAddress.bit`](../DFVS/RamAddress.lean#L437-L442) | §18 |
+| [`RamAddress.read_mask`](../DFVS/RamAddress.lean#L444-L447) · [statement](../DFVS/RamAddress.lean#L444-L446) · [proof](../DFVS/RamAddress.lean#L447) | §18 |
+| [`RamAddress.tab_refines`](../DFVS/RamAddress.lean#L449-L454) · [statement](../DFVS/RamAddress.lean#L449-L452) · [proof](../DFVS/RamAddress.lean#L453-L454) | §18 |
+| [`RamAddress.materialize_refines`](../DFVS/RamAddress.lean#L456-L460) · [statement](../DFVS/RamAddress.lean#L456-L459) · [proof](../DFVS/RamAddress.lean#L460) | [words L64](words.tex#L64), [words L72](words.tex#L72) |
+
+### [RamAddressLoad](../DFVS/RamAddressLoad.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`RamAddress.Scratch`](../DFVS/RamAddressLoad.lean#L15) | §18 |
+| [`RamAddress.test`](../DFVS/RamAddressLoad.lean#L17) | §18 |
+| [`RamAddress.test_write`](../DFVS/RamAddressLoad.lean#L19-L21) · [statement](../DFVS/RamAddressLoad.lean#L19-L20) · [proof](../DFVS/RamAddressLoad.lean#L21) | §18 |
+| [`RamAddress.test_other`](../DFVS/RamAddressLoad.lean#L23-L26) · [statement](../DFVS/RamAddressLoad.lean#L23-L24) · [proof](../DFVS/RamAddressLoad.lean#L25-L26) | §18 |
+| [`RamAddress.clear`](../DFVS/RamAddressLoad.lean#L28) (private) | §18 |
+| [`RamAddress.emit`](../DFVS/RamAddressLoad.lean#L30-L31) (private) | §18 |
+| [`RamAddress.dedup`](../DFVS/RamAddressLoad.lean#L33-L35) | §18 |
+| [`RamAddress.dedup_time`](../DFVS/RamAddressLoad.lean#L37-L40) · [statement](../DFVS/RamAddressLoad.lean#L37-L38) · [proof](../DFVS/RamAddressLoad.lean#L39-L40) | §18 |
+| [`RamAddress.dedup_outside`](../DFVS/RamAddressLoad.lean#L42-L60) · [statement](../DFVS/RamAddressLoad.lean#L42-L43) · [proof](../DFVS/RamAddressLoad.lean#L44-L60) | §18 |
+| [`RamAddress.clear_test`](../DFVS/RamAddressLoad.lean#L62-L73) (private) · [statement](../DFVS/RamAddressLoad.lean#L62-L64) · [proof](../DFVS/RamAddressLoad.lean#L65-L73) | §18 |
+| [`RamAddress.step`](../DFVS/RamAddressLoad.lean#L77-L78) (private) | §18 |
+| [`RamAddress.emit_refines`](../DFVS/RamAddressLoad.lean#L80-L95) (private) · [statement](../DFVS/RamAddressLoad.lean#L80-L82) · [proof](../DFVS/RamAddressLoad.lean#L83-L95) | §18 |
+| [`RamAddress.zero_clear`](../DFVS/RamAddressLoad.lean#L97-L105) (private) · [statement](../DFVS/RamAddressLoad.lean#L97-L98) · [proof](../DFVS/RamAddressLoad.lean#L99-L105) | §18 |
+| [`RamAddress.dedup_load`](../DFVS/RamAddressLoad.lean#L109-L116) · [statement](../DFVS/RamAddressLoad.lean#L109-L110) · [proof](../DFVS/RamAddressLoad.lean#L111-L116) | [words L217](words.tex#L217), [words L224](words.tex#L224) |
+
+### [RamArena](../DFVS/RamArena.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Size.mk`](../DFVS/RamArena.lean#L16) | §18 |
+| [`Indexed.Size.mk.noConfusion`](../DFVS/RamArena.lean#L16) | §18 |
+| [`Indexed.Size`](../DFVS/RamArena.lean#L16-L19) | §18 |
+| [`Indexed.Size.casesOn`](../DFVS/RamArena.lean#L16-L19) | §18 |
+| [`Indexed.Size.noConfusion`](../DFVS/RamArena.lean#L16-L19) | §18 |
+| [`Indexed.Size.rec`](../DFVS/RamArena.lean#L16-L19) | §18 |
+| [`Indexed.Size.recOn`](../DFVS/RamArena.lean#L16-L19) | §18 |
+| [`Indexed.Size.n`](../DFVS/RamArena.lean#L17) | §18 |
+| [`Indexed.Size.m`](../DFVS/RamArena.lean#L18) | §18 |
+| [`Indexed.Size.k`](../DFVS/RamArena.lean#L19) | §18 |
+| [`Indexed.Size.volume`](../DFVS/RamArena.lean#L24) | §18 |
+| [`Indexed.Size.exponent`](../DFVS/RamArena.lean#L25) | §18 |
+| [`Indexed.Size.limit`](../DFVS/RamArena.lean#L26) | §18 |
+| [`Indexed.Size.stride`](../DFVS/RamArena.lean#L27) | [words L86](words.tex#L86) |
+| [`Indexed.Size.bits`](../DFVS/RamArena.lean#L28) | §18 |
+| [`Indexed.Size.volume_pos`](../DFVS/RamArena.lean#L30) · [statement](../DFVS/RamArena.lean#L30) · [proof](../DFVS/RamArena.lean#L30) | §18 |
+| [`Indexed.Size.limit_eq`](../DFVS/RamArena.lean#L31) · [statement](../DFVS/RamArena.lean#L31) · [proof](../DFVS/RamArena.lean#L31) | §18 |
+| [`Indexed.Size.volume_fit`](../DFVS/RamArena.lean#L33-L34) · [statement](../DFVS/RamArena.lean#L33) · [proof](../DFVS/RamArena.lean#L34) | §18 |
+| [`Indexed.Size.stride_fit`](../DFVS/RamArena.lean#L36-L47) · [statement](../DFVS/RamArena.lean#L36) · [proof](../DFVS/RamArena.lean#L37-L47) | §18 |
+| [`Indexed.Size.limit_fit`](../DFVS/RamArena.lean#L49-L51) · [statement](../DFVS/RamArena.lean#L49) · [proof](../DFVS/RamArena.lean#L50-L51) | §18 |
+| [`Indexed.Size.room`](../DFVS/RamArena.lean#L53-L60) · [statement](../DFVS/RamArena.lean#L53) · [proof](../DFVS/RamArena.lean#L54-L60) | [words L100](words.tex#L100), [words L106](words.tex#L106) |
+| [`Indexed.Size.clock_fit`](../DFVS/RamArena.lean#L62-L63) · [statement](../DFVS/RamArena.lean#L62) · [proof](../DFVS/RamArena.lean#L62-L63) | [words L267](words.tex#L267) |
+| [`Indexed.Size.offset_fit`](../DFVS/RamArena.lean#L65-L66) · [statement](../DFVS/RamArena.lean#L65) · [proof](../DFVS/RamArena.lean#L65-L66) | §18 |
+| [`Indexed.Size.Cell`](../DFVS/RamArena.lean#L69) | §18 |
+| [`Indexed.Size.combine`](../DFVS/RamArena.lean#L71-L75) (private) | §18 |
+| [`Indexed.Size.combine_inj`](../DFVS/RamArena.lean#L77-L90) (private) · [statement](../DFVS/RamArena.lean#L77-L78) · [proof](../DFVS/RamArena.lean#L79-L90) | §18 |
+| [`Indexed.Size.address`](../DFVS/RamArena.lean#L92-L93) | [words L86](words.tex#L86) |
+| [`Indexed.Size.address_eq`](../DFVS/RamArena.lean#L95-L96) · [statement](../DFVS/RamArena.lean#L95-L96) · [proof](../DFVS/RamArena.lean#L96) | §18 |
+| [`Indexed.Size.pack_inj`](../DFVS/RamArena.lean#L98-L106) (private) · [statement](../DFVS/RamArena.lean#L98-L100) · [proof](../DFVS/RamArena.lean#L101-L106) | §18 |
+| [`Indexed.Size.separate`](../DFVS/RamArena.lean#L108) · [statement](../DFVS/RamArena.lean#L108) · [proof](../DFVS/RamArena.lean#L108) | [words L100](words.tex#L100), [words L106](words.tex#L106) |
+| [`Indexed.Size.write`](../DFVS/RamArena.lean#L110-L115) · [statement](../DFVS/RamArena.lean#L110-L111) · [proof](../DFVS/RamArena.lean#L112-L115) | §18 |
+
+### [RamRegisters](../DFVS/RamRegisters.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Size.Holds`](../DFVS/RamRegisters.lean#L20) | §18 |
+| [`Indexed.Size.Holds.down`](../DFVS/RamRegisters.lean#L22) · [statement](../DFVS/RamRegisters.lean#L22) · [proof](../DFVS/RamRegisters.lean#L22) | §18 |
+| [`Indexed.Size.holds_small`](../DFVS/RamRegisters.lean#L24-L28) · [statement](../DFVS/RamRegisters.lean#L24) · [proof](../DFVS/RamRegisters.lean#L25-L28) | §18 |
+| [`Indexed.Size.Scope.mk`](../DFVS/RamRegisters.lean#L30) | §18 |
+| [`Indexed.Size.Scope`](../DFVS/RamRegisters.lean#L30-L33) | [words L121](words.tex#L121) |
+| [`Indexed.Size.Scope.casesOn`](../DFVS/RamRegisters.lean#L30-L33) | §18 |
+| [`Indexed.Size.Scope.rec`](../DFVS/RamRegisters.lean#L30-L33) | §18 |
+| [`Indexed.Size.Scope.recOn`](../DFVS/RamRegisters.lean#L30-L33) | §18 |
+| [`Indexed.Size.Scope.data`](../DFVS/RamRegisters.lean#L31) | §18 |
+| [`Indexed.Size.Scope.space`](../DFVS/RamRegisters.lean#L32) | §18 |
+| [`Indexed.Size.Scope.budget`](../DFVS/RamRegisters.lean#L33) | §18 |
+| [`Indexed.Size.root`](../DFVS/RamRegisters.lean#L35-L37) · [statement](../DFVS/RamRegisters.lean#L35-L36) · [proof](../DFVS/RamRegisters.lean#L37) | §18 |
+| [`Indexed.Size.Scope.fuel`](../DFVS/RamRegisters.lean#L39-L40) · [statement](../DFVS/RamRegisters.lean#L39) · [proof](../DFVS/RamRegisters.lean#L40) | §18 |
+| [`Indexed.Size.Scope.restrict`](../DFVS/RamRegisters.lean#L42-L44) · [statement](../DFVS/RamRegisters.lean#L42-L43) · [proof](../DFVS/RamRegisters.lean#L44) | [words L137](words.tex#L137) |
+| [`Indexed.Size.Parameters.mk`](../DFVS/RamRegisters.lean#L46) | §18 |
+| [`Indexed.Size.Parameters`](../DFVS/RamRegisters.lean#L46-L48) | [words L121](words.tex#L121) |
+| [`Indexed.Size.Parameters.casesOn`](../DFVS/RamRegisters.lean#L46-L48) | §18 |
+| [`Indexed.Size.Parameters.rec`](../DFVS/RamRegisters.lean#L46-L48) | §18 |
+| [`Indexed.Size.Parameters.recOn`](../DFVS/RamRegisters.lean#L46-L48) | §18 |
+| [`Indexed.Size.Parameters.height`](../DFVS/RamRegisters.lean#L47) | §18 |
+| [`Indexed.Size.Parameters.budget`](../DFVS/RamRegisters.lean#L48) | §18 |
+| [`Indexed.Size.Scope.child`](../DFVS/RamRegisters.lean#L52-L57) · [statement](../DFVS/RamRegisters.lean#L52-L54) · [proof](../DFVS/RamRegisters.lean#L55-L57) | [words L128](words.tex#L128), [words L133](words.tex#L133) |
+| [`Indexed.Size.Scope.guess`](../DFVS/RamRegisters.lean#L61-L75) · [statement](../DFVS/RamRegisters.lean#L61-L68) · [proof](../DFVS/RamRegisters.lean#L69-L75) | [words L128](words.tex#L128), [words L133](words.tex#L133) |
+| [`Indexed.Size.Parameters.fits`](../DFVS/RamRegisters.lean#L77-L79) · [statement](../DFVS/RamRegisters.lean#L77-L78) · [proof](../DFVS/RamRegisters.lean#L78-L79) | §18 |
+| [`Indexed.Size.Parameters.radix`](../DFVS/RamRegisters.lean#L81-L87) · [statement](../DFVS/RamRegisters.lean#L81-L82) · [proof](../DFVS/RamRegisters.lean#L83-L87) | §18 |
+| [`Indexed.Size.Parameters.fields`](../DFVS/RamRegisters.lean#L89-L106) · [statement](../DFVS/RamRegisters.lean#L89-L93) · [proof](../DFVS/RamRegisters.lean#L94-L106) | [words L146](words.tex#L146), [words L152](words.tex#L152) |
+| [`Indexed.Size.Scope.flow_width`](../DFVS/RamRegisters.lean#L110-L114) · [statement](../DFVS/RamRegisters.lean#L110-L111) · [proof](../DFVS/RamRegisters.lean#L112-L114) | §18 |
+| [`Indexed.Size.Scope.flow`](../DFVS/RamRegisters.lean#L116-L128) · [statement](../DFVS/RamRegisters.lean#L116-L121) · [proof](../DFVS/RamRegisters.lean#L122-L128) | [words L146](words.tex#L146), [words L152](words.tex#L152) |
+| [`Indexed.Size.Scope.dimensions`](../DFVS/RamRegisters.lean#L131-L144) · [statement](../DFVS/RamRegisters.lean#L131-L134) · [proof](../DFVS/RamRegisters.lean#L135-L144) | §18 |
+| [`Indexed.Size.Scope.walk`](../DFVS/RamRegisters.lean#L146-L154) · [statement](../DFVS/RamRegisters.lean#L146-L147) · [proof](../DFVS/RamRegisters.lean#L148-L154) | §18 |
+| [`Indexed.Size.Parameters.path`](../DFVS/RamRegisters.lean#L156-L165) · [statement](../DFVS/RamRegisters.lean#L156-L160) · [proof](../DFVS/RamRegisters.lean#L161-L165) | [words L146](words.tex#L146), [words L152](words.tex#L152) |
+
+### [RamWord](../DFVS/RamWord.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.Size.span_le`](../DFVS/RamWord.lean#L17-L19) · [statement](../DFVS/RamWord.lean#L17) · [proof](../DFVS/RamWord.lean#L18-L19) | §18 |
+| [`Indexed.Size.bitwidth`](../DFVS/RamWord.lean#L21-L24) · [statement](../DFVS/RamWord.lean#L21-L22) · [proof](../DFVS/RamWord.lean#L23-L24) | §18 |
+| [`Indexed.Size.place`](../DFVS/RamWord.lean#L26-L27) | §18 |
+| [`Indexed.Size.place_inj`](../DFVS/RamWord.lean#L29-L33) · [statement](../DFVS/RamWord.lean#L29-L30) · [proof](../DFVS/RamWord.lean#L31-L33) | §18 |
+| [`Indexed.Size.read_write`](../DFVS/RamWord.lean#L35-L46) · [statement](../DFVS/RamWord.lean#L35-L38) · [proof](../DFVS/RamWord.lean#L39-L46) | [words L100](words.tex#L100), [words L106](words.tex#L106) |
+| [`Indexed.WordRAM.State`](../DFVS/RamWord.lean#L54) | §18 |
+| [`Indexed.WordRAM.boot`](../DFVS/RamWord.lean#L56-L57) | [words L311](words.tex#L311) |
+| [`Indexed.WordRAM.stepAt`](../DFVS/RamWord.lean#L59-L64) | §18 |
+| [`Indexed.WordRAM.step`](../DFVS/RamWord.lean#L66) | §18 |
+| [`Indexed.WordRAM.stepAt_eq`](../DFVS/RamWord.lean#L68-L73) · [statement](../DFVS/RamWord.lean#L68) · [proof](../DFVS/RamWord.lean#L69-L73) | [words L209](words.tex#L209) |
+| [`Indexed.WordRAM.run`](../DFVS/RamWord.lean#L75-L83) · [statement](../DFVS/RamWord.lean#L75-L76) · [proof](../DFVS/RamWord.lean#L77-L83) | §18 |
+| [`Indexed.WordRAM.exact_run`](../DFVS/RamWord.lean#L85-L94) · [statement](../DFVS/RamWord.lean#L85-L88) · [proof](../DFVS/RamWord.lean#L89-L94) | [words L188](words.tex#L188), [words L195](words.tex#L195) |
+| [`Indexed.WordRAM.emptyBank`](../DFVS/RamWord.lean#L100) | §18 |
+| [`Indexed.WordRAM.startDFVS`](../DFVS/RamWord.lean#L102) | §18 |
+| [`Indexed.WordRAM.solver`](../DFVS/RamWord.lean#L107-L124) · [statement](../DFVS/RamWord.lean#L107-L118) · [proof](../DFVS/RamWord.lean#L119-L124) | [guide L128](guide.tex#L128) |
+
+### [RamPhysical](../DFVS/RamPhysical.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.WordRAM.input`](../DFVS/RamPhysical.lean#L17-L20) | §18 |
+| [`Indexed.WordRAM.input_eq`](../DFVS/RamPhysical.lean#L22-L24) · [statement](../DFVS/RamPhysical.lean#L22) · [proof](../DFVS/RamPhysical.lean#L23-L24) | [words L217](words.tex#L217), [words L224](words.tex#L224) |
+| [`Indexed.WordRAM.input_time`](../DFVS/RamPhysical.lean#L26-L28) · [statement](../DFVS/RamPhysical.lean#L26) · [proof](../DFVS/RamPhysical.lean#L27-L28) | [words L229](words.tex#L229) |
+| [`Indexed.WordRAM.fetch`](../DFVS/RamPhysical.lean#L30) | [words L234](words.tex#L234) |
+| [`Indexed.WordRAM.output`](../DFVS/RamPhysical.lean#L32-L36) | §18 |
+| [`Indexed.WordRAM.output_spec`](../DFVS/RamPhysical.lean#L38-L51) · [statement](../DFVS/RamPhysical.lean#L38-L39) · [proof](../DFVS/RamPhysical.lean#L40-L51) | [words L217](words.tex#L217), [words L224](words.tex#L224) |
+| [`Indexed.WordRAM.execute`](../DFVS/RamPhysical.lean#L54-L58) | [guide L124](guide.tex#L124), [words L241](words.tex#L241) |
+| [`Indexed.WordRAM.execute_spec`](../DFVS/RamPhysical.lean#L60-L91) · [statement](../DFVS/RamPhysical.lean#L60-L63) · [proof](../DFVS/RamPhysical.lean#L64-L91) | [words L239](words.tex#L239), [words L256](words.tex#L256) |
+| [`Indexed.WordRAM.physical`](../DFVS/RamPhysical.lean#L96-L121) · [statement](../DFVS/RamPhysical.lean#L96-L109) · [proof](../DFVS/RamPhysical.lean#L110-L121) | [guide L125](guide.tex#L125), [words L239](words.tex#L239), [words L256](words.tex#L256) |
+
+### [RamDriver](../DFVS/RamDriver.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Indexed.WordRAM.dispatch`](../DFVS/RamDriver.lean#L14-L19) | [words L276](words.tex#L276) |
+| [`Indexed.WordRAM.dispatch_first`](../DFVS/RamDriver.lean#L21-L47) · [statement](../DFVS/RamDriver.lean#L21-L24) · [proof](../DFVS/RamDriver.lean#L25-L47) | [words L295](words.tex#L295) |
+| [`Indexed.WordRAM.dispatch_exact`](../DFVS/RamDriver.lean#L49-L56) · [statement](../DFVS/RamDriver.lean#L49-L51) · [proof](../DFVS/RamDriver.lean#L52-L56) | [words L283](words.tex#L283), [words L290](words.tex#L290) |
+| [`Indexed.WordRAM.result`](../DFVS/RamDriver.lean#L60-L64) | §18 |
+| [`Indexed.WordRAM.runWith`](../DFVS/RamDriver.lean#L66-L67) | §18 |
+| [`Indexed.WordRAM.runWith_eq`](../DFVS/RamDriver.lean#L69-L78) · [statement](../DFVS/RamDriver.lean#L69-L70) · [proof](../DFVS/RamDriver.lean#L71-L78) | [words L298](words.tex#L298) |
+| [`Indexed.WordRAM.solve`](../DFVS/RamDriver.lean#L82-L87) | [guide L124](guide.tex#L124), [words L276](words.tex#L276), [words L309](words.tex#L309) |
+| [`Indexed.WordRAM.solve_spec`](../DFVS/RamDriver.lean#L89-L93) · [statement](../DFVS/RamDriver.lean#L89-L91) · [proof](../DFVS/RamDriver.lean#L92-L93) | [words L283](words.tex#L283), [words L290](words.tex#L290) |
+| [`Indexed.WordRAM.output_time`](../DFVS/RamDriver.lean#L95-L98) (private) · [statement](../DFVS/RamDriver.lean#L95-L97) · [proof](../DFVS/RamDriver.lean#L98) | §18 |
+| [`Indexed.WordRAM.execute_eq`](../DFVS/RamDriver.lean#L102-L130) · [statement](../DFVS/RamDriver.lean#L102-L106) · [proof](../DFVS/RamDriver.lean#L107-L130) | [words L283](words.tex#L283), [words L290](words.tex#L290) |

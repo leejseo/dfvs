@@ -18,6 +18,13 @@ SECTIONS = [
     ("9", "recursive", "Recursive Blocks RootCut Median Pivot Decompose Chain Select SelectionCost SplitCost"),
     ("10", "conclusion", "Full Main"),
     ("11", "ram", "RamInput RamRows RamLayout RamCycle RamReach RamFilter RamCheck RamBridge RamStream RamMachine RamLabel RamLift RamMain"),
+    ("12", "indexed", "RamProgram RamData RamLoad RamSubsets"),
+    ("13", "indexedflow", "RamFlowBase RamFlowMachine RamFlowBuild RamFlowSearch RamFlowPath RamFlow RamFlowStorage RamFlowSafety RamFlowWords RamNetBase RamNet"),
+    ("14", "indexedsplit", "RamSccMachine RamSccForest RamSccOrder RamSccRows RamScc RamSccBounds RamGraphSearch RamMedianProgram RamMedianOrder RamMedian RamMedianBounds RamDivision RamDivideRoot RamDivideRegion RamDivide RamDivideBounds"),
+    ("15", "indexedticket", "RamTicketCode RamTicketProfile RamTicket RamTicketLoop RamTicketScalar RamTicketHierarchy RamTicketRows RamTicketInner RamTicketParse RamTicketProgram RamTicketWords"),
+    ("16", "indexedsweep", "RamSides RamPool RamColor RamWalk RamFaithful RamWalkTime RamDisjoint"),
+    ("17", "indexedsearch", "RamRestoreBase RamRestoreGuess RamRestore RamInduce RamSolveBound RamSolveJoin RamSolve RamSolveValid RamEnd"),
+    ("18", "words", "RamStack RamAddress RamAddressLoad RamArena RamRegisters RamWord RamPhysical RamDriver"),
 ]
 sections = {m: (num, sec) for num, sec, ms in SECTIONS for m in ms.split()}
 if set(sections) != {p.stem for p in (ROOT / "DFVS").glob("*.lean")}:

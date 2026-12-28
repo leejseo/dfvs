@@ -103,3 +103,20 @@ run_cmd liftCoreM do
     if deps.contains `Classical.choice then
       throwError "Classical choice in machine routine {name}"
   logInfo m!"Checked {kernels.length} machine routines for independence from Classical.choice"
+
+#check DFVS.Indexed.WordRAM.physical
+#print axioms DFVS.Indexed.WordRAM.physical
+#print axioms DFVS.Indexed.WordRAM.solver
+#print axioms DFVS.Indexed.Data.disjoint_spec
+#print axioms DFVS.Indexed.Data.Valid.solveValid_spec
+#print axioms DFVS.Indexed.Size.Scope.flow
+#print axioms DFVS.Indexed.Size.Parameters.fields
+#print axioms DFVS.Indexed.Control.first
+#print axioms DFVS.RamAddress.scan_refines
+#print axioms DFVS.RamTicket.program_time
+#print axioms DFVS.RamScc.safe_passes
+#print axioms DFVS.RamFlow.safe_iterate
+#check DFVS.Indexed.WordRAM.solve_spec
+#print axioms DFVS.Indexed.WordRAM.solve_spec
+#print axioms DFVS.Indexed.WordRAM.dispatch_exact
+#print axioms DFVS.Indexed.WordRAM.execute_eq
