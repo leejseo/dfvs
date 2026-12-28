@@ -5,19 +5,70 @@ import DFVS.Pool
 bottom layer transitions. The traversal consumes one unit of fuel per child. -/
 namespace DFVS
 open Finset
-noncomputable section
 
 variable {V : Type*} {h b H r i a c : ℕ}
 
-/-- Only the rightmost remaining interval is needed. -/
+/-- The rightmost start at or before c. Below the root, round down to
+the prescribed residue, using 1 when there is no positive match. -/
 def locate (H r i c : ℕ) : ℕ :=
-  if hc : c ∈ Icc 1 H then (interval_unique r i hc).choose else 0
+  if 1 ≤ c ∧ c ≤ H then
+    if i < levels H ∧ r % period i ≤ c then
+      let t := period i
+      let u := r % t
+      max 1 (u + t * ((c-u) / t))
+    else 1
+  else 0
+
+private theorem locate_max (hc : c ∈ Icc 1 H) :
+    locate H r i c ∈ starts H r i ∧ locate H r i c ≤ c ∧
+    ∀ a ∈ starts H r i, a ≤ c → a ≤ locate H r i c := by
+  have ⟨hc1,hcH⟩ := mem_Icc.mp hc
+  rw [locate, if_pos ⟨hc1,hcH⟩]
+  split
+  · rename_i h
+    let t := period i
+    let u := r % t
+    let b := u + t * ((c-u) / t)
+    have hu : u ≤ c := h.2
+    have hb : b ≤ c := by
+      have := Nat.mul_div_le (c-u) t
+      unfold b
+      omega
+    change max 1 b ∈ starts H r i ∧ max 1 b ≤ c ∧
+      ∀ a ∈ starts H r i, a ≤ c → a ≤ max 1 b
+    refine ⟨?_,max_le hc1 hb,?_⟩
+    · rcases le_total b 1 with h1|h1
+      · rw [max_eq_left h1]
+        exact one_mem_starts (hc1.trans hcH) r i
+      rw [max_eq_right h1]
+      exact mem_starts.mpr ⟨h1,hb.trans hcH,.inr ⟨h.1,by simp [b,u,t]⟩⟩
+    · intro a ha hac
+      rcases (mem_starts.mp ha).2.2 with rfl|⟨_,hr⟩
+      · exact le_max_left ..
+      have he : u + t * (a / t) = a := by
+        change a % t = u at hr
+        rw [← hr, Nat.mod_add_div]
+      have hd : a / t ≤ (c-u) / t := by
+        apply (Nat.le_div_iff_mul_le (show 0 < t from period_pos i)).mpr
+        rw [mul_comm]
+        omega
+      exact le_max_of_le_right (he.ge.trans (Nat.add_le_add_left (Nat.mul_le_mul_left t hd) u))
+  · rename_i h
+    refine ⟨one_mem_starts (hc1.trans hcH) r i,hc1,?_⟩
+    intro a ha hac
+    rcases (mem_starts.mp ha).2.2 with rfl|⟨hi,hr⟩
+    · exact le_rfl
+    exact False.elim (h ⟨hi,hr ▸ (Nat.mod_le _ _).trans hac⟩)
 
 theorem locate_spec (hc : c ∈ Icc 1 H) :
     locate H r i c ∈ starts H r i ∧ c ∈ Icc (locate H r i c) (stop H r i (locate H r i c)) := by
-  unfold locate
-  rw [dif_pos hc]
-  exact (interval_unique r i hc).choose_spec.1
+  obtain ⟨hl,hlc,hmax⟩ := locate_max (r := r) (i := i) hc
+  obtain ⟨a,⟨ha,hc'⟩,_⟩ := interval_unique r i hc
+  have ⟨hac,hend⟩ := mem_Icc.mp hc'
+  have he : locate H r i c = a := le_antisymm
+    (le_of_not_gt fun h => (stop_lt ha hl h).not_ge (hlc.trans hend)) (hmax a ha hac)
+  rw [he]
+  exact ⟨ha,hc'⟩
 
 def walk {α : Type*} (H r i a : ℕ) (step : ℕ → α → α) : ℕ → ℕ → α → α
   | 0, _, x => x
@@ -57,6 +108,7 @@ theorem walk_correct {α : Type*} {step : ℕ → α → α} (state : ℕ → α
     exact ⟨Nat.le_sub_one_of_lt (stop_lt hk hj (by omega)),
       (ok k hk (mem_Icc.mpr ⟨hak,by omega⟩)).2⟩
 
+noncomputable section
 namespace Profile
 
 variable (p : Profile h b)

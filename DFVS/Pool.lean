@@ -68,24 +68,59 @@ noncomputable def seen (G : V → V → Prop) (X S : Finset V) :=
 theorem seen_eq (X : Finset V) : seen G X S = Reach G X S :=
   ((Scan.lists_represents G).reach X S).1
 
-noncomputable def ahead (G : V → V → Prop) (C S Z : Finset V) :=
-  (Scan.positive (Scan.lists G) (C ∪ Z) S.toList).seen
+/-- Use the same residual graph as the side search, including when
+initializing the search at the successors of the sources. -/
+noncomputable def aheadRun (G : V → V → Prop) (C S Z : Finset V) :=
+  Scan.positive (Scan.lists (residual G C)) Z S.toList
 
-theorem ahead_eq : ahead G C S Z = front G C S Z :=
-  ((Scan.lists_represents G).front C S Z).1
+noncomputable def ahead (G : V → V → Prop) (C S Z : Finset V) :=
+  (aheadRun G C S Z).seen
+
+theorem ahead_eq : ahead G C S Z = front G C S Z := by
+  have he := ((Scan.lists_represents (residual G C)).front ∅ S Z).1
+  simp only [empty_union] at he
+  rw [ahead,aheadRun,he]
+  ext v
+  simp only [mem_front,empty_union,pos_residual]
+
+theorem ahead_visits (G : V → V → Prop) (C S : Finset V) (F : Finset (Finset V)) :
+    ∑ Z ∈ F, ((aheadRun G C S Z).setup + (aheadRun G C S Z).scans) ≤
+      2 * F.card * (Fintype.card V + Compression.arcCount (residual G C)) := by
+  let N := Fintype.card V + Compression.arcCount (residual G C)
+  refine le_trans (b := ∑ _Z ∈ F, 2*N) ?_ ?_
+  case refine_2 => rw [sum_const,nsmul_eq_mul,Nat.cast_id,mul_comm 2 F.card,mul_assoc]
+  apply sum_le_sum
+  intro Z _
+  have h := ((Scan.lists_represents (residual G C)).front ∅ S Z).2
+  simp only [empty_union] at h
+  unfold aheadRun
+  rw [two_mul]
+  exact Nat.add_le_add h.2 h.1
 
 /-- Only the bounded family is compared. This equality also holds on
 malformed tickets, where the source or target may not be protected. -/
+noncomputable def filterBoundaries (G : V → V → Prop) (C S : Finset V) (p : ℕ)
+    (family : Finset (Finset V)) :=
+  let F := family.image (boundary (residual G C))
+  let rows := F.toList.map fun Z => (Z, ahead G C S Z)
+  ((rows.filter fun z => decide (z.1.card = p) && rows.all fun q =>
+    decide (q.1.card ≤ p → z.2 ⊆ q.2 → q.2 ⊆ z.2 ∧ z.1 ⊆ q.1)).map Prod.fst).toFinset
+
 noncomputable def activeFilter (G : V → V → Prop) (W C S U : Finset V) (p : ℕ) :=
-  let H := residual G C
-  let F := (activeSides H W S ∅ U p).family.image (boundary H)
-  F.filter fun Z => Z.card = p ∧ F.toList.all fun Q => decide (Q.card ≤ p → ahead G C S Z ⊆ ahead G C S Q →
-    ahead G C S Q ⊆ ahead G C S Z ∧ Z ⊆ Q)
+  filterBoundaries G C S p (activeSides (residual G C) W S ∅ U p).family
 
 theorem activeFilter_eq : activeFilter G W C S U p = smallFilter G W C S U p := by
   ext Z
-  simp only [activeFilter,smallFilter,mem_filter,List.all_eq_true,mem_toList,decide_eq_true_eq]
-  simp only [pool,sides,activeSides_eq,ahead_eq]
+  simp only [activeFilter,filterBoundaries,smallFilter,pool,sides,activeSides_eq,List.mem_toFinset,List.mem_map,
+    List.mem_filter,List.all_eq_true,mem_toList,Bool.and_eq_true,decide_eq_true_eq]
+  constructor
+  · rintro ⟨_,⟨⟨R,hr,rfl⟩,hc,h⟩,rfl⟩
+    exact mem_filter.mpr ⟨hr,hc,fun Q hQ => by simpa only [ahead_eq] using h (Q,ahead G C S Q) ⟨Q,hQ,rfl⟩⟩
+  · intro hz0
+    obtain ⟨hz,hc,h⟩ := mem_filter.mp hz0
+    refine ⟨(Z,ahead G C S Z),⟨⟨Z,hz,rfl⟩,hc,?_⟩,rfl⟩
+    rintro _ ⟨Q,hQ,rfl⟩
+    simpa only [ahead_eq] using h Q hQ
 
 /-- The bounded search explicitly calls the split-network flow solver.
 Its call counter is the one used to charge candidate enumeration. -/
@@ -101,14 +136,18 @@ theorem flowSides_cost :
 
 /-- Project each of the at most 4^p sides onto reachable vertices, then
 compare these projections only with one another. -/
-noncomputable def flowGateSides (G : V → V → Prop) (W S T : Finset V) (p : ℕ) :=
-  let F := (flowSides G W S T p).family.image fun Y => seen G (boundary G Y) S
+noncomputable def filterGates (G : V → V → Prop) (S T : Finset V)
+    (family : Finset (Finset V)) :=
+  let F := family.image fun Y => seen G (boundary G Y) S
   F.filter fun R => F.toList.all fun Y => decide (R ⊆ Y → price G T Y ≤ price G T R → Y ⊆ R)
+
+noncomputable def flowGateSides (G : V → V → Prop) (W S T : Finset V) (p : ℕ) :=
+  filterGates G S T (flowSides G W S T p).family
 
 theorem flowGateSides_eq : flowGateSides G W S T p = gateSides G W S T p := by
   rw [gateSides_eq_filter]
   ext Z
-  simp only [flowGateSides,mem_filter,List.all_eq_true,mem_toList,decide_eq_true_eq]
+  simp only [flowGateSides,filterGates,mem_filter,List.all_eq_true,mem_toList,decide_eq_true_eq]
   simp only [flowSides_eq,seen_eq,projectedSides,sides]
 
 theorem flowGateSides_card : (flowGateSides G W S T p).card ≤ 4^p := by

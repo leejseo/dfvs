@@ -1,50 +1,9 @@
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-✔ [1055/1101] Built DFVS.Basic (1.0s)
-✔ [1056/1101] Built DFVS.FlowBasic (2.0s)
-✔ [1057/1101] Built DFVS.Boundary (2.3s)
-✔ [1058/1101] Built DFVS.Hierarchy (2.6s)
-✔ [1059/1101] Built DFVS.SCC (2.6s)
-✔ [1060/1101] Built DFVS.Arcs (2.5s)
-✔ [1061/1101] Built DFVS.Depth (2.6s)
-✔ [1062/1101] Built DFVS.Compression (2.8s)
-✔ [1063/1101] Built DFVS.Path (2.7s)
-✔ [1064/1101] Built DFVS.MinCutTree (2.8s)
-✔ [1065/1101] Built DFVS.Branching (2.7s)
-✔ [1066/1101] Built DFVS.Cut (3.3s)
-✔ [1067/1101] Built DFVS.Exchange (1.8s)
-✔ [1068/1101] Built DFVS.Augment (2.2s)
-✔ [1069/1101] Built DFVS.Median (2.1s)
-✔ [1070/1101] Built DFVS.Lift (2.1s)
-✔ [1071/1101] Built DFVS.Enumerate (2.0s)
-✔ [1072/1101] Built DFVS.Layers (1.6s)
-✔ [1073/1101] Built DFVS.Flow (1.7s)
-✔ [1074/1101] Built DFVS.Reduction (1.7s)
-✔ [1075/1101] Built DFVS.Candidate (1.8s)
-✔ [1076/1101] Built DFVS.Profile (1.0s)
-✔ [1077/1101] Built DFVS.Network (2.3s)
-✔ [1078/1101] Built DFVS.Cycle (1.9s)
-✔ [1079/1101] Built DFVS.ReachScan (2.5s)
-✔ [1080/1101] Built DFVS.Tree (2.1s)
-✔ [1081/1101] Built DFVS.Choices (1.9s)
-✔ [1082/1101] Built DFVS.Chain (1.7s)
-✔ [1083/1101] Built DFVS.Pool (1.7s)
-✔ [1084/1101] Built DFVS.Traversal (1.6s)
-✔ [1085/1101] Built DFVS.Algorithm (1.7s)
-✔ [1086/1101] Built DFVS.Meter (1.9s)
-✔ [1087/1101] Built DFVS.Recursive (2.1s)
-✔ [1088/1101] Built DFVS.Accounting (1.9s)
-✔ [1089/1101] Built DFVS.RootCut (1.9s)
-✔ [1090/1101] Built DFVS.Blocks (2.2s)
-✔ [1091/1101] Built DFVS.Visits (2.0s)
-✔ [1092/1101] Built DFVS.Pivot (2.1s)
-✔ [1093/1101] Built DFVS.Measured (2.4s)
-✔ [1094/1101] Built DFVS.Select (2.2s)
-✔ [1095/1101] Built DFVS.Decompose (2.3s)
-✔ [1096/1101] Built DFVS.SelectionCost (1.6s)
-✔ [1097/1101] Built DFVS.SplitCost (1.9s)
-✔ [1098/1101] Built DFVS.Full (1.6s)
-✔ [1099/1101] Built DFVS.Main (1.7s)
-✔ [1100/1101] Built DFVS (1.4s)
+✔ [1096/1101] Built DFVS.Visits (2.1s)
+✔ [1097/1101] Built DFVS.Measured (2.2s)
+✔ [1098/1101] Built DFVS.Full (1.8s)
+✔ [1099/1101] Built DFVS.Main (1.9s)
+✔ [1100/1101] Built DFVS (1.5s)
 Build completed successfully (1101 jobs).
 Regression proofs passed
 DFVS.theorem1.{u} {V : Type u} [Fintype V] (G : V → V → Prop) (k : ℕ) (hk : 2 ≤ k) :
@@ -53,6 +12,12 @@ DFVS.theorem1.{u} {V : Type u} [Fintype V] (G : V → V → Prop) (k : ℕ) (hk 
 DFVS.theorem2.{u} {V : Type u} [Fintype V] (G : V → V → Prop) (k : ℕ) :
   DFVS.Compression.Minimum G k (DFVS.dfvs G k) ∧
     (DFVS.dfvs G k).work ≤ 2 ^ (k * DFVS.logStar k + 83 * (k + 1)) * (Fintype.card V + DFVS.Compression.arcCount G)
+DFVS.multigraph_scan.{u} {V E : Type u} [Fintype V] [Fintype E] (tail head : E → V) (k : ℕ) :
+  DFVS.Compression.Minimum (DFVS.Arcs.remaining tail head ∅) k (DFVS.dfvsMulti tail head k) ∧
+    (DFVS.dfvsMulti tail head k).work ≤ 2 ^ (k * DFVS.logStar k + 84 * (k + 1)) * (Fintype.card V + Fintype.card E)
+DFVS.totalVisits_bound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : V → V → Prop) (W : Finset V) (b : ℕ)
+  (hw : W.Nonempty) (a : ℕ) (ha : 1 ≤ a) :
+  2 * DFVS.totalVisits G W b ≤ DFVS.disjointTime a 34 W.card b (Fintype.card V) (DFVS.Compression.arcCount G)
 DFVS.corollary10.{u} {V E : Type u} [Fintype V] [Fintype E] (tail head : E → V) (k : ℕ) :
   have r := DFVS.dfas tail head k;
   DFVS.Compression.ArcCorrect tail head k r ∧
@@ -72,13 +37,16 @@ DFVS.candidate_singleton_max (d : ℕ) :
   IsGreatest {m | ∃ V x x_1 G W S T, S ⊆ W ∧ T ⊆ W ∧ (DFVS.candidate G W ∅ S T d 1).card = m} (2 ^ d)
 'DFVS.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.multigraph_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.totalVisits_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.corollary10' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.proposition9' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.card_candidate_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.candidate_singleton_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 2222 declarations in 46 DFVS modules
-DFVS.dfvs implementation checks passed (18 required, 10 excluded)
-DFVS.dfas implementation checks passed (18 required, 10 excluded)
+Checked 2468 declarations in 46 DFVS modules
+DFVS.dfvs implementation checks passed (33 required, 17 excluded)
+DFVS.dfvsMulti implementation checks passed (34 required, 17 excluded)
+DFVS.dfas implementation checks passed (33 required, 17 excluded)
 replaying DFVS
 replaying DFVS.Traversal
 replaying DFVS.Pivot

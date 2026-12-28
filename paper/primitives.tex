@@ -13,6 +13,27 @@ of Section~\ref{sec:cuts} (\lean{Cut.flowGateSides_eq} and
 \lean{Cut.activeFilter_eq}). We compute the sides themselves using
 the network of Section~\ref{sec:flow} (\lean{Cut.activeSides_eq}).
 
+\begin{lemma}[Comparing boundaries]
+\leanstatement{Cut.ahead_eq,Cut.ahead_visits}
+Suppress all arcs incident with $C$ and let $m'$ be the number of
+remaining arcs. For a family $\mathcal F$ of boundaries, computing
+the positive reachable region for each $Z\in\mathcal F$ on this graph
+with $Z$ deleted gives the same regions as deleting $C\cup Z$ from $G$.
+The searches together cost at most $2\card{\mathcal F}(n+m')$ visits.
+\end{lemma}
+\begin{proof}
+\leanproof{Cut.ahead_eq,Cut.ahead_visits}
+Every vertex of a positive walk is incident with an arc of the walk.
+Thus isolating $C$ excludes exactly the same positive walks as deleting
+it, even if a source belongs to $C$ (\lean{Cut.pos_residual}).
+Apply \lean{Scan.Represents.front} on the graph with $m'$ arcs.
+Initialization and traversal each cost at most $n+m'$ per boundary.
+\end{proof}
+
+\lean{Cut.filterBoundaries} stores each distinct boundary together
+with its region before comparing pairs. Likewise, \lean{Cut.filterGates}
+forms the family of reachable projections before testing domination.
+
 \input{scc}
 
 \subsection{Detecting cycles}

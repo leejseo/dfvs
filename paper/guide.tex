@@ -33,7 +33,7 @@ Lemma 8 & \ref{sec:cuts}--\ref{sec:primitives} &
 Algorithm 1 & \ref{sec:branching}--\ref{sec:algorithm} &
   \lean{Profile.solve}, \lean{Sweep.run_correct}, \lean{disjoint_correct}\\
 Proposition 9 & \ref{sec:algorithm} &
-  \lean{totalWork_le}, \lean{proposition9}\\
+  \lean{totalVisits_bound}, \lean{proposition9}\\
 Corollary 10 & \ref{sec:intro}, \ref{sec:compression} &
   \lean{Arcs.reduction}, \lean{corollary10}, \lean{corollary10_coarse}\\
 Theorem 11 & \ref{sec:cuts} &
@@ -58,11 +58,12 @@ all its choices. For Theorem~11 we count sets of reachable terminals
 using the integer weights of Section~\ref{sec:cuts}.
 
 \paragraph{Verification.}
-Running \texttt{./check.sh} builds the library, checks the seven
+Running \texttt{./check.sh} builds the library, checks the nine
 examples and replays the proofs with \texttt{leanchecker}. For each
 declaration we check that its only possible axiom dependencies are
 propositional extensionality, classical choice and quotient soundness.
-We also follow the definitions called by both solvers. The script
+We also follow the definitions called by \lean{dfvs}, \lean{dfvsMulti}
+and \lean{dfas}. The script
 checks that they use the graph traversals and that they do not invoke
 the exhaustive searches listed in \texttt{Audit.lean}.
 
@@ -104,7 +105,11 @@ with the known feedback vertex set formed from the two answers and $S$.
 For each budget the procedure restores the vertices of the known
 set. When a compression is needed, it guesses the intersection with
 the current solution. An admissible guess leaving at least one terminal
-leads to \lean{Compression.measuredCall}. This runs \lean{Profile.execute}
-for each ticket. An internal interval beginning after layer one uses
-\lean{fastCandidate}. At a leaf we use \lean{Cut.activeFilter}.
-Both calls use the network of Section~\ref{sec:flow}.
+leads to \lean{Compression.measuredCall}. For each ticket,
+\lean{Profile.executeVisits} calls \lean{Profile.prepareVisits},
+which builds the mask table and passes it to \lean{Profile.runVisitsWith}.
+The charge includes the final cycle test. At an internal interval
+starting after layer one, \lean{measuredCandidate} supplies the traces. At a leaf,
+\lean{measuredFilter} supplies the separators. Both use
+\lean{Cut.Net.countedSearch} to return the sides and the number of
+path searches together.

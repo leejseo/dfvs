@@ -1,27 +1,47 @@
 \subsection{Finding an augmenting path}\label{sec:augment}
 
-We now construct the updated flow by a traversal from \(s\). The
-traversal records at each discovered vertex \(x\) the arc assignment \(F_x\)
-obtained by sending one unit along the path that first reached \(x\).
-We need flow conservation at internal vertices only when the path
-ends at \(t\). We call a network arc a \emph{wire}. Each discovery
-changes the assignment on one wire.
+We construct the updated flow by a traversal from \(s\). At each
+discovered vertex \(x\) we record the assignment \(F_x\) obtained by
+sending one unit along the path that first reached \(x\). The search
+tests residual steps against the fixed input flow \(f\). Only the
+assignment at \(t\) will be used to start the next search.
 
-Let \(V'\) and \(E'\) be the vertices and wires of the network. Each
-wire contributes two orientations to \(\mathcal D=\{+,-\}\times E'\).
-Write \(o(d)\) and \(a(d)\) for the origin and target of \(d\).
-The forward orientation \((+,e)\) goes from tail to head and is
-enabled when \(f_e<c_e\). The reverse orientation \((-,e)\) goes from
-head to tail and is enabled when \(f_e>0\). Thus a residual step from
-\(x\) to \(y\) exists precisely when some enabled orientation goes
-from \(x\) to \(y\). Even a loop has two distinct orientations.
+Let \(V'\) and \(E'\) be the vertices and arcs of the network. We call
+a network arc a \emph{wire}. Each wire contributes two orientations to
+\(\mathcal D=\{+,-\}\times E'\). Write \(o(d)\) and \(a(d)\) for the
+origin and target of \(d\). The forward orientation \((+,e)\) goes
+from tail to head and is enabled when \(f_e<c_e\). The backward
+orientation \((-,e)\) goes from head to tail and is enabled when
+\(f_e>0\). Thus a residual step from \(x\) to \(y\) exists precisely
+when some enabled orientation goes from \(x\) to \(y\). Even a loop
+has two distinct orientations.
 
+\paragraph{Building the incidence table.}
+\leandef{Flow.Network.Explore.rows}
+For each vertex \(x\), store the row
+\[
+             R(x)=\{d\in\mathcal D\mid o(d)=x\}.
+\]
+The rows depend only on the endpoints of the wires. In particular,
+they include disabled orientations and stay fixed when the flow changes.
+To build all rows, start with empty lists and enumerate \(\mathcal D\)
+once, prepending \(d\) to the list at \(o(d)\). After processing a
+prefix of the enumeration, the list at \(x\) consists of the entries
+of that prefix with origin \(x\), in reverse order. This follows by
+induction since each insertion changes only the row of its origin.
+The enumeration has no repetitions, so neither does any row. We may
+therefore regard the rows as finite sets without removing duplicates.
+The resulting table is exactly \(R\), and the construction counts
+\(2\card{E'}\) insertions (\lean{Flow.Network.Explore.rows_eq},
+\lean{Flow.Network.Explore.rows_count}).
+
+\paragraph{Inspecting orientations.}
 Maintain a set \(M\) of marked vertices and a set \(Q\subseteq\mathcal D\)
-of orientations awaiting inspection. Initially \(M=\{s\}\), \(F_s=f\),
-and \(Q\) contains all orientations out of \(s\). While \(Q\) is nonempty,
-remove its first element \(d\) in a fixed enumeration. Write \(x=o(d)\)
-and \(y=a(d)\). If \(d\) is disabled or \(y\in M\), continue. Otherwise
-mark \(y\), add all orientations out of \(y\) to \(Q\), and set
+of orientations awaiting inspection. Initially \(M=\{s\}\), \(F_s=f\)
+and \(Q=R(s)\). While \(Q\) is nonempty, remove its first element \(d\)
+in a fixed enumeration. Write \(x=o(d)\) and \(y=a(d)\). If \(d\) is
+disabled or \(y\in M\), continue. Otherwise mark \(y\), add \(R(y)\)
+to \(Q\), and set
 \[
      F_y=\begin{cases}
        F_x[e\mapsto f_e+1]&d=(+,e),\\
@@ -29,15 +49,13 @@ mark \(y\), add all orientations out of \(y\) to \(Q\), and set
      \end{cases}
 \]
 Here \(F_x[e\mapsto z]\) agrees with \(F_x\) except for assigning
-\(z\) to wire \(e\). Both the test and the new value on \(e\) use
-the original flow \(f\) (\lean{Flow.Network.Explore.inspect}).
-When \(Q\) is empty, \lean{Flow.Network.augment} returns \(F_t\) if
-\(t\in M\) and reports failure otherwise.
+\(z\) to wire \(e\). When \(Q\) is empty, return \(F_t\) if
+\(t\in M\) and report failure otherwise.
 
 \begin{lemma}[Residual traversal]
 \leanstatement{Flow.Network.augment_none,Flow.Network.augment_path,Flow.Network.augment_visits}
 The traversal fails exactly when \(t\) is unreachable from \(s\) in
-the residual relation. Every returned flow is obtained by a simple
+the residual graph. Every returned flow is obtained by a simple
 augmenting path. The total number of marked vertices and inspected
 orientations is at most \(\card{V'}+2\card{E'}\).
 \end{lemma}
@@ -76,9 +94,16 @@ makes \(M\) closed under residual steps. Induction along a walk from
 gives the converse and the required path to \(t\) on success
 (\lean{Flow.Network.Explore.traverse_spec}).
 Each vertex is marked at most once, so adding the number of markings
-to the inspection count gives the stated bound.
+to the inspection count gives the claimed bound.
 \end{proof}
 
-The visit count uses the incidence sets of the network. It counts a
-discovery once, independently of how one stores the update from its
-predecessor.
+The traversal with the stored table agrees with the one defined
+directly from the incidence sets (\lean{Flow.Network.Explore.traverse_rows}). The initial pending sets agree by
+the row identity. At each inspection the two traversals select the
+same orientation and, on discovery, add the same row. Induction on
+the remaining number of inspections gives equality of the entire
+final state and the inspection count. Thus \lean{Flow.Network.augmentWith}
+returns the same assignment and visit count as \lean{Flow.Network.augment}
+for every input flow. These counts measure discoveries and inspections.
+They do not charge for a particular representation of the pending set
+or of the assignments \(F_x\).

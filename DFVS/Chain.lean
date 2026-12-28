@@ -129,6 +129,30 @@ def lastFlow (g : Network N E) : ℕ → (E → ℕ) → E → ℕ
   | 0, f => f
   | m+1, f => if h : g.Can f g.src g.dst then g.lastFlow m (send h) else f
 
+omit [Fintype N] in
+/-- The single-pass loop returns exactly the flow used to define the
+residual order, unless the final test can still augment it. -/
+theorem capped_last (g : Network N E) (m : ℕ) (f : E → ℕ) :
+    (g.capped m f).final =
+      if g.Can (g.lastFlow m f) g.src g.dst then none else some (g.lastFlow m f) := by
+  induction m generalizing f with
+  | zero =>
+    rw [capped,lastFlow]
+    by_cases h : g.Can f g.src g.dst
+    · have hn : (g.augment f).1 ≠ none := fun e => augment_none.mp e h
+      cases he : (g.augment f).1 with
+      | none => exact False.elim (hn he)
+      | some z => simp [h]
+    simp [augment_none.mpr h,h]
+  | succ m ih =>
+    rw [capped,lastFlow]
+    by_cases h : g.Can f g.src g.dst
+    · rw [dif_pos h]
+      cases he : (g.augment f).1 with
+      | none => exact False.elim (augment_none.mp he h)
+      | some z => simpa only [send,he,Option.getD_some] using ih z
+    rw [dif_neg h,if_neg h,augment_none.mpr h]
+
 theorem lastFlow_eq (g : Network N E) (m : ℕ) (f : E → ℕ) :
     (g.execute m f).1 = if g.Can (g.lastFlow m f) g.src g.dst then none
       else some (g.far (g.lastFlow m f)) := by

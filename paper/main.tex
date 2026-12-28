@@ -166,25 +166,24 @@ increase from $83$ to $86$. For $k\ge2$ use $1+2\cdot86=173$.
 \end{proof}
 
 \subsection{Counting work}
-We count visits to vertices and adjacency-list entries. One scan of $G$
-costs $N$. A search in a network with $d$ nodes and $w$ arcs costs at
-most $d+2w$ visits, since a search may inspect each arc in both directions.
-We assume indexed lists and constant-time access to vertex marks and
-finite indices. In disjoint compression we charge $N$ units of work
-per network traversal. Each such traversal makes at most $12N$ visits
-(Section~\ref{sec:algorithm}).
-
-The definition of work also assigns a cost to each step that enumerates
-or compares finite sets. For example, comparing all pairs in a family
-of $f$ vertex sets takes at most $f^2$ comparisons, each of which can
-be done in one scan. Section~\ref{sec:algorithm} gives the charges per
-branch. Sections~\ref{sec:compression} and~\ref{sec:recursive} count
+One scan of $G$ costs $N=n+m$ units of work, one per vertex and one
+per adjacency-list entry. In a network with $d$ nodes and $w$ wires
+we allow $d+2w$ visits per traversal, since each wire can be inspected
+in either direction. In disjoint compression we reserve three further
+traversal charges per query for building the network and its two
+incidence tables. Section~\ref{sec:algorithm} gives the full charge for
+a branch. Sections~\ref{sec:compression} and~\ref{sec:recursive} count
 the calls made when restoring vertices and splitting a graph.
 
-We use classical choice to fix enumerations of finite types. The
-resulting Lean functions specify the answers and work counts.
-The bounds concern these counts. They do not measure evaluation
-time in Lean or the bit complexity of an extracted program.
+The counter combines visit counts with fixed charges. For instance,
+we allow one scan to compare two vertex sets. We assume indexed
+adjacency lists, vertex marks and finite enumerations. The input
+graph in Lean is a relation. We can specify its adjacency lists by
+filtering the vertex set (\lean{Scan.lists}, \lean{SCC.adj}) and fix
+an enumeration by classical choice. We do not count the time to
+evaluate these definitions or implement the tables and set operations.
+The bounds are on the work field of the run. A word-RAM or bit-cost
+bound for an executable implementation would require a separate proof.
 
 \subsection{The role of compression}
 Suppose we already know one feedback vertex set $W$. If we guess

@@ -312,3 +312,61 @@ theorem pathSearches_bound :
   exact Nat.mul_le_mul_right _ (Nat.le_sub_one_of_lt smallSides_spec.2.1)
 
 end DFVS.Cut.Net
+
+namespace DFVS.Cut.Net
+open Finset
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- A single capped run supplies both the decoded answer and the number
+of augmenting-path tests for this node. -/
+private noncomputable def countedQuery (G : V → V → Prop) (W S T U : Finset V) (p : ℕ)
+    (I D : Finset V) : Option (Finset V) × ℕ :=
+  let g := network G W S T U I D p
+  let r := g.cappedWith (Flow.Network.Explore.rows g).1 p (fun _ => 0)
+  ((r.final.map g.farWithRows).map decode, r.tests)
+
+private theorem countedQuery_eq (G : V → V → Prop) (W S T U : Finset V) (p : ℕ)
+    (I D : Finset V) :
+    countedQuery G W S T U p I D =
+      (flowQuery G W S T U p I D, (network G W S T U I D p).calls p) := by
+  simp only [countedQuery,Flow.Network.cappedWith_eq,Flow.Network.farWithRows_eq]
+  rfl
+
+/-- Traverse the cut tree once. Each child returns its family and query
+count together with the total number of augmenting-path tests in its subtree. -/
+noncomputable def countedSearch (G : V → V → Prop) (W S T U : Finset V) (p : ℕ) :
+    ℕ → Finset V → Finset V → SearchResult V × ℕ
+  | 0, I, D =>
+    let q := countedQuery G W S T U p I D
+    match q.1 with
+    | none => (⟨∅, 1⟩, q.2)
+    | some A => (⟨{A}, 1⟩, q.2)
+  | m+1, I, D =>
+    let q := countedQuery G W S T U p I D
+    match q.1 with
+    | none => (⟨∅, 1⟩, q.2)
+    | some A =>
+      match firstVertex (boundary G A \ D) with
+      | none => (⟨{A}, 1⟩, q.2)
+      | some v =>
+        let l := countedSearch G W S T U p m (insert v A) D
+        let r := countedSearch G W S T U p m A (insert v D)
+        (⟨l.1.family ∪ r.1.family, 1 + l.1.calls + r.1.calls⟩, q.2 + l.2 + r.2)
+
+theorem countedSearch_eq (G : V → V → Prop) (W S T U : Finset V) (p m : ℕ)
+    (I D : Finset V) :
+    countedSearch G W S T U p m I D =
+      (search (flowQuery G W S T U p) (boundary G) firstVertex m I D,
+        pathSearches G W S T U p m I D) := by
+  induction m generalizing I D with
+  | zero =>
+    cases hq : flowQuery G W S T U p I D <;>
+      simp only [countedSearch, countedQuery_eq, search, pathSearches, hq]
+  | succ m ih =>
+    cases hq : flowQuery G W S T U p I D with
+    | none => simp only [countedSearch, countedQuery_eq, search, pathSearches, hq]
+    | some A =>
+      cases hv : firstVertex (boundary G A \ D) <;>
+        simp only [countedSearch, countedQuery_eq, search, pathSearches, hq, hv, ih]
+
+end DFVS.Cut.Net

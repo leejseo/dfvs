@@ -1,6 +1,6 @@
 # Declaration index
 
-Lean reports **2,222 declarations** in the library, including elaborator-generated names. This index covers all **1,137** with source locations. The manuscript cites **297 distinct declarations** directly. The remaining rows include local lemmas, auxiliary definitions and generated eliminators.
+Lean reports **2,468 declarations** in the library, including elaborator-generated names. This index covers all **1,246** with source locations. The manuscript cites **362 distinct declarations** directly. The remaining rows include local lemmas, auxiliary definitions and generated eliminators.
 
 Each name links to its full declaration. For theorems, the statement and proof links select the corresponding lines separately. The right column links to margin tabs and inline mentions in the manuscript. For supporting declarations the section heading gives the surrounding argument. Names omit the common `DFVS.` prefix. The audit also checks declarations without source locations.
 
@@ -106,7 +106,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Sweep.depth`](../DFVS/Layers.lean#L30) | §2 |
 | [`Sweep.step`](../DFVS/Layers.lean#L31) | §2 |
 | [`finish_sweep`](../DFVS/Layers.lean#L36-L79) (private) · [statement](../DFVS/Layers.lean#L36-L42) · [proof](../DFVS/Layers.lean#L43-L79) | [layers L233](layers.tex#L233) |
-| [`sweep_exists`](../DFVS/Layers.lean#L83-L90) · [statement](../DFVS/Layers.lean#L83-L84) · [proof](../DFVS/Layers.lean#L85-L90) | [algorithm L216](algorithm.tex#L216), [guide L28](guide.tex#L28), [layers L222](layers.tex#L222), [layers L233](layers.tex#L233) |
+| [`sweep_exists`](../DFVS/Layers.lean#L83-L90) · [statement](../DFVS/Layers.lean#L83-L84) · [proof](../DFVS/Layers.lean#L85-L90) | [algorithm L228](algorithm.tex#L228), [guide L28](guide.tex#L28), [layers L222](layers.tex#L222), [layers L233](layers.tex#L233) |
 | [`Sweep.deleted`](../DFVS/Layers.lean#L96-L98) · [statement](../DFVS/Layers.lean#L96-L97) · [proof](../DFVS/Layers.lean#L98) | [layers L262](layers.tex#L262) |
 | [`Sweep.deleted_card`](../DFVS/Layers.lean#L100-L102) · [statement](../DFVS/Layers.lean#L100-L101) · [proof](../DFVS/Layers.lean#L102) | [layers L262](layers.tex#L262) |
 | [`Sweep.no_arc`](../DFVS/Layers.lean#L104-L111) · [statement](../DFVS/Layers.lean#L104-L105) · [proof](../DFVS/Layers.lean#L106-L111) | [layers L249](layers.tex#L249) |
@@ -141,7 +141,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.price`](../DFVS/MinCutTree.lean#L31) | §3 |
 | [`Cut.price_eq`](../DFVS/MinCutTree.lean#L33-L34) · [statement](../DFVS/MinCutTree.lean#L33) · [proof](../DFVS/MinCutTree.lean#L34) | §3 |
 | [`Cut.Cover`](../DFVS/MinCutTree.lean#L36-L40) | §3 |
-| [`Cut.Req`](../DFVS/MinCutTree.lean#L44-L45) | [cuts L116](cuts.tex#L116), [flow L105](flow.tex#L105) |
+| [`Cut.Req`](../DFVS/MinCutTree.lean#L44-L45) | [cuts L116](cuts.tex#L116), [flow L155](flow.tex#L155) |
 | [`Cut.Req.join`](../DFVS/MinCutTree.lean#L50-L59) (private) · [statement](../DFVS/MinCutTree.lean#L50-L51) · [proof](../DFVS/MinCutTree.lean#L52-L59) | §3 |
 | [`Cut.Req.meet`](../DFVS/MinCutTree.lean#L62-L69) (private) · [statement](../DFVS/MinCutTree.lean#L62-L63) · [proof](../DFVS/MinCutTree.lean#L64-L69) | §3 |
 | [`Cut.Query`](../DFVS/MinCutTree.lean#L73) | §3 |
@@ -166,7 +166,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.search_bounds`](../DFVS/MinCutTree.lean#L202-L220) · [statement](../DFVS/MinCutTree.lean#L202-L205) · [proof](../DFVS/MinCutTree.lean#L206-L220) | [cuts L111](cuts.tex#L111) |
 | [`Cut.search_cover`](../DFVS/MinCutTree.lean#L224-L300) · [statement](../DFVS/MinCutTree.lean#L224-L229) · [proof](../DFVS/MinCutTree.lean#L230-L300) | [cuts L111](cuts.tex#L111) |
 | [`Cut.smallSides`](../DFVS/MinCutTree.lean#L302-L303) | §3 |
-| [`Cut.smallSides_spec`](../DFVS/MinCutTree.lean#L305-L317) · [statement](../DFVS/MinCutTree.lean#L305-L308) · [proof](../DFVS/MinCutTree.lean#L309-L317) | [algorithm L271](algorithm.tex#L271), [cuts L98](cuts.tex#L98), [cuts L111](cuts.tex#L111) |
+| [`Cut.smallSides_spec`](../DFVS/MinCutTree.lean#L305-L317) · [statement](../DFVS/MinCutTree.lean#L305-L308) · [proof](../DFVS/MinCutTree.lean#L309-L317) | [algorithm L294](algorithm.tex#L294), [cuts L98](cuts.tex#L98), [cuts L111](cuts.tex#L111) |
 
 ### [Enumerate](../DFVS/Enumerate.lean)
 
@@ -177,7 +177,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.sides_cover`](../DFVS/Enumerate.lean#L28-L29) · [statement](../DFVS/Enumerate.lean#L28) · [proof](../DFVS/Enumerate.lean#L29) | §3 |
 | [`Cut.cover_exists`](../DFVS/Enumerate.lean#L31-L33) · [statement](../DFVS/Enumerate.lean#L31-L32) · [proof](../DFVS/Enumerate.lean#L33) | §3 |
 | [`Cut.residual`](../DFVS/Enumerate.lean#L36) | §3 |
-| [`Cut.pos_residual`](../DFVS/Enumerate.lean#L39-L48) · [statement](../DFVS/Enumerate.lean#L39-L40) · [proof](../DFVS/Enumerate.lean#L41-L48) | §3 |
+| [`Cut.pos_residual`](../DFVS/Enumerate.lean#L39-L48) · [statement](../DFVS/Enumerate.lean#L39-L40) · [proof](../DFVS/Enumerate.lean#L41-L48) | [primitives L28](primitives.tex#L28) |
 | [`Cut.reach_residual`](../DFVS/Enumerate.lean#L50-L60) · [statement](../DFVS/Enumerate.lean#L50-L51) · [proof](../DFVS/Enumerate.lean#L52-L60) | §3 |
 | [`Cut.src_reach`](../DFVS/Enumerate.lean#L63-L64) · [statement](../DFVS/Enumerate.lean#L63) · [proof](../DFVS/Enumerate.lean#L64) | §3 |
 | [`Cut.reach_step`](../DFVS/Enumerate.lean#L67-L73) · [statement](../DFVS/Enumerate.lean#L67-L68) · [proof](../DFVS/Enumerate.lean#L69-L73) | §3 |
@@ -238,24 +238,28 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.activeSides_eq`](../DFVS/Pool.lean#L62-L63) · [statement](../DFVS/Pool.lean#L62) · [proof](../DFVS/Pool.lean#L63) | [primitives L14](primitives.tex#L14) |
 | [`Cut.seen`](../DFVS/Pool.lean#L65-L66) | [primitives L8](primitives.tex#L8) |
 | [`Cut.seen_eq`](../DFVS/Pool.lean#L68-L69) · [statement](../DFVS/Pool.lean#L68) · [proof](../DFVS/Pool.lean#L69) | [primitives L10](primitives.tex#L10) |
-| [`Cut.ahead`](../DFVS/Pool.lean#L71-L72) | [primitives L9](primitives.tex#L9) |
-| [`Cut.ahead_eq`](../DFVS/Pool.lean#L74-L75) · [statement](../DFVS/Pool.lean#L74) · [proof](../DFVS/Pool.lean#L75) | [primitives L11](primitives.tex#L11) |
-| [`Cut.activeFilter`](../DFVS/Pool.lean#L79-L83) | [algorithm L44](algorithm.tex#L44), [guide L109](guide.tex#L109) |
-| [`Cut.activeFilter_eq`](../DFVS/Pool.lean#L85-L88) · [statement](../DFVS/Pool.lean#L85) · [proof](../DFVS/Pool.lean#L86-L88) | [algorithm L45](algorithm.tex#L45), [primitives L13](primitives.tex#L13) |
-| [`Cut.flowSides`](../DFVS/Pool.lean#L92-L93) | §3 |
-| [`Cut.flowSides_eq`](../DFVS/Pool.lean#L95-L96) · [statement](../DFVS/Pool.lean#L95) · [proof](../DFVS/Pool.lean#L96) | §3 |
-| [`Cut.flowSides_cost`](../DFVS/Pool.lean#L98-L100) · [statement](../DFVS/Pool.lean#L98-L99) · [proof](../DFVS/Pool.lean#L100) | §3 |
-| [`Cut.flowGateSides`](../DFVS/Pool.lean#L104-L106) | §3 |
-| [`Cut.flowGateSides_eq`](../DFVS/Pool.lean#L108-L112) · [statement](../DFVS/Pool.lean#L108) · [proof](../DFVS/Pool.lean#L109-L112) | [primitives L12](primitives.tex#L12) |
-| [`Cut.flowGateSides_card`](../DFVS/Pool.lean#L114-L116) · [statement](../DFVS/Pool.lean#L114) · [proof](../DFVS/Pool.lean#L115-L116) | §3 |
-| [`Cut.cutPool`](../DFVS/Pool.lean#L118-L119) | §3 |
-| [`Cut.cutPool_card`](../DFVS/Pool.lean#L121-L122) · [statement](../DFVS/Pool.lean#L121) · [proof](../DFVS/Pool.lean#L122) | §3 |
-| [`Cut.cutPool_sep`](../DFVS/Pool.lean#L124-L126) · [statement](../DFVS/Pool.lean#L124) · [proof](../DFVS/Pool.lean#L125-L126) | §3 |
-| [`Cut.region_eq`](../DFVS/Pool.lean#L128-L140) (private) · [statement](../DFVS/Pool.lean#L128-L129) · [proof](../DFVS/Pool.lean#L130-L140) | §3 |
-| [`Cut.unique_dominator`](../DFVS/Pool.lean#L142-L150) (private) · [statement](../DFVS/Pool.lean#L142-L144) · [proof](../DFVS/Pool.lean#L145-L150) | §3 |
-| [`fastCandidate`](../DFVS/Pool.lean#L156-L160) | [algorithm L63](algorithm.tex#L63), [guide L109](guide.tex#L109) |
-| [`fastCandidate_eq`](../DFVS/Pool.lean#L162-L164) · [statement](../DFVS/Pool.lean#L162-L163) · [proof](../DFVS/Pool.lean#L164) | [algorithm L63](algorithm.tex#L63), [cuts L268](cuts.tex#L268), [guide L32](guide.tex#L32) |
-| [`separators_eq_filter`](../DFVS/Pool.lean#L167-L188) · [statement](../DFVS/Pool.lean#L167-L170) · [proof](../DFVS/Pool.lean#L171-L188) | [cuts L178](cuts.tex#L178), [cuts L186](cuts.tex#L186) |
+| [`Cut.aheadRun`](../DFVS/Pool.lean#L73-L74) | §3 |
+| [`Cut.ahead`](../DFVS/Pool.lean#L76-L77) | [primitives L9](primitives.tex#L9) |
+| [`Cut.ahead_eq`](../DFVS/Pool.lean#L79-L84) · [statement](../DFVS/Pool.lean#L79) · [proof](../DFVS/Pool.lean#L80-L84) | [primitives L11](primitives.tex#L11), [primitives L17](primitives.tex#L17), [primitives L25](primitives.tex#L25) |
+| [`Cut.ahead_visits`](../DFVS/Pool.lean#L86-L98) · [statement](../DFVS/Pool.lean#L86-L88) · [proof](../DFVS/Pool.lean#L89-L98) | [algorithm L263](algorithm.tex#L263), [primitives L17](primitives.tex#L17), [primitives L25](primitives.tex#L25) |
+| [`Cut.filterBoundaries`](../DFVS/Pool.lean#L102-L107) | [primitives L33](primitives.tex#L33) |
+| [`Cut.activeFilter`](../DFVS/Pool.lean#L109-L110) | [algorithm L44](algorithm.tex#L44) |
+| [`Cut.activeFilter_eq`](../DFVS/Pool.lean#L112-L123) · [statement](../DFVS/Pool.lean#L112) · [proof](../DFVS/Pool.lean#L113-L123) | [algorithm L45](algorithm.tex#L45), [primitives L13](primitives.tex#L13) |
+| [`Cut.flowSides`](../DFVS/Pool.lean#L127-L128) | §3 |
+| [`Cut.flowSides_eq`](../DFVS/Pool.lean#L130-L131) · [statement](../DFVS/Pool.lean#L130) · [proof](../DFVS/Pool.lean#L131) | §3 |
+| [`Cut.flowSides_cost`](../DFVS/Pool.lean#L133-L135) · [statement](../DFVS/Pool.lean#L133-L134) · [proof](../DFVS/Pool.lean#L135) | §3 |
+| [`Cut.filterGates`](../DFVS/Pool.lean#L139-L142) | [primitives L34](primitives.tex#L34) |
+| [`Cut.flowGateSides`](../DFVS/Pool.lean#L144-L145) | §3 |
+| [`Cut.flowGateSides_eq`](../DFVS/Pool.lean#L147-L151) · [statement](../DFVS/Pool.lean#L147) · [proof](../DFVS/Pool.lean#L148-L151) | [primitives L12](primitives.tex#L12) |
+| [`Cut.flowGateSides_card`](../DFVS/Pool.lean#L153-L155) · [statement](../DFVS/Pool.lean#L153) · [proof](../DFVS/Pool.lean#L154-L155) | §3 |
+| [`Cut.cutPool`](../DFVS/Pool.lean#L157-L158) | §3 |
+| [`Cut.cutPool_card`](../DFVS/Pool.lean#L160-L161) · [statement](../DFVS/Pool.lean#L160) · [proof](../DFVS/Pool.lean#L161) | §3 |
+| [`Cut.cutPool_sep`](../DFVS/Pool.lean#L163-L165) · [statement](../DFVS/Pool.lean#L163) · [proof](../DFVS/Pool.lean#L164-L165) | §3 |
+| [`Cut.region_eq`](../DFVS/Pool.lean#L167-L179) (private) · [statement](../DFVS/Pool.lean#L167-L168) · [proof](../DFVS/Pool.lean#L169-L179) | §3 |
+| [`Cut.unique_dominator`](../DFVS/Pool.lean#L181-L189) (private) · [statement](../DFVS/Pool.lean#L181-L183) · [proof](../DFVS/Pool.lean#L184-L189) | §3 |
+| [`fastCandidate`](../DFVS/Pool.lean#L195-L199) | [algorithm L63](algorithm.tex#L63) |
+| [`fastCandidate_eq`](../DFVS/Pool.lean#L201-L203) · [statement](../DFVS/Pool.lean#L201-L202) · [proof](../DFVS/Pool.lean#L203) | [algorithm L63](algorithm.tex#L63), [cuts L268](cuts.tex#L268), [guide L32](guide.tex#L32) |
+| [`separators_eq_filter`](../DFVS/Pool.lean#L206-L227) · [statement](../DFVS/Pool.lean#L206-L209) · [proof](../DFVS/Pool.lean#L210-L227) | [cuts L178](cuts.tex#L178), [cuts L186](cuts.tex#L186) |
 
 ### [Cut](../DFVS/Cut.lean)
 
@@ -375,7 +379,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flow.Network.Path.extend`](../DFVS/Path.lean#L38-L39) | §4 |
 | [`Flow.Network.Path.mem`](../DFVS/Path.lean#L41-L44) · [statement](../DFVS/Path.lean#L41) · [proof](../DFVS/Path.lean#L42-L44) | §4 |
 | [`Flow.Network.Path.initial`](../DFVS/Path.lean#L46-L55) · [statement](../DFVS/Path.lean#L46-L47) · [proof](../DFVS/Path.lean#L48-L55) | §4 |
-| [`Flow.Network.Path.fresh`](../DFVS/Path.lean#L58-L70) · [statement](../DFVS/Path.lean#L58-L59) · [proof](../DFVS/Path.lean#L60-L70) | [augment L59](augment.tex#L59) |
+| [`Flow.Network.Path.fresh`](../DFVS/Path.lean#L58-L70) · [statement](../DFVS/Path.lean#L58-L59) · [proof](../DFVS/Path.lean#L60-L70) | [augment L77](augment.tex#L77) |
 | [`Flow.Network.Path.fresh_move`](../DFVS/Path.lean#L72-L79) (private) · [statement](../DFVS/Path.lean#L72-L73) · [proof](../DFVS/Path.lean#L74-L79) | §4 |
 | [`Flow.Network.path_of_can`](../DFVS/Path.lean#L83-L91) · [statement](../DFVS/Path.lean#L83) · [proof](../DFVS/Path.lean#L84-L91) | [flow L32](flow.tex#L32), [flow L38](flow.tex#L38) |
 | [`Flow.Network.remaining`](../DFVS/Path.lean#L93-L95) | §4 |
@@ -412,9 +416,9 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flow.Network.Explore.outgoing`](../DFVS/Augment.lean#L61) | §4 |
 | [`Flow.Network.Explore.start`](../DFVS/Augment.lean#L63-L64) | §4 |
 | [`Flow.Network.Explore.instDecidableEnabled`](../DFVS/Augment.lean#L66-L68) | §4 |
-| [`Flow.Network.Explore.inspect`](../DFVS/Augment.lean#L70-L74) | [augment L33](augment.tex#L33) |
+| [`Flow.Network.Explore.inspect`](../DFVS/Augment.lean#L70-L74) | §4 |
 | [`Flow.Network.Explore.Good.mk`](../DFVS/Augment.lean#L76) | §4 |
-| [`Flow.Network.Explore.Good`](../DFVS/Augment.lean#L76-L81) | [augment L47](augment.tex#L47) |
+| [`Flow.Network.Explore.Good`](../DFVS/Augment.lean#L76-L81) | [augment L65](augment.tex#L65) |
 | [`Flow.Network.Explore.Good.casesOn`](../DFVS/Augment.lean#L76-L81) | §4 |
 | [`Flow.Network.Explore.Good.rec`](../DFVS/Augment.lean#L76-L81) | §4 |
 | [`Flow.Network.Explore.Good.recOn`](../DFVS/Augment.lean#L76-L81) | §4 |
@@ -427,17 +431,32 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flow.Network.Explore.Good.step`](../DFVS/Augment.lean#L97-L133) · [statement](../DFVS/Augment.lean#L97) · [proof](../DFVS/Augment.lean#L98-L133) | §4 |
 | [`Flow.Network.Explore.available`](../DFVS/Augment.lean#L137-L138) | §4 |
 | [`Flow.Network.Explore.mem_available`](../DFVS/Augment.lean#L140-L141) · [statement](../DFVS/Augment.lean#L140-L141) · [proof](../DFVS/Augment.lean#L141) | §4 |
-| [`Flow.Network.Explore.Good.decrease`](../DFVS/Augment.lean#L143-L170) · [statement](../DFVS/Augment.lean#L143-L144) · [proof](../DFVS/Augment.lean#L145-L170) | [augment L72](augment.tex#L72) |
+| [`Flow.Network.Explore.Good.decrease`](../DFVS/Augment.lean#L143-L170) · [statement](../DFVS/Augment.lean#L143-L144) · [proof](../DFVS/Augment.lean#L145-L170) | [augment L90](augment.tex#L90) |
 | [`Flow.Network.Explore.first`](../DFVS/Augment.lean#L173-L180) | §4 |
 | [`Flow.Network.Explore.run`](../DFVS/Augment.lean#L182-L189) | §4 |
 | [`Flow.Network.Explore.run_spec`](../DFVS/Augment.lean#L191-L210) · [statement](../DFVS/Augment.lean#L191-L193) · [proof](../DFVS/Augment.lean#L194-L210) | §4 |
 | [`Flow.Network.Explore.Good.mem_iff`](../DFVS/Augment.lean#L213-L223) · [statement](../DFVS/Augment.lean#L213-L214) · [proof](../DFVS/Augment.lean#L215-L223) | §4 |
 | [`Flow.Network.Explore.traverse`](../DFVS/Augment.lean#L225-L226) | §4 |
-| [`Flow.Network.Explore.traverse_spec`](../DFVS/Augment.lean#L228-L235) · [statement](../DFVS/Augment.lean#L228-L231) · [proof](../DFVS/Augment.lean#L232-L235) | [augment L77](augment.tex#L77) |
-| [`Flow.Network.augment`](../DFVS/Augment.lean#L241-L243) | [augment L34](augment.tex#L34) |
-| [`Flow.Network.augment_none`](../DFVS/Augment.lean#L245-L247) · [statement](../DFVS/Augment.lean#L245-L246) · [proof](../DFVS/Augment.lean#L247) | [augment L38](augment.tex#L38), [augment L45](augment.tex#L45) |
-| [`Flow.Network.augment_path`](../DFVS/Augment.lean#L249-L256) · [statement](../DFVS/Augment.lean#L249-L250) · [proof](../DFVS/Augment.lean#L251-L256) | [augment L38](augment.tex#L38), [augment L45](augment.tex#L45) |
-| [`Flow.Network.augment_visits`](../DFVS/Augment.lean#L258-L260) · [statement](../DFVS/Augment.lean#L258-L259) · [proof](../DFVS/Augment.lean#L260) | [augment L38](augment.tex#L38), [augment L45](augment.tex#L45) |
+| [`Flow.Network.Explore.traverse_spec`](../DFVS/Augment.lean#L228-L235) · [statement](../DFVS/Augment.lean#L228-L231) · [proof](../DFVS/Augment.lean#L232-L235) | [augment L95](augment.tex#L95) |
+| [`Flow.Network.augment`](../DFVS/Augment.lean#L241-L243) | [augment L106](augment.tex#L106) |
+| [`Flow.Network.augment_none`](../DFVS/Augment.lean#L245-L247) · [statement](../DFVS/Augment.lean#L245-L246) · [proof](../DFVS/Augment.lean#L247) | [augment L56](augment.tex#L56), [augment L63](augment.tex#L63) |
+| [`Flow.Network.augment_path`](../DFVS/Augment.lean#L249-L256) · [statement](../DFVS/Augment.lean#L249-L250) · [proof](../DFVS/Augment.lean#L251-L256) | [augment L56](augment.tex#L56), [augment L63](augment.tex#L63) |
+| [`Flow.Network.augment_visits`](../DFVS/Augment.lean#L258-L260) · [statement](../DFVS/Augment.lean#L258-L259) · [proof](../DFVS/Augment.lean#L260) | [augment L56](augment.tex#L56), [augment L63](augment.tex#L63) |
+| [`Flow.Network.Explore.Rows`](../DFVS/Augment.lean#L269) | §4 |
+| [`Flow.Network.Explore.push`](../DFVS/Augment.lean#L271-L273) (private) | §4 |
+| [`Flow.Network.Explore.push_row`](../DFVS/Augment.lean#L276-L286) (private) · [statement](../DFVS/Augment.lean#L276-L279) · [proof](../DFVS/Augment.lean#L280-L286) | §4 |
+| [`Flow.Network.Explore.push_count`](../DFVS/Augment.lean#L289-L297) (private) · [statement](../DFVS/Augment.lean#L289-L291) · [proof](../DFVS/Augment.lean#L292-L297) | §4 |
+| [`Flow.Network.Explore.collect`](../DFVS/Augment.lean#L299-L300) (private) | §4 |
+| [`Flow.Network.Explore.row_nodup`](../DFVS/Augment.lean#L303-L305) (private) · [statement](../DFVS/Augment.lean#L303) · [proof](../DFVS/Augment.lean#L304-L305) | §4 |
+| [`Flow.Network.Explore.rows`](../DFVS/Augment.lean#L308-L310) | [augment L20](augment.tex#L20) |
+| [`Flow.Network.Explore.rows_eq`](../DFVS/Augment.lean#L313-L317) · [statement](../DFVS/Augment.lean#L313) · [proof](../DFVS/Augment.lean#L314-L317) | [augment L35](augment.tex#L35) |
+| [`Flow.Network.Explore.rows_count`](../DFVS/Augment.lean#L320-L321) · [statement](../DFVS/Augment.lean#L320) · [proof](../DFVS/Augment.lean#L321) | [augment L36](augment.tex#L36), [recursive L282](recursive.tex#L282) |
+| [`Flow.Network.Explore.inspectWith`](../DFVS/Augment.lean#L323-L328) (private) | §4 |
+| [`Flow.Network.Explore.runWith`](../DFVS/Augment.lean#L330-L338) (private) | §4 |
+| [`Flow.Network.Explore.runWith_eq`](../DFVS/Augment.lean#L340-L349) (private) · [statement](../DFVS/Augment.lean#L340-L341) · [proof](../DFVS/Augment.lean#L342-L349) | §4 |
+| [`Flow.Network.Explore.traverseWith`](../DFVS/Augment.lean#L352-L353) | §4 |
+| [`Flow.Network.Explore.traverseWith_eq`](../DFVS/Augment.lean#L355-L359) · [statement](../DFVS/Augment.lean#L355-L357) · [proof](../DFVS/Augment.lean#L358-L359) | §4 |
+| [`Flow.Network.Explore.traverse_rows`](../DFVS/Augment.lean#L362-L364) · [statement](../DFVS/Augment.lean#L362-L363) · [proof](../DFVS/Augment.lean#L364) | [augment L101](augment.tex#L101) |
 
 ### [Flow](../DFVS/Flow.lean)
 
@@ -447,7 +466,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flow.Network.reverse`](../DFVS/Flow.lean#L33-L34) | §4 |
 | [`Flow.Network.reverse_can`](../DFVS/Flow.lean#L37-L43) · [statement](../DFVS/Flow.lean#L37) · [proof](../DFVS/Flow.lean#L38-L43) | §4 |
 | [`Flow.Network.far`](../DFVS/Flow.lean#L46-L47) | §4 |
-| [`Flow.Network.mem_far`](../DFVS/Flow.lean#L49-L52) · [statement](../DFVS/Flow.lean#L49) · [proof](../DFVS/Flow.lean#L50-L52) | [flow L86](flow.tex#L86) |
+| [`Flow.Network.mem_far`](../DFVS/Flow.lean#L49-L52) · [statement](../DFVS/Flow.lean#L49) · [proof](../DFVS/Flow.lean#L50-L52) | [flow L95](flow.tex#L95) |
 | [`Flow.Network.residual_far`](../DFVS/Flow.lean#L54-L70) (private) · [statement](../DFVS/Flow.lean#L54-L55) · [proof](../DFVS/Flow.lean#L56-L70) | §4 |
 | [`Flow.Network.subset_far`](../DFVS/Flow.lean#L72-L77) (private) · [statement](../DFVS/Flow.lean#L72) · [proof](../DFVS/Flow.lean#L73-L77) | §4 |
 | [`Flow.Network.Answer`](../DFVS/Flow.lean#L80-L84) | §4 |
@@ -456,13 +475,31 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flow.Network.send_path`](../DFVS/Flow.lean#L105-L110) · [statement](../DFVS/Flow.lean#L105-L106) · [proof](../DFVS/Flow.lean#L107-L110) | §4 |
 | [`Flow.Network.send_spec`](../DFVS/Flow.lean#L113-L116) · [statement](../DFVS/Flow.lean#L113-L114) · [proof](../DFVS/Flow.lean#L115-L116) | §4 |
 | [`Flow.Network.decideCanSend`](../DFVS/Flow.lean#L119-L121) | §4 |
-| [`Flow.Network.execute`](../DFVS/Flow.lean#L125-L130) | [flow L96](flow.tex#L96) |
-| [`Flow.Network.execute_bound`](../DFVS/Flow.lean#L132-L140) (private) · [statement](../DFVS/Flow.lean#L132-L133) · [proof](../DFVS/Flow.lean#L134-L140) | [flow L99](flow.tex#L99) |
-| [`Flow.Network.execute_spec`](../DFVS/Flow.lean#L142-L160) (private) · [statement](../DFVS/Flow.lean#L142-L143) · [proof](../DFVS/Flow.lean#L144-L160) | [flow L94](flow.tex#L94) |
-| [`Flow.Network.query`](../DFVS/Flow.lean#L163-L164) | §4 |
-| [`Flow.Network.calls`](../DFVS/Flow.lean#L166-L167) | §4 |
-| [`Flow.Network.calls_le`](../DFVS/Flow.lean#L169-L170) · [statement](../DFVS/Flow.lean#L169) · [proof](../DFVS/Flow.lean#L170) | [flow L67](flow.tex#L67), [flow L74](flow.tex#L74) |
-| [`Flow.Network.query_spec`](../DFVS/Flow.lean#L172-L177) · [statement](../DFVS/Flow.lean#L172-L176) · [proof](../DFVS/Flow.lean#L177) | [flow L67](flow.tex#L67), [flow L74](flow.tex#L74) |
+| [`Flow.Network.execute`](../DFVS/Flow.lean#L125-L130) | [flow L127](flow.tex#L127) |
+| [`Flow.Network.execute_bound`](../DFVS/Flow.lean#L132-L140) (private) · [statement](../DFVS/Flow.lean#L132-L133) · [proof](../DFVS/Flow.lean#L134-L140) | §4 |
+| [`Flow.Network.execute_spec`](../DFVS/Flow.lean#L142-L160) (private) · [statement](../DFVS/Flow.lean#L142-L143) · [proof](../DFVS/Flow.lean#L144-L160) | [flow L103](flow.tex#L103) |
+| [`Flow.Network.Capped.mk`](../DFVS/Flow.lean#L165) | §4 |
+| [`Flow.Network.Capped.mk.noConfusion`](../DFVS/Flow.lean#L165) | §4 |
+| [`Flow.Network.Capped`](../DFVS/Flow.lean#L165-L168) | §4 |
+| [`Flow.Network.Capped.casesOn`](../DFVS/Flow.lean#L165-L168) | §4 |
+| [`Flow.Network.Capped.noConfusion`](../DFVS/Flow.lean#L165-L168) | §4 |
+| [`Flow.Network.Capped.rec`](../DFVS/Flow.lean#L165-L168) | §4 |
+| [`Flow.Network.Capped.recOn`](../DFVS/Flow.lean#L165-L168) | §4 |
+| [`Flow.Network.Capped.final`](../DFVS/Flow.lean#L166) | §4 |
+| [`Flow.Network.Capped.tests`](../DFVS/Flow.lean#L167) | §4 |
+| [`Flow.Network.Capped.visits`](../DFVS/Flow.lean#L168) | §4 |
+| [`Flow.Network.capped`](../DFVS/Flow.lean#L170-L180) | [flow L125](flow.tex#L125) |
+| [`Flow.Network.capped_spec`](../DFVS/Flow.lean#L182-L215) · [statement](../DFVS/Flow.lean#L182-L185) · [proof](../DFVS/Flow.lean#L186-L215) | [flow L114](flow.tex#L114), [flow L124](flow.tex#L124) |
+| [`Flow.Network.augmentWith`](../DFVS/Flow.lean#L218-L221) | [augment L105](augment.tex#L105) |
+| [`Flow.Network.cappedWith`](../DFVS/Flow.lean#L223-L233) | [flow L66](flow.tex#L66) |
+| [`Flow.Network.cappedWith_eq`](../DFVS/Flow.lean#L236-L242) · [statement](../DFVS/Flow.lean#L236-L237) · [proof](../DFVS/Flow.lean#L238-L242) | [flow L141](flow.tex#L141), [recursive L296](recursive.tex#L296) |
+| [`Flow.Network.farWithRows`](../DFVS/Flow.lean#L244-L246) | §4 |
+| [`Flow.Network.farWithRows_eq`](../DFVS/Flow.lean#L248-L250) · [statement](../DFVS/Flow.lean#L248) · [proof](../DFVS/Flow.lean#L249-L250) | [flow L142](flow.tex#L142) |
+| [`Flow.Network.indexed_cost`](../DFVS/Flow.lean#L255-L264) · [statement](../DFVS/Flow.lean#L255-L260) · [proof](../DFVS/Flow.lean#L261-L264) | [flow L114](flow.tex#L114), [flow L124](flow.tex#L124) |
+| [`Flow.Network.query`](../DFVS/Flow.lean#L267-L268) | §4 |
+| [`Flow.Network.calls`](../DFVS/Flow.lean#L270-L271) | §4 |
+| [`Flow.Network.calls_le`](../DFVS/Flow.lean#L273-L274) · [statement](../DFVS/Flow.lean#L273) · [proof](../DFVS/Flow.lean#L274) | [flow L78](flow.tex#L78), [flow L85](flow.tex#L85) |
+| [`Flow.Network.query_spec`](../DFVS/Flow.lean#L276-L282) · [statement](../DFVS/Flow.lean#L276-L280) · [proof](../DFVS/Flow.lean#L281-L282) | [flow L78](flow.tex#L78), [flow L85](flow.tex#L85) |
 
 ### [Network](../DFVS/Network.lean)
 
@@ -475,10 +512,10 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.Net.gate`](../DFVS/Network.lean#L32) | §4 |
 | [`Cut.Net.edges`](../DFVS/Network.lean#L34-L35) | §4 |
 | [`Cut.Net.Edge`](../DFVS/Network.lean#L37) | §4 |
-| [`Cut.Net.wire`](../DFVS/Network.lean#L39-L46) | [flow L113](flow.tex#L113) |
+| [`Cut.Net.wire`](../DFVS/Network.lean#L39-L46) | [flow L163](flow.tex#L163) |
 | [`Cut.Net.network`](../DFVS/Network.lean#L48-L54) | §4 |
-| [`Cut.Net.node_count`](../DFVS/Network.lean#L57-L59) · [statement](../DFVS/Network.lean#L57) · [proof](../DFVS/Network.lean#L58-L59) | [flow L129](flow.tex#L129) |
-| [`Cut.Net.edge_count`](../DFVS/Network.lean#L62-L64) · [statement](../DFVS/Network.lean#L62) · [proof](../DFVS/Network.lean#L63-L64) | [flow L129](flow.tex#L129) |
+| [`Cut.Net.node_count`](../DFVS/Network.lean#L57-L59) · [statement](../DFVS/Network.lean#L57) · [proof](../DFVS/Network.lean#L58-L59) | [flow L179](flow.tex#L179) |
+| [`Cut.Net.edge_count`](../DFVS/Network.lean#L62-L64) · [statement](../DFVS/Network.lean#L62) · [proof](../DFVS/Network.lean#L63-L64) | [flow L179](flow.tex#L179) |
 | [`Cut.Net.capacities`](../DFVS/Network.lean#L66-L69) · [statement](../DFVS/Network.lean#L66-L68) · [proof](../DFVS/Network.lean#L69) | §4 |
 | [`Cut.Net.encode`](../DFVS/Network.lean#L71-L76) | §4 |
 | [`Cut.Net.mem_source`](../DFVS/Network.lean#L79) · [statement](../DFVS/Network.lean#L79) · [proof](../DFVS/Network.lean#L79) | §4 |
@@ -491,19 +528,23 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.Net.encode_side`](../DFVS/Network.lean#L102-L103) · [statement](../DFVS/Network.lean#L102-L103) · [proof](../DFVS/Network.lean#L103) | §4 |
 | [`Cut.Net.piece`](../DFVS/Network.lean#L105-L108) (private) | §4 |
 | [`Cut.Net.split_cut`](../DFVS/Network.lean#L110-L117) (private) · [statement](../DFVS/Network.lean#L110-L116) · [proof](../DFVS/Network.lean#L117) | §4 |
-| [`Cut.Net.encode_cut`](../DFVS/Network.lean#L119-L157) · [statement](../DFVS/Network.lean#L119-L120) · [proof](../DFVS/Network.lean#L121-L157) | [flow L147](flow.tex#L147) |
+| [`Cut.Net.encode_cut`](../DFVS/Network.lean#L119-L157) · [statement](../DFVS/Network.lean#L119-L120) · [proof](../DFVS/Network.lean#L121-L157) | [flow L197](flow.tex#L197) |
 | [`Cut.Net.forced`](../DFVS/Network.lean#L161-L170) (private) · [statement](../DFVS/Network.lean#L161-L164) · [proof](../DFVS/Network.lean#L165-L170) | §4 |
 | [`Cut.Net.force_gate`](../DFVS/Network.lean#L172-L175) (private) · [statement](../DFVS/Network.lean#L172-L173) · [proof](../DFVS/Network.lean#L174-L175) | §4 |
 | [`Cut.Net.decode_req`](../DFVS/Network.lean#L177-L193) · [statement](../DFVS/Network.lean#L177-L178) · [proof](../DFVS/Network.lean#L179-L193) | §4 |
 | [`Cut.Net.sum_indicator_le`](../DFVS/Network.lean#L195-L204) (private) · [statement](../DFVS/Network.lean#L195-L196) · [proof](../DFVS/Network.lean#L197-L204) | §4 |
-| [`Cut.Net.decode_le`](../DFVS/Network.lean#L206-L225) · [statement](../DFVS/Network.lean#L206-L208) · [proof](../DFVS/Network.lean#L209-L225) | [flow L157](flow.tex#L157) |
+| [`Cut.Net.decode_le`](../DFVS/Network.lean#L206-L225) · [statement](../DFVS/Network.lean#L206-L208) · [proof](../DFVS/Network.lean#L209-L225) | [flow L207](flow.tex#L207) |
 | [`Cut.Net.flowQuery`](../DFVS/Network.lean#L228-L229) | §4 |
-| [`Cut.Net.flowQuery_eq`](../DFVS/Network.lean#L233-L261) · [statement](../DFVS/Network.lean#L233) · [proof](../DFVS/Network.lean#L234-L261) | [flow L133](flow.tex#L133), [flow L140](flow.tex#L140) |
+| [`Cut.Net.flowQuery_eq`](../DFVS/Network.lean#L233-L261) · [statement](../DFVS/Network.lean#L233) · [proof](../DFVS/Network.lean#L234-L261) | [flow L183](flow.tex#L183), [flow L190](flow.tex#L190) |
 | [`Cut.Net.flowQuery_spec`](../DFVS/Network.lean#L263-L265) · [statement](../DFVS/Network.lean#L263) · [proof](../DFVS/Network.lean#L264-L265) | §4 |
-| [`Cut.Net.search_eq`](../DFVS/Network.lean#L269-L273) · [statement](../DFVS/Network.lean#L269-L271) · [proof](../DFVS/Network.lean#L272-L273) | [flow L167](flow.tex#L167) |
-| [`Cut.Net.pathSearches`](../DFVS/Network.lean#L277-L288) | [flow L168](flow.tex#L168) |
-| [`Cut.Net.pathSearches_le`](../DFVS/Network.lean#L290-L306) · [statement](../DFVS/Network.lean#L290-L292) · [proof](../DFVS/Network.lean#L293-L306) | [algorithm L250](algorithm.tex#L250) |
-| [`Cut.Net.pathSearches_bound`](../DFVS/Network.lean#L308-L312) · [statement](../DFVS/Network.lean#L308-L309) · [proof](../DFVS/Network.lean#L310-L312) | [flow L171](flow.tex#L171) |
+| [`Cut.Net.search_eq`](../DFVS/Network.lean#L269-L273) · [statement](../DFVS/Network.lean#L269-L271) · [proof](../DFVS/Network.lean#L272-L273) | [flow L250](flow.tex#L250) |
+| [`Cut.Net.pathSearches`](../DFVS/Network.lean#L277-L288) | [flow L248](flow.tex#L248) |
+| [`Cut.Net.pathSearches_le`](../DFVS/Network.lean#L290-L306) · [statement](../DFVS/Network.lean#L290-L292) · [proof](../DFVS/Network.lean#L293-L306) | [algorithm L276](algorithm.tex#L276) |
+| [`Cut.Net.pathSearches_bound`](../DFVS/Network.lean#L308-L312) · [statement](../DFVS/Network.lean#L308-L309) · [proof](../DFVS/Network.lean#L310-L312) | [flow L219](flow.tex#L219), [flow L228](flow.tex#L228) |
+| [`Cut.Net.countedQuery`](../DFVS/Network.lean#L322-L326) (private) | [flow L229](flow.tex#L229) |
+| [`Cut.Net.countedQuery_eq`](../DFVS/Network.lean#L328-L333) (private) · [statement](../DFVS/Network.lean#L328-L331) · [proof](../DFVS/Network.lean#L332-L333) | §4 |
+| [`Cut.Net.countedSearch`](../DFVS/Network.lean#L337-L354) | [flow L246](flow.tex#L246), [guide L114](guide.tex#L114) |
+| [`Cut.Net.countedSearch_eq`](../DFVS/Network.lean#L356-L370) · [statement](../DFVS/Network.lean#L356-L360) · [proof](../DFVS/Network.lean#L361-L370) | [flow L219](flow.tex#L219), [flow L228](flow.tex#L228) |
 
 ## [5. Graph traversals and cycle detection](primitives.tex)
 
@@ -589,12 +630,12 @@ Regenerate this file with `./paper/build.sh`.
 | [`Scan.Represents.recOn`](../DFVS/ReachScan.lean#L339-L341) | §5 |
 | [`Scan.Represents.exact_edge`](../DFVS/ReachScan.lean#L340) | §5 |
 | [`Scan.Represents.simple`](../DFVS/ReachScan.lean#L341) | §5 |
-| [`Scan.lists`](../DFVS/ReachScan.lean#L347-L348) | §5 |
+| [`Scan.lists`](../DFVS/ReachScan.lean#L347-L348) | [main L182](main.tex#L182) |
 | [`Scan.lists_represents`](../DFVS/ReachScan.lean#L351-L354) · [statement](../DFVS/ReachScan.lean#L351) · [proof](../DFVS/ReachScan.lean#L352-L354) | §5 |
 | [`Scan.Represents.entries_eq`](../DFVS/ReachScan.lean#L356-L367) · [statement](../DFVS/ReachScan.lean#L356-L357) · [proof](../DFVS/ReachScan.lean#L358-L367) | [reachscan L20](reachscan.tex#L20) |
 | [`Scan.Represents.reach`](../DFVS/ReachScan.lean#L369-L374) · [statement](../DFVS/ReachScan.lean#L369-L372) · [proof](../DFVS/ReachScan.lean#L373-L374) | [reachscan L23](reachscan.tex#L23), [reachscan L36](reachscan.tex#L36) |
 | [`Scan.Represents.refl`](../DFVS/ReachScan.lean#L376-L378) · [statement](../DFVS/ReachScan.lean#L376-L377) · [proof](../DFVS/ReachScan.lean#L378) | [reachscan L65](reachscan.tex#L65) |
-| [`Scan.Represents.front`](../DFVS/ReachScan.lean#L380-L385) · [statement](../DFVS/ReachScan.lean#L380-L383) · [proof](../DFVS/ReachScan.lean#L384-L385) | [reachscan L75](reachscan.tex#L75), [reachscan L82](reachscan.tex#L82) |
+| [`Scan.Represents.front`](../DFVS/ReachScan.lean#L380-L385) · [statement](../DFVS/ReachScan.lean#L380-L383) · [proof](../DFVS/ReachScan.lean#L384-L385) | [primitives L29](primitives.tex#L29), [reachscan L75](reachscan.tex#L75), [reachscan L82](reachscan.tex#L82) |
 | [`Scan.build`](../DFVS/ReachScan.lean#L390-L394) | [reachscan L13](reachscan.tex#L13) |
 | [`Scan.build_spec`](../DFVS/ReachScan.lean#L397-L417) · [statement](../DFVS/ReachScan.lean#L397-L400) · [proof](../DFVS/ReachScan.lean#L401-L417) | §5 |
 | [`Scan.build_represents`](../DFVS/ReachScan.lean#L420-L424) · [statement](../DFVS/ReachScan.lean#L420-L422) · [proof](../DFVS/ReachScan.lean#L423-L424) | [reachscan L18](reachscan.tex#L18) |
@@ -626,7 +667,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`SCC.Good.closed`](../DFVS/SCC.lean#L47) (private) | §5 |
 | [`SCC.Good.order`](../DFVS/SCC.lean#L48) (private) | §5 |
 | [`SCC.good_start`](../DFVS/SCC.lean#L50-L51) (private) · [statement](../DFVS/SCC.lean#L50) · [proof](../DFVS/SCC.lean#L51) | §5 |
-| [`SCC.adj`](../DFVS/SCC.lean#L55) (private) | §5 |
+| [`SCC.adj`](../DFVS/SCC.lean#L55) (private) | [main L182](main.tex#L182) |
 | [`SCC.mem_adj`](../DFVS/SCC.lean#L57-L58) (private) · [statement](../DFVS/SCC.lean#L57) · [proof](../DFVS/SCC.lean#L58) | §5 |
 | [`SCC.visit`](../DFVS/SCC.lean#L62-L66) (private) | [scc L34](scc.tex#L34) |
 | [`SCC.toll`](../DFVS/SCC.lean#L68-L69) (private) | §5 |
@@ -683,15 +724,15 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cycle.edges`](../DFVS/Cycle.lean#L20-L21) | §5 |
 | [`Cycle.live_count_le`](../DFVS/Cycle.lean#L23-L26) · [statement](../DFVS/Cycle.lean#L23-L24) · [proof](../DFVS/Cycle.lean#L25-L26) | §5 |
 | [`Cycle.marks`](../DFVS/Cycle.lean#L28-L29) | §5 |
-| [`Cycle.marks_spec`](../DFVS/Cycle.lean#L31-L51) · [statement](../DFVS/Cycle.lean#L31-L34) · [proof](../DFVS/Cycle.lean#L35-L51) | [primitives L24](primitives.tex#L24), [primitives L31](primitives.tex#L31) |
+| [`Cycle.marks_spec`](../DFVS/Cycle.lean#L31-L51) · [statement](../DFVS/Cycle.lean#L31-L34) · [proof](../DFVS/Cycle.lean#L35-L51) | [primitives L45](primitives.tex#L45), [primitives L52](primitives.tex#L52) |
 | [`Cycle.cyclic`](../DFVS/Cycle.lean#L53-L54) | §5 |
 | [`Cycle.mem_cyclic`](../DFVS/Cycle.lean#L56-L57) · [statement](../DFVS/Cycle.lean#L56) · [proof](../DFVS/Cycle.lean#L57) | §5 |
 | [`Cycle.acyclic_iff`](../DFVS/Cycle.lean#L59-L60) · [statement](../DFVS/Cycle.lean#L59) · [proof](../DFVS/Cycle.lean#L60) | §5 |
-| [`Cycle.decideFVS`](../DFVS/Cycle.lean#L63-L64) | [primitives L40](primitives.tex#L40) |
-| [`Cycle.pivot`](../DFVS/Cycle.lean#L66-L69) | [primitives L40](primitives.tex#L40) |
-| [`Cycle.pivot_spec`](../DFVS/Cycle.lean#L71-L73) · [statement](../DFVS/Cycle.lean#L71-L72) · [proof](../DFVS/Cycle.lean#L73) | [primitives L45](primitives.tex#L45) |
-| [`Cycle.visits`](../DFVS/Cycle.lean#L75-L76) | §5 |
-| [`Cycle.visits_le`](../DFVS/Cycle.lean#L78-L84) · [statement](../DFVS/Cycle.lean#L78-L79) · [proof](../DFVS/Cycle.lean#L80-L84) | [primitives L24](primitives.tex#L24), [primitives L31](primitives.tex#L31) |
+| [`Cycle.decideFVS`](../DFVS/Cycle.lean#L63-L64) | [primitives L61](primitives.tex#L61) |
+| [`Cycle.pivot`](../DFVS/Cycle.lean#L66-L69) | [primitives L61](primitives.tex#L61) |
+| [`Cycle.pivot_spec`](../DFVS/Cycle.lean#L71-L73) · [statement](../DFVS/Cycle.lean#L71-L72) · [proof](../DFVS/Cycle.lean#L73) | [primitives L66](primitives.tex#L66) |
+| [`Cycle.visits`](../DFVS/Cycle.lean#L75-L76) | [algorithm L390](algorithm.tex#L390) |
+| [`Cycle.visits_le`](../DFVS/Cycle.lean#L78-L84) · [statement](../DFVS/Cycle.lean#L78-L79) · [proof](../DFVS/Cycle.lean#L80-L84) | [primitives L45](primitives.tex#L45), [primitives L52](primitives.tex#L52) |
 
 ## [6. Encoding and counting the branches](branching.tex)
 
@@ -868,16 +909,17 @@ Regenerate this file with `./paper/build.sh`.
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`locate`](../DFVS/Traversal.lean#L13-L14) | §7 |
-| [`locate_spec`](../DFVS/Traversal.lean#L16-L20) · [statement](../DFVS/Traversal.lean#L16-L17) · [proof](../DFVS/Traversal.lean#L18-L20) | §7 |
-| [`walk`](../DFVS/Traversal.lean#L22-L28) | [algorithm L85](algorithm.tex#L85) |
-| [`walk_correct`](../DFVS/Traversal.lean#L30-L58) · [statement](../DFVS/Traversal.lean#L30-L35) · [proof](../DFVS/Traversal.lean#L36-L58) | [algorithm L88](algorithm.tex#L88), [algorithm L94](algorithm.tex#L94) |
-| [`Profile.masks`](../DFVS/Traversal.lean#L64-L69) | [algorithm L26](algorithm.tex#L26) |
-| [`Profile.St`](../DFVS/Traversal.lean#L71) | §7 |
-| [`Profile.leaf`](../DFVS/Traversal.lean#L75-L80) | §7 |
-| [`Sweep.state`](../DFVS/Traversal.lean#L88) | §7 |
-| [`Sweep.masks_exist`](../DFVS/Traversal.lean#L90-L110) · [statement](../DFVS/Traversal.lean#L90-L91) · [proof](../DFVS/Traversal.lean#L92-L110) | [algorithm L154](algorithm.tex#L154) |
-| [`Sweep.cuts_exist`](../DFVS/Traversal.lean#L112-L134) · [statement](../DFVS/Traversal.lean#L112-L113) · [proof](../DFVS/Traversal.lean#L114-L134) | [algorithm L162](algorithm.tex#L162) |
+| [`locate`](../DFVS/Traversal.lean#L13-L20) | [algorithm L87](algorithm.tex#L87), [conclusion L213](conclusion.tex#L213) |
+| [`locate_max`](../DFVS/Traversal.lean#L22-L61) (private) · [statement](../DFVS/Traversal.lean#L22-L24) · [proof](../DFVS/Traversal.lean#L25-L61) | [algorithm L97](algorithm.tex#L97) |
+| [`locate_spec`](../DFVS/Traversal.lean#L63-L71) · [statement](../DFVS/Traversal.lean#L63-L64) · [proof](../DFVS/Traversal.lean#L65-L71) | [algorithm L97](algorithm.tex#L97) |
+| [`walk`](../DFVS/Traversal.lean#L73-L79) | [algorithm L85](algorithm.tex#L85) |
+| [`walk_correct`](../DFVS/Traversal.lean#L81-L109) · [statement](../DFVS/Traversal.lean#L81-L86) · [proof](../DFVS/Traversal.lean#L87-L109) | [algorithm L100](algorithm.tex#L100), [algorithm L106](algorithm.tex#L106) |
+| [`Profile.masks`](../DFVS/Traversal.lean#L116-L121) | [algorithm L26](algorithm.tex#L26), [algorithm L377](algorithm.tex#L377) |
+| [`Profile.St`](../DFVS/Traversal.lean#L123) | §7 |
+| [`Profile.leaf`](../DFVS/Traversal.lean#L127-L132) | §7 |
+| [`Sweep.state`](../DFVS/Traversal.lean#L140) | §7 |
+| [`Sweep.masks_exist`](../DFVS/Traversal.lean#L142-L162) · [statement](../DFVS/Traversal.lean#L142-L143) · [proof](../DFVS/Traversal.lean#L144-L162) | [algorithm L166](algorithm.tex#L166) |
+| [`Sweep.cuts_exist`](../DFVS/Traversal.lean#L164-L186) · [statement](../DFVS/Traversal.lean#L164-L165) · [proof](../DFVS/Traversal.lean#L166-L186) | [algorithm L174](algorithm.tex#L174) |
 
 ### [Algorithm](../DFVS/Algorithm.lean)
 
@@ -885,10 +927,10 @@ Regenerate this file with `./paper/build.sh`.
 |---|---|
 | [`Profile.select`](../DFVS/Algorithm.lean#L21-L25) | [algorithm L64](algorithm.tex#L64) |
 | [`Profile.solve`](../DFVS/Algorithm.lean#L27-L37) | [algorithm L31](algorithm.tex#L31), [guide L34](guide.tex#L34) |
-| [`Profile.run`](../DFVS/Algorithm.lean#L39-L40) | [algorithm L109](algorithm.tex#L109), [algorithm L343](algorithm.tex#L343) |
-| [`Sweep.Needed`](../DFVS/Algorithm.lean#L47) | [algorithm L130](algorithm.tex#L130) |
+| [`Profile.run`](../DFVS/Algorithm.lean#L39-L40) | [algorithm L121](algorithm.tex#L121), [algorithm L365](algorithm.tex#L365) |
+| [`Sweep.Needed`](../DFVS/Algorithm.lean#L47) | [algorithm L142](algorithm.tex#L142) |
 | [`Sweep.GoodSplit`](../DFVS/Algorithm.lean#L49-L54) | §7 |
-| [`Sweep.split_exists`](../DFVS/Algorithm.lean#L56-L116) · [statement](../DFVS/Algorithm.lean#L56-L57) · [proof](../DFVS/Algorithm.lean#L58-L116) | [algorithm L190](algorithm.tex#L190) |
+| [`Sweep.split_exists`](../DFVS/Algorithm.lean#L56-L116) · [statement](../DFVS/Algorithm.lean#L56-L57) · [proof](../DFVS/Algorithm.lean#L58-L116) | [algorithm L202](algorithm.tex#L202) |
 | [`Sweep.Faithful.mk`](../DFVS/Algorithm.lean#L118) | §7 |
 | [`Sweep.Faithful`](../DFVS/Algorithm.lean#L118-L122) | §7 |
 | [`Sweep.Faithful.casesOn`](../DFVS/Algorithm.lean#L118-L122) | §7 |
@@ -897,49 +939,97 @@ Regenerate this file with `./paper/build.sh`.
 | [`Sweep.Faithful.masks`](../DFVS/Algorithm.lean#L119) | §7 |
 | [`Sweep.Faithful.cuts`](../DFVS/Algorithm.lean#L120) | §7 |
 | [`Sweep.Faithful.splits`](../DFVS/Algorithm.lean#L122) | §7 |
-| [`Sweep.faithful_exists`](../DFVS/Algorithm.lean#L124-L128) · [statement](../DFVS/Algorithm.lean#L124) · [proof](../DFVS/Algorithm.lean#L125-L128) | [algorithm L136](algorithm.tex#L136), [algorithm L148](algorithm.tex#L148) |
-| [`Sweep.solve_correct`](../DFVS/Algorithm.lean#L131-L149) · [statement](../DFVS/Algorithm.lean#L131-L134) · [proof](../DFVS/Algorithm.lean#L135-L149) | [algorithm L196](algorithm.tex#L196), [algorithm L203](algorithm.tex#L203) |
-| [`Sweep.run_correct`](../DFVS/Algorithm.lean#L151-L174) · [statement](../DFVS/Algorithm.lean#L151) · [proof](../DFVS/Algorithm.lean#L152-L174) | [algorithm L196](algorithm.tex#L196), [algorithm L203](algorithm.tex#L203), [guide L34](guide.tex#L34) |
+| [`Sweep.faithful_exists`](../DFVS/Algorithm.lean#L124-L128) · [statement](../DFVS/Algorithm.lean#L124) · [proof](../DFVS/Algorithm.lean#L125-L128) | [algorithm L148](algorithm.tex#L148), [algorithm L160](algorithm.tex#L160) |
+| [`Sweep.solve_correct`](../DFVS/Algorithm.lean#L131-L149) · [statement](../DFVS/Algorithm.lean#L131-L134) · [proof](../DFVS/Algorithm.lean#L135-L149) | [algorithm L208](algorithm.tex#L208), [algorithm L215](algorithm.tex#L215) |
+| [`Sweep.run_correct`](../DFVS/Algorithm.lean#L151-L174) · [statement](../DFVS/Algorithm.lean#L151) · [proof](../DFVS/Algorithm.lean#L152-L174) | [algorithm L208](algorithm.tex#L208), [algorithm L215](algorithm.tex#L215), [guide L34](guide.tex#L34) |
 | [`output`](../DFVS/Algorithm.lean#L178-L179) | §7 |
 | [`accept`](../DFVS/Algorithm.lean#L181-L182) | §7 |
-| [`decideAccept`](../DFVS/Algorithm.lean#L185-L188) | [algorithm L116](algorithm.tex#L116) |
-| [`results`](../DFVS/Algorithm.lean#L190-L192) | [algorithm L219](algorithm.tex#L219) |
+| [`decideAccept`](../DFVS/Algorithm.lean#L185-L188) | [algorithm L128](algorithm.tex#L128) |
+| [`results`](../DFVS/Algorithm.lean#L190-L192) | [algorithm L231](algorithm.tex#L231) |
 | [`results_sound`](../DFVS/Algorithm.lean#L194-L197) · [statement](../DFVS/Algorithm.lean#L194-L195) · [proof](../DFVS/Algorithm.lean#L196-L197) | §7 |
 | [`results_complete`](../DFVS/Algorithm.lean#L199-L205) · [statement](../DFVS/Algorithm.lean#L199-L201) · [proof](../DFVS/Algorithm.lean#L202-L205) | §7 |
-| [`disjointSolver`](../DFVS/Algorithm.lean#L209-L211) | [algorithm L120](algorithm.tex#L120), [algorithm L360](algorithm.tex#L360) |
-| [`disjoint_correct`](../DFVS/Algorithm.lean#L213-L227) · [statement](../DFVS/Algorithm.lean#L213) · [proof](../DFVS/Algorithm.lean#L214-L227) | [algorithm L222](algorithm.tex#L222), [conclusion L52](conclusion.tex#L52), [guide L34](guide.tex#L34) |
+| [`disjointSolver`](../DFVS/Algorithm.lean#L209-L211) | [algorithm L132](algorithm.tex#L132), [algorithm L450](algorithm.tex#L450) |
+| [`disjoint_correct`](../DFVS/Algorithm.lean#L213-L227) · [statement](../DFVS/Algorithm.lean#L213) · [proof](../DFVS/Algorithm.lean#L214-L227) | [algorithm L234](algorithm.tex#L234), [conclusion L52](conclusion.tex#L52), [guide L34](guide.tex#L34) |
 
 ### [Meter](../DFVS/Meter.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`walk_meter`](../DFVS/Meter.lean#L13-L47) · [statement](../DFVS/Meter.lean#L13-L20) · [proof](../DFVS/Meter.lean#L21-L47) | [algorithm L325](algorithm.tex#L325) |
+| [`walk_meter`](../DFVS/Meter.lean#L13-L47) · [statement](../DFVS/Meter.lean#L13-L20) · [proof](../DFVS/Meter.lean#L21-L47) | [algorithm L348](algorithm.tex#L348) |
 | [`Profile.Cost`](../DFVS/Meter.lean#L53) | §7 |
 | [`Profile.metered`](../DFVS/Meter.lean#L55-L65) | §7 |
 | [`Profile.Bounded`](../DFVS/Meter.lean#L67-L68) | §7 |
-| [`Profile.metered_spec`](../DFVS/Meter.lean#L70-L95) · [statement](../DFVS/Meter.lean#L70-L73) · [proof](../DFVS/Meter.lean#L74-L95) | [algorithm L301](algorithm.tex#L301), [algorithm L310](algorithm.tex#L310) |
+| [`Profile.metered_spec`](../DFVS/Meter.lean#L70-L95) · [statement](../DFVS/Meter.lean#L70-L73) · [proof](../DFVS/Meter.lean#L74-L95) | [algorithm L324](algorithm.tex#L324), [algorithm L333](algorithm.tex#L333) |
 
 ### [Accounting](../DFVS/Accounting.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`scans`](../DFVS/Accounting.lean#L17-L19) | [algorithm L234](algorithm.tex#L234) |
-| [`scans_le`](../DFVS/Accounting.lean#L21-L52) · [statement](../DFVS/Accounting.lean#L21-L22) · [proof](../DFVS/Accounting.lean#L23-L52) | [algorithm L279](algorithm.tex#L279) |
-| [`Profile.allowance`](../DFVS/Accounting.lean#L57) | §7 |
-| [`Profile.tariff`](../DFVS/Accounting.lean#L61-L68) | [algorithm L261](algorithm.tex#L261), [algorithm L282](algorithm.tex#L282) |
-| [`Profile.tariff_le`](../DFVS/Accounting.lean#L70-L95) · [statement](../DFVS/Accounting.lean#L70-L71) · [proof](../DFVS/Accounting.lean#L72-L95) | [algorithm L265](algorithm.tex#L265), [algorithm L270](algorithm.tex#L270) |
-| [`Profile.execute`](../DFVS/Accounting.lean#L99-L101) | [algorithm L334](algorithm.tex#L334), [guide L107](guide.tex#L107) |
-| [`Profile.execute_spec`](../DFVS/Accounting.lean#L103-L125) · [statement](../DFVS/Accounting.lean#L103-L105) · [proof](../DFVS/Accounting.lean#L106-L125) | [algorithm L344](algorithm.tex#L344), [compression L180](compression.tex#L180) |
-| [`totalWork`](../DFVS/Accounting.lean#L129-L130) | [algorithm L364](algorithm.tex#L364) |
-| [`totalWork_le`](../DFVS/Accounting.lean#L132-L148) · [statement](../DFVS/Accounting.lean#L132-L134) · [proof](../DFVS/Accounting.lean#L135-L148) | [algorithm L374](algorithm.tex#L374), [guide L36](guide.tex#L36) |
+| [`scans`](../DFVS/Accounting.lean#L17-L19) | [algorithm L246](algorithm.tex#L246) |
+| [`scans_le`](../DFVS/Accounting.lean#L21-L57) · [statement](../DFVS/Accounting.lean#L21-L22) · [proof](../DFVS/Accounting.lean#L23-L57) | [algorithm L302](algorithm.tex#L302) |
+| [`Profile.allowance`](../DFVS/Accounting.lean#L62) | §7 |
+| [`Profile.tariff`](../DFVS/Accounting.lean#L66-L73) | [algorithm L305](algorithm.tex#L305) |
+| [`Profile.tariff_le`](../DFVS/Accounting.lean#L75-L100) · [statement](../DFVS/Accounting.lean#L75-L76) · [proof](../DFVS/Accounting.lean#L77-L100) | [algorithm L288](algorithm.tex#L288), [algorithm L293](algorithm.tex#L293) |
+| [`Profile.execute`](../DFVS/Accounting.lean#L104-L106) | [algorithm L357](algorithm.tex#L357), [algorithm L396](algorithm.tex#L396) |
+| [`Profile.execute_spec`](../DFVS/Accounting.lean#L108-L130) · [statement](../DFVS/Accounting.lean#L108-L110) · [proof](../DFVS/Accounting.lean#L111-L130) | [algorithm L366](algorithm.tex#L366), [compression L181](compression.tex#L181) |
+| [`totalWork`](../DFVS/Accounting.lean#L134-L135) | [algorithm L398](algorithm.tex#L398), [algorithm L457](algorithm.tex#L457) |
+| [`totalWork_le`](../DFVS/Accounting.lean#L137-L153) · [statement](../DFVS/Accounting.lean#L137-L139) · [proof](../DFVS/Accounting.lean#L140-L153) | §7 |
 
 ### [Visits](../DFVS/Visits.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`cutVisits`](../DFVS/Visits.lean#L11-L18) | [algorithm L260](algorithm.tex#L260) |
-| [`cutVisits_le`](../DFVS/Visits.lean#L20-L45) · [statement](../DFVS/Visits.lean#L20-L22) · [proof](../DFVS/Visits.lean#L23-L45) | [algorithm L261](algorithm.tex#L261) |
-| [`family_inputs`](../DFVS/Visits.lean#L47-L62) · [statement](../DFVS/Visits.lean#L47-L49) · [proof](../DFVS/Visits.lean#L50-L62) | [algorithm L246](algorithm.tex#L246) |
+| [`cutVisits`](../DFVS/Visits.lean#L11-L18) | §7 |
+| [`cutVisits_le`](../DFVS/Visits.lean#L20-L45) · [statement](../DFVS/Visits.lean#L20-L22) · [proof](../DFVS/Visits.lean#L23-L45) | [algorithm L283](algorithm.tex#L283) |
+| [`family_inputs`](../DFVS/Visits.lean#L47-L62) · [statement](../DFVS/Visits.lean#L47-L49) · [proof](../DFVS/Visits.lean#L50-L62) | [algorithm L273](algorithm.tex#L273) |
+| [`treeCharge`](../DFVS/Visits.lean#L77-L82) | [algorithm L246](algorithm.tex#L246) |
+| [`activeVisits`](../DFVS/Visits.lean#L84-L87) | §7 |
+| [`activeVisits_eq`](../DFVS/Visits.lean#L89-L93) · [statement](../DFVS/Visits.lean#L89-L90) · [proof](../DFVS/Visits.lean#L91-L93) | §7 |
+| [`activeVisits_le`](../DFVS/Visits.lean#L95-L102) · [statement](../DFVS/Visits.lean#L95-L98) · [proof](../DFVS/Visits.lean#L99-L102) | [algorithm L283](algorithm.tex#L283) |
+| [`measuredSides`](../DFVS/Visits.lean#L106-L109) | [algorithm L253](algorithm.tex#L253) |
+| [`measuredSides_eq`](../DFVS/Visits.lean#L111-L116) · [statement](../DFVS/Visits.lean#L111-L113) · [proof](../DFVS/Visits.lean#L114-L116) | [flow L255](flow.tex#L255) |
+| [`measuredFilter`](../DFVS/Visits.lean#L118-L120) | [algorithm L412](algorithm.tex#L412), [guide L113](guide.tex#L113) |
+| [`measuredFilter_eq`](../DFVS/Visits.lean#L122-L127) · [statement](../DFVS/Visits.lean#L122-L124) · [proof](../DFVS/Visits.lean#L125-L127) | [algorithm L416](algorithm.tex#L416) |
+| [`measuredCandidate`](../DFVS/Visits.lean#L129-L133) | [algorithm L414](algorithm.tex#L414), [guide L112](guide.tex#L112) |
+| [`measuredCandidate_eq`](../DFVS/Visits.lean#L135-L140) · [statement](../DFVS/Visits.lean#L135-L138) · [proof](../DFVS/Visits.lean#L139-L140) | [algorithm L416](algorithm.tex#L416) |
+| [`walk_compare`](../DFVS/Visits.lean#L144-L158) · [statement](../DFVS/Visits.lean#L144-L150) · [proof](../DFVS/Visits.lean#L151-L158) | [algorithm L430](algorithm.tex#L430) |
+| [`Profile.metered_compare`](../DFVS/Visits.lean#L165-L189) · [statement](../DFVS/Visits.lean#L165-L170) · [proof](../DFVS/Visits.lean#L171-L189) | [algorithm L430](algorithm.tex#L430) |
+| [`Profile.visitTariff`](../DFVS/Visits.lean#L194-L200) | [algorithm L419](algorithm.tex#L419) |
+| [`Profile.visitTariff_le`](../DFVS/Visits.lean#L202-L214) · [statement](../DFVS/Visits.lean#L202-L205) · [proof](../DFVS/Visits.lean#L206-L214) | [algorithm L427](algorithm.tex#L427) |
+| [`Profile.selectVisits`](../DFVS/Visits.lean#L218-L224) | §7 |
+| [`Profile.selectVisits_eq`](../DFVS/Visits.lean#L226-L231) · [statement](../DFVS/Visits.lean#L226-L230) · [proof](../DFVS/Visits.lean#L231) | §7 |
+| [`Profile.maskInputs`](../DFVS/Visits.lean#L235-L236) | §7 |
+| [`Profile.MaskState.mk`](../DFVS/Visits.lean#L240) | §7 |
+| [`Profile.MaskState.mk.noConfusion`](../DFVS/Visits.lean#L240) | §7 |
+| [`Profile.MaskState`](../DFVS/Visits.lean#L240-L243) | §7 |
+| [`Profile.MaskState.casesOn`](../DFVS/Visits.lean#L240-L243) | §7 |
+| [`Profile.MaskState.noConfusion`](../DFVS/Visits.lean#L240-L243) | §7 |
+| [`Profile.MaskState.rec`](../DFVS/Visits.lean#L240-L243) | §7 |
+| [`Profile.MaskState.recOn`](../DFVS/Visits.lean#L240-L243) | §7 |
+| [`Profile.MaskState.data`](../DFVS/Visits.lean#L241) | §7 |
+| [`Profile.MaskState.last`](../DFVS/Visits.lean#L242) | §7 |
+| [`Profile.MaskState.inputs`](../DFVS/Visits.lean#L243) | §7 |
+| [`Profile.maskPrefix`](../DFVS/Visits.lean#L247-L255) | §7 |
+| [`Profile.maskPrefix_spec`](../DFVS/Visits.lean#L258-L276) · [statement](../DFVS/Visits.lean#L258-L263) · [proof](../DFVS/Visits.lean#L264-L276) | [algorithm L376](algorithm.tex#L376) |
+| [`Profile.maskTable`](../DFVS/Visits.lean#L280-L282) | [algorithm L370](algorithm.tex#L370) |
+| [`Profile.maskTable_eq`](../DFVS/Visits.lean#L285-L297) · [statement](../DFVS/Visits.lean#L285-L286) · [proof](../DFVS/Visits.lean#L287-L297) | [algorithm L382](algorithm.tex#L382) |
+| [`Profile.runVisitsWith`](../DFVS/Visits.lean#L303-L325) | [guide L110](guide.tex#L110) |
+| [`Profile.runVisitsWith_eq`](../DFVS/Visits.lean#L327-L336) · [statement](../DFVS/Visits.lean#L327-L329) · [proof](../DFVS/Visits.lean#L330-L336) | [algorithm L419](algorithm.tex#L419) |
+| [`Profile.prepareVisits`](../DFVS/Visits.lean#L339-L342) | [algorithm L370](algorithm.tex#L370), [guide L109](guide.tex#L109) |
+| [`Profile.runVisits`](../DFVS/Visits.lean#L344) | §7 |
+| [`Profile.runVisits_eq`](../DFVS/Visits.lean#L346-L349) · [statement](../DFVS/Visits.lean#L346-L348) · [proof](../DFVS/Visits.lean#L349) | [algorithm L420](algorithm.tex#L420) |
+| [`Profile.masks_subset`](../DFVS/Visits.lean#L352-L365) · [statement](../DFVS/Visits.lean#L352) · [proof](../DFVS/Visits.lean#L353-L365) | §7 |
+| [`Profile.maskInputs_le`](../DFVS/Visits.lean#L368-L381) · [statement](../DFVS/Visits.lean#L368-L369) · [proof](../DFVS/Visits.lean#L370-L381) | [algorithm L404](algorithm.tex#L404) |
+| [`Profile.setupVisits`](../DFVS/Visits.lean#L387-L388) | §7 |
+| [`Profile.prepareVisits_eq`](../DFVS/Visits.lean#L390-L393) · [statement](../DFVS/Visits.lean#L390-L391) · [proof](../DFVS/Visits.lean#L392-L393) | [algorithm L421](algorithm.tex#L421) |
+| [`Profile.setupVisits_le`](../DFVS/Visits.lean#L396-L408) · [statement](../DFVS/Visits.lean#L396-L398) · [proof](../DFVS/Visits.lean#L399-L408) | §7 |
+| [`Profile.setup_cycle_le`](../DFVS/Visits.lean#L411-L414) · [statement](../DFVS/Visits.lean#L411-L413) · [proof](../DFVS/Visits.lean#L414) | [algorithm L410](algorithm.tex#L410) |
+| [`Profile.executeVisits`](../DFVS/Visits.lean#L419-L422) | [algorithm L395](algorithm.tex#L395), [guide L109](guide.tex#L109) |
+| [`Profile.executeVisits_spec`](../DFVS/Visits.lean#L426-L440) · [statement](../DFVS/Visits.lean#L426-L430) · [proof](../DFVS/Visits.lean#L431-L440) | [algorithm L394](algorithm.tex#L394), [algorithm L401](algorithm.tex#L401), [compression L180](compression.tex#L180) |
+| [`totalVisits`](../DFVS/Visits.lean#L444-L445) | [algorithm L398](algorithm.tex#L398), [algorithm L454](algorithm.tex#L454) |
+| [`totalVisits_le`](../DFVS/Visits.lean#L447-L452) · [statement](../DFVS/Visits.lean#L447-L448) · [proof](../DFVS/Visits.lean#L449-L452) | [algorithm L394](algorithm.tex#L394), [algorithm L401](algorithm.tex#L401) |
+| [`scaled_totalWork_le`](../DFVS/Visits.lean#L456-L472) · [statement](../DFVS/Visits.lean#L456-L458) · [proof](../DFVS/Visits.lean#L459-L472) | [algorithm L466](algorithm.tex#L466) |
+| [`totalVisits_bound`](../DFVS/Visits.lean#L474-L479) · [statement](../DFVS/Visits.lean#L474-L476) · [proof](../DFVS/Visits.lean#L477-L479) | [algorithm L467](algorithm.tex#L467), [compression L201](compression.tex#L201), [guide L36](guide.tex#L36) |
 
 ## [8. Minimum compression and transfer to arc deletion](compression.tex)
 
@@ -998,7 +1088,7 @@ Regenerate this file with `./paper/build.sh`.
 |---|---|
 | [`steps`](../DFVS/Lift.lean#L18-L19) | §8 |
 | [`steps_le`](../DFVS/Lift.lean#L21-L33) · [statement](../DFVS/Lift.lean#L21) · [proof](../DFVS/Lift.lean#L22-L33) | §8 |
-| [`steps_exp_le`](../DFVS/Lift.lean#L35-L37) · [statement](../DFVS/Lift.lean#L35) · [proof](../DFVS/Lift.lean#L36-L37) | §8 |
+| [`steps_exp_le`](../DFVS/Lift.lean#L35-L37) · [statement](../DFVS/Lift.lean#L35) · [proof](../DFVS/Lift.lean#L36-L37) | [algorithm L405](algorithm.tex#L405) |
 | [`disjointTime`](../DFVS/Lift.lean#L40-L41) | §8 |
 | [`branch_time_le`](../DFVS/Lift.lean#L45-L52) · [statement](../DFVS/Lift.lean#L45-L48) · [proof](../DFVS/Lift.lean#L49-L52) | [compression L132](compression.tex#L132) |
 | [`psi`](../DFVS/Lift.lean#L55-L56) | §8 |
@@ -1008,9 +1098,9 @@ Regenerate this file with `./paper/build.sh`.
 | [`psi_sum`](../DFVS/Lift.lean#L88-L95) · [statement](../DFVS/Lift.lean#L88-L89) · [proof](../DFVS/Lift.lean#L90-L95) | [compression L150](compression.tex#L150) |
 | [`arbitrary_compression_time_le`](../DFVS/Lift.lean#L97-L100) · [statement](../DFVS/Lift.lean#L97-L98) · [proof](../DFVS/Lift.lean#L99-L100) | §8 |
 | [`fullTime`](../DFVS/Lift.lean#L103-L104) | §8 |
-| [`lrs_time_le`](../DFVS/Lift.lean#L107-L114) · [statement](../DFVS/Lift.lean#L107-L108) · [proof](../DFVS/Lift.lean#L109-L114) | [compression L280](compression.tex#L280), [conclusion L83](conclusion.tex#L83) |
+| [`lrs_time_le`](../DFVS/Lift.lean#L107-L114) · [statement](../DFVS/Lift.lean#L107-L108) · [proof](../DFVS/Lift.lean#L109-L114) | [compression L283](compression.tex#L283), [conclusion L83](conclusion.tex#L83) |
 | [`arc_size_le`](../DFVS/Lift.lean#L116-L121) · [statement](../DFVS/Lift.lean#L116-L117) · [proof](../DFVS/Lift.lean#L118-L121) | §8 |
-| [`arc_time_le`](../DFVS/Lift.lean#L125-L133) · [statement](../DFVS/Lift.lean#L125-L126) · [proof](../DFVS/Lift.lean#L127-L133) | [compression L348](compression.tex#L348) |
+| [`arc_time_le`](../DFVS/Lift.lean#L125-L133) · [statement](../DFVS/Lift.lean#L125-L126) · [proof](../DFVS/Lift.lean#L127-L133) | [compression L378](compression.tex#L378) |
 | [`coarse_time_asymptotic`](../DFVS/Lift.lean#L136-L149) · [statement](../DFVS/Lift.lean#L136-L137) · [proof](../DFVS/Lift.lean#L138-L149) | §8 |
 
 ### [Reduction](../DFVS/Reduction.lean)
@@ -1025,7 +1115,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Compression.oracle`](../DFVS/Reduction.lean#L48-L50) | §8 |
 | [`Compression.KnownBound`](../DFVS/Reduction.lean#L54-L56) | §8 |
 | [`Compression.oracle_bound`](../DFVS/Reduction.lean#L58-L63) · [statement](../DFVS/Reduction.lean#L58-L59) · [proof](../DFVS/Reduction.lean#L60-L63) | [compression L135](compression.tex#L135), [compression L140](compression.tex#L140), [conclusion L52](conclusion.tex#L52) |
-| [`Compression.direct`](../DFVS/Reduction.lean#L67-L72) · [statement](../DFVS/Reduction.lean#L67-L70) · [proof](../DFVS/Reduction.lean#L71-L72) | [compression L273](compression.tex#L273) |
+| [`Compression.direct`](../DFVS/Reduction.lean#L67-L72) · [statement](../DFVS/Reduction.lean#L67-L70) · [proof](../DFVS/Reduction.lean#L71-L72) | [compression L276](compression.tex#L276) |
 | [`Compression.ArcCorrect`](../DFVS/Reduction.lean#L74-L76) | §8 |
 | [`Compression.projectRun`](../DFVS/Reduction.lean#L82-L83) | §8 |
 | [`Compression.project_correct`](../DFVS/Reduction.lean#L86-L96) · [statement](../DFVS/Reduction.lean#L86-L88) · [proof](../DFVS/Reduction.lean#L89-L96) | §8 |
@@ -1047,35 +1137,36 @@ Regenerate this file with `./paper/build.sh`.
 | [`Compression.trial_tracks`](../DFVS/Measured.lean#L46-L61) (private) · [statement](../DFVS/Measured.lean#L46-L48) · [proof](../DFVS/Measured.lean#L49-L61) | §8 |
 | [`Compression.trial_head`](../DFVS/Measured.lean#L63-L75) (private) · [statement](../DFVS/Measured.lean#L63-L65) · [proof](../DFVS/Measured.lean#L66-L75) | §8 |
 | [`Compression.arcCount_remove_le`](../DFVS/Measured.lean#L79-L83) · [statement](../DFVS/Measured.lean#L79-L80) · [proof](../DFVS/Measured.lean#L81-L83) | §8 |
-| [`Compression.measuredCall`](../DFVS/Measured.lean#L90-L96) | [algorithm L349](algorithm.tex#L349), [guide L107](guide.tex#L107) |
-| [`Compression.measuredCall_out`](../DFVS/Measured.lean#L98-L104) · [statement](../DFVS/Measured.lean#L98-L99) · [proof](../DFVS/Measured.lean#L100-L104) | [algorithm L360](algorithm.tex#L360) |
-| [`Compression.measuredCall_le`](../DFVS/Measured.lean#L106-L108) · [statement](../DFVS/Measured.lean#L106-L107) · [proof](../DFVS/Measured.lean#L108) | §8 |
-| [`Compression.measuredCall_budget`](../DFVS/Measured.lean#L110-L114) (private) · [statement](../DFVS/Measured.lean#L110-L111) · [proof](../DFVS/Measured.lean#L112-L114) | §8 |
-| [`Compression.call_slack`](../DFVS/Measured.lean#L117-L135) (private) · [statement](../DFVS/Measured.lean#L117-L119) · [proof](../DFVS/Measured.lean#L120-L135) | [compression L199](compression.tex#L199) |
-| [`Compression.guesses_head`](../DFVS/Measured.lean#L143-L154) (private) · [statement](../DFVS/Measured.lean#L143) · [proof](../DFVS/Measured.lean#L144-L154) | §8 |
-| [`Compression.measuredBranch`](../DFVS/Measured.lean#L158-L165) | §8 |
-| [`Compression.reserve`](../DFVS/Measured.lean#L167) (private) | §8 |
-| [`Compression.reserve_le`](../DFVS/Measured.lean#L169-L178) (private) · [statement](../DFVS/Measured.lean#L169-L170) · [proof](../DFVS/Measured.lean#L171-L178) | §8 |
-| [`Compression.branch_tracks`](../DFVS/Measured.lean#L180-L214) (private) · [statement](../DFVS/Measured.lean#L180-L185) · [proof](../DFVS/Measured.lean#L186-L214) | §8 |
-| [`Compression.measuredCompress`](../DFVS/Measured.lean#L216-L217) | §8 |
-| [`Compression.compress_tracks`](../DFVS/Measured.lean#L219-L236) (private) · [statement](../DFVS/Measured.lean#L219-L223) · [proof](../DFVS/Measured.lean#L224-L236) | [compression L209](compression.tex#L209) |
-| [`Compression.measuredRestore`](../DFVS/Measured.lean#L240-L245) | §8 |
-| [`Compression.measuredInsert`](../DFVS/Measured.lean#L247-L255) | §8 |
-| [`Compression.keep`](../DFVS/Measured.lean#L260-L262) (private) | §8 |
-| [`Compression.debt`](../DFVS/Measured.lean#L264-L266) (private) | §8 |
-| [`Compression.debt_le`](../DFVS/Measured.lean#L269-L270) (private) · [statement](../DFVS/Measured.lean#L269-L270) · [proof](../DFVS/Measured.lean#L270) | §8 |
-| [`Compression.debt_step`](../DFVS/Measured.lean#L273-L277) (private) · [statement](../DFVS/Measured.lean#L273-L274) · [proof](../DFVS/Measured.lean#L275-L277) | §8 |
-| [`Compression.keep_step`](../DFVS/Measured.lean#L280-L286) (private) · [statement](../DFVS/Measured.lean#L280-L281) · [proof](../DFVS/Measured.lean#L282-L286) | §8 |
-| [`Compression.keep_le`](../DFVS/Measured.lean#L289-L293) (private) · [statement](../DFVS/Measured.lean#L289-L290) · [proof](../DFVS/Measured.lean#L291-L293) | §8 |
-| [`Compression.plainRestore`](../DFVS/Measured.lean#L295-L297) (private) | §8 |
-| [`Compression.restore_step`](../DFVS/Measured.lean#L299-L329) (private) · [statement](../DFVS/Measured.lean#L299-L307) · [proof](../DFVS/Measured.lean#L308-L329) | §8 |
-| [`Compression.insert_tracks`](../DFVS/Measured.lean#L331-L351) (private) · [statement](../DFVS/Measured.lean#L331-L336) · [proof](../DFVS/Measured.lean#L337-L351) | [compression L249](compression.tex#L249) |
-| [`Compression.measuredLeast`](../DFVS/Measured.lean#L356-L366) | §8 |
-| [`Compression.carry`](../DFVS/Measured.lean#L368-L370) (private) | §8 |
-| [`Compression.least_tracks`](../DFVS/Measured.lean#L372-L413) (private) · [statement](../DFVS/Measured.lean#L372-L376) · [proof](../DFVS/Measured.lean#L377-L413) | [compression L254](compression.tex#L254) |
-| [`Compression.measuredOracle`](../DFVS/Measured.lean#L418-L422) | [compression L162](compression.tex#L162), [guide L101](guide.tex#L101) |
-| [`Compression.measuredOracle_spec`](../DFVS/Measured.lean#L426-L439) · [statement](../DFVS/Measured.lean#L426-L429) · [proof](../DFVS/Measured.lean#L430-L439) | [compression L170](compression.tex#L170), [compression L178](compression.tex#L178) |
-| [`Compression.measuredOracle_bound`](../DFVS/Measured.lean#L441-L449) · [statement](../DFVS/Measured.lean#L441-L442) · [proof](../DFVS/Measured.lean#L443-L449) | [compression L170](compression.tex#L170), [compression L178](compression.tex#L178) |
+| [`Compression.measuredCall`](../DFVS/Measured.lean#L90-L94) | [algorithm L438](algorithm.tex#L438), [guide L108](guide.tex#L108) |
+| [`Compression.measuredCall_work`](../DFVS/Measured.lean#L96-L100) · [statement](../DFVS/Measured.lean#L96-L97) · [proof](../DFVS/Measured.lean#L98-L100) | [algorithm L455](algorithm.tex#L455) |
+| [`Compression.measuredCall_out`](../DFVS/Measured.lean#L102-L109) · [statement](../DFVS/Measured.lean#L102-L103) · [proof](../DFVS/Measured.lean#L104-L109) | [algorithm L451](algorithm.tex#L451) |
+| [`Compression.call_slack`](../DFVS/Measured.lean#L112-L116) (private) · [statement](../DFVS/Measured.lean#L112-L114) · [proof](../DFVS/Measured.lean#L115-L116) | [compression L202](compression.tex#L202) |
+| [`Compression.measuredCall_le`](../DFVS/Measured.lean#L118-L120) · [statement](../DFVS/Measured.lean#L118-L119) · [proof](../DFVS/Measured.lean#L120) | §8 |
+| [`Compression.measuredCall_budget`](../DFVS/Measured.lean#L122-L126) (private) · [statement](../DFVS/Measured.lean#L122-L123) · [proof](../DFVS/Measured.lean#L124-L126) | §8 |
+| [`Compression.guesses_head`](../DFVS/Measured.lean#L134-L145) (private) · [statement](../DFVS/Measured.lean#L134) · [proof](../DFVS/Measured.lean#L135-L145) | §8 |
+| [`Compression.measuredBranch`](../DFVS/Measured.lean#L149-L156) | §8 |
+| [`Compression.reserve`](../DFVS/Measured.lean#L158) (private) | §8 |
+| [`Compression.reserve_le`](../DFVS/Measured.lean#L160-L169) (private) · [statement](../DFVS/Measured.lean#L160-L161) · [proof](../DFVS/Measured.lean#L162-L169) | §8 |
+| [`Compression.branch_tracks`](../DFVS/Measured.lean#L171-L205) (private) · [statement](../DFVS/Measured.lean#L171-L176) · [proof](../DFVS/Measured.lean#L177-L205) | §8 |
+| [`Compression.measuredCompress`](../DFVS/Measured.lean#L207-L208) | §8 |
+| [`Compression.compress_tracks`](../DFVS/Measured.lean#L210-L227) (private) · [statement](../DFVS/Measured.lean#L210-L214) · [proof](../DFVS/Measured.lean#L215-L227) | [compression L212](compression.tex#L212) |
+| [`Compression.measuredRestore`](../DFVS/Measured.lean#L231-L236) | §8 |
+| [`Compression.measuredInsert`](../DFVS/Measured.lean#L238-L246) | §8 |
+| [`Compression.keep`](../DFVS/Measured.lean#L251-L253) (private) | §8 |
+| [`Compression.debt`](../DFVS/Measured.lean#L255-L257) (private) | §8 |
+| [`Compression.debt_le`](../DFVS/Measured.lean#L260-L261) (private) · [statement](../DFVS/Measured.lean#L260-L261) · [proof](../DFVS/Measured.lean#L261) | §8 |
+| [`Compression.debt_step`](../DFVS/Measured.lean#L264-L268) (private) · [statement](../DFVS/Measured.lean#L264-L265) · [proof](../DFVS/Measured.lean#L266-L268) | §8 |
+| [`Compression.keep_step`](../DFVS/Measured.lean#L271-L277) (private) · [statement](../DFVS/Measured.lean#L271-L272) · [proof](../DFVS/Measured.lean#L273-L277) | §8 |
+| [`Compression.keep_le`](../DFVS/Measured.lean#L280-L284) (private) · [statement](../DFVS/Measured.lean#L280-L281) · [proof](../DFVS/Measured.lean#L282-L284) | §8 |
+| [`Compression.plainRestore`](../DFVS/Measured.lean#L286-L288) (private) | §8 |
+| [`Compression.restore_step`](../DFVS/Measured.lean#L290-L320) (private) · [statement](../DFVS/Measured.lean#L290-L298) · [proof](../DFVS/Measured.lean#L299-L320) | §8 |
+| [`Compression.insert_tracks`](../DFVS/Measured.lean#L322-L342) (private) · [statement](../DFVS/Measured.lean#L322-L327) · [proof](../DFVS/Measured.lean#L328-L342) | [compression L252](compression.tex#L252) |
+| [`Compression.measuredLeast`](../DFVS/Measured.lean#L347-L357) | §8 |
+| [`Compression.carry`](../DFVS/Measured.lean#L359-L361) (private) | §8 |
+| [`Compression.least_tracks`](../DFVS/Measured.lean#L363-L404) (private) · [statement](../DFVS/Measured.lean#L363-L367) · [proof](../DFVS/Measured.lean#L368-L404) | [compression L257](compression.tex#L257) |
+| [`Compression.measuredOracle`](../DFVS/Measured.lean#L409-L413) | [compression L162](compression.tex#L162), [guide L102](guide.tex#L102) |
+| [`Compression.measuredOracle_spec`](../DFVS/Measured.lean#L417-L430) · [statement](../DFVS/Measured.lean#L417-L420) · [proof](../DFVS/Measured.lean#L421-L430) | [compression L170](compression.tex#L170), [compression L178](compression.tex#L178) |
+| [`Compression.measuredOracle_bound`](../DFVS/Measured.lean#L432-L440) · [statement](../DFVS/Measured.lean#L432-L433) · [proof](../DFVS/Measured.lean#L434-L440) | [compression L170](compression.tex#L170), [compression L178](compression.tex#L178) |
 
 ### [Arcs](../DFVS/Arcs.lean)
 
@@ -1089,17 +1180,17 @@ Regenerate this file with `./paper/build.sh`.
 | [`Arcs.project_walk`](../DFVS/Arcs.lean#L38-L77) (private) · [statement](../DFVS/Arcs.lean#L38-L41) · [proof](../DFVS/Arcs.lean#L42-L77) | §8 |
 | [`Arcs.toFVS`](../DFVS/Arcs.lean#L79-L84) · [statement](../DFVS/Arcs.lean#L79-L80) · [proof](../DFVS/Arcs.lean#L81-L84) | §8 |
 | [`Arcs.lift`](../DFVS/Arcs.lean#L88) | §8 |
-| [`Arcs.lift_fvs`](../DFVS/Arcs.lean#L90-L92) · [statement](../DFVS/Arcs.lean#L90-L91) · [proof](../DFVS/Arcs.lean#L92) | [compression L318](compression.tex#L318) |
+| [`Arcs.lift_fvs`](../DFVS/Arcs.lean#L90-L92) · [statement](../DFVS/Arcs.lean#L90-L91) · [proof](../DFVS/Arcs.lean#L92) | [compression L348](compression.tex#L348) |
 | [`Arcs.lift_card`](../DFVS/Arcs.lean#L94-L95) · [statement](../DFVS/Arcs.lean#L94-L95) · [proof](../DFVS/Arcs.lean#L95) | §8 |
-| [`Arcs.survivor`](../DFVS/Arcs.lean#L98-L109) · [statement](../DFVS/Arcs.lean#L98-L99) · [proof](../DFVS/Arcs.lean#L100-L109) | [compression L322](compression.tex#L322) |
+| [`Arcs.survivor`](../DFVS/Arcs.lean#L98-L109) · [statement](../DFVS/Arcs.lean#L98-L99) · [proof](../DFVS/Arcs.lean#L100-L109) | [compression L352](compression.tex#L352) |
 | [`Arcs.project`](../DFVS/Arcs.lean#L113-L114) | §8 |
 | [`Arcs.mem_project`](../DFVS/Arcs.lean#L116-L117) · [statement](../DFVS/Arcs.lean#L116) · [proof](../DFVS/Arcs.lean#L117) | §8 |
 | [`Arcs.project_card`](../DFVS/Arcs.lean#L119-L124) · [statement](../DFVS/Arcs.lean#L119) · [proof](../DFVS/Arcs.lean#L120-L124) | §8 |
 | [`Arcs.lift_walk`](../DFVS/Arcs.lean#L126-L138) (private) · [statement](../DFVS/Arcs.lean#L126-L128) · [proof](../DFVS/Arcs.lean#L129-L138) | §8 |
-| [`Arcs.toFAS`](../DFVS/Arcs.lean#L140-L143) · [statement](../DFVS/Arcs.lean#L140-L141) · [proof](../DFVS/Arcs.lean#L142-L143) | [compression L328](compression.tex#L328) |
-| [`Arcs.reduction`](../DFVS/Arcs.lean#L146-L153) · [statement](../DFVS/Arcs.lean#L146-L148) · [proof](../DFVS/Arcs.lean#L149-L153) | [compression L295](compression.tex#L295), [compression L308](compression.tex#L308), [guide L38](guide.tex#L38) |
-| [`Arcs.vertex_count`](../DFVS/Arcs.lean#L158-L160) · [statement](../DFVS/Arcs.lean#L158-L159) · [proof](../DFVS/Arcs.lean#L160) | [compression L342](compression.tex#L342) |
-| [`Arcs.arc_count`](../DFVS/Arcs.lean#L166-L188) · [statement](../DFVS/Arcs.lean#L166-L168) · [proof](../DFVS/Arcs.lean#L169-L188) | [compression L342](compression.tex#L342) |
+| [`Arcs.toFAS`](../DFVS/Arcs.lean#L140-L143) · [statement](../DFVS/Arcs.lean#L140-L141) · [proof](../DFVS/Arcs.lean#L142-L143) | [compression L358](compression.tex#L358) |
+| [`Arcs.reduction`](../DFVS/Arcs.lean#L146-L153) · [statement](../DFVS/Arcs.lean#L146-L148) · [proof](../DFVS/Arcs.lean#L149-L153) | [compression L325](compression.tex#L325), [compression L338](compression.tex#L338), [guide L38](guide.tex#L38) |
+| [`Arcs.vertex_count`](../DFVS/Arcs.lean#L158-L160) · [statement](../DFVS/Arcs.lean#L158-L159) · [proof](../DFVS/Arcs.lean#L160) | [compression L372](compression.tex#L372) |
+| [`Arcs.arc_count`](../DFVS/Arcs.lean#L166-L188) · [statement](../DFVS/Arcs.lean#L166-L168) · [proof](../DFVS/Arcs.lean#L169-L188) | [compression L372](compression.tex#L372) |
 
 ## [9. A decomposition for recursive compression](recursive.tex)
 
@@ -1126,16 +1217,16 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.promote_sub`](../DFVS/Recursive.lean#L51-L54) · [statement](../DFVS/Recursive.lean#L51) · [proof](../DFVS/Recursive.lean#L52-L54) | §9 |
 | [`Recursive.promote_card`](../DFVS/Recursive.lean#L56-L57) · [statement](../DFVS/Recursive.lean#L56) · [proof](../DFVS/Recursive.lean#L57) | §9 |
 | [`Recursive.project_card`](../DFVS/Recursive.lean#L59-L60) · [statement](../DFVS/Recursive.lean#L59) · [proof](../DFVS/Recursive.lean#L60) | §9 |
-| [`Recursive.project_solution`](../DFVS/Recursive.lean#L62-L69) · [statement](../DFVS/Recursive.lean#L62-L63) · [proof](../DFVS/Recursive.lean#L64-L69) | [recursive L31](recursive.tex#L31) |
+| [`Recursive.project_solution`](../DFVS/Recursive.lean#L62-L69) · [statement](../DFVS/Recursive.lean#L62-L63) · [proof](../DFVS/Recursive.lean#L64-L69) | [recursive L32](recursive.tex#L32) |
 | [`Recursive.promoted_solution`](../DFVS/Recursive.lean#L71-L73) · [statement](../DFVS/Recursive.lean#L71-L72) · [proof](../DFVS/Recursive.lean#L73) | §9 |
-| [`Recursive.Blocks`](../DFVS/Recursive.lean#L76-L78) | [recursive L21](recursive.tex#L21) |
+| [`Recursive.Blocks`](../DFVS/Recursive.lean#L76-L78) | [recursive L22](recursive.tex#L22) |
 | [`Recursive.local_walk`](../DFVS/Recursive.lean#L80-L92) (private) · [statement](../DFVS/Recursive.lean#L80-L82) · [proof](../DFVS/Recursive.lean#L83-L92) | §9 |
-| [`Recursive.combine`](../DFVS/Recursive.lean#L94-L107) · [statement](../DFVS/Recursive.lean#L94-L96) · [proof](../DFVS/Recursive.lean#L97-L107) | [recursive L28](recursive.tex#L28) |
+| [`Recursive.combine`](../DFVS/Recursive.lean#L94-L107) · [statement](../DFVS/Recursive.lean#L94-L96) · [proof](../DFVS/Recursive.lean#L97-L107) | [recursive L29](recursive.tex#L29) |
 | [`Recursive.restrict_remove`](../DFVS/Recursive.lean#L109-L114) (private) · [statement](../DFVS/Recursive.lean#L109-L110) · [proof](../DFVS/Recursive.lean#L111-L114) | §9 |
 | [`Recursive.strict_budget`](../DFVS/Recursive.lean#L116-L125) (private) · [statement](../DFVS/Recursive.lean#L116-L117) · [proof](../DFVS/Recursive.lean#L118-L125) | §9 |
 | [`Recursive.localArcs`](../DFVS/Recursive.lean#L127-L128) (private) | §9 |
 | [`Recursive.subarcs`](../DFVS/Recursive.lean#L130-L136) (private) · [statement](../DFVS/Recursive.lean#L130-L131) · [proof](../DFVS/Recursive.lean#L132-L136) | §9 |
-| [`Recursive.child_size`](../DFVS/Recursive.lean#L138-L154) · [statement](../DFVS/Recursive.lean#L138-L139) · [proof](../DFVS/Recursive.lean#L140-L154) | [recursive L19](recursive.tex#L19) |
+| [`Recursive.child_size`](../DFVS/Recursive.lean#L138-L154) · [statement](../DFVS/Recursive.lean#L138-L139) · [proof](../DFVS/Recursive.lean#L140-L154) | [recursive L20](recursive.tex#L20) |
 | [`Recursive.Plan.mk`](../DFVS/Recursive.lean#L156) | §9 |
 | [`Recursive.Plan.mk.noConfusion`](../DFVS/Recursive.lean#L156) | §9 |
 | [`Recursive.Plan`](../DFVS/Recursive.lean#L156-L160) | §9 |
@@ -1149,8 +1240,8 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.Plan.budget`](../DFVS/Recursive.lean#L160) | §9 |
 | [`Recursive.Plan.left`](../DFVS/Recursive.lean#L162) | §9 |
 | [`Recursive.Plan.right`](../DFVS/Recursive.lean#L163) | §9 |
-| [`Recursive.Good`](../DFVS/Recursive.lean#L169-L174) | [recursive L34](recursive.tex#L34) |
-| [`Recursive.children_yes`](../DFVS/Recursive.lean#L176-L190) · [statement](../DFVS/Recursive.lean#L176-L177) · [proof](../DFVS/Recursive.lean#L178-L190) | [recursive L47](recursive.tex#L47), [recursive L52](recursive.tex#L52) |
+| [`Recursive.Good`](../DFVS/Recursive.lean#L169-L174) | [recursive L35](recursive.tex#L35) |
+| [`Recursive.children_yes`](../DFVS/Recursive.lean#L176-L190) · [statement](../DFVS/Recursive.lean#L176-L177) · [proof](../DFVS/Recursive.lean#L178-L190) | [recursive L48](recursive.tex#L48), [recursive L53](recursive.tex#L53) |
 | [`Recursive.Split`](../DFVS/Recursive.lean#L194) | §9 |
 | [`Recursive.Structural`](../DFVS/Recursive.lean#L196-L198) | §9 |
 | [`Recursive.unit`](../DFVS/Recursive.lean#L200) | [conclusion L8](conclusion.tex#L8) |
@@ -1179,32 +1270,32 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.Blocks.skip`](../DFVS/Blocks.lean#L88-L98) · [statement](../DFVS/Blocks.lean#L88-L89) · [proof](../DFVS/Blocks.lean#L90-L98) | §9 |
 | [`Recursive.case_outer`](../DFVS/Blocks.lean#L100-L110) (private) · [statement](../DFVS/Blocks.lean#L100-L103) · [proof](../DFVS/Blocks.lean#L104-L110) | §9 |
 | [`Recursive.Blocks.swap`](../DFVS/Blocks.lean#L112-L113) · [statement](../DFVS/Blocks.lean#L112) · [proof](../DFVS/Blocks.lean#L113) | §9 |
-| [`Recursive.Blocks.cut`](../DFVS/Blocks.lean#L116-L137) · [statement](../DFVS/Blocks.lean#L116-L117) · [proof](../DFVS/Blocks.lean#L118-L137) | [recursive L211](recursive.tex#L211) |
+| [`Recursive.Blocks.cut`](../DFVS/Blocks.lean#L116-L137) · [statement](../DFVS/Blocks.lean#L116-L117) · [proof](../DFVS/Blocks.lean#L118-L137) | [recursive L231](recursive.tex#L231) |
 | [`Recursive.Blocks.inter`](../DFVS/Blocks.lean#L139-L145) · [statement](../DFVS/Blocks.lean#L139-L140) · [proof](../DFVS/Blocks.lean#L141-L145) | §9 |
 | [`Recursive.regionPlan`](../DFVS/Blocks.lean#L149-L159) | §9 |
-| [`Recursive.regionPlan_spec`](../DFVS/Blocks.lean#L161-L195) · [statement](../DFVS/Blocks.lean#L161-L168) · [proof](../DFVS/Blocks.lean#L169-L195) | [recursive L225](recursive.tex#L225) |
+| [`Recursive.regionPlan_spec`](../DFVS/Blocks.lean#L161-L195) · [statement](../DFVS/Blocks.lean#L161-L168) · [proof](../DFVS/Blocks.lean#L169-L195) | [recursive L245](recursive.tex#L245) |
 | [`Recursive.region_cases`](../DFVS/Blocks.lean#L197-L206) · [statement](../DFVS/Blocks.lean#L197-L202) · [proof](../DFVS/Blocks.lean#L203-L206) | §9 |
 
 ### [RootCut](../DFVS/RootCut.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`Recursive.Allowed`](../DFVS/RootCut.lean#L14-L15) | [recursive L67](recursive.tex#L67) |
-| [`Recursive.allowed_iff`](../DFVS/RootCut.lean#L17-L32) · [statement](../DFVS/RootCut.lean#L17-L18) · [proof](../DFVS/RootCut.lean#L19-L32) | [recursive L69](recursive.tex#L69) |
-| [`Recursive.root_cut_pos`](../DFVS/RootCut.lean#L34-L44) · [statement](../DFVS/RootCut.lean#L34-L35) · [proof](../DFVS/RootCut.lean#L36-L44) | [recursive L74](recursive.tex#L74) |
-| [`Recursive.solution_cut`](../DFVS/RootCut.lean#L46-L57) · [statement](../DFVS/RootCut.lean#L46-L47) · [proof](../DFVS/RootCut.lean#L48-L57) | [recursive L84](recursive.tex#L84) |
+| [`Recursive.Allowed`](../DFVS/RootCut.lean#L14-L15) | [recursive L68](recursive.tex#L68) |
+| [`Recursive.allowed_iff`](../DFVS/RootCut.lean#L17-L32) · [statement](../DFVS/RootCut.lean#L17-L18) · [proof](../DFVS/RootCut.lean#L19-L32) | [recursive L70](recursive.tex#L70) |
+| [`Recursive.root_cut_pos`](../DFVS/RootCut.lean#L34-L44) · [statement](../DFVS/RootCut.lean#L34-L35) · [proof](../DFVS/RootCut.lean#L36-L44) | [recursive L75](recursive.tex#L75) |
+| [`Recursive.solution_cut`](../DFVS/RootCut.lean#L46-L57) · [statement](../DFVS/RootCut.lean#L46-L47) · [proof](../DFVS/RootCut.lean#L48-L57) | [recursive L85](recursive.tex#L85) |
 | [`Recursive.shrink`](../DFVS/RootCut.lean#L59-L60) | §9 |
-| [`Recursive.shrink_good`](../DFVS/RootCut.lean#L62-L78) · [statement](../DFVS/RootCut.lean#L62-L65) · [proof](../DFVS/RootCut.lean#L66-L78) | [recursive L78](recursive.tex#L78), [recursive L84](recursive.tex#L84) |
+| [`Recursive.shrink_good`](../DFVS/RootCut.lean#L62-L78) · [statement](../DFVS/RootCut.lean#L62-L65) · [proof](../DFVS/RootCut.lean#L66-L78) | [recursive L79](recursive.tex#L79), [recursive L85](recursive.tex#L85) |
 | [`Recursive.rootQuery`](../DFVS/RootCut.lean#L80-L81) | §9 |
-| [`Recursive.rootQuery_spec`](../DFVS/RootCut.lean#L83-L92) · [statement](../DFVS/RootCut.lean#L83-L86) · [proof](../DFVS/RootCut.lean#L87-L92) | [recursive L205](recursive.tex#L205) |
+| [`Recursive.rootQuery_spec`](../DFVS/RootCut.lean#L83-L92) · [statement](../DFVS/RootCut.lean#L83-L86) · [proof](../DFVS/RootCut.lean#L87-L92) | [recursive L225](recursive.tex#L225) |
 
 ### [Median](../DFVS/Median.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`Median.Optimal`](../DFVS/Median.lean#L18-L19) | [recursive L94](recursive.tex#L94) |
+| [`Median.Optimal`](../DFVS/Median.lean#L18-L19) | [recursive L95](recursive.tex#L95) |
 | [`Median.Junction.mk`](../DFVS/Median.lean#L22) | §9 |
-| [`Median.Junction`](../DFVS/Median.lean#L22-L27) | [recursive L94](recursive.tex#L94) |
+| [`Median.Junction`](../DFVS/Median.lean#L22-L27) | [recursive L95](recursive.tex#L95) |
 | [`Median.Junction.casesOn`](../DFVS/Median.lean#L22-L27) | §9 |
 | [`Median.Junction.rec`](../DFVS/Median.lean#L22-L27) | §9 |
 | [`Median.Junction.recOn`](../DFVS/Median.lean#L22-L27) | §9 |
@@ -1212,13 +1303,13 @@ Regenerate this file with `./paper/build.sh`.
 | [`Median.Junction.light`](../DFVS/Median.lean#L25) | §9 |
 | [`Median.Junction.heavy`](../DFVS/Median.lean#L26) | §9 |
 | [`Median.Junction.adjacent`](../DFVS/Median.lean#L27) | §9 |
-| [`Median.uncross`](../DFVS/Median.lean#L29-L50) · [statement](../DFVS/Median.lean#L29-L32) · [proof](../DFVS/Median.lean#L33-L50) | [recursive L121](recursive.tex#L121) |
+| [`Median.uncross`](../DFVS/Median.lean#L29-L50) · [statement](../DFVS/Median.lean#L29-L32) · [proof](../DFVS/Median.lean#L33-L50) | [recursive L122](recursive.tex#L122) |
 | [`Median.raise_lower`](../DFVS/Median.lean#L55-L68) (private) · [statement](../DFVS/Median.lean#L55-L59) · [proof](../DFVS/Median.lean#L60-L68) | §9 |
 | [`Median.lower_upper`](../DFVS/Median.lean#L73-L100) (private) · [statement](../DFVS/Median.lean#L73-L77) · [proof](../DFVS/Median.lean#L78-L100) | §9 |
-| [`Median.Junction.bounds`](../DFVS/Median.lean#L105-L135) · [statement](../DFVS/Median.lean#L105-L108) · [proof](../DFVS/Median.lean#L109-L135) | [recursive L112](recursive.tex#L112), [recursive L117](recursive.tex#L117) |
+| [`Median.Junction.bounds`](../DFVS/Median.lean#L105-L135) · [statement](../DFVS/Median.lean#L105-L108) · [proof](../DFVS/Median.lean#L109-L135) | [recursive L113](recursive.tex#L113), [recursive L118](recursive.tex#L118) |
 | [`Median.least_card`](../DFVS/Median.lean#L138-L145) (private) · [statement](../DFVS/Median.lean#L138-L139) · [proof](../DFVS/Median.lean#L140-L145) | §9 |
 | [`Median.greatest_card`](../DFVS/Median.lean#L148-L155) (private) · [statement](../DFVS/Median.lean#L148-L149) · [proof](../DFVS/Median.lean#L150-L155) | §9 |
-| [`Median.junction_exists`](../DFVS/Median.lean#L158-L176) · [statement](../DFVS/Median.lean#L158-L160) · [proof](../DFVS/Median.lean#L161-L176) | [recursive L108](recursive.tex#L108) |
+| [`Median.junction_exists`](../DFVS/Median.lean#L158-L176) · [statement](../DFVS/Median.lean#L158-L160) · [proof](../DFVS/Median.lean#L161-L176) | [recursive L109](recursive.tex#L109) |
 | [`Median.median`](../DFVS/Median.lean#L178-L188) · [statement](../DFVS/Median.lean#L178-L186) · [proof](../DFVS/Median.lean#L187-L188) | §9 |
 
 ### [Pivot](../DFVS/Pivot.lean)
@@ -1231,7 +1322,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.gap`](../DFVS/Pivot.lean#L29-L30) | §9 |
 | [`Recursive.extend`](../DFVS/Pivot.lean#L32-L33) | §9 |
 | [`Recursive.Stage.mk`](../DFVS/Pivot.lean#L35) | §9 |
-| [`Recursive.Stage`](../DFVS/Pivot.lean#L35-L39) | [recursive L232](recursive.tex#L232) |
+| [`Recursive.Stage`](../DFVS/Pivot.lean#L35-L39) | [recursive L252](recursive.tex#L252) |
 | [`Recursive.Stage.casesOn`](../DFVS/Pivot.lean#L35-L39) | §9 |
 | [`Recursive.Stage.rec`](../DFVS/Pivot.lean#L35-L39) | §9 |
 | [`Recursive.Stage.recOn`](../DFVS/Pivot.lean#L35-L39) | §9 |
@@ -1239,8 +1330,8 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.Stage.blocks`](../DFVS/Pivot.lean#L37) | §9 |
 | [`Recursive.Stage.size`](../DFVS/Pivot.lean#L38) | §9 |
 | [`Recursive.Stage.progress`](../DFVS/Pivot.lean#L39) | §9 |
-| [`Recursive.start_stage`](../DFVS/Pivot.lean#L41-L47) · [statement](../DFVS/Pivot.lean#L41-L42) · [proof](../DFVS/Pivot.lean#L43-L47) | [recursive L239](recursive.tex#L239) |
-| [`Recursive.next_stage`](../DFVS/Pivot.lean#L49-L73) · [statement](../DFVS/Pivot.lean#L49-L56) · [proof](../DFVS/Pivot.lean#L57-L73) | [recursive L242](recursive.tex#L242) |
+| [`Recursive.start_stage`](../DFVS/Pivot.lean#L41-L47) · [statement](../DFVS/Pivot.lean#L41-L42) · [proof](../DFVS/Pivot.lean#L43-L47) | [recursive L259](recursive.tex#L259) |
+| [`Recursive.next_stage`](../DFVS/Pivot.lean#L49-L73) · [statement](../DFVS/Pivot.lean#L49-L56) · [proof](../DFVS/Pivot.lean#L57-L73) | [recursive L262](recursive.tex#L262) |
 
 ### [Decompose](../DFVS/Decompose.lean)
 
@@ -1249,9 +1340,9 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.finiteSelector`](../DFVS/Decompose.lean#L18-L22) | §9 |
 | [`Recursive.finite_balanced`](../DFVS/Decompose.lean#L24-L27) · [statement](../DFVS/Decompose.lean#L24) · [proof](../DFVS/Decompose.lean#L25-L27) | §9 |
 | [`Recursive.descend`](../DFVS/Decompose.lean#L30-L44) | §9 |
-| [`Recursive.descend_spec`](../DFVS/Decompose.lean#L46-L93) · [statement](../DFVS/Decompose.lean#L46-L48) · [proof](../DFVS/Decompose.lean#L49-L93) | [recursive L201](recursive.tex#L201) |
+| [`Recursive.descend_spec`](../DFVS/Decompose.lean#L46-L93) · [statement](../DFVS/Decompose.lean#L46-L48) · [proof](../DFVS/Decompose.lean#L49-L93) | [recursive L221](recursive.tex#L221) |
 | [`Recursive.splitWith`](../DFVS/Decompose.lean#L97-L101) | §9 |
-| [`Recursive.split_structural`](../DFVS/Decompose.lean#L103-L127) · [statement](../DFVS/Decompose.lean#L103-L104) · [proof](../DFVS/Decompose.lean#L105-L127) | [guide L22](guide.tex#L22), [recursive L194](recursive.tex#L194), [recursive L201](recursive.tex#L201) |
+| [`Recursive.split_structural`](../DFVS/Decompose.lean#L103-L127) · [statement](../DFVS/Decompose.lean#L103-L104) · [proof](../DFVS/Decompose.lean#L105-L127) | [guide L22](guide.tex#L22), [recursive L214](recursive.tex#L214), [recursive L221](recursive.tex#L221) |
 | [`Recursive.split_rounds`](../DFVS/Decompose.lean#L131-L135) · [statement](../DFVS/Decompose.lean#L131-L133) · [proof](../DFVS/Decompose.lean#L134-L135) | §9 |
 
 ### [Chain](../DFVS/Chain.lean)
@@ -1270,19 +1361,20 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flow.Network.Numbering.anti`](../DFVS/Chain.lean#L27) | §9 |
 | [`Flow.Network.Numbering.tied`](../DFVS/Chain.lean#L28) | §9 |
 | [`Flow.Network.numbering`](../DFVS/Chain.lean#L33-L37) | §9 |
-| [`Flow.Network.numbering_visits`](../DFVS/Chain.lean#L40-L54) · [statement](../DFVS/Chain.lean#L40-L41) · [proof](../DFVS/Chain.lean#L42-L54) | [recursive L267](recursive.tex#L267) |
+| [`Flow.Network.numbering_visits`](../DFVS/Chain.lean#L40-L54) · [statement](../DFVS/Chain.lean#L40-L41) · [proof](../DFVS/Chain.lean#L42-L54) | [recursive L306](recursive.tex#L306) |
 | [`Flow.Network.Numbering.side`](../DFVS/Chain.lean#L56-L57) | §9 |
 | [`Flow.Network.Numbering.mem_side`](../DFVS/Chain.lean#L59-L61) · [statement](../DFVS/Chain.lean#L59-L60) · [proof](../DFVS/Chain.lean#L61) | §9 |
 | [`Flow.Network.Numbering.side_src`](../DFVS/Chain.lean#L63-L65) · [statement](../DFVS/Chain.lean#L63-L64) · [proof](../DFVS/Chain.lean#L65) | §9 |
 | [`Flow.Network.Numbering.side_closed`](../DFVS/Chain.lean#L67-L71) · [statement](../DFVS/Chain.lean#L67-L68) · [proof](../DFVS/Chain.lean#L69-L71) | §9 |
 | [`Flow.Network.Numbering.side_mono`](../DFVS/Chain.lean#L73-L76) · [statement](../DFVS/Chain.lean#L73-L74) · [proof](../DFVS/Chain.lean#L75-L76) | §9 |
 | [`Flow.Network.Numbering.side_jump`](../DFVS/Chain.lean#L78-L83) · [statement](../DFVS/Chain.lean#L78-L79) · [proof](../DFVS/Chain.lean#L80-L83) | §9 |
-| [`Flow.Network.minimum_closed`](../DFVS/Chain.lean#L87-L96) · [statement](../DFVS/Chain.lean#L87-L88) · [proof](../DFVS/Chain.lean#L89-L96) | [recursive L153](recursive.tex#L153) |
+| [`Flow.Network.minimum_closed`](../DFVS/Chain.lean#L87-L96) · [statement](../DFVS/Chain.lean#L87-L88) · [proof](../DFVS/Chain.lean#L89-L96) | [recursive L154](recursive.tex#L154) |
 | [`Flow.Network.Numbering.minimum`](../DFVS/Chain.lean#L98-L114) · [statement](../DFVS/Chain.lean#L98-L99) · [proof](../DFVS/Chain.lean#L100-L114) | §9 |
 | [`Flow.Network.Numbering.extremes`](../DFVS/Chain.lean#L116-L123) · [statement](../DFVS/Chain.lean#L116-L118) · [proof](../DFVS/Chain.lean#L119-L123) | §9 |
 | [`Flow.Network.lastFlow`](../DFVS/Chain.lean#L128-L130) | §9 |
-| [`Flow.Network.lastFlow_eq`](../DFVS/Chain.lean#L132-L142) · [statement](../DFVS/Chain.lean#L132-L134) · [proof](../DFVS/Chain.lean#L135-L142) | §9 |
-| [`Flow.Network.lastFlow_spec`](../DFVS/Chain.lean#L145-L162) · [statement](../DFVS/Chain.lean#L145-L147) · [proof](../DFVS/Chain.lean#L148-L162) | [recursive L151](recursive.tex#L151) |
+| [`Flow.Network.capped_last`](../DFVS/Chain.lean#L135-L154) · [statement](../DFVS/Chain.lean#L135-L137) · [proof](../DFVS/Chain.lean#L138-L154) | [recursive L297](recursive.tex#L297) |
+| [`Flow.Network.lastFlow_eq`](../DFVS/Chain.lean#L156-L166) · [statement](../DFVS/Chain.lean#L156-L158) · [proof](../DFVS/Chain.lean#L159-L166) | §9 |
+| [`Flow.Network.lastFlow_spec`](../DFVS/Chain.lean#L169-L186) · [statement](../DFVS/Chain.lean#L169-L171) · [proof](../DFVS/Chain.lean#L172-L186) | [recursive L152](recursive.tex#L152) |
 
 ### [Select](../DFVS/Select.lean)
 
@@ -1303,38 +1395,41 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.Order.Optimality.extreme`](../DFVS/Select.lean#L44) | §9 |
 | [`Recursive.Order.Optimality.adj`](../DFVS/Select.lean#L46) | §9 |
 | [`Recursive.Order.ordered`](../DFVS/Select.lean#L49-L51) · [statement](../DFVS/Select.lean#L49-L50) · [proof](../DFVS/Select.lean#L51) | §9 |
-| [`Recursive.Order.optimality`](../DFVS/Select.lean#L53-L86) · [statement](../DFVS/Select.lean#L53-L55) · [proof](../DFVS/Select.lean#L56-L86) | [recursive L147](recursive.tex#L147) |
+| [`Recursive.Order.optimality`](../DFVS/Select.lean#L53-L86) · [statement](../DFVS/Select.lean#L53-L55) · [proof](../DFVS/Select.lean#L56-L86) | [recursive L148](recursive.tex#L148) |
 | [`Recursive.Order.entry`](../DFVS/Select.lean#L88-L92) | §9 |
-| [`Recursive.Order.entry_spec`](../DFVS/Select.lean#L94-L105) · [statement](../DFVS/Select.lean#L94-L95) · [proof](../DFVS/Select.lean#L96-L105) | §9 |
+| [`Recursive.Order.entry_spec`](../DFVS/Select.lean#L94-L105) · [statement](../DFVS/Select.lean#L94-L95) · [proof](../DFVS/Select.lean#L96-L105) | [recursive L191](recursive.tex#L191) |
 | [`Recursive.Order.events`](../DFVS/Select.lean#L109-L111) | §9 |
 | [`Recursive.Order.events_length`](../DFVS/Select.lean#L113-L115) · [statement](../DFVS/Select.lean#L113) · [proof](../DFVS/Select.lean#L114-L115) | §9 |
 | [`Recursive.count_filter`](../DFVS/Select.lean#L117-L124) (private) · [statement](../DFVS/Select.lean#L117-L118) · [proof](../DFVS/Select.lean#L119-L124) | §9 |
-| [`Recursive.Order.events_count`](../DFVS/Select.lean#L126-L147) · [statement](../DFVS/Select.lean#L126-L127) · [proof](../DFVS/Select.lean#L128-L147) | [recursive L181](recursive.tex#L181) |
+| [`Recursive.Order.events_count`](../DFVS/Select.lean#L126-L147) · [statement](../DFVS/Select.lean#L126-L127) · [proof](../DFVS/Select.lean#L128-L147) | [recursive L198](recursive.tex#L198) |
 | [`Recursive.histogram`](../DFVS/Select.lean#L150-L152) | §9 |
-| [`Recursive.histogram_spec`](../DFVS/Select.lean#L154-L160) · [statement](../DFVS/Select.lean#L154-L155) · [proof](../DFVS/Select.lean#L156-L160) | [recursive L185](recursive.tex#L185) |
+| [`Recursive.histogram_spec`](../DFVS/Select.lean#L154-L160) · [statement](../DFVS/Select.lean#L154-L155) · [proof](../DFVS/Select.lean#L156-L160) | §9 |
 | [`Recursive.cumulative`](../DFVS/Select.lean#L162-L163) | §9 |
 | [`Recursive.cumulative_spec`](../DFVS/Select.lean#L165-L178) · [statement](../DFVS/Select.lean#L165-L166) · [proof](../DFVS/Select.lean#L167-L178) | §9 |
 | [`Recursive.scan`](../DFVS/Select.lean#L181-L186) | §9 |
-| [`Recursive.scan_spec`](../DFVS/Select.lean#L188-L206) · [statement](../DFVS/Select.lean#L188-L192) · [proof](../DFVS/Select.lean#L193-L206) | [recursive L186](recursive.tex#L186) |
+| [`Recursive.scan_spec`](../DFVS/Select.lean#L188-L206) · [statement](../DFVS/Select.lean#L188-L192) · [proof](../DFVS/Select.lean#L193-L206) | [recursive L202](recursive.tex#L202) |
 | [`Recursive.Order.fromTables`](../DFVS/Select.lean#L209-L214) | §9 |
-| [`Recursive.Order.fromTables_eq`](../DFVS/Select.lean#L216-L219) · [statement](../DFVS/Select.lean#L216) · [proof](../DFVS/Select.lean#L217-L219) | [recursive L178](recursive.tex#L178) |
+| [`Recursive.Order.fromTables_eq`](../DFVS/Select.lean#L216-L219) · [statement](../DFVS/Select.lean#L216) · [proof](../DFVS/Select.lean#L217-L219) | §9 |
 | [`Recursive.Order.pick`](../DFVS/Select.lean#L221-L227) | §9 |
-| [`Recursive.Order.pick_spec`](../DFVS/Select.lean#L229-L253) · [statement](../DFVS/Select.lean#L229-L230) · [proof](../DFVS/Select.lean#L231-L253) | [recursive L147](recursive.tex#L147) |
+| [`Recursive.Order.pick_spec`](../DFVS/Select.lean#L229-L253) · [statement](../DFVS/Select.lean#L229-L230) · [proof](../DFVS/Select.lean#L231-L253) | [recursive L205](recursive.tex#L205) |
 | [`Recursive.Labeler`](../DFVS/Select.lean#L256) | §9 |
 | [`Recursive.selectWith`](../DFVS/Select.lean#L258-L259) | §9 |
 | [`Recursive.balancedWith`](../DFVS/Select.lean#L261-L264) · [statement](../DFVS/Select.lean#L261) · [proof](../DFVS/Select.lean#L262-L264) | §9 |
-| [`Recursive.residualSelect`](../DFVS/Select.lean#L266-L267) | [recursive L143](recursive.tex#L143) |
-| [`Recursive.residualBalanced`](../DFVS/Select.lean#L269) · [statement](../DFVS/Select.lean#L269) · [proof](../DFVS/Select.lean#L269) | [recursive L142](recursive.tex#L142), [recursive L147](recursive.tex#L147) |
+| [`Recursive.residualSelect`](../DFVS/Select.lean#L266-L267) | [recursive L144](recursive.tex#L144) |
+| [`Recursive.residualBalanced`](../DFVS/Select.lean#L269) · [statement](../DFVS/Select.lean#L269) · [proof](../DFVS/Select.lean#L269) | [recursive L143](recursive.tex#L143), [recursive L148](recursive.tex#L148) |
 
 ### [SelectionCost](../DFVS/SelectionCost.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`Recursive.rootQuery_final`](../DFVS/SelectionCost.lean#L22-L31) · [statement](../DFVS/SelectionCost.lean#L22-L26) · [proof](../DFVS/SelectionCost.lean#L27-L31) | [recursive L256](recursive.tex#L256) |
-| [`Recursive.srcTable`](../DFVS/SelectionCost.lean#L34-L36) | §9 |
-| [`Recursive.entry_lookup`](../DFVS/SelectionCost.lean#L38-L44) · [statement](../DFVS/SelectionCost.lean#L38-L42) · [proof](../DFVS/SelectionCost.lean#L43-L44) | §9 |
-| [`Recursive.selectionVisits`](../DFVS/SelectionCost.lean#L49-L53) | §9 |
-| [`Recursive.selectionVisits_le`](../DFVS/SelectionCost.lean#L55-L73) · [statement](../DFVS/SelectionCost.lean#L55-L56) · [proof](../DFVS/SelectionCost.lean#L57-L73) | [recursive L270](recursive.tex#L270) |
+| [`Recursive.rootQuery_final`](../DFVS/SelectionCost.lean#L23-L32) · [statement](../DFVS/SelectionCost.lean#L23-L27) · [proof](../DFVS/SelectionCost.lean#L28-L32) | [recursive L277](recursive.tex#L277) |
+| [`Recursive.srcTable`](../DFVS/SelectionCost.lean#L35-L37) | §9 |
+| [`Recursive.entry_lookup`](../DFVS/SelectionCost.lean#L39-L45) · [statement](../DFVS/SelectionCost.lean#L39-L43) · [proof](../DFVS/SelectionCost.lean#L44-L45) | §9 |
+| [`Recursive.pickTables`](../DFVS/SelectionCost.lean#L49-L62) | [recursive L176](recursive.tex#L176) |
+| [`Recursive.selectFlow`](../DFVS/SelectionCost.lean#L65-L70) | [recursive L176](recursive.tex#L176) |
+| [`Recursive.selectFlow_eq`](../DFVS/SelectionCost.lean#L72-L78) · [statement](../DFVS/SelectionCost.lean#L72-L74) · [proof](../DFVS/SelectionCost.lean#L75-L78) | [recursive L209](recursive.tex#L209) |
+| [`Recursive.selectionVisits`](../DFVS/SelectionCost.lean#L83-L87) | §9 |
+| [`Recursive.selectionVisits_le`](../DFVS/SelectionCost.lean#L89-L107) · [statement](../DFVS/SelectionCost.lean#L89-L90) · [proof](../DFVS/SelectionCost.lean#L91-L107) | [recursive L318](recursive.tex#L318) |
 
 ### [SplitCost](../DFVS/SplitCost.lean)
 
@@ -1343,21 +1438,26 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.residualOrder`](../DFVS/SplitCost.lean#L22-L23) | §9 |
 | [`Recursive.residualOrder_eq`](../DFVS/SplitCost.lean#L25-L26) · [statement](../DFVS/SplitCost.lean#L25-L26) · [proof](../DFVS/SplitCost.lean#L26) | §9 |
 | [`Recursive.regionVisits`](../DFVS/SplitCost.lean#L31-L38) | §9 |
-| [`Recursive.regionVisits_le`](../DFVS/SplitCost.lean#L40-L53) · [statement](../DFVS/SplitCost.lean#L40-L41) · [proof](../DFVS/SplitCost.lean#L42-L53) | [recursive L274](recursive.tex#L274) |
+| [`Recursive.regionVisits_le`](../DFVS/SplitCost.lean#L40-L53) · [statement](../DFVS/SplitCost.lean#L40-L41) · [proof](../DFVS/SplitCost.lean#L42-L53) | [recursive L341](recursive.tex#L341) |
 | [`Recursive.failedVisits`](../DFVS/SplitCost.lean#L57-L59) | §9 |
 | [`Recursive.stageVisits`](../DFVS/SplitCost.lean#L61-L62) | §9 |
 | [`Recursive.failedVisits_le`](../DFVS/SplitCost.lean#L64-L71) · [statement](../DFVS/SplitCost.lean#L64-L65) · [proof](../DFVS/SplitCost.lean#L66-L71) | §9 |
-| [`Recursive.stageVisits_le`](../DFVS/SplitCost.lean#L73-L80) · [statement](../DFVS/SplitCost.lean#L73-L74) · [proof](../DFVS/SplitCost.lean#L75-L80) | [recursive L276](recursive.tex#L276) |
+| [`Recursive.stageVisits_le`](../DFVS/SplitCost.lean#L73-L80) · [statement](../DFVS/SplitCost.lean#L73-L74) · [proof](../DFVS/SplitCost.lean#L75-L80) | [recursive L349](recursive.tex#L349) |
 | [`Recursive.networkSize_le`](../DFVS/SplitCost.lean#L82-L87) · [statement](../DFVS/SplitCost.lean#L82-L83) · [proof](../DFVS/SplitCost.lean#L84-L87) | §9 |
-| [`Recursive.retainedRoot`](../DFVS/SplitCost.lean#L89-L92) | §9 |
-| [`Recursive.retainedRoot_eq`](../DFVS/SplitCost.lean#L94-L95) · [statement](../DFVS/SplitCost.lean#L94) · [proof](../DFVS/SplitCost.lean#L95) | §9 |
-| [`Recursive.meteredDescend`](../DFVS/SplitCost.lean#L97-L112) | §9 |
-| [`Recursive.meteredDescend_spec`](../DFVS/SplitCost.lean#L114-L139) · [statement](../DFVS/SplitCost.lean#L114-L117) · [proof](../DFVS/SplitCost.lean#L118-L139) | [recursive L258](recursive.tex#L258) |
-| [`Recursive.meteredSplit`](../DFVS/SplitCost.lean#L142-L148) | [guide L99](guide.tex#L99) |
-| [`Recursive.splitCost`](../DFVS/SplitCost.lean#L150) | §9 |
-| [`Recursive.meteredSplit_out`](../DFVS/SplitCost.lean#L152-L161) · [statement](../DFVS/SplitCost.lean#L152-L153) · [proof](../DFVS/SplitCost.lean#L154-L161) | [recursive L249](recursive.tex#L249), [recursive L254](recursive.tex#L254) |
-| [`Recursive.splitCost_le`](../DFVS/SplitCost.lean#L163-L187) · [statement](../DFVS/SplitCost.lean#L163) · [proof](../DFVS/SplitCost.lean#L164-L187) | [recursive L249](recursive.tex#L249), [recursive L254](recursive.tex#L254) |
-| [`Recursive.meteredSplit_spec`](../DFVS/SplitCost.lean#L189-L191) · [statement](../DFVS/SplitCost.lean#L189-L190) · [proof](../DFVS/SplitCost.lean#L191) | §9 |
+| [`Recursive.indexedSize_le`](../DFVS/SplitCost.lean#L89-L94) · [statement](../DFVS/SplitCost.lean#L89-L90) · [proof](../DFVS/SplitCost.lean#L91-L94) | [recursive L289](recursive.tex#L289) |
+| [`Recursive.retainedRoot`](../DFVS/SplitCost.lean#L96-L99) | §9 |
+| [`Recursive.retainedRoot_eq`](../DFVS/SplitCost.lean#L101-L102) · [statement](../DFVS/SplitCost.lean#L101) · [proof](../DFVS/SplitCost.lean#L102) | §9 |
+| [`Recursive.rootStage`](../DFVS/SplitCost.lean#L106-L117) | [recursive L292](recursive.tex#L292) |
+| [`Recursive.rootStage_eq`](../DFVS/SplitCost.lean#L119-L131) · [statement](../DFVS/SplitCost.lean#L119-L125) · [proof](../DFVS/SplitCost.lean#L126-L131) | [recursive L319](recursive.tex#L319) |
+| [`Recursive.measuredRegions`](../DFVS/SplitCost.lean#L134-L148) | [recursive L324](recursive.tex#L324) |
+| [`Recursive.measuredRegions_eq`](../DFVS/SplitCost.lean#L150-L155) · [statement](../DFVS/SplitCost.lean#L150-L151) · [proof](../DFVS/SplitCost.lean#L152-L155) | [recursive L339](recursive.tex#L339) |
+| [`Recursive.meteredDescend`](../DFVS/SplitCost.lean#L157-L171) | §9 |
+| [`Recursive.meteredDescend_spec`](../DFVS/SplitCost.lean#L173-L196) · [statement](../DFVS/SplitCost.lean#L173-L176) · [proof](../DFVS/SplitCost.lean#L177-L196) | [recursive L352](recursive.tex#L352) |
+| [`Recursive.meteredSplit`](../DFVS/SplitCost.lean#L199-L205) | [guide L100](guide.tex#L100) |
+| [`Recursive.splitCost`](../DFVS/SplitCost.lean#L207) | §9 |
+| [`Recursive.meteredSplit_out`](../DFVS/SplitCost.lean#L209-L218) · [statement](../DFVS/SplitCost.lean#L209-L210) · [proof](../DFVS/SplitCost.lean#L211-L218) | [recursive L269](recursive.tex#L269), [recursive L274](recursive.tex#L274) |
+| [`Recursive.splitCost_le`](../DFVS/SplitCost.lean#L220-L244) · [statement](../DFVS/SplitCost.lean#L220) · [proof](../DFVS/SplitCost.lean#L221-L244) | [recursive L269](recursive.tex#L269), [recursive L274](recursive.tex#L274) |
+| [`Recursive.meteredSplit_spec`](../DFVS/SplitCost.lean#L246-L248) · [statement](../DFVS/SplitCost.lean#L246-L247) · [proof](../DFVS/SplitCost.lean#L248) | §9 |
 
 ## [10. Solving the recurrence](conclusion.tex)
 
@@ -1366,24 +1466,33 @@ Regenerate this file with `./paper/build.sh`.
 | Lean declaration | Manuscript |
 |---|---|
 | [`Recursive.Tracks`](../DFVS/Full.lean#L15) | [conclusion L88](conclusion.tex#L88) |
-| [`Recursive.recombine`](../DFVS/Full.lean#L17-L22) | [guide L101](guide.tex#L101) |
-| [`Recursive.recombine_tracks`](../DFVS/Full.lean#L24-L36) · [statement](../DFVS/Full.lean#L24-L27) · [proof](../DFVS/Full.lean#L28-L36) | [conclusion L101](conclusion.tex#L101) |
-| [`Recursive.measuredSearch`](../DFVS/Full.lean#L38-L50) | [conclusion L97](conclusion.tex#L97), [guide L98](guide.tex#L98) |
-| [`Recursive.measuredSearch_tracks`](../DFVS/Full.lean#L52-L72) · [statement](../DFVS/Full.lean#L52-L54) · [proof](../DFVS/Full.lean#L55-L72) | [conclusion L95](conclusion.tex#L95), [conclusion L101](conclusion.tex#L101) |
-| [`Recursive.algorithm`](../DFVS/Full.lean#L74-L75) | [conclusion L119](conclusion.tex#L119), [guide L97](guide.tex#L97) |
-| [`Recursive.algorithm_spec`](../DFVS/Full.lean#L77-L91) · [statement](../DFVS/Full.lean#L77-L79) · [proof](../DFVS/Full.lean#L80-L91) | [conclusion L118](conclusion.tex#L118), [conclusion L127](conclusion.tex#L127), [guide L22](guide.tex#L22) |
+| [`Recursive.recombine`](../DFVS/Full.lean#L17-L21) | [guide L102](guide.tex#L102) |
+| [`Recursive.recombine_tracks`](../DFVS/Full.lean#L23-L35) · [statement](../DFVS/Full.lean#L23-L26) · [proof](../DFVS/Full.lean#L27-L35) | [conclusion L101](conclusion.tex#L101), [conclusion L113](conclusion.tex#L113) |
+| [`Recursive.measuredSearch`](../DFVS/Full.lean#L37-L49) | [conclusion L97](conclusion.tex#L97), [guide L99](guide.tex#L99) |
+| [`Recursive.measuredSearch_tracks`](../DFVS/Full.lean#L51-L71) · [statement](../DFVS/Full.lean#L51-L53) · [proof](../DFVS/Full.lean#L54-L71) | [conclusion L95](conclusion.tex#L95), [conclusion L101](conclusion.tex#L101) |
+| [`Recursive.algorithm`](../DFVS/Full.lean#L73-L74) | [conclusion L119](conclusion.tex#L119), [guide L98](guide.tex#L98) |
+| [`Recursive.algorithm_spec`](../DFVS/Full.lean#L76-L90) · [statement](../DFVS/Full.lean#L76-L78) · [proof](../DFVS/Full.lean#L79-L90) | [conclusion L118](conclusion.tex#L118), [conclusion L127](conclusion.tex#L127), [guide L22](guide.tex#L22) |
 
 ### [Main](../DFVS/Main.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`dfvs`](../DFVS/Main.lean#L20-L21) | [guide L97](guide.tex#L97), [main L127](main.tex#L127) |
-| [`proposition9`](../DFVS/Main.lean#L25-L37) · [statement](../DFVS/Main.lean#L25-L31) · [proof](../DFVS/Main.lean#L32-L37) | [algorithm L347](algorithm.tex#L347), [algorithm L357](algorithm.tex#L357), [guide L36](guide.tex#L36) |
+| [`dfvs`](../DFVS/Main.lean#L20-L21) | [guide L65](guide.tex#L65), [guide L98](guide.tex#L98), [main L127](main.tex#L127) |
+| [`proposition9`](../DFVS/Main.lean#L25-L37) · [statement](../DFVS/Main.lean#L25-L31) · [proof](../DFVS/Main.lean#L32-L37) | [algorithm L436](algorithm.tex#L436), [algorithm L446](algorithm.tex#L446), [guide L36](guide.tex#L36) |
 | [`theorem1_explicit`](../DFVS/Main.lean#L40-L44) · [statement](../DFVS/Main.lean#L40-L42) · [proof](../DFVS/Main.lean#L43-L44) | [guide L18](guide.tex#L18), [main L143](main.tex#L143), [main L148](main.tex#L148) |
 | [`theorem1`](../DFVS/Main.lean#L47-L51) · [statement](../DFVS/Main.lean#L47-L49) · [proof](../DFVS/Main.lean#L50-L51) | [guide L18](guide.tex#L18), [main L143](main.tex#L143), [main L148](main.tex#L148) |
-| [`theorem2`](../DFVS/Main.lean#L55-L60) · [statement](../DFVS/Main.lean#L55-L57) · [proof](../DFVS/Main.lean#L58-L60) | [compression L349](compression.tex#L349), [guide L20](guide.tex#L20), [main L126](main.tex#L126), [main L135](main.tex#L135) |
+| [`theorem2`](../DFVS/Main.lean#L55-L60) · [statement](../DFVS/Main.lean#L55-L57) · [proof](../DFVS/Main.lean#L58-L60) | [compression L379](compression.tex#L379), [guide L20](guide.tex#L20), [main L126](main.tex#L126), [main L135](main.tex#L135) |
 | [`no_answer_iff`](../DFVS/Main.lean#L62-L68) · [statement](../DFVS/Main.lean#L62-L63) · [proof](../DFVS/Main.lean#L64-L68) | [guide L20](guide.tex#L20), [main L126](main.tex#L126), [main L135](main.tex#L135) |
-| [`multigraph`](../DFVS/Main.lean#L71-L84) · [statement](../DFVS/Main.lean#L71-L74) · [proof](../DFVS/Main.lean#L75-L84) | [compression L289](compression.tex#L289), [guide L20](guide.tex#L20) |
-| [`dfas`](../DFVS/Main.lean#L87-L89) | [compression L348](compression.tex#L348), [main L155](main.tex#L155) |
-| [`corollary10`](../DFVS/Main.lean#L91-L116) · [statement](../DFVS/Main.lean#L91-L95) · [proof](../DFVS/Main.lean#L96-L116) | [compression L295](compression.tex#L295), [compression L308](compression.tex#L308), [guide L38](guide.tex#L38), [main L154](main.tex#L154), [main L161](main.tex#L161) |
+| [`multigraph`](../DFVS/Main.lean#L71-L84) · [statement](../DFVS/Main.lean#L71-L74) · [proof](../DFVS/Main.lean#L75-L84) | [compression L292](compression.tex#L292), [compression L319](compression.tex#L319), [guide L20](guide.tex#L20) |
+| [`dfas`](../DFVS/Main.lean#L87-L89) | [compression L378](compression.tex#L378), [guide L66](guide.tex#L66), [main L155](main.tex#L155) |
+| [`corollary10`](../DFVS/Main.lean#L91-L116) · [statement](../DFVS/Main.lean#L91-L95) · [proof](../DFVS/Main.lean#L96-L116) | [compression L325](compression.tex#L325), [compression L338](compression.tex#L338), [guide L38](guide.tex#L38), [main L154](main.tex#L154), [main L161](main.tex#L161) |
 | [`corollary10_coarse`](../DFVS/Main.lean#L118-L122) · [statement](../DFVS/Main.lean#L118-L119) · [proof](../DFVS/Main.lean#L120-L122) | [guide L38](guide.tex#L38), [main L154](main.tex#L154), [main L161](main.tex#L161) |
+| [`Arcs.collectPair`](../DFVS/Main.lean#L143-L144) (private) | §10 |
+| [`Arcs.collapse`](../DFVS/Main.lean#L148-L149) | [compression L297](compression.tex#L297) |
+| [`Arcs.collectPair_spec`](../DFVS/Main.lean#L151-L167) (private) · [statement](../DFVS/Main.lean#L151-L155) · [proof](../DFVS/Main.lean#L156-L167) | §10 |
+| [`Arcs.collapse_spec`](../DFVS/Main.lean#L169-L172) · [statement](../DFVS/Main.lean#L169-L171) · [proof](../DFVS/Main.lean#L172) | [compression L315](compression.tex#L315) |
+| [`Arcs.collapse_all`](../DFVS/Main.lean#L176-L183) · [statement](../DFVS/Main.lean#L176-L178) · [proof](../DFVS/Main.lean#L179-L183) | [compression L317](compression.tex#L317) |
+| [`dfvsMulti`](../DFVS/Main.lean#L193-L196) | [compression L297](compression.tex#L297), [compression L298](compression.tex#L298), [compression L306](compression.tex#L306), [guide L65](guide.tex#L65) |
+| [`dfvsMulti_eq`](../DFVS/Main.lean#L198-L202) · [statement](../DFVS/Main.lean#L198-L200) · [proof](../DFVS/Main.lean#L201-L202) | [compression L319](compression.tex#L319) |
+| [`multigraph_scan`](../DFVS/Main.lean#L205-L217) · [statement](../DFVS/Main.lean#L205-L208) · [proof](../DFVS/Main.lean#L209-L217) | [compression L305](compression.tex#L305), [compression L312](compression.tex#L312) |
+| [`multigraph_scan_coarse`](../DFVS/Main.lean#L219-L224) · [statement](../DFVS/Main.lean#L219-L221) · [proof](../DFVS/Main.lean#L222-L224) | [compression L305](compression.tex#L305), [compression L312](compression.tex#L312) |

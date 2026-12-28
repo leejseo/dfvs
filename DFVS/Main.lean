@@ -123,3 +123,105 @@ theorem corollary10_coarse (tail head : E → V) {k : ℕ} (hk : 2 ≤ k) :
 
 end
 end DFVS
+
+/-!
+## Vertex deletion with a labelled input scan
+
+The earlier multigraph bound starts with the underlying relation.
+Here we also charge the conversion from labelled arcs. We count one
+visit per label, including parallel copies, and allow one visit per
+vertex for initialization. The counter measures input visits, with
+no assertion about evaluator time or the cost of a Finset insertion.
+-/
+
+namespace DFVS
+open Finset Compression
+
+namespace Arcs
+variable {V E : Type*} [DecidableEq V]
+
+private def collectPair (tail head : E → V) (s : Finset (V × V) × ℕ) (e : E) :=
+  (insert (tail e, head e) s.1, s.2 + 1)
+
+/-- Read each supplied arc label once, retaining a single copy of each
+ordered pair. Loops are retained. -/
+def collapse (tail head : E → V) (es : List E) : Finset (V × V) × ℕ :=
+  es.foldl (collectPair tail head) (∅, 0)
+
+private theorem collectPair_spec (tail head : E → V) (es : List E)
+    (s : Finset (V × V) × ℕ) :
+    let r := es.foldl (collectPair tail head) s
+    (∀ u v, (u,v) ∈ r.1 ↔ (u,v) ∈ s.1 ∨ ∃ e ∈ es, tail e = u ∧ head e = v) ∧
+    r.2 = s.2 + es.length := by
+  induction es generalizing s with
+  | nil => simp
+  | cons e es ih =>
+    obtain ⟨hm,hc⟩ := ih (collectPair tail head s e)
+    simp only [List.foldl_cons, List.length_cons]
+    constructor
+    · intro u v
+      rw [hm]
+      simp [collectPair, or_assoc, or_left_comm, eq_comm]
+    · rw [hc]
+      simp only [collectPair]
+      omega
+
+theorem collapse_spec (tail head : E → V) (es : List E) :
+    (∀ u v, (u,v) ∈ (collapse tail head es).1 ↔ ∃ e ∈ es, tail e = u ∧ head e = v) ∧
+    (collapse tail head es).2 = es.length := by
+  simpa [collapse] using collectPair_spec tail head es (∅, 0)
+
+/-- Enumerating all labels produces precisely the original adjacency
+relation and costs one visit per label, even with repeated endpoints. -/
+theorem collapse_all [Fintype E] (tail head : E → V) :
+    let r := collapse tail head univ.toList
+    (fun u v => (u,v) ∈ r.1) = remaining tail head ∅ ∧ r.2 = Fintype.card E := by
+  obtain ⟨hm,hc⟩ := collapse_spec tail head univ.toList
+  constructor
+  · funext u v
+    exact propext (by simpa [remaining] using hm u v)
+  · simpa using hc
+
+end Arcs
+
+open scoped Classical
+noncomputable section
+universe u
+variable {V E : Type u} [Fintype V] [Fintype E]
+
+/-- Solve vertex deletion on labelled arcs, including the input scan. -/
+def dfvsMulti (tail head : E → V) (k : ℕ) : Run V :=
+  let s := Arcs.collapse tail head univ.toList
+  let r := dfvs (fun u v => (u,v) ∈ s.1) k
+  ⟨r.out, r.work + (Fintype.card V + s.2)⟩
+
+theorem dfvsMulti_eq (tail head : E → V) (k : ℕ) :
+    let r := dfvs (Arcs.remaining tail head ∅) k
+    dfvsMulti tail head k = ⟨r.out, r.work + (Fintype.card V + Fintype.card E)⟩ := by
+  obtain ⟨he,hc⟩ := Arcs.collapse_all tail head
+  simp only [dfvsMulti, he, hc]
+
+/-- The labelled input scan increases the coefficient of k+1 by one. -/
+theorem multigraph_scan (tail head : E → V) (k : ℕ) :
+    Minimum (Arcs.remaining tail head ∅) k (dfvsMulti tail head k) ∧
+    (dfvsMulti tail head k).work ≤
+      2^(k*logStar k + 84*(k+1)) * (Fintype.card V + Fintype.card E) := by
+  rw [dfvsMulti_eq]
+  obtain ⟨hmin,hwork⟩ := multigraph tail head k
+  refine ⟨hmin, ?_⟩
+  have hs : Fintype.card V + Fintype.card E ≤
+      2^(k*logStar k + 83*(k+1)) * (Fintype.card V + Fintype.card E) :=
+    Nat.le_mul_of_pos_left _ (Nat.pow_pos (by decide))
+  refine (Nat.add_le_add hwork hs).trans ?_
+  rw [← add_mul, ← two_mul, ← pow_succ']
+  exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
+
+theorem multigraph_scan_coarse (tail head : E → V) {k : ℕ} (hk : 2 ≤ k) :
+    (dfvsMulti tail head k).work ≤
+      2^(169*k*logStar k) * (Fintype.card V + Fintype.card E) := by
+  have h := coarse_time_asymptotic 1 84 (Fintype.card V) (Fintype.card E) hk
+  simp only [fullTime, one_mul] at h
+  exact (multigraph_scan tail head k).2.trans h
+
+end
+end DFVS

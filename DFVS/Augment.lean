@@ -259,5 +259,111 @@ theorem augment_visits [Fintype N] (g : Network N E) (f : E → ℕ) :
     (g.augment f).2 ≤ Fintype.card N + 2 * Fintype.card E :=
   Nat.add_le_add (card_le_univ _) (Explore.traverse_spec g f).2.2
 
+namespace Explore
+
+/-! ## Building and reusing incidence rows
+The list fold prepends one orientation to the row of its origin.
+The rows are duplicate-free, so viewing them as finite sets requires
+no duplicate elimination. The counter records the number of insertions. -/
+
+abbrev Rows (N E : Type u) := N → Finset (Dart E)
+
+private def push (g : Network N E) (a : (N → List (Dart E)) × ℕ) (d : Dart E) :=
+  let v := origin g d
+  (Function.update a.1 v (d :: a.1 v), a.2+1)
+
+omit [Fintype E] [DecidableEq E] in
+private theorem push_row (g : Network N E) (L : List (Dart E))
+    (a : (N → List (Dart E)) × ℕ) (v : N) :
+    (L.foldl (push g) a).1 v =
+      (L.filter fun d => origin g d == v).reverse ++ a.1 v := by
+  induction L generalizing a with
+  | nil => simp
+  | cons d L ih =>
+    rw [List.foldl_cons, ih]
+    by_cases h : origin g d = v
+    · simp [push,h]
+    · simp [push,h,Function.update_of_ne (Ne.symm h)]
+
+omit [Fintype E] [DecidableEq E] in
+private theorem push_count (g : Network N E) (L : List (Dart E))
+    (a : (N → List (Dart E)) × ℕ) :
+    (L.foldl (push g) a).2 = a.2 + L.length := by
+  induction L generalizing a with
+  | nil => rfl
+  | cons d L ih =>
+    rw [List.foldl_cons, ih, List.length_cons]
+    simp only [push]
+    omega
+
+private def collect (g : Network N E) :=
+  (univ : Finset (Dart E)).toList.foldl (push g) (fun _ => [],0)
+
+omit [DecidableEq E] in
+private theorem row_nodup (g : Network N E) (v : N) : ((collect g).1 v).Nodup := by
+  rw [collect,push_row,List.append_nil]
+  exact List.nodup_reverse.mpr ((Finset.nodup_toList _).filter _)
+
+/-- Construct the incidence table once, independently of the flow. -/
+def rows (g : Network N E) : Rows N E × ℕ :=
+  let r := collect g
+  (fun v => ⟨r.1 v,row_nodup g v⟩,r.2)
+
+omit [DecidableEq E] in
+theorem rows_eq (g : Network N E) : (rows g).1 = outgoing g := by
+  funext v
+  ext d
+  change d ∈ (collect g).1 v ↔ d ∈ outgoing g v
+  simp [collect,push_row,outgoing]
+
+omit [DecidableEq E] in
+theorem rows_count (g : Network N E) : (rows g).2 = 2 * Fintype.card E := by
+  simp [rows,collect,push_count,Dart,Fintype.card_prod]
+
+private def inspectWith (g : Network N E) (tab : Rows N E) (f : E → ℕ)
+    (x : State N E) (d : Dart E) : State N E :=
+  if enabled g f d ∧ target g d ∉ x.seen then
+    ⟨insert (target g d) x.seen, x.todo.erase d ∪ tab (target g d),
+     Function.update x.flow (target g d) (change f (x.flow (origin g d)) d)⟩
+  else ⟨x.seen, x.todo.erase d, x.flow⟩
+
+private def runWith (g : Network N E) (tab : Rows N E) (f : E → ℕ) :
+    ℕ → State N E → State N E × ℕ
+  | 0, x => (x,0)
+  | m+1, x =>
+    if h : x.todo.Nonempty then
+      let y := inspectWith g tab f x (first x.todo h)
+      let r := runWith g tab f m y
+      (r.1,r.2+1)
+    else (x,0)
+
+private theorem runWith_eq (g : Network N E) (f : E → ℕ) (m : ℕ) (x : State N E) :
+    runWith g (outgoing g) f m x = run g f m x := by
+  induction m generalizing x with
+  | zero => rfl
+  | succ m ih =>
+    rw [runWith,run]
+    split
+    · simp only [ih]
+      rfl
+    · rfl
+
+/-- The initial worklist and all newly discovered rows use the same table. -/
+def traverseWith (g : Network N E) (tab : Rows N E) (f : E → ℕ) : State N E × ℕ :=
+  runWith g tab f (2 * Fintype.card E) ⟨{g.src},tab g.src,fun _ => f⟩
+
+theorem traverseWith_eq (g : Network N E) (f : E → ℕ)
+    {tab : Rows N E} (h : tab = outgoing g) :
+    traverseWith g tab f = traverse g f := by
+  subst tab
+  exact runWith_eq g f _ _
+
+/-- Table construction preserves the full traversal state and inspection count. -/
+theorem traverse_rows (g : Network N E) (f : E → ℕ) :
+    traverseWith g (rows g).1 f = traverse g f :=
+  traverseWith_eq g f (rows_eq g)
+
+end Explore
+
 end
 end DFVS.Flow.Network

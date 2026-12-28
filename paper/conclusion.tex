@@ -109,8 +109,8 @@ On success, apply the induction hypothesis to the two children.
 If a child fails, both merges return failure at zero cost. Otherwise
 they use the same $W_0$. By Theorem~\ref{thm:lean-account} the two
 compression procedures return the same answer and the measured work
-is at most the uniform charge. The measured merge multiplies this work
-by $64$, which is at most $128$. Adding the bounds for the split,
+is at most the uniform charge. The merge adds this work directly
+(\lean{Recursive.recombine_tracks}). Adding the bounds for the split,
 the two children and the merge proves the claim.
 \end{proof}
 
@@ -139,8 +139,8 @@ Corollary~\ref{cor:coarse}. The algorithm itself does not depend on $a$.
 \subsection{Small examples}
 The first five proofs in \href{https://github.com/leejseo/dfvs/blob/main/Tests.lean}{\texttt{Tests.lean}}
 use the theorems of Section~\ref{sec:intro} to determine the answers
-independently of how the algorithm orders the vertices. The last two
-evaluate the traversals on explicit adjacency lists.
+independently of how the algorithm orders the vertices. The remaining four
+check graph traversals, interval endpoints and the scan of labelled arcs.
 
 \begin{example}[The empty graph]
 \leanstatement{test1}
@@ -206,4 +206,28 @@ source on the initial stack. On the two-cycle the first step reaches
 the other vertex, whose only successor is the source. Deleting that
 vertex leaves no first step. With both vertices present the ordinary
 search pops each vertex once and examines one entry in each row.
+\end{proof}
+
+\begin{example}[Rounding down to an interval start]
+\leanstatement{test8}
+For $H=10$ and $r=2$, the level-one starts returned by \lean{locate}
+at $0,1,5,6,10$ are $0,1,2,6,10$, respectively. At level two the
+start for $10$ is $1$.
+\end{example}
+\begin{proof}
+\leanproof{test8}
+Since $P_1=4<10\le16=P_2$, the root is at level two. At level one
+the starts are $1,2,6,10$. The index $0$ lies outside the interval
+and gives the default value $0$.
+\end{proof}
+
+\begin{example}[Repeated endpoints]
+\leanstatement{test9}
+Scanning the list $(u,v),(u,v),(v,u),(u,u)$ for distinct vertices
+$u,v$ gives three ordered pairs and four visits.
+\end{example}
+\begin{proof}
+\leanproof{test9}
+The second entry adds one visit and leaves the set unchanged.
+Each other entry adds one visit and one new pair.
 \end{proof}

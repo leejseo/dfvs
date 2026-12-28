@@ -56,3 +56,19 @@ example : let A : Bool → List Bool := fun u => [!u]
     true ∈ (Scan.positive A ∅ [true]).seen ∧
     true ∉ (Scan.positive A {false} [true]).seen ∧
     (Scan.run A ∅ [false]).scans = 4 := by decide
+
+/-- The prescribed residue is 2 modulo 4, with a separate first interval. -/
+example : [locate 10 2 1 0, locate 10 2 1 1, locate 10 2 1 5, locate 10 2 1 6,
+    locate 10 2 1 10, locate 10 2 2 10] = [0,1,2,6,10,1] := by
+  have hi : levels 10 ≤ 2 := levels_le (by decide)
+  have lo : 1 < levels 10 := by
+    by_contra! h
+    exact (by decide : ¬ 10 ≤ period 1) ((le_period_levels _).trans (period_mono h))
+  have level : levels 10 = 2 := by omega
+  simp only [locate,level]
+  decide
+
+/-- Two parallel arcs contribute two visits but only one adjacent pair. -/
+example : let arcs := [(false,true), (false,true), (true,false), (false,false)]
+    let r := Arcs.collapse Prod.fst Prod.snd arcs
+    r.1.card = 3 ∧ r.2 = 4 := by decide

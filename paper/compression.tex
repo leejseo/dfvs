@@ -177,7 +177,8 @@ $2\Psi_{a,34}(k)\card{W_0}N$.
 \begin{proof}
 \leanproof{Compression.measuredOracle_spec,Compression.measuredOracle_bound}
 For each ticket, the measured traversal produces the same state as the
-original traversal (\lean{Profile.execute_spec}). The two procedures use
+original traversal (\lean{Profile.executeVisits_spec},
+\lean{Profile.execute_spec}). The two procedures use
 the same order of tickets and the same acceptance test, so they return
 the same answer to each disjoint call. They therefore stop at the same
 guess, insertion and budget. Every returned set satisfies the current
@@ -192,11 +193,13 @@ restoration at a fixed budget, and finally for the sequence of budgets.
 For a disjoint call on $h$ terminals with budget $b$ and graph size $N'$,
 twice its measured work is at most
 \[
-  2^{1+ab\logstar h+24(h+b)+2h+8(h+b+1)}N'
+  24\cdot 2^{ab\logstar h+24(h+b)+2h+8(h+b+1)}N'
     \le D_{a,34}(h,b,N')\le T_j .
 \]
-Here the exponent counts the factor two, the tickets, the steps per
-ticket, and the cost per step, respectively (\lean{Compression.call_slack}).
+The factor $24$ combines the comparison factor $12$ with the factor
+two needed here. The exponent accounts for the tickets, the steps per
+ticket and the charge per step (\lean{totalVisits_bound},
+\lean{Compression.call_slack}).
 Moreover, $j+1\le2^j$ gives
 \[
   2\bigl(2^{j+1}+3j+10\bigr)N\le 2^{j+5}N\le T_j.
@@ -290,6 +293,33 @@ the image of $e\mapsto(t(e),h(e))$ (\lean{multigraph}). For arc deletion
 we retain the individual arcs. A \emph{feedback arc set} is a set
 $D\subseteq E$ such that the relation given by the arcs of
 $E\setminus D$ is acyclic.
+
+\leandef{Arcs.collapse,dfvsMulti}
+For vertex deletion on labelled input, \lean{dfvsMulti} first scans
+the list of labels. For each $e$ it inserts $(t(e),h(e))$ in a set
+and increments a counter, even if the pair is already present.
+This counts label visits and assigns no separate cost to the
+implementation of set insertion.
+
+\begin{corollary}[Vertex deletion on labelled input]
+\leanstatement{multigraph_scan,multigraph_scan_coarse}
+Let $N=\card V+\card E$. Including the input scan, \lean{dfvsMulti}
+returns a minimum feedback vertex set within budget $k$ or reports
+failure if none exists. Its work is at most
+$2^{k\logstar k+84(k+1)}N$, and at most $2^{169k\logstar k}N$ for $k\ge2$.
+\end{corollary}
+\begin{proof}
+\leanproof{multigraph_scan,multigraph_scan_coarse}
+Induction on the list gives the union of the initial set with the
+pairs on the list and adds the length to the counter
+(\lean{Arcs.collapse_spec}). Enumerating all labels therefore gives
+the underlying adjacency relation and $\card E$ visits
+(\lean{Arcs.collapse_all}). With one unit for each vertex this adds
+exactly $N$ to the work of the relation algorithm and leaves the
+answer unchanged (\lean{dfvsMulti_eq}). The bound in \lean{multigraph}
+is at least $N$, so doubling it suffices. For $k\ge2$ use
+$k+1\le 2k\logstar k$ and $1+2\cdot84=169$.
+\end{proof}
 
 \begin{proposition}[Arc reduction]\label{prop:lean-arcs}
 \leanstatement{Arcs.reduction,corollary10}

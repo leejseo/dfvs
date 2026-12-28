@@ -10,7 +10,8 @@ same pivot.
 \subsection{The two subproblems}
 Write $q$ for the current digraph, $V$ for its vertex set and $q[A]$
 for the subgraph induced by $A$. Put $\nu(A)=\card A+\card{E(q[A])}$
-and $N=\nu(V)$. For disjoint $A,B$ we have
+and $N=\nu(V)=n+m$, where $n=\card V$ and $m=\card{E(q)}$.
+For disjoint $A,B$ we have
 \[
                       \nu(A)+\nu(B)\le N .
 \]
@@ -144,7 +145,7 @@ If $1\le\mu\le k$, the procedure \lean{Recursive.residualSelect} finds
 a pair $R,Y$ with all three properties above.
 \end{proposition}
 \begin{proof}
-\leanproof{Recursive.residualBalanced,Recursive.Order.optimality,Recursive.Order.pick_spec}
+\leanproof{Recursive.residualBalanced,Recursive.Order.optimality}
 Keep the last flow of Section~\ref{sec:flow} with threshold $k$.
 Encoding an optimal side gives a cut of capacity $\mu$, so we cannot
 augment more than $k$ times. At termination \eqref{eq:flow} and
@@ -172,21 +173,40 @@ its encoding is closed and therefore contains all the new original
 nodes. Otherwise the side equals $A_i$. This proves the third property,
 including steps that add only gates.
 
-To find the first heavy side, give each vertex $u$ an entry time $e(u)$.
-It is zero if $s$ reaches $o_u$, is $d+1$ if $o_u$ reaches $t$, and
-otherwise equals $r(o_u)+1$. For $i\le d$, membership in $A_i$ is
-equivalent to $e(u)\le i$ (\lean{Recursive.Order.fromTables_eq}).
-Record one event at $e(u)$ per vertex and one at $\max(e(u),e(w))$
-per arc $uw$. There are $N$ events. Exactly $\nu(A_i)$ occur by
-time $i$ (\lean{Recursive.Order.events_count}).
+\leandef{Recursive.pickTables,Recursive.selectFlow}
+We can find the first heavy side without constructing the whole chain.
+For the final flow, store the set $P$ of nodes reachable from $s$, the
+set $Q$ of nodes from which $t$ is unreachable, and the component
+labels $r$. The second set is the complement of the nodes reached by a
+reverse traversal from $t$. Since $s$ cannot reach $t$, we have
+$P\subseteq Q$. The entry time of a vertex $u$ is
+\[
+ e(u)=\begin{cases}
+ 0          & o_u\in P,\\
+ d+1        & o_u\notin Q,\\
+ r(o_u)+1   & o_u\in Q\setminus P .
+ \end{cases}
+\]
+For $0\le i\le d$, membership in $A_i$ is equivalent to $e(u)\le i$
+(\lean{Recursive.Order.entry_spec}). All these tests use only the
+three stored tables.
 
-Count the events at each index $0,\ldots,d$, ignoring events at $d+1$.
-Scan the cumulative counts to find the first index at which twice
-the count exceeds $N$ (\lean{Recursive.histogram_spec},
-\lean{Recursive.scan_spec}). A first crossing at zero gives
-$(\varnothing,A_0)$, a crossing at $i+1$ gives $(A_i,A_{i+1})$,
-and no crossing gives $(A_d,V)$. The extremal properties of $A_0$
-and $A_d$ justify the first and last cases.
+Record one event at $e(u)$ per vertex and one at $\max(e(u),e(w))$
+per arc $uw$. There are $N$ events. An arc contributes by time $i$
+exactly when both endpoints lie in $A_i$, so the number of events up
+to and including time $i$ is $\nu(A_i)$
+(\lean{Recursive.Order.events_count}).
+
+Count the events at each index $0,\ldots,d$, ignoring those at $d+1$.
+Scan the cumulative counts to find the first index at which twice the
+count exceeds $N$ (\lean{Recursive.scan_spec}). A first crossing at zero
+gives $(\varnothing,A_0)$, a crossing at $i+1$ gives $(A_i,A_{i+1})$,
+and no crossing gives $(A_d,V)$. The extremal properties of $A_0$ and
+$A_d$ justify the first and last cases (\lean{Recursive.Order.pick_spec}).
+For each chosen $A_i$, one pass over $V$ tests whether
+$o_u\in P$ or both $o_u\in Q$ and $r(o_u)<i$. The table procedure
+gives exactly the pair selected from the chain
+(\lean{Recursive.selectFlow_eq}).
 \end{proof}
 
 \subsection{Constructing a good plan}
@@ -252,28 +272,88 @@ Proposition~\ref{prop:selection}. Its work is at most $128(k+1)^3N$.
 \end{lemma}
 \begin{proof}
 \leanproof{Recursive.meteredSplit_out,Recursive.splitCost_le}
-The query and the selection of $R,Y$ use the same final flow
-(\lean{Recursive.rootQuery_final}). Induction on the remaining rounds
-shows that retaining this flow and recording the work leaves the plan
-unchanged (\lean{Recursive.meteredDescend_spec}).
+We count one initial cycle test and the rounds actually performed.
+Within a round, the root query and the selection of the pair use the
+same flow (\lean{Recursive.rootQuery_final}).
 
-Write $d=2n+2$, $w=m+4n$ and let $c_f\le k+1$ count the path searches.
-With a pivot we have $n\ge1$. On success we charge
+\paragraph{Network construction.}
+A round at pivot $v$ uses a network with $d=2n+2$ nodes and $w=m+4n$
+wires. The incidence table for this network has one entry per wire
+orientation, hence $2w$ insertions (\lean{Flow.Network.Explore.rows_count}).
+The reversed network needs another $2w$ insertions. We charge $24N$
+for construction in every round, even when no reverse traversal is
+needed. Indeed $n\ge1$ since we have a pivot, so
+\[
+ d+w+2w+2w=d+5w=22n+5m+2\le24N
+\]
+by \lean{Recursive.indexedSize_le}.
+
+\paragraph{The root query and the choice of sides.}
+The procedure \lean{Recursive.rootStage} builds the forward table once
+and uses it in every test of the capped flow loop. Let $c_f$ be the
+number of tests, including the final one. With the table, the loop
+returns the same final flow or failure and the same counts as the
+original loop (\lean{Flow.Network.cappedWith_eq},
+\lean{Flow.Network.capped_last}). We have
+$c_f\le k+1$, and each test costs at most $d+2w$ visits.
+
+If the loop fails, the round returns no pair and its charge is
+$24N+c_f(d+2w)$. Otherwise the loop supplies the final flow directly
+to the selection procedure. The latter reuses the forward table and
+builds the reverse table to compute $P$ and $Q$. Two depth-first
+forests give the component labels. Each residual adjacency pair comes
+from some wire orientation, so the two forests together cost at most
+$2(d+2w)$ visits (\lean{Flow.Network.numbering_visits}). Including the
+two reachability traversals, this gives four further traversals beyond
+the $c_f$ tests.
+
+On success the query and selection, excluding construction, cost
 \[
  (c_f+4)(d+2w)+N+2(d+1)+2n\ \le\ 80(k+1)N .
 \]
-The four extra traversals compute two reachability tables and two
-depth-first forests. Each residual arc comes from an orientation of
-one of the $w$ wires (\lean{Flow.Network.numbering_visits}).
-The remaining terms pay for recording the events, initializing and
-scanning the histogram, and forming $R$ and $Y$
-(\lean{Recursive.selectionVisits_le}).
+The last three terms allow one increment per event, initialization and
+one scan of the $d+1$ histogram bins, and two passes over the vertices
+to form the selected sides. For the inequality, use $c_f+4\le5(k+1)$,
+$d+2w\le12N$, and $N+2(d+1)+2n\le13N$
+(\lean{Recursive.selectionVisits_le}). The identity
+\lean{Recursive.rootStage_eq} proves that the test fails exactly when
+the root query fails and that success gives the pair of
+Proposition~\ref{prop:selection} with the stated charge.
 
-We charge $8N$ for constructing the network and at most $17N$ for
-the regions. The latter includes eight full scans and at most three
-cycle tests costing at most $3N$ each (\lean{Recursive.regionVisits_le}).
-A failed query needs only the construction and the path searches.
-Thus a round costs at most $105(k+1)N$ (\lean{Recursive.stageVisits_le}).
-Adding the initial pivot test gives
-$3N+105(k+1)^2N\le128(k+1)^3N$.
+\paragraph{Testing the regions.}
+On success, \lean{Recursive.measuredRegions} computes the decision
+and its charge together. We allow $8N$ for boundaries, the partition
+into regions, induced subgraphs and updates of $S,B$. The additional
+charge for testing a region $X$ for cycles is $3\nu(X)$. Put
+$T_L=(B\setminus R)\setminus K$ and $T_D=(B\cap Y)\setminus K$.
+The lists of regions tested, in order, are
+\[
+ \begin{array}{ll}
+ (L,T_L) & \text{if }q[L]\text{ is cyclic},\\
+ (L,D,T_D) & \text{if }q[L]\text{ is acyclic and }q[D]\text{ is cyclic},\\
+ (L,D) & \text{if both are acyclic}.
+ \end{array}
+\]
+Thus each decision agrees with the construction above, and only the
+induced graphs actually tested contribute to the additional charge
+(\lean{Recursive.measuredRegions_eq}). Since $\nu(X)\le N$ for every
+$X\subseteq V$, the regions cost at most $8N+9N=17N$ in all
+(\lean{Recursive.regionVisits_le}).
+
+\paragraph{Total.}
+A successful round costs at most
+\[
+   24N+80(k+1)N+17N\le121(k+1)N .
+\]
+The same bound covers a failed query
+(\lean{Recursive.stageVisits_le}). Induction on the remaining rounds
+now gives the same plan as the unmeasured construction, with work at
+most $121(k+1)N$ times the number of rounds taken
+(\lean{Recursive.meteredDescend_spec}). The initial cycle test and
+pivot selection cost $3N$. An acyclic graph or a cyclic graph at budget
+zero needs no further work. In all other cases there are at most $k+1$
+rounds, so the total is at most
+\[
+                3N+121(k+1)^2N\le128(k+1)^3N .
+\]
 \end{proof}

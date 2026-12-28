@@ -84,6 +84,18 @@ Process that child with the proposed layer \(\widehat L_j\), replace
 the state by the child's output, and set \(u=j-1\). Each iteration
 removes at least one layer, so \lean{walk} allows \(c+1-a\) iterations.
 
+\leandef{locate}
+We can find \(j\) by division. For \(1\le u\le H\) put \(t=P_i\)
+and \(v=r\bmod t\). When \(i<\mu\) and \(v\le u\), take
+\[
+       j=\max\left\{1,\ v+t\left\lfloor\frac{u-v}{t}\right\rfloor\right\}.
+\]
+Otherwise take \(j=1\). Outside \([1,H]\) the function returns \(0\).
+Every start other than \(1\) has the form \(v+kt\). If \(v+kt\le u\),
+division gives \(k\le\lfloor(u-v)/t\rfloor\). Thus \(j\) is the
+largest start at most \(u\) and its interval contains \(u\)
+(\lean{locate_max}, \lean{locate_spec}).
+
 \begin{lemma}[Right-to-left traversal]\label{lem:walk-correct}
 \leanstatement{walk_correct}
 Let \(X_{a-1},\ldots,X_c\) be states. If every child beginning at \(j\)
@@ -226,15 +238,30 @@ enumeration contains no accepted state (\lean{disjoint_correct}).
 Let \(n\) be the number of vertices, \(m\) the number of adjacent ordered
 pairs, and \(N=n+m\). For a side search of budget \(p\), write \(q\)
 for the number of minimum-cut queries and \(f\) for the number of
-distinct sides returned. We charge \(\sigma(p,q,f)\) scans, where
+distinct sides returned. Let \(m'\) count the arcs after suppressing
+those incident with \(C\), and put \(N'=n+m'\). The split network
+has \(d_0=2n+2\) nodes and \(w=m'+4n\) wires. Write \(D\) for the total
+number of augmenting-path tests.
+
+\leandef{treeCharge,scans}
+We use the following charge and a simpler bound for comparison.
+Define
 \begin{align}
  R(p,f)&=(f+1)^2+(f\,2^p+1)^2+(p+2)^2,\notag\\
- \sigma(p,q,f)&=(q+1)(p+2)+R(p,f).\label{eq:scan-tariff}
+ \sigma(p,q,f)&=(q+1)(p+5)+R(p,f).\label{eq:scan-tariff}
 \end{align}
-In \lean{scans}, the term \((q+1)(p+2)\) allows for the network
-traversals. The three terms of \(R\) allow for pairwise comparisons
-of sides, pairwise comparisons of the terminal subsets they generate,
-and local bookkeeping.
+The charge returned by \lean{measuredSides} is
+\[
+            (D+4q)(d_0+2w)+R(p,f)N'.
+\]
+The first term allows for the path tests, construction of the
+network and both incidence tables, and a reverse traversal per query
+(Section~\ref{sec:flow}). The three terms of \(R\) allow for forming
+and comparing sides, comparing the terminal subsets they generate,
+and local bookkeeping. For example, there are at most \(f\) distinct
+boundaries. Computing their positive reachable regions takes at most
+\(2fN'\) visits by \lean{Cut.ahead_visits}, and we allow \(f^2N'\)
+for comparing pairs of rows.
 
 To bound the number of terminal subsets before duplicates are removed,
 consider a trace family with \(p=d+s\). Projection and filtering give
@@ -246,24 +273,20 @@ satisfies \(\card{Y\cap T}\le p\) by the price bound. Thus
 by \lean{family_inputs}. At \(s=0\) the procedure returns
 \(\{\varnothing\}\) directly.
 
-For the network term, let \(D\) count the residual path searches
-across all \(q\) queries. By \lean{Cut.Net.pathSearches_le},
-\(D\le q(p+1)\). The split network has \(2n+2\) nodes and at most \(m+4n\)
-wires. One traversal therefore uses at most
-\(2n+2+2(m+4n)\le 12N\) visits since \(n\ge1\).
-Allowing one additional reverse traversal per query gives the comparison
+By \lean{Cut.Net.pathSearches_le}, \(D\le q(p+1)\). Since
+\(W\ne\varnothing\), we have \(n\ge1\) and \(d_0+2w\le12N'\). Hence
 \begin{align*}
-  &(D+q)\bigl(2n+2+2(m+4n)\bigr)+R(p,f)N\\
-  &\hspace{2em}\le (q+1)(p+2)\,12N+R(p,f)N
-    \le 12\,\sigma(p,q,f)N .
+ (D+4q)(d_0+2w)+R(p,f)N'
+ &\le q(p+5)\,12N'+R(p,f)N'\\
+ &\le 12\,\sigma(p,q,f)N .
 \end{align*}
-Thus \lean{cutVisits} is at most twelve times the charge
-\(\sigma(p,q,f)N\) in \lean{Profile.tariff} (\lean{cutVisits_le}).
-All subsequent bounds use this charge.
+This is the comparison in \lean{cutVisits_le} and \lean{activeVisits_le}.
+We first sum the reference charges \(\sigma(p,q,f)N\) and then apply
+the comparison to the traversal of a whole ticket.
 
-\begin{lemma}[Local charge]\label{lem:local-charge}
+\begin{lemma}[Local reference charge]\label{lem:local-charge}
 \leanstatement{Profile.tariff_le}
-For every ticket and input state, the charge for one interval,
+For every ticket and input state, the reference charge for one interval,
 excluding the recursive calls, is at most \(D_0=2^{8(h+b+1)}N\).
 \end{lemma}
 \begin{proof}
@@ -271,7 +294,7 @@ excluding the recursive calls, is at most \(D_0=2^{8(h+b+1)}N\).
 By \lean{Cut.smallSides_spec}, a side search satisfies
 \(f\le4^p\) and \(q+1\le2\cdot4^p\). Set \(K=2^{3(p+1)}\).
 Then \(q+1\) and \(f+1\) are at most \(2^{2p+1}\), while
-\(p+2\le2^{p+1}\) and \(f\,2^p+1\le2^{3p}+1\).
+\(p+5\le8(p+1)\le 2^{p+3}\le K\) and \(f\,2^p+1\le2^{3p}+1\).
 Thus each factor in \eqref{eq:scan-tariff} is at most \(K\), giving
 \[
            \sigma(p,q,f)\le 4K^2=2^{6(p+1)+2}\le 2^{8(p+1)}
@@ -331,8 +354,7 @@ loop bound with \(v=(i+1)u\). The current call contributes at most
 \(u\le\ell u\), giving a total increase of at most \(\ell(i+2)u\).
 \end{proof}
 
-The run \lean{Profile.execute} starts the counter at \(D_0\) to cover
-ticket preparation and the final test. At the root,
+The reference run \lean{Profile.execute} starts its counter at \(D_0\). At the root,
 Lemmas~\ref{lem:local-charge} and~\ref{lem:metered-traversal} bound
 the resulting charge per branch by
 \[
@@ -342,6 +364,73 @@ the resulting charge per branch by
 since \(H,\mu\le h\) and \(h+1\le 2^h\). This bound and equality of
 the output with that of \lean{Profile.run} hold for each branch
 (\lean{Profile.execute_spec}).
+
+\subsection{The counter used by the solver}
+
+\leandef{Profile.maskTable,Profile.prepareVisits}
+For each ticket we tabulate the masks, starting with \(M_0=W\).
+At step \(i+1<\mu\) form the family of \(a_{i+1}\)-subsets of the
+last mask, append the selected mask and add the size of the family
+to a counter. Induction on the number of appends shows that all
+previous entries are unchanged and the new entry is precisely
+\(M_{i+1}\) (\lean{Profile.maskPrefix_spec}). Reading beyond the
+table gives the empty set, just as in \lean{Profile.masks}.
+The final count is therefore
+\[
+             B=\sum_{i+1<\mu}\binom{\card{M_i}}{a_{i+1}}
+\]
+by \lean{Profile.maskTable_eq}. Put
+\[
+          t=H+1+\sum_{i<\mu}\card{D_{i+1}}.
+\]
+This counts the leaves, a final check and all internal intervals.
+The initial charge is \((B+3t+1)N\). We allow one scan per candidate
+mask, three for locating, indexing and partitioning at each step,
+and one for the final set tests. After the traversal returns the
+state \((X,U)\), add \lean{Cycle.visits} for \(X\). We charge the
+whole cycle test even if another condition would reject the ticket.
+
+\begin{lemma}[Comparison for a ticket]\label{lem:visit-account}
+\leanstatement{Profile.executeVisits_spec,totalVisits_le}
+The run \lean{Profile.executeVisits} returns the same state as
+\lean{Profile.execute}. Its work is at most twelve times the reference
+charge. Summed over all branches, the same bound holds for
+\lean{totalVisits} in terms of \lean{totalWork}.
+\end{lemma}
+\begin{proof}
+\leanproof{Profile.executeVisits_spec,totalVisits_le}
+Every mask lies in \(W\), so at most \(h\) families of size at most
+\(2^h\) contribute to \(B\). Thus \(B\le2^{2h}\)
+(\lean{Profile.maskInputs_le}). Each level has at most \(H\) starts.
+Consequently \(t\le(h+1)^2\le2^{2h}\) by \lean{steps_exp_le}.
+For every \(X\) the final cycle test costs \(c_X\le3N\). Hence
+\[
+      (B+3t+1)N+c_X\le8\cdot2^{2h}N\le D_0
+\]
+by \lean{Profile.setup_cycle_le}.
+
+At a leaf, \lean{measuredFilter} obtains the boundaries and the
+charge from one cut search. At an internal interval starting at
+\(a=1\) we charge \(N\). For \(a>1\) and \(s_J=0\), we return \(\{\varnothing\}\) at zero search cost. Otherwise \lean{measuredCandidate}
+obtains the traces and the charge from one search. The equalities
+\lean{measuredFilter_eq} and \lean{measuredCandidate_eq} show that
+these choices agree with those of the ordinary traversal. Inducting
+on the level now identifies the state and charge with the metered
+traversal using \lean{Profile.visitTariff} (\lean{Profile.runVisitsWith_eq},
+\lean{Profile.runVisits_eq}). The same table supplies the lookups and
+the initial charge (\lean{Profile.prepareVisits_eq}).
+
+Fix \(X\) from the final state of the reference run. At each step
+maintain equality of the two ordinary states and the inequality
+\(v+c_X\le12s\), where \(v,s\) are the current visit and reference
+counters. This holds initially by the bound above. The local comparison
+\lean{Profile.visitTariff_le} preserves it when we add the two charges.
+Both traversals then make the same proposals. Induction on the level
+and, within each level, on the remaining iterations of the loop proves
+the invariant at exit (\lean{walk_compare}, \lean{Profile.metered_compare}).
+Thus the final test is charged on exactly \(X\). Summing the inequalities
+for the individual tickets proves the last assertion.
+\end{proof}
 
 \begin{proposition}[Disjoint compression]\label{prop:disjoint-cost}
 \leanstatement{proposition9}
@@ -355,21 +444,25 @@ otherwise. For each \(\gamma\in\{1,3\}\) its work is at most
 \end{proposition}
 \begin{proof}
 \leanproof{proposition9}
-Discarding the counters gives the same list of states in the same
-order, so the first accepted answer agrees with that of
-\lean{disjointSolver} by \lean{Compression.measuredCall_out}.
-Correctness follows from \eqref{eq:branch-accept} and
-Proposition~\ref{prop:solve-correct}.
+The solver forms one list of states and charges. By
+Lemma~\ref{lem:visit-account}, projecting to states gives the same
+list in the same order as the reference run. Thus the first accepted
+answer agrees with that of \lean{disjointSolver}
+(\lean{Compression.measuredCall_out}). Correctness follows from
+\eqref{eq:branch-accept} and Proposition~\ref{prop:solve-correct}.
 
-The work \lean{totalWork} includes all branches, even those after the
-first success. By Proposition~\ref{prop:branch-count} and the preceding
-bound per branch, the sum is at most
+Summing the charges gives \lean{totalVisits}, including tickets after
+the first success (\lean{Compression.measuredCall_work}). By
+Proposition~\ref{prop:branch-count} and the reference bound per
+ticket, \lean{totalWork} is at most
 \[
       2^{\gamma b\logstar h+24(h+b)+2h+8(h+b+1)}N .
 \]
-The difference between the claimed exponent and this exponent is
-\(2b+26\). Thus the stated bound also covers twice the measured work,
-which we shall use when comparing compression charges. The sharper
-branch count at \(\gamma=1\) in fact gives the same conclusion for
-every integer \(\gamma\ge1\) by monotonicity (\lean{totalWork_le}).
+The claimed exponent exceeds this exponent by \(2b+26\).
+Twice the measured work is at most \(24\) times the reference sum,
+and \(24\le2^5\). Thus the claimed bound covers even twice the
+measured work, as needed in Section~\ref{sec:compression}.
+The branch bound at \(\gamma=1\) gives the comparison for all integers
+\(\gamma\ge1\) by monotonicity (\lean{scaled_totalWork_le},
+\lean{totalVisits_bound}).
 \end{proof}

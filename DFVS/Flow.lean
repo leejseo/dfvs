@@ -159,21 +159,126 @@ private theorem execute_spec (h : g.Feasible f k) (m : ℕ) :
       exact ih (send_spec hp h)
     · exact answer_far h (by assumption) (Nat.le_add_right ..)
 
+/-- A capped augmentation loop keeps the final assignment when it has
+blocked all residual paths. Failure means that one more augmentation is
+possible. We record both the number of tests and their individual visits. -/
+structure Capped (E : Type u) where
+  final : Option (E → ℕ)
+  tests : ℕ
+  visits : ℕ
+
+noncomputable def capped (g : Network N E) : ℕ → (E → ℕ) → Capped E
+  | 0, f =>
+    let a := g.augment f
+    ⟨if a.1.isSome then none else some f, 1, a.2⟩
+  | m+1, f =>
+    let a := g.augment f
+    match a.1 with
+    | none => ⟨some f, 1, a.2⟩
+    | some f' =>
+      let z := g.capped m f'
+      ⟨z.final,z.tests+1,a.2+z.visits⟩
+
+theorem capped_spec (g : Network N E) (m : ℕ) (f : E → ℕ) :
+    (g.capped m f).final.map g.far = (g.execute m f).1 ∧
+    (g.capped m f).tests = (g.execute m f).2 ∧
+    (g.capped m f).visits ≤ (g.capped m f).tests * (Fintype.card N + 2*Fintype.card E) := by
+  induction m generalizing f with
+  | zero =>
+    rw [capped,execute]
+    cases he : (g.augment f).1 with
+    | none =>
+      simp [augment_none.mp he,g.augment_visits f]
+    | some f' =>
+      have hp : g.Can f g.src g.dst := by
+        by_contra hn
+        rw [augment_none.mpr hn] at he
+        contradiction
+      simp [hp,g.augment_visits f]
+  | succ m ih =>
+    rw [capped,execute]
+    cases he : (g.augment f).1 with
+    | none =>
+      rw [dif_neg (augment_none.mp he)]
+      simp [g.augment_visits f]
+    | some f' =>
+      have hp : g.Can f g.src g.dst := by
+        by_contra hn
+        rw [augment_none.mpr hn] at he
+        contradiction
+      have hs : send hp = f' := by simp [send,he]
+      rw [dif_pos hp,hs]
+      obtain ⟨h₁,h₂,h₃⟩ := ih f'
+      simp only
+      refine ⟨h₁,congrArg Nat.succ h₂,?_⟩
+      rw [Nat.succ_mul,add_comm]
+      exact Nat.add_le_add h₃ (g.augment_visits f)
+
+/-- Test and update using a fixed incidence table. -/
+noncomputable def augmentWith (g : Network N E) (tab : Explore.Rows N E) (f : E → ℕ) :
+    Option (E → ℕ) × ℕ :=
+  let r := Explore.traverseWith g tab f
+  (if g.dst ∈ r.1.seen then some (r.1.flow g.dst) else none, r.1.seen.card + r.2)
+
+noncomputable def cappedWith (g : Network N E) (tab : Explore.Rows N E) : ℕ → (E → ℕ) → Capped E
+  | 0, f =>
+    let a := g.augmentWith tab f
+    ⟨if a.1.isSome then none else some f, 1, a.2⟩
+  | m+1, f =>
+    let a := g.augmentWith tab f
+    match a.1 with
+    | none => ⟨some f, 1, a.2⟩
+    | some f' =>
+      let z := g.cappedWith tab m f'
+      ⟨z.final,z.tests+1,a.2+z.visits⟩
+
+omit [Fintype N] in
+theorem cappedWith_eq (g : Network N E) (m : ℕ) (f : E → ℕ) :
+    g.cappedWith (Explore.rows g).1 m f = g.capped m f := by
+  have he (z : E → ℕ) : g.augmentWith (Explore.rows g).1 z = g.augment z := by
+    simp only [augmentWith,Explore.traverse_rows,augment]
+  induction m generalizing f with
+  | zero => simp only [cappedWith,capped,he]
+  | succ m ih => simp only [cappedWith,capped,he,ih]
+
+noncomputable def farWithRows (g : Network N E) (f : E → ℕ) : Finset N :=
+  let tab := (Explore.rows g.reverse).1
+  univ \ (Explore.traverseWith g.reverse tab f).1.seen
+
+theorem farWithRows_eq (g : Network N E) : g.farWithRows = g.far := by
+  funext f
+  simp only [farWithRows,Explore.traverse_rows,far]
+
+/-- One forward table suffices for every test of the capped loop. The
+network charge allows the two incidence tables, the nodes and the wires
+even when the reverse search is skipped. -/
+theorem indexed_cost (g : Network N E) (m : ℕ) (f : E → ℕ) :
+    let z := g.cappedWith (Explore.rows g).1 m f
+    let d := Fintype.card N
+    let w := Fintype.card E
+    d + w + (Explore.rows g).2 + (Explore.rows g.reverse).2 + z.visits ≤
+      (z.tests + 3) * (d + 2*w) := by
+  simp only [cappedWith_eq,Explore.rows_count]
+  rw [add_mul]
+  have := (capped_spec g m f).2.2
+  omega
+
 /-- Farthest minimum cut capped at budget p. -/
 noncomputable def query (g : Network N E) (p : ℕ) : Option (Finset N) :=
-  (g.execute p (fun _ => 0)).1
+  (g.capped p (fun _ => 0)).final.map g.far
 
 noncomputable def calls (g : Network N E) (p : ℕ) : ℕ :=
-  (g.execute p (fun _ => 0)).2
+  (g.capped p (fun _ => 0)).tests
 
 theorem calls_le (g : Network N E) (p : ℕ) : g.calls p ≤ p+1 :=
-  execute_bound g p _
+  (capped_spec g p _).2.1.trans_le (execute_bound g p _)
 
 theorem query_spec (g : Network N E) (p : ℕ) (_hne : g.src ≠ g.dst) :
     (g.query p = none → ∀ X, g.Side X → g.cut X ≤ p → False) ∧
     (∀ A, g.query p = some A → g.Side A ∧ g.cut A ≤ p ∧
       (∀ X, g.Side X → g.cut A ≤ g.cut X) ∧
       ∀ X, g.Side X → g.cut X ≤ g.cut A → X ⊆ A) := by
-  simpa only [Nat.zero_add, Answer, query] using execute_spec (zero_feasible g) p
+  rw [query,(capped_spec g p _).1]
+  simpa only [Nat.zero_add, Answer] using execute_spec (zero_feasible g) p
 
 end DFVS.Flow.Network

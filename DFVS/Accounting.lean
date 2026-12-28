@@ -15,7 +15,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 variable {h b a i n m : ℕ}
 
 def scans (t : ℕ) (out : SearchResult V) : ℕ :=
-  (out.calls+1) * (t+2) + (out.family.card+1)^2 +
+  (out.calls+1) * (t+5) + (out.family.card+1)^2 +
   (out.family.card * 2^t + 1)^2 + (t+2)^2
 
 theorem scans_le (G : V → V → Prop) (W S T U : Finset V) (t : ℕ) :
@@ -28,8 +28,13 @@ theorem scans_le (G : V → V → Prop) (W S T U : Finset V) (t : ℕ) :
   have h4 : 2*4^t ≤ K := by
     rw [show (4:ℕ) = 2^2 by rfl,← pow_mul,← pow_succ']
     exact Nat.pow_le_pow_right (by decide) (by omega)
-  have hk : t+2 ≤ K := (Nat.lt_two_pow_self (n := t+1)).trans_le
-    (Nat.pow_le_pow_right (by decide) (by omega : t+1 ≤ 3*(t+1)))
+  have hk : t+5 ≤ K := by
+    calc
+      _ ≤ 2^3 * (t+1) := by omega
+      _ ≤ 2^3 * 2^t := Nat.mul_le_mul_left _ Nat.lt_two_pow_self
+      _ = 2^(3+t) := (pow_add ..).symm
+      _ ≤ K := Nat.pow_le_pow_right (by decide) (by omega)
+  have hk' : t+2 ≤ K := by omega
   have hf' : res.family.card + 1 ≤ K := by
     have : 0 < (4:ℕ)^t := Nat.pow_pos (by decide)
     omega
@@ -45,7 +50,7 @@ theorem scans_le (G : V → V → Prop) (W S T U : Finset V) (t : ℕ) :
   change scans t res ≤ _
   unfold scans
   refine (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add hp
-    (Nat.pow_le_pow_left hf' 2)) (Nat.pow_le_pow_left he 2)) (Nat.pow_le_pow_left hk 2)).trans ?_
+    (Nat.pow_le_pow_left hf' 2)) (Nat.pow_le_pow_left he 2)) (Nat.pow_le_pow_left hk' 2)).trans ?_
   rw [show K^2 + K^2 + K^2 + K^2 = 2^2 * K^2 by ring]
   unfold K
   rw [← pow_mul,← pow_add]

@@ -17,8 +17,7 @@ def Tracks {V : Type*} (r s : Run V) := r.out = s.out ∧ r.work ≤ 128*s.work
 def recombine (k : ℕ) (p : Plan q) (l : Run p.left.V) (r : Run p.right.V) : Run q.V :=
   match l.out, r.out with
   | some Y, some Z =>
-    let z := measuredOracle q.G (p.S ∪ promote p.A Y ∪ promote p.B Z) k
-    ⟨z.out,64*z.work⟩
+    measuredOracle q.G (p.S ∪ promote p.A Y ∪ promote p.B Z) k
   | _,_ => ⟨none,0⟩
 
 theorem recombine_tracks (ha : 1 ≤ a) (p : Plan q)
@@ -33,7 +32,7 @@ theorem recombine_tracks (ha : 1 ≤ a) (p : Plan q)
   · exact ⟨rfl,Nat.zero_le _⟩
   · rename_i Y Z
     obtain ⟨he,ht⟩ := measuredOracle_spec ha q.G (p.S ∪ promote p.A Y ∪ promote p.B Z) k
-    exact ⟨he,Nat.mul_le_mul (by decide) ht⟩
+    exact ⟨he,ht.trans (Nat.le_mul_of_pos_left _ (by decide))⟩
 
 def measuredSearch :
     ℕ → (q : Graph.{u}) → ℕ → Run q.V

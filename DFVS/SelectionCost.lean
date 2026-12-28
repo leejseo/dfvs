@@ -1,4 +1,5 @@
 import DFVS.Select
+import DFVS.Blocks
 
 /-!
 # Sharing the last flow between the root query and the median scan
@@ -25,8 +26,8 @@ theorem rootQuery_final :
     let f := finalFlow q v B k
     if g.Can f g.src g.dst then none else some (decode (g.far f)) := by
   let g := rootNet q v B k
-  change (g.execute k (fun _ => 0)).1.map decode = _
-  rw [lastFlow_eq]
+  change (g.query k).map decode = _
+  rw [query,(capped_spec g k _).1,lastFlow_eq]
   dsimp only [finalFlow]
   split <;> rfl
 
@@ -42,6 +43,39 @@ theorem entry_lookup (o : Order q v B k) (u : q.V) :
       else Fintype.card (Node q.V)+1 := by
   unfold Order.entry srcTable
   simp only [(Explore.traverse_spec (rootNet q v B k) (finalFlow q v B k)).2.1,mem_far,ite_not]
+
+/-- The event and output passes take already computed tables. In particular,
+neither function passed to map or filter below performs a graph traversal. -/
+def pickTables (q : Graph) (src far : Finset (Node q.V)) (rank : Node q.V → ℕ) :
+    Finset q.V × Finset q.V :=
+  let d := Fintype.card (Node q.V)
+  let entry := fun u : q.V =>
+    if orig u ∈ src then 0 else if orig u ∉ far then d+1 else rank (orig u)+1
+  let events := (univ : Finset q.V).toList.map entry ++
+    (edges q.G).toList.map (fun e => max (entry e.1) (entry e.2))
+  let side := fun i : ℕ =>
+    univ.filter fun u : q.V => orig u ∈ src ∨ (rank (orig u) < i ∧ orig u ∈ far)
+  let a := histogram (d+1) events
+  match (scan a q.size (d+1)).1 with
+  | none => (side d,univ)
+  | some 0 => (∅,side 0)
+  | some (i+1) => (side i,side (i+1))
+
+/-- Prepare the forward, reverse and SCC tables once for the returned flow. -/
+def selectFlow (q : Graph) (g : Flow.Network (Node q.V) (Edge q.G)) (f : Edge q.G → ℕ)
+    (tab : Explore.Rows (Node q.V) (Edge q.G)) :=
+  let src := (Explore.traverseWith g tab f).1.seen
+  let far := g.farWithRows f
+  let rank := (numbering g f).rank
+  pickTables q src far rank
+
+theorem selectFlow_eq (q : Graph) (v : q.V) (B : Finset q.V) (k : ℕ) :
+    selectFlow q (rootNet q v B k) (finalFlow q v B k) (Explore.rows (rootNet q v B k)).1 =
+      Order.pick (q := q) (v := v) (B := B) (k := k) (numbering _ _) := by
+  unfold selectFlow Order.pick mass
+  rw [Explore.traverse_rows,farWithRows_eq]
+  rw [induce_univ]
+  rfl
 
 /-- Graph scans for augmenting paths, the two reachability tables, and the two
 DFS passes for the reverse topological SCC numbering. Include the histogram increments, one

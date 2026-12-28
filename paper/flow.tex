@@ -63,46 +63,96 @@ follows from \eqref{eq:flow}.
 
 \subsection{The largest minimum cut side}
 
+Fix a threshold $p\ge0$. The procedure \lean{Flow.Network.cappedWith}
+takes an incidence table, a bound $b$ on the number of augmentations
+still allowed, and a current flow $f$. It returns an optional final
+flow, the number of path tests and the sum of the visits in those tests.
+Each iteration runs the traversal of Section~\ref{sec:augment} once.
+If it finds no path, the procedure returns $f$. If it finds a path
+and $b>0$, the next iteration uses the updated flow from that traversal,
+the same table and the bound $b-1$. If it finds a path and $b=0$, the
+procedure returns no flow. In this last case the path certifies that
+the cut budget is too small.
+
 \begin{proposition}[Capped query]
 \leanstatement{Flow.Network.query_spec,Flow.Network.calls_le}
-Starting with zero flow, the algorithm tests for an augmenting path at
-most $p+1$ times. It reports failure exactly when every cut has capacity
-greater than $p$. Otherwise one reverse traversal gives the largest
-source side of a minimum cut.
+Starting with zero flow and $b=p$, the query tests for an augmenting
+path at most $p+1$ times. It reports failure exactly when every cut
+has capacity greater than $p$. Otherwise one reverse traversal gives
+the largest source side of a minimum cut.
 \end{proposition}
 \begin{proof}
 \leanproof{Flow.Network.query_spec,Flow.Network.calls_le}
-Suppose the current flow has value $j$ and we may still augment $b$
-times. The threshold is $j+b$, initially $p$. If the search finds an
-augmenting path and $b>0$, send one unit and recurse with parameters
-$j+1,b-1$. The threshold stays fixed. If the search finds a path and
-$b=0$, the path certifies that
-a flow of value $j+1$ exists. Every cut then exceeds the threshold.
+Suppose the current flow has value $j$. Initially $j+b=p$. Each
+augmentation increases $j$ by one and decreases $b$ by one, preserving
+the sum. If the search finds a path with $b=0$, a flow of value
+$j+1=p+1$ exists. Every cut then exceeds the threshold.
 
 If there is no augmenting path, let $F$ consist of all nodes from which
-$t$ is unreachable in the residual graph. Reversing every network arc
-and interchanging $s$ and $t$ reverses the residual relation. Hence $F$
-is the complement of the set reached by a search from $t$ in the reversed
-network (\lean{Flow.Network.mem_far}). We have $s\in F$ and $t\notin F$.
-Any positive term of $r_f(F)$ would give a residual step out of $F$ and
-thus a walk to $t$. Consequently $r_f(F)=0$, so \eqref{eq:flow} gives
-a cut of capacity $j$. This is minimum. Every other minimum source side
-also has residual capacity zero, so no residual step leaves it. Since
-it excludes $t$, it lies in $F$.
+$t$ is unreachable in the residual graph. Reversing every wire and
+interchanging $s$ and $t$ reverses the residual relation. Hence $F$
+is the complement of the set reached by a search from $t$ in the
+reversed network (\lean{Flow.Network.mem_far}). We have $s\in F$ and
+$t\notin F$. Any positive term of $r_f(F)$ would give a residual step
+out of $F$ and thus a walk to $t$. Consequently $r_f(F)=0$, so
+\eqref{eq:flow} gives a minimum cut of capacity $j\le p$. Every other
+minimum source side also has residual capacity zero, so no residual
+step leaves it. Since it excludes $t$, it lies in $F$.
 
 These cases prove correctness by induction on $b$
-(\lean{Flow.Network.execute_spec}). Each call that recurses uses one
-test and decreases $b$ by one. The last call also uses one test,
-even when $b=0$. The counter in \lean{Flow.Network.execute}
-counts these tests separately from the reverse traversal. A successful
-test supplies the updated flow, so the count assumes that we reuse its
-result (\lean{Flow.Network.execute_bound}).
+(\lean{Flow.Network.execute_spec}). Each recursive step uses one test
+and reduces $b$ by one. The last step also uses one test, giving the
+bound $p+1$.
 \end{proof}
+
+\paragraph{Counting the visits.}
+Write $d=\card{V'}$ and $w=\card{E'}$ for the number of nodes and
+wires. Let $c$ be the number of path tests and $J$ the sum of their
+visit counts. The reverse traversal that recovers $F$ is separate.
+
+\begin{lemma}[Incidence tables and path tests]
+\leanstatement{Flow.Network.capped_spec,Flow.Network.indexed_cost}
+Using a single forward incidence table throughout the loop preserves
+the cut answer and test count. The tests use $J\le c(d+2w)$ visits.
+Allowing one visit per node and wire for network construction and
+including the insertions for both incidence tables gives
+\[
+             d+w+2w+2w+J\le(c+3)(d+2w).
+\]
+\end{lemma}
+\begin{proof}
+\leanproof{Flow.Network.capped_spec,Flow.Network.indexed_cost}
+First consider the loop \lean{Flow.Network.capped} with incidence
+sets defined by the origins of the orientations. Induct on $b$ to
+compare it with the recursion \lean{Flow.Network.execute}, which
+returns the cut answer and test count directly. In either terminating
+case both count one test. If the test found no path, applying the
+reverse search to the retained flow gives the same set $F$ as the
+direct recursion. If the test found a path at $b=0$, both procedures
+report that the cut budget is too small. In the recursive case the traversal supplies
+the flow used in the next call of the direct recursion. The induction
+hypothesis gives the same cut answer and the same count after adding
+one test. That test uses at most $d+2w$ visits, so summing the visit
+counts gives $J\le c(d+2w)$.
+
+By the equality of the two traversals in Section~\ref{sec:augment},
+the test with stored rows gives the same result at every flow.
+Induction on $b$ therefore preserves all three outputs of the loop
+(\lean{Flow.Network.cappedWith_eq}). The corresponding equality on
+the reversed network preserves $F$ (\lean{Flow.Network.farWithRows_eq}).
+Each table takes $2w$ insertions, so the additional charge is
+$d+5w\le3(d+2w)$. This allowance includes both tables even when
+the query fails.
+\end{proof}
+
+When the query returns a cut, the reverse traversal uses at most
+$d+2w$ further visits. We can therefore charge $(c+4)(d+2w)$ for
+network construction, the two tables and all traversals of one query.
 
 \subsection{Encoding vertex boundaries}
 
-Return to a digraph with $n$ vertices and $m$ arcs. The query
-\lean{Cut.Req} requires a side $A$ containing the sources $S$ and
+Return to a digraph with $n$ vertices and $m$ arcs. The constraints
+\lean{Cut.Req} require a side $A$ containing the sources $S$ and
 the prescribed set $I$, disjoint from the excluded set $D$, with no
 protected vertex of $W$ on its boundary and no arc from $A$ to a
 forbidden destination in $U$. For a terminal set $T$ the cost is
@@ -163,10 +213,43 @@ Decoding preserves inclusion and recovers each encoded vertex side.
 The decoded optimum thus contains every optimum.
 \end{proof}
 
-Replacing each query in the binary search by its network implementation
-leaves the returned family unchanged (\lean{Cut.Net.search_eq}). The
-counter \lean{Cut.Net.pathSearches} adds the tests at the current node
-to those of its children whenever the search branches. Induction on
-the depth gives at most $p+1$ tests per node, hence at most
-$(2\cdot4^p-1)(p+1)$ tests altogether (\lean{Cut.Net.pathSearches_bound}).
-There is at most one additional reverse traversal per node.
+\subsection{Counting tests during the cut search}
+
+\begin{proposition}
+\leanstatement{Cut.Net.countedSearch_eq,Cut.Net.pathSearches_bound}
+One traversal of the search tree returns the family of sides, the
+number $q$ of cut queries and the total number $D$ of path tests.
+For the search of Proposition~\ref{prop:cuts-cover},
+\[
+            D\le q(p+1)\le(2\cdot4^p-1)(p+1).
+\]
+\end{proposition}
+\begin{proof}
+\leanproof{Cut.Net.countedSearch_eq,Cut.Net.pathSearches_bound}
+At a node, \lean{Cut.Net.countedQuery} builds the forward table and
+runs the capped loop once. If the loop retains a flow, the reverse
+search and decoding give the answer to the vertex query. Otherwise
+the query fails. In either case the same run supplies the number
+$c$ of path tests at this node.
+
+Induct on the remaining depth. A leaf contributes one query and $c$
+tests, and returns the empty family on failure or the singleton
+family containing its answer on success. These rules also apply when
+the depth limit is zero. At an internal node the decoded side and
+the first undecided boundary vertex determine exactly the same two
+children as in the original search. Run each child once. If their
+counts are $(q_1,D_1)$ and $(q_2,D_2)$, take the union of their
+families and return the counts
+\[
+                 q=1+q_1+q_2,\qquad D=c+D_1+D_2.
+\]
+Thus \lean{Cut.Net.countedSearch} gives the same family and query
+count as the original search and the same total as the separate
+recursion \lean{Cut.Net.pathSearches}. Since $c\le p+1$ at every
+node, $D\le q(p+1)$. The bound on $q$ follows from
+Proposition~\ref{prop:cuts-cover} and \lean{Cut.Net.search_eq}.
+\end{proof}
+
+Summing the per-query charges gives $(D+4q)(d+2w)$ for the network
+operations. The same traversal supplies the family used in the
+subsequent comparisons (\lean{measuredSides_eq}).

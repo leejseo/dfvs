@@ -1,4 +1,4 @@
-import DFVS.Accounting
+import DFVS.Visits
 
 /-!
 # Measuring disjoint calls throughout iterative compression
@@ -88,51 +88,42 @@ variable [DecidableEq V]
 /-- Run every ticket in the same order, including all unsuccessful tickets.
 The measured traversal produces the graph state used by the validity test. -/
 def measuredCall (G : V → V → Prop) (W : Finset V) (b : ℕ) : Run V :=
-  let n := Fintype.card V
-  let m := arcCount G
-  let xs := (univ : Finset (Branch W.card b)).toList.map
-    (fun q => (q.1.execute G W n m q.2).1)
-  ⟨(xs.find? fun x => decide (accept G W b x)).map Prod.fst,
-    totalWork G W b n m⟩
+  let rows := (univ : Finset (Branch W.card b)).toList.map
+    (fun q => q.1.executeVisits G W q.2)
+  let xs := rows.map Prod.fst
+  ⟨(xs.find? fun x => decide (accept G W b x)).map Prod.fst, (rows.map Prod.snd).sum⟩
+
+theorem measuredCall_work (G : V → V → Prop) (W : Finset V) (b : ℕ) :
+    (measuredCall G W b).work = totalVisits G W b := by
+  classical
+  simp only [measuredCall,List.map_map,Function.comp_def,totalVisits]
+  rw [← List.sum_toFinset _ (nodup_toList _),toList_toFinset]
 
 theorem measuredCall_out (hW : W.Nonempty) (b : ℕ) :
     (measuredCall G W b).out = disjointSolver G W b := by
-  have he : (fun q : Branch W.card b =>
-      (q.1.execute G W (Fintype.card V) (arcCount G) q.2).1) = output G W b := by
+  let _ : Nonempty V := ⟨hW.choose⟩
+  have he : (fun q : Branch W.card b => (q.1.executeVisits G W q.2).1) = output G W b := by
     funext q
-    exact (q.1.execute_spec _ _ _ _ _ (card_pos.mpr hW)).1
-  simp only [measuredCall,disjointSolver,he]
+    exact (q.1.executeVisits_spec G W q.2 le_rfl).1.trans
+      (q.1.execute_spec G W _ _ q.2 (card_pos.mpr hW)).1
+  simp only [measuredCall,List.map_map,Function.comp_def,disjointSolver,he]
+
+/-- The factor two leaves room for restoration and intersection tests. -/
+private theorem call_slack (hW : W.Nonempty) (ha : 1 ≤ a) (b : ℕ) :
+    2 * (measuredCall G W b).work ≤ disjointTime a 34 W.card b
+      (Fintype.card V) (arcCount G) := by
+  rw [measuredCall_work]
+  exact totalVisits_bound G W b hW a ha
 
 theorem measuredCall_le (hW : W.Nonempty) (ha : 1 ≤ a) (b : ℕ) :
     (measuredCall G W b).work ≤ disjointTime a 34 W.card b (Fintype.card V) (arcCount G) :=
-  totalWork_le G W b _ _ hW a ha
+  (Nat.le_mul_of_pos_left _ (by decide : 0 < 2)).trans (call_slack hW ha b)
 
 private theorem measuredCall_budget (G : V → V → Prop) (W : Finset V) (b : ℕ)
     (X : Finset V) (h : (measuredCall G W b).out = some X) : X.card ≤ b := by
   obtain ⟨x,hx,rfl⟩ := Option.map_eq_some_iff.mp h
   have hh := List.find?_some hx
   exact (of_decide_eq_true hh).2.1
-
-/-- Slack in the exponent of totalWork_le pays for extra scans. -/
-private theorem call_slack (hW : W.Nonempty) (ha : 1 ≤ a) (b : ℕ) :
-    2 * (measuredCall G W b).work ≤ disjointTime a 34 W.card b
-      (Fintype.card V) (arcCount G) := by
-  let n := Fintype.card V
-  let m := arcCount G
-  have hc : Fintype.card (Branch W.card b) ≤ 2^(a*b*logStar W.card + 24*(W.card+b)) := by
-    apply (branches_sharp _ _).trans
-    exact Nat.pow_le_pow_right (by decide) (Nat.add_le_add_right
-      (Nat.mul_le_mul_right _ (Nat.le_mul_of_pos_left _ ha)) _)
-  have hs : totalWork G W b n m ≤ Fintype.card (Branch W.card b) *
-      (2^(2*W.card) * Profile.allowance W.card b n m) := by
-    unfold totalWork
-    apply (sum_le_card_nsmul _ _ _ (fun q _ =>
-      (q.1.execute_spec G W n m q.2 (card_pos.mpr hW)).2)).trans
-    rw [card_univ,nsmul_eq_mul,Nat.cast_id]
-  refine (Nat.mul_le_mul_left 2 (hs.trans (Nat.mul_le_mul_right _ hc))).trans ?_
-  unfold Profile.allowance disjointTime
-  rw [← mul_assoc,← mul_assoc,← mul_assoc,← pow_succ',← pow_add,← pow_add]
-  exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
 
 end Calls
 
