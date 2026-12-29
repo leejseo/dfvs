@@ -3,7 +3,8 @@ set -eu
 cd "$(dirname "$0")/.."
 mkdir -p tmp/pdfs output/pdf
 ./runlean lake build
-./runlean paper/Index.lean >tmp/pdfs/index.tsv
+./frontier/build.sh
+./frontier/env.sh lean -R . paper/Index.lean >tmp/pdfs/index.tsv
 python3 paper/index.py
 cd paper
 for pass in 1 2 3; do

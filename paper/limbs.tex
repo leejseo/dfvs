@@ -1,0 +1,171 @@
+\section{Addition in short words}\label{sec:limbs}
+
+We retain $Q=n+\ell+1$, $q=\lfloor\log_2 Q\rfloor$, the transition
+bound $T$ and the word width $w$ of Section~\ref{sec:words}. We study
+the cost of representing one $w$-bit integer by an array of shorter
+words. We give a transition rule for addition and use it to reproduce
+the serial number of the indexed machine. This analysis concerns
+scalar arithmetic. It leaves open how to address all the machine's
+banks and store its return labels using only short words.
+
+\subsection{Representation and capacity}
+
+\leandef{Indexed.Limb.width,Indexed.Limb.count,Indexed.Limb.Scalar}
+Set
+\[
+       r=q+1,\qquad R=2^r,\qquad L=285(k+1)^2 .
+\]
+A limb is one digit in base $R$, stored in $r$ bits. In a vector
+$x$ of $L$ limbs we put the least significant digit first. Write
+\[
+       P_i(x)=\sum_{j=0}^{i-1} R^j x_j,\qquad V(x)=P_L(x).
+\]
+In particular $0\le P_i(x)<R^i$ for $0\le i\le L$, by induction
+on $i$ (\lean{Indexed.Limb.partialValue_lt}).
+
+\begin{lemma}[Capacity of one vector]
+\leanstatement{Indexed.Limb.scalar_capacity,Indexed.Limb.cursor_bound}
+Every integer $u$ in the interval $0\le u<2^w$ can be written as $V(x)$ for a vector $x$ of $L$ limbs.
+If $k\le n$, a cursor taking values in $\{0,\ldots,L\}$ fits in
+$2r+9$ bits.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Limb.scalar_capacity,Indexed.Limb.cursor_bound}
+Since $\logstar k\le k$, the width estimate in
+Section~\ref{sec:words} gives
+\[
+  w\le k^2+282(k+1)+3q\le 285(k+1)^2(q+1)=Lr.
+\]
+For $0\le u<2^w$, put $x_j=\lfloor u/R^j\rfloor\bmod R$.
+Euclidean division (\lean{Indexed.Limb.partialValue_encode}) gives
+$P_i(x)+R^i\lfloor u/R^i\rfloor=u$ by induction. The quotient
+vanishes at $i=L$, proving $V(x)=u$ (\lean{Indexed.Limb.value_ofWord}). Finally, if $k\le n$ then
+$k+1\le Q<2^r$, whence $L<2^{9+2r}$.
+\end{proof}
+
+\subsection{The carry loop}
+
+\leandef{Indexed.Limb.State,Indexed.Limb.step}
+The adder receives two vectors $x,y$ of equal length and an arbitrary
+destination vector $z$ of that length. The cursor $i$ and the carry
+$c$ both start at zero. A transition with $i<L$ reads $x_i,y_i$,
+forms $u=x_i+y_i+c$, writes $u\bmod R$ to $z_i$, replaces $c$ by
+$\lfloor u/R\rfloor$ and advances $i$ by one. The state is terminal
+at $i=L$. The old contents of $z$ play no role in the calculation.
+
+\begin{proposition}[Addition with carry]
+\leanstatement{Indexed.Limb.first,Indexed.Limb.run_spec,Indexed.Limb.sum_words}
+The first halt occurs after exactly $L$ transitions. Each transition
+uses two limb reads and one limb write. The digit arithmetic needs at
+most $r+1$ bits. At the halt,
+\[
+                  V(z)+R^L c=V(x)+V(y).
+\]
+In particular, if the sum fits in $w$ bits the final carry is zero
+and the destination holds the sum.
+\end{proposition}
+\begin{proof}
+\leanproof{Indexed.Limb.first,Indexed.Limb.run_spec,Indexed.Limb.sum_words}
+Both additions use operands extended by zeros to $r+1$ bits.
+The intermediate values are bounded by
+$(R-1)+(R-1)+1=2R-1$. Truncation to $r$ bits and a right shift by
+$r$ bits therefore give the remainder and the one-bit quotient
+(\lean{Indexed.Limb.wide_exact}, \lean{Indexed.Limb.split}).
+
+After $i$ transitions the cursor equals $i$ and \lean{Indexed.Limb.invariant} gives
+\[
+                P_i(z)+R^i c=P_i(x)+P_i(y).
+\]
+The assertion holds initially since all three empty sums vanish.
+Writing at $i$ leaves $P_i(z)$ unchanged
+(\lean{Indexed.Limb.partialValue_set}). If the new digit and
+carry are $z_i'$ and $c'$, then
+$R^i z_i'+R^{i+1}c'=R^i(x_i+y_i+c)$.
+Substituting this equation gives the assertion for $i+1$.
+The cursor test proves the exact stopping time. At $i=L$ the
+identity gives the full sum. For a sum below $2^w\le R^L$ it forces
+$c=0$ (\lean{Indexed.Limb.run_exact}).
+\end{proof}
+
+\subsection{Cost of repeated arithmetic}
+
+\begin{lemma}[Polynomial overhead]
+\leanstatement{Indexed.Limb.short_word_overhead,Indexed.Limb.polynomial_overhead}
+For nonnegative integers $C,d$ and $u\le C L^d$,
+\[
+          Tu\le 2^{k\logstar k+(264+9d+C)(k+1)}Q .
+\]
+For $u=L^d$ one may omit the term $C$ in the exponent.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Limb.short_word_overhead,Indexed.Limb.polynomial_overhead}
+The inequalities $285\le 2^9$ and $k+1\le 2^k$ give
+$L\le 2^{9+2k}\le 2^{9(k+1)}$. Raise this bound to the power $d$
+and multiply by $T$. For the general case use $C\le 2^{C(k+1)}$.
+\end{proof}
+
+\leandef{Indexed.Limb.initStep,Indexed.Limb.serialStep}
+For the serial number we keep three vectors. The initialization
+pass writes zero to every limb of the first vector and puts the
+representation of one in the second. At each index it makes both
+writes in the same transition. The third vector may contain arbitrary
+data. We repeatedly add the constant second vector to the current
+counter, using the spare vector as the destination. On writing the
+last digit we exchange the roles of the counter and destination
+and reset the cursor and carry.
+
+\begin{proposition}[Serial number]
+\leanstatement{Indexed.Limb.serial_run,Indexed.Limb.serial_from_scratch}
+For $0\le t\le T$, after initialization and $t$ additions the
+counter agrees with the serial field after $t$ transitions from
+\lean{Indexed.WordRAM.boot}. Starting with three arbitrary vectors,
+the number of limb transitions is
+\[
+                (t+1)L\le 2^{k\logstar k+274(k+1)}Q .
+\]
+\end{proposition}
+\begin{proof}
+\leanproof{Indexed.Limb.serial_run,Indexed.Limb.serial_from_scratch}
+After $i$ initialization steps the first $i$ digits represent zero
+in the first vector and, for $i>0$, one in the second. Thus the
+initialization takes $L$ steps (\lean{Indexed.Limb.seed_spec}). During an addition the vectors keep
+their roles until the cursor reaches $L$. The carry loop then gives
+the next counter value and the old counter becomes the scratch
+vector for the next pass (\lean{Indexed.Limb.serial_pass}). Since $t\le T<2^w$, no increment through
+time $t$ overflows. Induction gives the value $t$
+(\lean{Indexed.Limb.serial_value}), which equals the serial field
+by \lean{Indexed.WordRAM.run}. The additions cost $tL$ transitions.
+The polynomial estimate with $d=1$ gives
+$TL\le 2^{k\logstar k+273(k+1)}Q$. Including initialization costs
+at most $2TL$ since $T\ge 1$, giving the stated bound.
+\end{proof}
+
+\subsection{Budgets larger than the graph}
+
+\leandef{Indexed.Packed.capped}
+A very large budget can make the width formula expensive to
+evaluate even on a small graph. We may replace $k$ by $k'=\min(k,n)$
+before choosing the machine width. Here we count the run starting
+at the chosen width, as in Section~\ref{sec:words}.
+
+\begin{corollary}[Clipping the budget]
+\leanstatement{Indexed.Packed.capped_spec,Indexed.Packed.capped_clock}
+For every budget $k$, the array solver run with $k'$ satisfies the
+minimum-size and failure conditions at budget $k$. Its first halting
+time $t$ satisfies
+\[
+            t\le 2^{k'\logstar k'+264(k'+1)}Q\le T .
+\]
+With $L'=285(k'+1)^2$, a counter initialized from arbitrary
+scratch vectors reads $t$ after $(t+1)L'$ limb transitions.
+Its cursor fits in $2r+9$ bits.
+\end{corollary}
+\begin{proof}
+\leanproof{Indexed.Packed.capped_spec,Indexed.Packed.capped_clock}
+Since every set of vertices has size at most $n$, the feasible
+sets are unchanged. Apply Theorem~\ref{thm:array-dfvs} at $k'$ and
+use monotonicity of $\logstar$. Now $k'\le n$, so the cursor bound
+applies. The preceding proposition gives the value and cost of
+the counter at the first halt. Only the counter is simulated by
+the limb transitions.
+\end{proof}

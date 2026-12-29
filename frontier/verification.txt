@@ -1,0 +1,45 @@
+Build completed successfully (1187 jobs).
+Checked 1477 declarations in 14 modules
+DFVS.Flat.verify {n w : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) (z : Vector ℕ n)
+  (hf : Cslib.WordRAM.InputFits w (DFVS.Flat.encode es k z)) :
+  DFVS.Flat.Checks w 0 (Cslib.WordRAM.Data.init (DFVS.Flat.encode es k z))
+    ((DFVS.Indexed.read (DFVS.Indexed.Certificate.mask z)).card ≤ k ∧ DFVS.Indexed.Certificate.Good es z)
+    (DFVS.Flat.cost n es.length)
+DFVS.Flat.feasible_iff {n : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) (X : Finset (Fin n)) :
+  X.card ≤ k ∧ DFVS.FVS (DFVS.Indexed.relation n es) X ↔
+    ∃ z, DFVS.Flat.Accepted es k z ∧ DFVS.Indexed.read (DFVS.Indexed.Certificate.mask z) = X
+DFVS.Flat.solver {n : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) :
+  have ans := (DFVS.Indexed.Packed.solve n es k).1;
+  (∀ (z : Vector ℕ n),
+      ans = some z →
+        DFVS.Flat.Accepted es k z ∧
+          ∀ (y : Vector ℕ n),
+            DFVS.Flat.Accepted es k y →
+              (DFVS.Indexed.read (DFVS.Indexed.Certificate.mask z)).card ≤
+                (DFVS.Indexed.read (DFVS.Indexed.Certificate.mask y)).card) ∧
+    (ans = none ↔ ¬∃ z, DFVS.Flat.Accepted es k z)
+'DFVS.Flat.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Stack.label_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Stack.instruction_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Stack.arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Stack.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.capped_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+Word-RAM interpreter passed 3136 two-vertex inputs, solver certificates, five exact verifier counts and stack tests.
+replaying Stack
+replaying Frontier
+replaying CslibFrontier.Computability.GenericRAM.Defs
+replaying CslibFrontier.Computability.WordRAM.Basis
+replaying CslibFrontier.Computability.WordRAM.Defs
+replaying CslibFrontier.Computability.WordRAM.ListArray
+replaying CslibFrontier.Computability.WordRAM.Allocation
+replaying CslibFrontier.Computability.WordRAM.Heap
+replaying CslibFrontier.Computability.Circuit.SignatureHom
+replaying CslibFrontier.Init
+replaying CslibFrontier.Tactic.WramOmega.Init
+replaying Cslib.Computability.Circuit.Signature
+replaying Cslib.Foundations.Relation.RelatesInSteps
+replaying Cslib.Init
+CSLib, CSLib Frontier and DFVS Word-RAM proofs passed kernel replay

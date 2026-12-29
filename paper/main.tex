@@ -82,11 +82,13 @@ We also give an executable program for vertex deletion. Starting with
 an unsorted list of $\ell$ arcs, including repetitions, the program
 first halts within $2^{k\logstar k+264(k+1)}(n+\ell+1)$ transitions
 of the indexed machine in Sections~\ref{sec:indexed}--\ref{sec:words}.
-We prove the recursive step directly for directed feedback vertex set.
+A second implementation returns a certificate for a successful run.
+A fixed Word-RAM program checks it in at most $7n+10\ell+8$
+instructions (Section~\ref{sec:flat}).
 
 \begingroup
 \small
-\setlength{\parskip}{1.5pt}
+\setlength{\parskip}{0.3pt}
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{2.3em}}
 \makeatother
@@ -207,6 +209,13 @@ word width grows logarithmically in the time bound. The two algorithms
 can break ties differently, but both return a minimum set whenever
 the budget permits one.
 
+Section~\ref{sec:arrays} replaces the input table by source buckets
+and returns a certificate. Section~\ref{sec:limbs} represents the
+serial counter by shorter words. In Section~\ref{sec:flat} we give
+fixed word-RAM instructions for certificate verification and for
+storing a word per live frame. The time bound for the full search
+counts indexed transitions throughout.
+
 \subsection{The role of compression}
 Suppose we already know one feedback vertex set $W$. If we guess
 $X\cap W$ for a smaller solution $X$, then after deleting the guessed
@@ -241,6 +250,9 @@ decomposition provides the initial set $W$ at each call.
 \input{indexedsweep}
 \input{indexedsearch}
 \input{words}
+\input{arrays}
+\input{limbs}
+\input{flat}
 \input{guide}
 
 \begin{thebibliography}{9}

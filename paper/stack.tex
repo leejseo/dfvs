@@ -1,0 +1,141 @@
+\subsection{A stack of return labels}\label{sec:flat-stack}
+
+We implement one word per live frame of the array in
+Section~\ref{sec:arrays}. For instance, this word may identify a
+return location. We first give the operations for an arbitrary word
+stack and then relate their use to the sequence of calls and returns
+of an indexed program.
+
+\leandef{Flat.Stack.push,Flat.Stack.pop}
+Use three registers $s,u,y$, numbered $0,1,2$, and write $M$ for
+memory. Register $s$ points to the first free cell and $y$ transfers
+one word between the caller and the stack. At base address $b$ the
+three blocks in the standard basis are
+\[
+\begin{array}{lll}
+  \text{setup} & s\gets b             & u\gets 1\\
+  \text{push}  & M[s]\gets y          & s\gets s+u\\
+  \text{pop}   & s\gets s-u           & y\gets M[s].
+\end{array}
+\]
+The two instructions in each row execute from left to right.
+In particular the load uses the decremented address.
+
+\leandef{Flat.Stack.Live}
+Let $\lambda$ assign a $w$-bit word to each possible entry of an
+array $A$ of size $a$. The invariant requires word-bounded registers
+and memory, together with
+\[
+   s=b+a,\qquad u=1,\qquad
+   M[b+i]=\lambda(A[i])\quad(0\le i<a).
+\]
+For a stack of words take $\lambda$ to be the identity. The invariant
+places no further conditions on inactive cells or on $y$.
+
+\begin{lemma}[Stack operations]\label{lem:flat-stack-ops}
+\leanstatement{Flat.Stack.Live.push_entry,Flat.Stack.Live.pop_entry}
+Suppose $w\ge 1$ and $b<2^w$. Setup establishes the invariant for
+the empty array from arbitrary word-bounded data. Given the invariant,
+a push with $y=\lambda(v)$ and $b+a+1<2^w$ appends $v$. A pop with
+$a>0$ removes the last entry and returns its label in $y$.
+Each block takes exactly two instructions. For every prefix $L$ and
+suffix $R$ of three-register code, the corresponding run in the
+concatenation of $L$, the block and $R$ starts at $|L|$ and ends at
+$|L|+2$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Stack.Live.push_entry,Flat.Stack.Live.pop_entry}
+The program counter selects the two displayed instructions regardless
+of $L$ and $R$. The two constant writes in setup fit by hypothesis and
+leave memory unchanged
+(\lean{Flat.Stack.setup_runs}, \lean{Flat.Stack.live_setup}).
+The push writes only at $b+a$, outside the old live interval, and
+then sets $s$ to the representable address $b+a+1$
+(\lean{Flat.Stack.push_runs}). This proves the cell equality both for
+each old index and for the new index $a$. On a pop, $a>0$ gives
+$s-1=b+(a-1)$, which fits since $s$ fits. The load thus returns
+$\lambda(A[a-1])$ by the old cell equality. Memory remains unchanged,
+so that the same equalities hold for the shortened array
+(\lean{Flat.Stack.pop_runs}). In each case the two successful
+instruction steps preserve the word bounds.
+\end{proof}
+
+\begin{proposition}[Labels along the indexed execution]
+\leanstatement{Flat.Stack.label_trace,Flat.Stack.instruction_count}
+Let $P$ be an indexed program, and let $\lambda$ assign a word to
+each continuation frame. Suppose $w\ge1$ and $b+d(P)<2^w$. Starting
+with setup, supply $\lambda$ of the saved frame in $y$ at each call
+and run the push block. At each return with a nonempty array run
+the pop block. All other transitions leave the stack data unchanged.
+After every prefix the invariant holds for the current continuation
+array, and each pop gives the label of the frame being resumed.
+The total number of instructions in these blocks through the first
+halt of $P$, including setup, is
+\[
+                 2+4c(P)\le 2t(P).
+\]
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Stack.label_trace,Flat.Stack.instruction_count}
+By Lemma~\ref{lem:array-stack}, no array transition overflows and
+the array size after each transition is at most $d(P)$. Thus each
+push satisfies the address bound in Lemma~\ref{lem:flat-stack-ops}.
+Supplying a word in $y$ preserves the invariant
+(\lean{Flat.Stack.Live.supply}). The two operations of that lemma
+therefore give the induction step on prefixes for calls and nonempty
+returns. An ordinary step preserves the array, and a final return
+starts with the empty array. This proves the correspondence at every
+transition (\lean{Flat.Stack.advance_spec}).
+
+Charge two instructions to an append, one to a last-entry read and
+one to removing the last entry. The latter two charges pay for the
+load and the pointer decrement. The array count
+\lean{Indexed.ArrayStack.cell_ops_exact} gives $4c(P)$ under the
+depth hypothesis alone. Add two for setup and use $2c(P)+1\le t(P)$.
+\end{proof}
+
+The count concerns the stack blocks. The caller selects a block and
+supplies the input word. Computing that word, loading it into $y$ and
+dispatching control on return are outside the count. The label map
+need not be injective. The correspondence does not encode the saved
+local variables of a continuation or implement the whole dispatcher.
+
+\subsection{Keeping the input next to the stack}
+
+\leandef{Flat.Stack.setupInput}
+The previous setup used a constant base. To place the stack after
+an input of variable length $j$, start with zero registers and use
+the three instructions
+\[
+              u\gets1,\qquad s\gets M[s],\qquad s\gets s+u .
+\]
+The load reads the length in cell zero. Thus the first free cell is
+$j+1$, without embedding $j$ in the program.
+
+\begin{proposition}[Two adjacent arrays]
+\leanstatement{Flat.Stack.arrays,Flat.Stack.packed}
+Let $P$ be the array solver on the given graph and budget, and use
+its width $w$. Take any input of $j\le2Q$ words that fit this width.
+After every prefix of the projected stack operations, the memory
+starting at zero contains the length, the original input words and
+the labels of the live frames, in order from bottom to top. Including
+the three setup instructions, these blocks take exactly
+$3+4c(P)\le2t(P)+1$ instructions.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Stack.arrays,Flat.Stack.packed}
+The setup takes three steps (\lean{Flat.Stack.setupInput_runs}).
+We have $Q\le T$ and $d(P)<t(P)\le T$. Hence
+$j+1+d(P)\le64(T+1)<2^w$, by the address bound
+\lean{Indexed.Size.room} and the positive stride
+(\lean{Flat.Stack.packed_room}).
+
+At each prefix the pointer is $j+1$ plus the number of live
+frames. Only a push writes to memory, and its store uses this
+pointer. By induction all cells below $j+1$ retain their initial
+contents (\lean{Flat.Stack.advance_below}). Apply the frame lemma
+of \texttt{Block.HoldsList} to the input block, then its append
+lemma to join that block to the live cells given by
+\lean{Flat.Stack.label_trace}. The extra setup instruction adds
+one to the previous count.
+\end{proof}

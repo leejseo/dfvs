@@ -120,3 +120,14 @@ run_cmd liftCoreM do
 #print axioms DFVS.Indexed.WordRAM.solve_spec
 #print axioms DFVS.Indexed.WordRAM.dispatch_exact
 #print axioms DFVS.Indexed.WordRAM.execute_eq
+
+#check DFVS.Indexed.Packed.first_halt
+#print axioms DFVS.Indexed.Packed.first_halt
+#print axioms DFVS.Indexed.Packed.stack_cost
+#print axioms DFVS.Indexed.ArrayStack.peak
+#print axioms DFVS.Indexed.Buckets.load_space
+#print axioms DFVS.Indexed.Certificate.good_iff
+#print axioms DFVS.Indexed.Limb.run_spec
+#print axioms DFVS.Indexed.Limb.serial_from_scratch
+#print axioms DFVS.Indexed.Packed.capped_spec
+#print axioms DFVS.Indexed.Packed.capped_clock

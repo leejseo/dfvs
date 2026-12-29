@@ -1,0 +1,269 @@
+\section{An array stack, source buckets and a certificate vector}\label{sec:arrays}
+
+We give a second implementation of the input, return stack and output
+of the indexed program. The input routine groups arcs by source and
+uses linear storage even if most vertex pairs are absent. A successful
+run returns a vector from which we can read the deleted set and check
+acyclicity by inspecting each input pair once.
+
+The vertices are numbered from $0$ to $n-1$. Write $L$ for the input
+list of pairs, $\ell$ for its length and $k$ for the budget. We retain
+$Q=n+\ell+1$, the width $w$ and the deadline $T$ from
+Section~\ref{sec:words}. We count transitions of the indexed program
+and, separately, operations on the array of return frames. The storage
+counts below refer to live entries and records. They do not account
+for spare capacity or copying by a particular runtime.
+
+\subsection{The array of return frames}
+
+\leandef{Indexed.ArrayStack.encode,Indexed.ArrayStack.tickAt}
+Store the frames in an array, with the most recent frame last. The
+array size is the stack pointer. A call appends its continuation
+after checking that the size is below $2^w-1$. A failed check gives
+overflow. An ordinary step leaves the array unchanged. On returning
+with a nonempty array of size $s$, the dispatcher reads entry $s-1$,
+removes it and passes the result to that continuation. A return with
+an empty array halts.
+
+\leandef{Indexed.ArrayStack.depth,Indexed.ArrayStack.calls}
+For a program $P$ let $t(P)$ and $v(P)$ be its time and value as in
+Section~\ref{sec:indexed}. Define $d(P)$ and $c(P)$ by recursion.
+Both vanish at a return and both pass unchanged through an ordinary
+step. If $P$ calls $A$ with continuation $f$, put $B=f(v(A))$ and set
+\[
+       d(P)=\max\{1+d(A),d(B)\},\qquad
+       c(P)=1+c(A)+c(B).
+\]
+Only the continuation selected by the actual return value enters
+these formulas. The saved frame for $A$ has already been popped
+when $B$ begins.
+
+\begin{lemma}[Maximum stack size and first halt]\label{lem:array-stack}
+\leanstatement{Indexed.ArrayStack.live_exact,Indexed.ArrayStack.peak,Indexed.ArrayStack.first_depth}
+If $d(P)<2^w$, the array machine started with an empty stack first
+halts at time $t(P)$ with value $v(P)$, without overflow. Its maximum
+number of live frames is exactly $d(P)$.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.ArrayStack.live_exact,Indexed.ArrayStack.peak,Indexed.ArrayStack.first_depth}
+First consider an invocation on an abstract stack of size $s$.
+Over the times $0\le i<t(P)$ its maximum stack size is $s+d(P)$.
+For a return the only time is zero. An ordinary step contributes
+the starting size and leaves the rest of the run unchanged. In the
+call case, after the initial push the invocation of $A$ starts at
+size $s+1$. By Lemma~\ref{lem:indexedcall} it returns after $t(A)$
+transitions to the continuation $B$ at size $s$. The two intervals
+therefore have maxima $s+1+d(A)$ and $s+d(B)$, each attained by
+induction. This proves the formula.
+
+Now match each abstract configuration with the same control
+location and the array obtained by listing its stack from bottom
+to top. At a call the size after the push is below $2^w$, so the
+test succeeds. On return, the last entry and the shortened array
+are exactly the top frame and the remaining stack. This also
+establishes the type equality required to pass the result to the
+continuation (\lean{Indexed.ArrayStack.Typed.prev}). Induction on
+the elapsed time preserves the match
+(\lean{Indexed.ArrayStack.Matches.advance}). The maximum and first
+halt thus transfer to the array machine.
+\end{proof}
+
+\begin{lemma}[Array operations and elapsed time]
+\leanstatement{Indexed.ArrayStack.cell_ops_exact,Indexed.ArrayStack.calls_bound,Indexed.ArrayStack.runWith_eq}
+Suppose $t(P)<2^w$. The dispatcher returns $(v(P),t(P))$. The run
+makes exactly $c(P)$ pushes, $c(P)$ last-entry reads and $c(P)$
+pops, with $2c(P)+1\le t(P)$.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.ArrayStack.cell_ops_exact,Indexed.ArrayStack.calls_bound,Indexed.ArrayStack.runWith_eq}
+The time recursion gives $d(P)<t(P)$ and $2c(P)+1\le t(P)$ by
+induction. In particular the previous lemma applies. Assign costs
+$a,b,h$ to a push, a last-entry read and a pop. An invocation costs
+$c(P)(a+b+h)$ in these operations, plus $b+h$ if its initial stack
+is nonempty. The latter term is the cost of returning to the caller.
+For a call, add the initial push, the cost of $A$ with its nonempty
+stack and the cost of $B$ with the original stack. The extra $b+h$
+for $A$ pays for removing exactly the frame just pushed. This proves
+the identity by induction. Starting with the empty stack and setting
+each cost in turn to one and the others to zero gives the three counts.
+
+The driver starts a countdown at $2^w-1$. It takes a transition
+and decrements the countdown while the machine is running and
+the countdown is positive. For any initial count $r\ge t(P)$,
+induction on the remaining time to the first halt gives final
+count $r-t(P)$ and result $v(P)$
+(\lean{Indexed.ArrayStack.dispatch_first}). Subtracting this count
+from the initial one recovers the elapsed time.
+\end{proof}
+
+\subsection{Loading by source}
+
+\leandef{Indexed.Buckets.build,Indexed.Buckets.visit}
+Use a vector of $n$ row heads and a vector of $n$ marks. Initially
+each row is empty and each mark is unset. For each pair $(u,v)$ in
+$L$, prepend $v$ to row $u$. Visit the rows in the order of the
+vertex list, including empty rows. On reading $v$ in row $u$, skip
+it if the mark of $v$ is $u$. Otherwise set the mark of $v$ to $u$
+and prepend $(u,v)$ to the output list. The marks persist between
+rows.
+
+\begin{lemma}[Source buckets]\label{lem:bucket-load}
+\leanstatement{Indexed.Buckets.load_spec,Indexed.Buckets.load_time_eq}
+The loader gives valid vertex and arc lists with the input relation.
+If there are $m$ distinct input pairs, the resulting graph has volume
+$M=n+m+1\le Q$. The loader takes exactly $8n+2\ell+11$ transitions.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Buckets.load_spec,Indexed.Buckets.load_time_eq}
+After any prefix of the first scan, row $u$ contains the targets
+seen with source $u$ in reverse order. Prepending a target changes
+just that row. At the end, $v$ occurs in row $u$ precisely when
+$(u,v)$ occurs in $L$ (\lean{Indexed.Buckets.build_mem}).
+
+At the start of row $u$, no mark equals $u$ and no output pair has
+source $u$, since every source is visited just once. At any point
+in the row, the mark of $v$ equals $u$ if and only if $(u,v)$ has
+already been emitted. The two cases of the test preserve this
+invariant and ensure that each new pair is absent from the earlier
+output. A write of $u$ cannot create a mark equal to a later source.
+Induction over the rows now gives every distinct input pair once.
+This argument includes $u=v$. The vertex loop also lists each
+vertex exactly once, independently of the arc list.
+
+The initial vertex loop takes $2n+1$ transitions. Initializing a
+vector by $n$ successive pushes takes $2n+1$ as well
+(\lean{Indexed.Buckets.fill_time}). Thus building the rows, including
+initialization, the call and the scan, costs $2n+\ell+3$. After
+initializing the marks, a row of length $j$ costs $j+2$ for the
+call and the scan. The row lengths sum to $\ell$ because each input
+pair creates one entry (\lean{Indexed.Buckets.build_cells}).
+Visiting all rows therefore costs $2n+\ell+1$, including the final
+return. The four outer calls and the return add five, as claimed.
+\end{proof}
+
+\begin{lemma}[Loader storage]
+\leanstatement{Indexed.Buckets.load_storage,Indexed.Buckets.load_space}
+The loader uses at most $3n+3\ell$ data records, counting the input
+and the output. Including its pending return frames, the bound is
+$11n+5\ell+11$ records.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Buckets.load_storage,Indexed.Buckets.load_space}
+The vectors have $2n$ entries in total and the vertex list has $n$.
+Allow $\ell$ records each for the input pairs, the bucket entries
+and the output pairs. Each list record includes its next pointer.
+At a prefix of the first scan the total bucket length is exactly
+the number of pairs scanned. Each partial row is a suffix of the
+completed row. The same suffix property holds for the output even
+partway through a row (\lean{Indexed.Buckets.build_suffix},
+\lean{Indexed.Buckets.output_prefix}). Thus the final capacities
+cover the intermediate lists. A transition adds at most one frame,
+so the time bound of Lemma~\ref{lem:bucket-load} bounds the number
+of frames at any time in this invocation. Adding gives the second
+bound.
+\end{proof}
+
+\subsection{A certificate of acyclicity}
+
+\leandef{Indexed.Certificate.Good,Indexed.Certificate.mask}
+We identify a deletion mask with the set of vertices it marks.
+For a vector $z$ of $n$ natural numbers write
+$X(z)=\{v:z_v=0\}$. The certificate condition for $L$ is
+\[
+      z_u=0 \quad\text{or}\quad z_v=0
+             \quad\text{or}\quad z_v<z_u
+             \qquad ((u,v)\in L).
+\]
+On every positive walk avoiding $X(z)$ the label of the last
+vertex is strictly smaller than that of the first, by induction on
+the walk. Hence $X(z)$ is a feedback vertex set
+(\lean{Indexed.Certificate.sound}). This condition is unchanged by
+reordering and repeating arcs.
+
+\begin{proposition}[Construction of labels]\label{prop:array-labels}
+\leanstatement{Indexed.Certificate.good_iff,Indexed.Certificate.small,Indexed.Certificate.time_build}
+On valid lists of volume $M$, given a deletion mask $X$, the
+construction takes at most $160M$ transitions. Its vector $z$
+has $X(z)=X$ and $0\le z_v\le 2n+2$ for every vertex. It satisfies
+the certificate condition exactly when $X$ is a feedback vertex set.
+\end{proposition}
+\begin{proof}
+\leanproof{Indexed.Certificate.good_iff,Indexed.Certificate.small,Indexed.Certificate.time_build}
+Use the walk network of Section~\ref{sec:indexedsplit} with no
+seeds and zero flow. Each surviving arc gives a residual arc between
+its two original nodes. Conversely a residual walk starting at an
+original node follows surviving arcs, or has length zero
+(\lean{Indexed.Data.step_arc}, \lean{Indexed.Data.walk_orig}).
+Compute the reverse component ranks $r$ of
+Proposition~\ref{prop:indexed-scc}. Store zero at each deleted
+vertex and $1+r(\operatorname{orig}(v))$ at each surviving vertex,
+in vertex number order. The zero set is exactly $X$, and the
+network has $2n+2$ nodes, so the rank bound gives the claimed range.
+
+Suppose $X$ is a feedback vertex set. For a surviving arc $(u,v)$,
+the rank at $v$ is at most the rank at $u$. Equality would give a
+residual walk from the original node of $v$ back to that of $u$.
+Prepending $(u,v)$ to the corresponding walk in the graph would
+give a positive closed walk avoiding $X$
+(\lean{Indexed.Data.closed}). Thus the rank decreases strictly.
+The converse follows from the walk argument above.
+
+Computing the labels costs at most $128M$ transitions
+(\lean{Indexed.Data.time_labels}). Filling the vector takes $2n+1$
+(\lean{Indexed.Certificate.time_entries}). Including the call gives
+$128M+2n+2\le160M$.
+\end{proof}
+
+\subsection{The complete run}
+
+\leandef{Indexed.Packed.program,Indexed.Packed.solve}
+We load the graph by source, pass the resulting vertex list to the
+recursive search as its enumeration, and construct the certificate
+on success. On failure the output routine returns immediately.
+The order of distinct arcs can differ from that of the loader in
+Section~\ref{sec:words}, so the choice among minimum sets may differ.
+
+\begin{theorem}[Minimum set with a certificate vector]\label{thm:array-dfvs}
+\leanstatement{Indexed.Packed.program_spec,Indexed.Packed.solve_spec,Indexed.Packed.first_halt}
+For every list $L$ and budget $k$, the array machine first halts
+without overflow within
+\[
+               T=2^{k\logstar k+264(k+1)}(n+\ell+1)
+\]
+transitions. The driver returns the answer and this first halting
+time. It reports failure if and only if no feedback vertex set of
+size at most $k$ exists. Otherwise it returns a vector with entries
+at most $2n+2$ satisfying the certificate condition for the original
+list $L$. The zero entries specify a minimum feedback vertex set
+of size at most $k$.
+\end{theorem}
+\begin{proof}
+\leanproof{Indexed.Packed.program_spec,Indexed.Packed.solve_spec,Indexed.Packed.first_halt}
+By Lemma~\ref{lem:bucket-load}, the recursive search receives valid
+lists representing the input relation. Apply
+Theorem~\ref{thm:indexed-search} with the disjoint solver of
+Theorem~\ref{thm:indexeddisjoint}. It gives the minimum set or the
+failure report, in at most $2^E Q$ transitions for
+$E=k\logstar k+263(k+1)$. Proposition~\ref{prop:array-labels}
+recovers the same set as the zeros of the certificate. Each pair
+in $L$ occurs in the loaded graph, so the certificate also passes
+the test on $L$ (\lean{Indexed.Certificate.Good.transfer}).
+
+Loading costs at most $16Q$. The final routine costs at most
+$162M$, including the call to the construction and the return
+of its result (\lean{Indexed.Packed.finish_spec}). These costs
+and the two outer calls sum to at most $180Q\le 2^E Q$.
+Consequently the entire program takes at most $2^{E+1}Q\le T$
+transitions. Since $T<2^w$, the array stack and countdown lemmas
+apply. The certificate entries also fit this width
+(\lean{Indexed.Packed.certificate_fits}).
+\end{proof}
+
+For $n+\ell>0$, replacing $Q$ by $2(n+\ell)$ gives the bound
+$2^{k\logstar k+265(k+1)}(n+\ell)$ (\lean{Indexed.Packed.linear}).
+The transition count covers loading, search and output from the
+initial program state at the chosen width. The separate operation
+count for the frame array covers all three stages
+(\lean{Indexed.Packed.stack_cost}). The local certificate test
+establishes feasibility. Minimality and the validity of a failure
+report follow from the search theorem.

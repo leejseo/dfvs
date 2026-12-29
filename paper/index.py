@@ -25,13 +25,19 @@ SECTIONS = [
     ("16", "indexedsweep", "RamSides RamPool RamColor RamWalk RamFaithful RamWalkTime RamDisjoint"),
     ("17", "indexedsearch", "RamRestoreBase RamRestoreGuess RamRestore RamInduce RamSolveBound RamSolveJoin RamSolve RamSolveValid RamEnd"),
     ("18", "words", "RamStack RamAddress RamAddressLoad RamArena RamRegisters RamWord RamPhysical RamDriver"),
+    ("19", "arrays", "RamArrayStack RamBuckets RamCertificate RamPacked"),
+    ("20", "limbs", "RamLimb"),
+    ("21", "flat", "Frontier Stack"),
 ]
+EXTRA = {"Frontier", "Stack"}
 sections = {m: (num, sec) for num, sec, ms in SECTIONS for m in ms.split()}
-if set(sections) != {p.stem for p in (ROOT / "DFVS").glob("*.lean")}:
+if set(sections) - EXTRA != {p.stem for p in (ROOT / "DFVS").glob("*.lean")}:
     raise SystemExit("Update the module concordance in paper/index.py")
 
 
 def source_path(module):
+    if module in EXTRA:
+        return f"frontier/{module}.lean"
     return "Tests.lean" if module == "Tests" else f"DFVS/{module}.lean"
 
 
@@ -152,7 +158,7 @@ print("Margin references:", dict(count))
 code = chr(96)
 lines = [
     "# Declaration index", "",
-    f"Lean reports **{len(records) - len(tests):,} declarations** in the library, including elaborator-generated names. "
+    f"Lean reports **{len(records) - len(tests):,} declarations** in the project, including the Word-RAM modules and elaborator-generated names. "
     f"This index covers all **{sum(map(len, sources.values())):,}** with source locations. "
     f"The manuscript cites **{len(mentions) - len(tests)} distinct declarations** directly. "
     "The remaining rows include local lemmas, auxiliary definitions and generated eliminators.",
@@ -175,7 +181,7 @@ for number, sec, mods in SECTIONS:
     for mod in mods.split():
         if not sources[mod]:
             raise SystemExit("Missing declarations for " + mod)
-        lines += [f"### [{mod}](../DFVS/{mod}.lean)", "",
+        lines += [f"### [{mod}](../{source_path(mod)})", "",
                   "| Lean declaration | Manuscript |", "|---|---|"]
         for start, end, name, private, sig_end, body in sorted(sources[mod]):
             label = f"[{code}{name}{code}](../{link(mod, start, end)})"

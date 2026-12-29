@@ -1,0 +1,152 @@
+\section{Checking a certificate on a word RAM}\label{sec:flat}
+
+We now count individual instructions. We use the standard basis of
+\href{https://github.com/cslib-community/cslib-frontier/tree/v4.37.0/CslibFrontier/Computability/WordRAM}{CSLib Frontier's word RAM}.
+A state consists of a program counter, registers and memory. Initially
+the registers and program counter are zero. Memory cell zero gives the
+input length and the next cells hold the input. A load may use a
+register as an address. In this model each instruction, including a
+branch or a halt, costs one. The initial placement of the input is
+part of the input convention.
+
+\subsection{The verification problem}
+
+\leandef{Flat.encode,Flat.endpoints}
+Given the graph, budget and a proposed certificate $z$, we want to
+check that at most $k$ entries are zero and that on each arc $(u,v)$
+\[
+                  z_u=0\quad\text{or}\quad z_v=0
+                  \quad\text{or}\quad z_v<z_u .
+\]
+We use the original list of $\ell$ arcs. The two header words are
+$n+2$ and $\min(k,n)$. The next $n$ words are the entries of $z$,
+so vertex $u$ has address $u+3$. Each arc contributes the two
+addresses $u+3,v+3$ in this order. The encoding fixes the addresses
+from the graph. A proposed certificate supplies only the $n$ entries of $z$.
+
+\begin{lemma}[Word size and layout]
+\leanstatement{Flat.length_encode,Flat.fits,Flat.bounded}
+For $0\le z_u\le 2n+2$, the input length $n+2+2\ell$, its words
+and the contents of every register and memory cell at every
+reachable state fit in $b$ bits, where
+\[
+                b=\lfloor\log_2(n+\ell+1)\rfloor+2 .
+\]
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.length_encode,Flat.fits,Flat.bounded}
+Each pair contributes two words (\lean{Flat.length_endpoints}).
+The length, header, entries and addresses are all at most
+$2(n+\ell+1)<2^b$. The word RAM checks the range of arithmetic
+results. Its preservation theorem for a run from a fitting input
+gives the claim at every reachable state. We show below that the
+program reaches a halt without a fault.
+\end{proof}
+
+\leandef{Flat.Segment,Flat.regs}
+For a cursor $i$, our invariant says that the list still to be read
+occupies consecutive cells starting at $i+1$. We use the
+\href{https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/ListArray.lean}{CSLib Frontier array predicate}
+\texttt{Block.HoldsList}. Its head and concatenation lemmas let us
+advance the cursor and separate the certificate from the arcs
+(\lean{Flat.Segment.cons}, \lean{Flat.Segment.append}).
+
+\subsection{The program}
+
+\leandef{Flat.program,Flat.check}
+Registers $0$ through $7$ hold, in order, $0,1$, the end address $e$,
+the cursor $i$, two temporary words $a,d$, the last certificate
+address $h$ and the remaining budget $r$. Write $M[j]$ for the word
+at address $j$. The following table gives the instruction positions.
+Operations in the same row execute from left to right. A branch
+falls through if its condition fails.
+
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+Positions & Instructions\\
+\midrule
+0--4 & Set register 1 to one, $e\gets M[0]$, $h\gets M[1]$, $i\gets2$, $r\gets M[i]$\\
+5--8 & If $i=h$ go to 12, $i\gets i+1$, $a\gets M[i]$, if $0<a$ go to 5\\
+9--11 & If $r=0$ go to 22, $r\gets r-1$, go to 5\\
+12 & If $i=e$ go to 23\\
+13--15 & $i\gets i+1$, $a\gets M[i]$, $a\gets M[a]$\\
+16--18 & $i\gets i+1$, $d\gets M[i]$, $d\gets M[d]$\\
+19--21 & If $a=0$ go to 12, if $d=0$ go to 12, if $d<a$ go to 12\\
+22--23 & Halt with zero at 22. Halt with one at 23.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Instruction count]\label{thm:flat}
+\leanstatement{Flat.verify,Flat.run_spec}
+The fixed program returns one precisely when the budget and all
+arc tests hold. It returns zero otherwise. In both cases it halts
+within $7n+10\ell+8$ instructions with the width of the preceding
+lemma.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.verify,Flat.run_spec}
+The program has 24 instructions and neither reads the width nor
+uses randomness (\lean{Flat.program_length}, \lean{Flat.deterministic}).
+The proof starts at the end of the program. The predicate
+\lean{Flat.Checks} specifies a successful execution to one of the
+two halts, an upper bound on its length and a condition equivalent
+to returning one. Prepending a step increases the bound by one
+(\lean{Flat.Checks.head}).
+
+We first analyze the loop at 12 (\lean{Flat.edges}). With $j$
+pairs left, $e=i+2j$. If $j=0$ the test at 12 and the halt at 23
+take two instructions. Otherwise both increments fit. The two
+loads for each endpoint first read the address, then its certificate
+entry. The three branches test exactly the condition for this arc.
+If one succeeds we are back at 12 with $j-1$ pairs. If all fail
+we halt at 22. Induction gives the bound $10j+2$ in both cases.
+
+For the loop at 5 (\lean{Flat.ranks}), let $x$ be the unread suffix
+of the certificate, so $h=i+|x|$. The invariant on the budget is
+that the zeros in $x$ must number at most $r$. A positive entry
+takes four instructions. A zero with $r>0$ takes seven, including
+the decrement. A zero with $r=0$ leads to immediate rejection.
+Induction leaves one final test at 5 and the arc loop. The initial
+budget $\min(k,n)$ suffices since there are only $n$ entries. Their
+zero count is the cardinality of the decoded set (\lean{Flat.count}).
+The five instructions at entry (\lean{Flat.header}), one exit test
+for each loop and one halt give the constant eight. Finally, the
+CSLib interpreter with this much fuel returns the result and the
+exact length of the execution.
+\end{proof}
+
+\begin{corollary}[Which sets can be certified?]
+\leanstatement{Flat.feasible_iff,Flat.solver,Flat.capped_solver}
+A vertex set $X$ is a feedback vertex set of size at most $k$ if
+and only if some accepted certificate has zero set $X$. The array
+solver of Theorem~\ref{thm:array-dfvs} either returns an accepted
+certificate with the fewest zeros or reports failure. Failure is
+equivalent to the absence of an accepted certificate. The same
+statements hold if the solver first replaces $k$ by $\min(k,n)$.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.feasible_iff,Flat.solver,Flat.capped_solver}
+We require certificate entries to lie in $[0,2n+2]$
+(\lean{Flat.Accepted}). By Theorem~\ref{thm:flat}, acceptance is
+equivalent to this range condition, the budget and the arc tests
+(\lean{Flat.accepted_iff}). A positive closed walk avoiding the zeros
+would give a strict decrease back to its first entry. Conversely,
+apply the construction of Proposition~\ref{prop:array-labels} to
+the mask of $X$. The bucket loader preserves the adjacency relation,
+so this certificate passes every test on the raw list. Its zeros
+are exactly $X$. Applying these two implications to the minimum
+set and failure clauses of Theorem~\ref{thm:array-dfvs} proves the
+claims about the solver. Clipping twice gives the same header as
+clipping once, so verification uses exactly the same input in
+either case.
+\end{proof}
+
+Checking a single certificate establishes feasibility. The
+minimum-size guarantee uses the indexed search proof. The
+instruction count in Theorem~\ref{thm:flat} covers verification on
+an encoded input. It excludes the search and the construction of
+the certificate.
+
+\input{stack}

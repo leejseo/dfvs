@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check the generated C reachable from the indexed solver and physical interface.
+"""Check generated C for the indexed solvers, drivers and short-word adder.
 
-First run ./runlean lake build DFVS.RamDriver. Then run python3 ProgramAudit.py
+First run ./runlean lake build. Then run python3 ProgramAudit.py
 or python3 ProgramAudit.py --details. This reads the build artifacts as they
 stand, including specialized functions, continuations and static closures.
 It does not rebuild them.
@@ -18,14 +18,36 @@ theorems concern transitions of the indexed machine.
 """
 
 import argparse
-from collections import deque
+from collections import Counter, deque
 from dataclasses import dataclass
 from itertools import groupby
 from pathlib import Path
 import re
 import sys
 
-ROOTS = ["lp_dfvs_DFVS_Indexed_" + x for x in ("dfvs", "WordRAM_execute", "WordRAM_fetch", "WordRAM_stepAt", "WordRAM_boot", "WordRAM_runWith")]
+INDEXED = "lp_dfvs_DFVS_Indexed_"
+ROOTS = [INDEXED + x for x in (
+    "dfvs", "WordRAM_execute", "WordRAM_fetch", "WordRAM_stepAt", "WordRAM_boot",
+    "WordRAM_runWith", "Packed_program", "ArrayStack_runWith",
+    "Limb_run", "Limb_initStep", "Limb_serialStep",
+)]
+DISPATCH = {
+    INDEXED + "WordRAM_dispatch___redArg": INDEXED + "WordRAM_stepAt___redArg",
+    INDEXED + "ArrayStack_dispatch___redArg": INDEXED + "ArrayStack_tickAt___redArg",
+}
+# These counts refer to call sites in the generated code. A tick can take
+# only one branch, so its push and pop are never both executed in one tick.
+ARRAY_SITES = {
+    "Indexed.ArrayStack.tickAt": {"push": 1, "pop": 1},
+    "Indexed.ArrayStack.top": {"fget_borrowed": 1},
+    "Indexed.Buckets.emit": {"fget_borrowed": 1, "fset": 1},
+    "Indexed.Buckets.push": {"fget_borrowed": 1, "fset": 1},
+    "Indexed.Buckets.visit": {"fget": 1},
+    "Indexed.Buckets.fill": {"push": 1},
+    "Indexed.Certificate.entries": {"push": 1},
+    "Indexed.Limb.initStep": {"fset": 2},
+    "Indexed.Limb.step": {"fget_borrowed": 2, "fset": 1},
+}
 IR = Path(__file__).resolve().parent / ".lake/build/ir/DFVS"
 
 # Names before compiler specialization. Keep this list narrow. In particular,
@@ -38,6 +60,11 @@ HELPERS = (
     {"Function.update", "Flow.Network.reverse"}
     | family("Cut.Net", "gate orig sink")
     | family("Indexed", "capM children cup dfvs diff one single zero")
+    | family("Indexed.ArrayStack", "dispatch encode resumeAt runWith start tickAt top")
+    | family("Indexed.Buckets", "build emit fill load push visit")
+    | family("Indexed.Certificate", "build entries")
+    | family("Indexed.Limb", "high initStep low run serialStep start step wide")
+    | family("Indexed.Packed", "finish program")
     | family("Indexed.Control", "pop start tickAt")
     | family("Indexed.WordRAM", "execute fetch input output stepAt boot dispatch result runWith")
     | family("RamAddress", """
@@ -77,19 +104,22 @@ HELPERS = (
 # These functions can build call frames eagerly. Each directly recursive
 # implementation has one self-call and places its result in Code.call.
 DIRECT = (
-    family("Indexed.Code", "back certify")
+    {"Indexed.Buckets.fill", "Indexed.Certificate.entries"}
+    | family("Indexed.Code", "back certify")
     | family("Indexed.Data", "arcWires enumSub nested tryBudgets vertices")
     | family("RamTicket", "attach best chooseAt Meta.least parseBits span")
 )
 # Other recursive components may refer to themselves via saved continuations.
 RECURSIVE = (
     DIRECT
-    | {"Indexed.children"}
+    | {"Indexed.children", "Indexed.Buckets.visit"}
     | family("Indexed.Code", "clock scan")
     | family("Indexed.Data", "anyPath path restoreList rounds searchValid traverse")
     | family("RamTicket", "climb countdown gather Gen.cells Gen.down")
 )
-LIBRARY = set("""
+ITERATE = "lp_mathlib_Nat_iterate___redArg"
+LIBRARY = {ITERATE} | set("""
+    l_BitVec_add l_BitVec_ofNat l_BitVec_setWidth
     lp_mathlib_Function_Embedding_refl___lam__0___boxed
     l_List_isEmpty___redArg l_Option_instDecidableEq___redArg l_instDecidableEqFin___boxed
     l_instDecidableEqProd___redArg l_instDecidableEqSum_decEq___redArg
@@ -97,7 +127,8 @@ LIBRARY = set("""
 """.split())
 RUNTIME = {"LEAN_SCALAR_PTR_LITERAL"} | {"lean_" + x for x in """
     alloc_closure alloc_ctor apply_1 apply_2 apply_3 apply_4 apply_6
-    array_fget_borrowed array_get_size array_push box closure_set ctor_get
+    array_fget array_fget_borrowed array_fset array_get_size array_push array_pop
+    mk_empty_array_with_capacity box closure_set ctor_get
     ctor_get_uint8 ctor_set ctor_set_tag dec dec_ref dec_ref_known del_object
     inc inc_n inc_ref inc_ref_n internal_panic_unreachable is_exclusive nat_add
     nat_dec_eq nat_dec_le nat_dec_lt nat_div nat_mod nat_mul nat_shiftl
@@ -164,13 +195,13 @@ def read_ir(directory):
             defs[name] = Definition(loc, body, refs, calls)
     for root in ROOTS:
         if root not in defs:
-            sys.exit(f"No {root} in {directory}. Build DFVS.RamDriver first.")
+            sys.exit(f"No {root} in {directory}. Run ./runlean lake build first.")
     return defs
 
 
-def reachable(defs):
-    pred = dict.fromkeys(ROOTS)
-    queue = deque(ROOTS)
+def reachable(defs, roots=ROOTS):
+    pred = dict.fromkeys(roots)
+    queue = deque(roots)
     while queue:
         name = queue.popleft()
         if name in defs:
@@ -227,23 +258,42 @@ def main():
     parser.add_argument("--details", action="store_true", help="List reachable helpers and recursion")
     args = parser.parse_args()
     defs = read_ir(args.ir)
-    # The convenience wrapper additionally selects the hardware width.
-    # Keep host-side sizing (length of the input, Size.bits, Control.ones)
-    # separate from the step function and the driver.
-    wrapper = "lp_dfvs_DFVS_Indexed_WordRAM_solve"
-    calls = {short(f) for f in defs[wrapper].refs}
-    expected = {
-        "l.List.lengthTR", "Indexed.Control.ones", "Indexed.Size.bits",
-        "Indexed.WordRAM.emptyBank", "Indexed.WordRAM.execute", "Indexed.WordRAM.fetch",
-        "Indexed.WordRAM.runWith", "Indexed.WordRAM.solve",
+    # Keep host-side sizing separate from both drivers. Check their
+    # convenience wrappers by immediate references only.
+    sizing = {"l.List.lengthTR", "Indexed.Control.ones", "Indexed.Size.bits"}
+    wrappers = {
+        "WordRAM_solve": family("Indexed.WordRAM", "emptyBank execute fetch runWith solve"),
+        "Packed_solve": {"Indexed.Packed.program", "Indexed.ArrayStack.runWith"},
     }
-    if calls != expected:
-        sys.exit(f"Unexpected changes to the driver wrapper: {sorted(calls ^ expected)}")
+    for name, allowed in wrappers.items():
+        if INDEXED + name not in defs:
+            sys.exit(f"No {name} in {args.ir}. Run ./runlean lake build first.")
+        calls = {short(f) for f in defs[INDEXED + name].refs}
+        changes = calls ^ (allowed | sizing)
+        if changes:
+            sys.exit(f"Unexpected changes to {name}: {sorted(changes)}")
+    capped = defs[INDEXED + "Packed_capped"]
+    if {short(f) for f in capped.refs} != {"Indexed.Packed.solve"}:
+        sys.exit("Unexpected calls in the budget-clipping wrapper")
+    # Verify that a shared helper remains on the intended solver path.
+    # In particular, the long loop in Limb.run is a separate experiment.
+    programs = {
+        "Packed_program": {"Indexed.Buckets.load", "Indexed.Certificate.build",
+                           "Indexed.Data.solveValid", "RamTicket.program"},
+        "ArrayStack_runWith": {"Indexed.ArrayStack.dispatch", "Indexed.ArrayStack.tickAt"},
+        "WordRAM_runWith": {"Indexed.WordRAM.dispatch", "Indexed.WordRAM.stepAt"},
+    }
+    for entry, required in programs.items():
+        helpers = {short(x) for x in reachable(defs, [INDEXED + entry])}
+        missing = required - helpers
+        if missing:
+            sys.exit(f"Missing dependencies from {entry}: {sorted(missing)}")
     pred = reachable(defs)
     nodes = defs.keys() & pred.keys()
     external = pred.keys() - nodes
     helpers = set(map(short, nodes))
     errors = {}
+    sites = {name: Counter() for name in ARRAY_SITES}
 
     def report(reason, name):
         # One shortest witness per diagnostic, skipping duplicate specializations.
@@ -265,14 +315,35 @@ def main():
         primitives = (d.calls - d.refs) | (set(PRIMITIVE.findall(d.body)) - C_TYPES)
         for call in primitives - RUNTIME:
             report("unreviewed primitive " + call, name)
-        # The driver has one tail loop. Its only recursive branch
-        # decrements the remaining count and calls the transition once.
-        if name == "lp_dfvs_DFVS_Indexed_WordRAM_dispatch___redArg":
+        # The compiler shares the empty array literal from the specification
+        # of the stack. The recursive encoder itself must remain unreachable.
+        if short(name) == "Indexed.ArrayStack.encode" and "___closed__" not in name:
+            report("live stack encoder", name)
+        if short(name) in sites:
+            for op in re.findall(r"\blean_array_(\w+)\(", d.body):
+                if op != "get_size":
+                    sites[short(name)][op] += 1
+        # Only the standalone n-limb driver may use the library iterator.
+        if ITERATE in d.refs and name != INDEXED + "Limb_run":
+            report("unexpected Nat.iterate", name)
+        if INDEXED + "Limb_run" in d.refs:
+            report("unexpected call to the full limb loop", name)
+        # Each countdown takes exactly one transition on its tail branch.
+        if name in DISPATCH:
             if (d.body.count("goto _start;") != 1 or d.body.count("lean_nat_sub(") != 1 or
-                    d.body.count("lp_dfvs_DFVS_Indexed_WordRAM_stepAt___redArg(") != 1):
-                report("unexpected dispatch loop", name)
+                    d.body.count(DISPATCH[name] + "(") != 1):
+                report("unexpected dispatch loop in " + d.loc, name)
         elif re.search(r"\bgoto _start;|\b(?:for|while)\s*\(", d.body):
             report("loop in " + d.loc, name)
+
+    for name in DISPATCH.keys() - nodes:
+        errors["missing dispatch loop " + name] = "check the compiler output"
+    for name, expected in ARRAY_SITES.items():
+        if sites[name] != expected:
+            errors["array accesses changed in " + name] = str(dict(sites[name]))
+    runner = defs[INDEXED + "Limb_run"]
+    if runner.body.count(ITERATE + "(") != 1 or INDEXED + "Limb_step___boxed" not in runner.refs:
+        errors["unexpected limb loop"] = runner.loc
     # A missing entry can indicate an incomplete build or a compiler format
     # change that stopped us following a continuation or specialized clone.
     missing = HELPERS - helpers
@@ -290,7 +361,7 @@ def main():
         if len(names) != 1 or not names <= RECURSIVE:
             report("unexpected reference cycle in " + defs[group[0]].loc, group[0])
 
-    print(f"Indexed solver entry points reach {len(nodes)} generated definitions "
+    print(f"Indexed solver and limb entry points reach {len(nodes)} generated definitions "
           f"({len(helpers)} helpers) and {len(external)} library symbols")
     print(f"{len(direct)} direct recursive components, "
           f"{len(full)} including references in closures")

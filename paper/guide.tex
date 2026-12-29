@@ -72,7 +72,7 @@ for independence from classical choice. The termination proof used by
 
 \clearpage
 \subsection*{Reading the Lean modules}
-To load the whole library, write \texttt{import DFVS}.
+To load the indexed and graph algorithms, write \texttt{import DFVS}.
 The table lists the files in \texttt{DFVS/} without the
 \texttt{.lean} suffix.
 
@@ -148,12 +148,20 @@ Section & Subject & Modules after \texttt{Ram}\\
 \ref{sec:indexedsearch} & Restoration & RestoreBase, RestoreGuess, Restore\\
 \ref{sec:indexedsearch} & Recursive calls & Induce, SolveBound, SolveJoin, Solve, SolveValid, End\\
 \ref{sec:words} & Addressing and dispatch & Stack, Address, AddressLoad, Arena, Registers, Word, Physical, Driver\\
+\ref{sec:arrays} & Array solver & ArrayStack, Buckets, Certificate, Packed\\
+\ref{sec:limbs} & Short words & Limb\\
 \bottomrule
 \end{tabularx}
 \end{center}
 
+\paragraph{Word-RAM programs.}
+The files \texttt{frontier/Frontier.lean} and \texttt{frontier/Stack.lean}
+use CSLib Frontier. Run \texttt{./frontier/check.sh} to build both files,
+check their axiom dependencies and replay them together with the twelve
+imported CSLib and CSLib Frontier modules.
+
 \paragraph{Executable tests.}
-We compare the indexed solver and its driver with exhaustive enumeration on 68
+We compare the indexed solver, its driver and the array solver with exhaustive enumeration on 68
 graph and budget pairs, including every two-vertex graph at budgets
 zero, one and two. We also test a nonempty recursive child, an
 augmenting path that cancels part of an earlier path and the last

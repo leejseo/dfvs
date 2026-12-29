@@ -26,7 +26,7 @@ def walkNet : Network (Node V) (Edge d.rel) :=
 
 def live (u v : V) := u ∉ read X ∧ d.rel u v ∧ v ∉ read X
 
-private theorem step_arc {u v : V} (h : d.live X u v) :
+theorem step_arc {u v : V} (h : d.live X u v) :
     (d.walkNet S X).Arc (fun _ => 0) (orig u) (orig v) := by
   classical
   let a : ↥(edges d.rel) := ⟨(u,v),mem_filter.mpr ⟨mem_univ _,h.2.1⟩⟩
@@ -56,7 +56,7 @@ private theorem arc_cases {a b : Node V} (h : (d.walkNet S X).Arc (fun _ => 0) a
     · omega
   · exact (Nat.lt_irrefl 0 h).elim
 
-private theorem walk_orig {u : V} {b : Node V}
+theorem walk_orig {u : V} {b : Node V}
     (h : (d.walkNet S X).Can (fun _ => 0) (orig u) b) :
     ∃ v, b = orig v ∧ ReflTransGen (d.live X) u v := by
   induction h with
@@ -185,7 +185,7 @@ private theorem forward {u v : V} (h : Pos d.rel (read X) u v) :
   | tail _ e ih => exact ih.tail (d.step_arc zero X e)
 
 omit [DecidableEq V] in
-private theorem closed {u v : V} (h : d.live X u v)
+theorem closed {u v : V} (h : d.live X u v)
     (p : ReflTransGen (d.live X) v u) : Pos d.rel (read X) u u := by
   have go {w} (p : ReflTransGen (d.live X) v w) : Pos d.rel (read X) u w := by
     induction p with

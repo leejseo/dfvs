@@ -1,6 +1,6 @@
 # Directed feedback sets in Lean 4
 
-[Manuscript (PDF)](output/pdf/DFVS.pdf) · [Executable solver](DFVS/RamDriver.lean) · [Lean statements](DFVS/Main.lean) · [Declaration index](paper/DECLARATIONS.md) · [Verification record](verification.txt)
+[Manuscript (PDF)](output/pdf/DFVS.pdf) · [Executable solver](DFVS/RamPacked.lean) · [Word-RAM verifier](frontier/Frontier.lean) · [Lean statements](DFVS/Main.lean) · [Declaration index](paper/DECLARATIONS.md) · [Verification record](verification.txt)
 
 We used OpenAI's GPT-Astra 6.3 to formalize our preprint [*A Nearly Single-Exponential Algorithm for Directed Feedback Vertex Set*](https://hexagonmath.org/2612.01896) in Lean 4. We also formalized the reduction to directed feedback arc set. The [manuscript](output/pdf/DFVS.pdf) follows the Lean proofs. In its right margin, click a file name or line range under **Statement**, **Proof** or **Definition** to open that part of the Lean source on GitHub.
 
@@ -53,6 +53,33 @@ Sections 12–18 of the [manuscript](output/pdf/DFVS.pdf) follow this implementa
 The [indexed machine](DFVS/RamProgram.lean) counts a call, a return or one ordinary step as one transition. Tables support indexed reads and writes. For example, `Function.update` models a single write. The finite stack pointer and serial number are words. The machine uses typed return labels with saved locals. The [address layout](DFVS/RamArena.lean) and local arithmetic bounds are proved separately.
 
 The program type allows Lean functions as step bodies and continuations. It does not check that an arbitrary body consists of a bounded number of elementary word operations, or compile every saved local to a flat word array. The theorem counts this program's indexed transitions. Evaluating chains of functional updates in Lean or in generated C can cost more. The proof gives no native runtime or fixed 64-bit guarantee.
+
+## Array solver and certificates
+
+[`DFVS.Indexed.Packed.solve`](DFVS/RamPacked.lean#L115-L129) has the same input as `WordRAM.solve`. On success it returns a vector of $n$ integers and the elapsed time. The zeros mark deleted vertices. The positive labels strictly decrease along every arc between surviving vertices, so no directed cycle survives. The solver can break ties differently because its input routine changes the order of the arcs.
+
+For an arbitrary budget, [`Packed.capped`](DFVS/RamPacked.lean#L187-L205) replaces $k$ by $\min(k,n)$ before choosing the width. Every vertex set has at most $n$ elements, so this preserves the specification and can only decrease the time bound. [`Packed.capped_clock`](DFVS/RamPacked.lean#L210-L226) proves that the short-word counter recovers the first halting time and that its array cursor fits in $2(1+\lfloor\log_2(n+m+1)\rfloor)+9$ bits.
+
+[`Packed.first_halt`](DFVS/RamPacked.lean#L133-L150) proves the minimum-size and failure guarantees with the same indexed transition bound as above. Sections 19 and 20 give the following additional bounds.
+
+* The [bucket loader](DFVS/RamBuckets.lean) prepends each target to a list for its source. A second pass remembers the last source that emitted each target. It takes exactly $8n+2m+11$ indexed transitions and uses at most $3n+3m$ data records, including the original list. This is a bound for loading the graph.
+* The [return stack](DFVS/RamArrayStack.lean) stores live frames in a Lean `Array`. With $c$ calls there are exactly $c$ pushes, $c$ last-entry reads and $c$ pops. The proof also gives the exact maximum depth. It counts operations on the array, excluding runtime allocation and copying.
+* The [certificate builder](DFVS/RamCertificate.lean) computes component ranks after deleting the proposed set. Each entry fits in the interval $[0,2n+2]$.
+* The [short-word adder](DFVS/RamLimb.lean) represents one wide scalar by $285(k+1)^2$ words of $1+\lfloor\log_2(n+m+1)\rfloor$ bits. It reproduces the serial counter of the indexed machine from arbitrary scratch contents. This result covers scalar addition and the counter. The address width of the search still depends on the parameter.
+
+## Fixed Word-RAM programs
+
+Section 21 uses [CSLib Frontier's Word-RAM model](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/Defs.lean) and its [verified contiguous arrays](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/ListArray.lean). These programs count individual instructions in the standard basis.
+
+The [verifier](frontier/Frontier.lean) has eight registers and 24 instructions. Its input begins with the address of the last certificate entry and the budget clipped to $n$, followed by the certificate and the original arcs. Each endpoint is encoded as the address of its label. Given entries in $[0,2n+2]$, the program checks the number of zeros and the two endpoint labels of each arc in at most
+
+$$
+7n+10m+8 \quad\text{instructions with}\quad \lfloor\log_2(n+m+1)\rfloor+2 \quad\text{bits per word}.
+$$
+
+The count includes the halt and starts with the encoded input in memory. [`Flat.feasible_iff`](frontier/Frontier.lean#L431-L450) proves that a set of vertices is feasible within budget exactly when it is the zero set of some accepted certificate. [`Flat.solver`](frontier/Frontier.lean#L453-L474) proves that a successful run of `Packed.solve` supplies an accepted certificate with the fewest zeros, and that failure excludes every accepted certificate. [`Flat.capped_solver`](frontier/Frontier.lean#L477-L487) gives the same guarantees for the clipped budget. Checking one certificate establishes feasibility. Optimality follows from the search proof.
+
+The [stack operations](frontier/Stack.lean) use three registers and store one caller-supplied word per frame. Initializing the pointer from the input length and performing all pushes and pops takes $3+4c$ instructions. [`Flat.Stack.packed`](frontier/Stack.lean#L321-L340) proves that the input array remains intact and that the live labels occupy the cells immediately after it, for every prefix of the solver's stack operations. Producing a label, encoding the saved locals and transferring control on return are outside this count. The bound for the complete search remains a bound on indexed transitions.
 
 ## Results in the graph-scan model
 
@@ -115,9 +142,9 @@ lake exe cache get
 ./check.sh
 ```
 
-The check builds the library, verifies [fourteen regression proofs](Tests.lean), runs the executable tests and [the declaration audit](Audit.lean), and replays the compiled project with `leanchecker`. The audit checks every project declaration, including private and generated declarations, and rejects axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It also follows the definitions reachable from each solver to detect accidental use of exhaustive specifications. No proof gaps or project axioms are used.
+The check builds the library, verifies [fourteen regression proofs](Tests.lean), runs the executable tests and [the declaration audit](Audit.lean), and replays the compiled project with `leanchecker`. The audit checks every declaration of the DFVS library, including private and generated declarations, and rejects axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It also follows the definitions reachable from each solver to detect accidental use of exhaustive specifications. No proof gaps or project axioms are used.
 
-[IndexedTests.lean](IndexedTests.lean) runs both the indexed solver and the first-halt driver on 68 graph and budget pairs. It checks the results against independent exhaustive enumeration, including all two-vertex graphs at budgets zero through two. It also tests a recursive split, cancellation of flow, nonzero initial memory, and overflow with a deliberately insufficient word width.
+[IndexedTests.lean](IndexedTests.lean) runs the indexed solver, its first-halt driver and the array solver on 68 graph and budget pairs. It checks the results against independent exhaustive enumeration, including all two-vertex graphs at budgets zero through two. It tests a recursive split, cancellation of flow, nonzero initial memory, and overflow with a deliberately insufficient word width. It also checks a budget of $10^{30}$ on two vertices, 4,096 limb sums and 65 serial increments.
 
 [ProgramAudit.py](ProgramAudit.py) inspects the generated C for the pinned Lean compiler. It checks references, recursive calls and the driver loop to catch unexpected computations in the executable definitions. This regression test follows syntactic references. It cannot resolve arbitrary dynamic calls and plays no role in the Lean proofs.
 
@@ -138,10 +165,33 @@ import DFVS
 #print axioms DFVS.theorem2
 ```
 
+### Reproduce the Word-RAM proofs
+
+Run `./frontier/check.sh` from the project root. It builds the local programs, checks axiom dependencies, runs the CSLib interpreter and replays both programs and their twelve upstream modules in the Lean kernel. See [the separate verification record](frontier/verification.txt). The [tests](frontier/Tests.lean) cover 3,136 combinations of two-vertex graphs, budgets and certificate vectors, the solver's outputs, five exact verifier runtimes and the stack pointer boundary.
+
+The main Lake build is independent of CSLib. The first Word-RAM build uses `curl` to fetch only the required files from [CSLib](https://github.com/leanprover/cslib/tree/563b555c8d96cd552e9943adf7bf560801c12603) and [CSLib Frontier v4.37.0](https://github.com/cslib-community/cslib-frontier/tree/f0eaf35eb76b91b54f5f62da8358e3f423a724d5). [The preparation script](frontier/prepare.py) checks SHA-256 digests and builds the modules locally under `.lake/dfvs-frontier/`. It keeps the project's Lean 4.33.1 toolchain. It omits linter and tactic imports, adjusts a mathlib import path and keeps only the required prefixes of `RelatesInSteps` and `Allocation`. The Word-RAM instruction semantics, heap and list-array proofs are unchanged.
+
+To cache the sources in advance and then work offline, run
+
+```sh
+python3 frontier/prepare.py --fetch-only
+DFVS_FRONTIER_OFFLINE=1 ./frontier/check.sh
+```
+
+After the build, run `./frontier/env.sh lean --stdin` with the following input to try the verifier on two copies of a loop.
+
+```lean
+import Frontier
+
+#eval DFVS.Flat.check [(0,0),(0,0)] 1 #v[0]  -- some (1, 31)
+#eval DFVS.Flat.check [(0,0),(0,0)] 0 #v[0]  -- some (0, 11)
+#check DFVS.Flat.solver
+```
+
 ## Rebuild the manuscript
 
-Run `./paper/build.sh` with Python 3.9 or later and a TeX Live installation including pdfLaTeX, New TX, graphicx, marginnote, xurl, titlesec, microtype and the AMS packages. [Index.lean](paper/Index.lean) reads declaration ranges from the compiled environment and uses Lean's parser to locate each theorem statement and proof. [index.py](paper/index.py) checks manuscript references and generates both the source index and the PDF hyperlinks. Intermediate files go to the ignored `tmp/pdfs/` directory. The final PDF is tracked at [output/pdf/DFVS.pdf](output/pdf/DFVS.pdf).
+Run `./paper/build.sh` with Python 3.9 or later and a TeX Live installation including pdfLaTeX, New TX, graphicx, marginnote, xurl, titlesec, microtype and the AMS packages. This command also builds the Word-RAM modules and uses the same cache and offline option. [Index.lean](paper/Index.lean) reads declaration ranges from the compiled environment and uses Lean's parser to locate each theorem statement and proof. [index.py](paper/index.py) checks manuscript references and generates both the source index and the PDF hyperlinks. Intermediate files go to the ignored `tmp/pdfs/` directory. The final PDF is tracked at [output/pdf/DFVS.pdf](output/pdf/DFVS.pdf).
 
 ## License
 
-The original code and the manuscript in this repository are distributed under the [MIT License](LICENSE). The source article is cited separately and is not included. Lean and mathlib are external dependencies and retain their own licenses.
+The original code and the manuscript in this repository are distributed under the [MIT License](LICENSE). The source article is cited separately and is not included. Lean and mathlib retain their own licenses. The external [CSLib](https://github.com/leanprover/cslib/blob/563b555c8d96cd552e9943adf7bf560801c12603/LICENSE) and [CSLib Frontier](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/LICENSE) files are Apache-2.0 dependencies. They remain outside the repository. The local cache preserves their license files, copyright headers and the Frontier [NOTICE](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/NOTICE).
