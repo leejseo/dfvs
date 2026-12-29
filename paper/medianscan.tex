@@ -1,0 +1,62 @@
+\subsection{Scanning the median histogram}\label{sec:medianscan}
+
+\leandef{Flat.MedianScan.cross,Flat.MedianScan.encode}
+Let $n$ be the last bin index and let $a(v)$ be the entry time of
+vertex $v$. A vertex contributes an event at $a(v)$ and an arc at
+the later of its two endpoint times. The histogram $H$ counts
+events in bins $0,\ldots,n$. Events later than $n$ do not occur
+in these bins, but they contribute to the total
+$D=|V|+|E|$. Write $C_i=\sum_{j<i}H_j$.
+The desired return word is the least $i$ with $0\le i\le n$ and
+$D<2C_{i+1}$, or $n+1$ if no such bin exists. In particular, a
+tie does not stop the scan.
+
+\begin{lemma}[The first strict crossing]
+\leanstatement{Flat.MedianScan.execute,Flat.MedianScan.crossing,Flat.MedianScan.cost_sharp}
+Suppose $D+1\le Q$, $14Q\le b$, and $b+n+1$ fits in a word.
+Let bounded memory contain the histogram of \lean{RamMedian.fill}
+at addresses $b$ through $b+n$. A fixed program on seven
+registers returns the desired word without changing memory.
+It takes $8i+6$ instructions for a crossing at bin $i$, and
+$8(n+1)+2$ instructions if there is no crossing. Both counts
+include the halt.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.MedianScan.execute,Flat.MedianScan.crossing,Flat.MedianScan.cost_sharp}
+Registers 1 and 2 start at zero and $b$. Registers 3 and 4
+hold $D$ and $n+1$. Register 5 is the running sum, initially
+zero. Register 0 supplies the constant one, leaving register 6
+for the next bin count and then the doubled sum.
+
+The invariant after $i$ applications of \lean{RamMedian.advance}
+has two cases (\lean{Flat.MedianScan.progress}). If the indexed
+computation has already recorded a crossing, the machine has
+reached the halt instruction at that index. Otherwise it is at
+the loop head after $8i$ instructions, with cursors $i,b+i$ and
+sum $C_i$. The invariant starts in the second case. Once the
+indexed computation has recorded an index it keeps that index
+at every further step, so the first case requires no further
+execution.
+
+In the second case, if $i\le n$, the machine tests the index,
+loads $H_i$, adds it to the sum, doubles the result in register 6
+and compares it with $D$. The five instructions take the machine
+to the halt precisely for a strict crossing. Otherwise it advances
+both cursors and jumps back. The indexed prefix bound
+(\lean{RamMedian.prefix_bounds}) gives $2C_{i+1}\le 2(D+1)$,
+so the arithmetic fits. The last possible address increment
+reaches $b+n+1$. At exhaustion the index test and halt return
+$n+1$. This proves the invariant and the two times. The relation
+between the indexed scan and the cumulative counts follows from
+\lean{RamMedian.scan_eq} and \lean{Recursive.scan_spec}.
+\end{proof}
+
+\paragraph{Decoding the return word.}\lean{Flat.MedianScan.decode_cross} and \lean{Flat.MedianScan.pair_eq} give the decoding rule.
+Every recorded index is less than $n+1$, so the extra word
+unambiguously represents a missing crossing. In the median
+application $n=2|V|+2$. Decoding the returned word and applying
+\lean{RamMedian.pair} gives the two masks of the indexed median
+program. For a valid graph, materialization preserves the bits
+of both masks. This includes the two endpoint cases, a crossing
+at zero and no crossing. The scan assumes that the histogram
+has already been written.

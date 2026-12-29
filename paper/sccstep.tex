@@ -35,7 +35,7 @@ instructions. Otherwise each tick consumes one unit of fuel.
 If both the stack and root list are empty, the tick makes no
 further change. If the top frame has an exhausted row, the tick
 pops that frame and prepends its vertex to the output. Each of
-these ticks uses at most 64 instructions.
+these ticks uses at most 22 instructions.
 \end{lemma}
 \begin{proof}
 \leanproof{Flat.SccStep.halt,Flat.SccStep.idle,Flat.SccStep.pop}
@@ -64,7 +64,7 @@ consumes one entry of that row, leaving the root count unchanged
 (\lean{Flat.SccStep.arcSeen}, \lean{Flat.SccStep.arcFresh}).
 In either case the candidate is skipped if already marked.
 Otherwise it receives the current root count as its label and
-a new frame is pushed. Each tick uses at most 64 instructions.
+a new frame is pushed. Each tick uses at most 22 instructions.
 \end{lemma}
 \begin{proof}
 \leanproof{Flat.SccStep.rootSeen,Flat.SccStep.rootFresh}

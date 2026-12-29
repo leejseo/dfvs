@@ -1,0 +1,126 @@
+\subsection{Instructions for the capped flow search}\label{sec:flowstep}
+
+\leandef{Flat.FlowStep.program,Flat.FlowStep.Bank,Flat.FlowStep.Tick}
+After the rows have been built, a single program carries out
+the searches and augmentations. It has 79 instructions on
+22 registers (\lean{Flat.FlowStep.fixed}). Registers 0 through 5
+contain the offsets $0,\ldots,5$ of a dart cell. Registers 6
+through 10 hold the source and destination keys, the row head
+base $a$, the parent base $r$ and the stack base $s$. The next
+six registers hold the start and end of the diagonal records,
+the current input cursor, the first free stack address $j$, the
+remaining budget and the current key for walking back along
+a path. The last five registers are temporary.
+
+The four loop headers are at positions 0, 13, 51 and 61.
+A tick starts at a header and runs to the next header or a
+halt position, using at most thirty instructions. The tick
+specifies the final memory and persistent registers for every
+initial choice of the temporary words. The program uses no
+instruction counter. We assume the indicated address and
+counter calculations fit the word width. For bounded entry
+words, the instruction semantics then preserve the word bounds
+(\lean{Flat.FlowStep.Bank.bounded}, \lean{Flat.FlowStep.Tick.words}).
+
+\begin{lemma}[Parent initialization and row completion]
+\leanstatement{Flat.FlowStep.clear,Flat.FlowStep.seed,Flat.FlowStep.pop}
+At header 0 a remaining diagonal pair clears the corresponding
+parent word. With no pair left, the program marks the source,
+pushes its row and enters header 13. At header 13 an exhausted
+top row is popped.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowStep.clear,Flat.FlowStep.seed,Flat.FlowStep.pop}
+On a nonempty input the program tests the cursor, reads the
+node key $u$, forms $r+u$, stores zero, advances by two and jumps
+back. With no input left the test branches to position 6.
+The program reads the row head of the source, stores one at
+its parent address and the row pointer at $j$, increments $j$
+and enters the search. These paths take six and eight
+instructions respectively. At header 13, if $j\ne s$, the
+program reads the pointer at $j-1$. A zero sends it to
+position 42, where it decrements $j$ and returns to the
+header. This takes six instructions.
+\end{proof}
+
+\begin{lemma}[Examining a dart]
+\leanstatement{Flat.FlowStep.skip,Flat.FlowStep.fresh}
+Suppose $j\ne s$ and the pointer $P$ at $j-1$ is nonzero.
+The tick replaces that pointer by the link at $P+1$. Let $M$
+be the memory after this write and put $u=M(P)$. The program
+discovers the target precisely when $M(r+u)=0$ and the dart
+is usable. On discovery it writes $P$ at $r+u$, pushes the
+row head $M(a+u)$ and increments $j$. Otherwise the link
+replacement is the only change to memory.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowStep.skip,Flat.FlowStep.fresh}
+The stack and pointer tests, link replacement, target load
+and parent lookup reach position 23 in ten instructions
+(\lean{Flat.FlowStep.advance}). A nonzero parent takes two
+more instructions to return to the header. For a zero parent
+the program follows the flow address at $P+2$ to obtain the
+wire value $F=M(M(P+2))$ and reads the direction at $P+4$.
+It reaches position 30 after sixteen instructions.
+
+For a backward dart the program branches to position 35 and
+returns to the header if $F=0$. For a forward dart it loads
+the capacity from $P+3$ and proceeds to position 36 exactly
+when $F$ is strictly smaller. These are the two cases of
+\lean{Flat.FlowStep.Bank.Usable}. A failed test takes the total
+to eighteen or twenty-one instructions. On success the program
+reads the target's row head before either new store. The two
+stores, increment and jump complete the discovery
+(\lean{Flat.FlowStep.discover}). The totals on success are
+twenty-four and twenty-six instructions respectively.
+\end{proof}
+
+\begin{lemma}[Stopping or starting an augmentation]
+\leanstatement{Flat.FlowStep.success,Flat.FlowStep.failure,Flat.FlowStep.augment}
+With no pending row, the program reaches the success halt if
+the destination parent is zero. Otherwise it reaches the
+failure halt if the budget is zero. In the remaining case it
+decrements the budget and enters header 51 at the destination.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowStep.success,Flat.FlowStep.failure,Flat.FlowStep.augment}
+Equality $j=s$ branches to position 44. The next three
+instructions form the destination parent address, read it and
+test the result. A zero leads to position 77. The other path
+tests the budget and branches to position 78 on zero.
+The two halt instructions return one and zero respectively
+(\lean{Flat.FlowStep.halt}). With positive budget the program
+subtracts one, copies the destination key and jumps to the
+backward walk. The three paths cost four, five and eight
+instructions before any halt instruction. If later indexed
+steps remain at a halt, they require zero further instructions
+before this same halt (\lean{Flat.FlowStep.idle}).
+\end{proof}
+
+\begin{lemma}[Path reconstruction and updates]
+\leanstatement{Flat.FlowStep.back,Flat.FlowStep.beginSend,Flat.FlowStep.send}
+The backward walk pushes one dart pointer per entering dart.
+A parent word below two switches to header 61. This loop pops
+one dart per tick and updates its wire value. Once the stack
+is empty the program restarts the parent scan.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowStep.back,Flat.FlowStep.beginSend,Flat.FlowStep.send}
+At header 51 read the parent word $P$ of the current key.
+For $P\ge2$, load the origin from $P+5$ into the current key
+register, store $P$ at $j$, increment $j$ and jump back.
+These eight instructions leave the last dart encountered on
+top. For $P<2$ the program clears the current key register
+and jumps to header 61, taking five instructions.
+
+On a nonempty stack the update loop decrements $j$, reads $P$
+there, loads the flow address and value and reads the direction
+bit. A backward dart uses truncated subtraction by one, and a
+forward dart uses addition by one. The branch paths meet at
+position 73, which stores the new value at the loaded address.
+Including the jump back, the paths take twelve and thirteen
+instructions respectively. On an empty stack the test, a copy
+of the saved diagonal start into the input cursor and a jump
+to header 0 take three instructions
+(\lean{Flat.FlowStep.restart}).
+\end{proof}

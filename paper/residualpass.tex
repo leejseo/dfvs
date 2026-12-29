@@ -1,0 +1,71 @@
+\subsection{Numbering the components of the residual graph}\label{sec:residualpass}
+
+\leandef{Flat.ResidualPass.entry,Flat.ResidualPass.roots,Flat.ResidualPass.Done}
+Let $g$ be a network with an enumeration $V$ of its $n$ nodes
+and an enumeration $L$ of its $m$ wires, both without repetitions.
+Fix the wire values $f$. Each wire can contribute a forward arc,
+a backward arc, or both, so each orientation of the residual graph
+has at most $2m$ row entries. We use this bound in both search
+clocks, independently of the actual number of entries.
+
+\begin{proposition}[Residual ranks in the label bank]
+\leanstatement{Flat.ResidualPass.execute,Flat.ResidualPass.reset}
+Give the nodes distinct keys $a(v)<Q$, where $n+2m+1\le Q$.
+Assume their diagonal records start at $i$, with $i+2n\le b$
+and $b>0$. Assume the two tables of \lean{RamScc.tables} for
+$g,f,L$ are represented in $[b,b+6Q)$ with forward heads at
+$b$ and reverse heads at $b+Q$. Suppose the input words and
+$b+13Q$ fit the word width. The two resets and searches preserve
+all words outside $[b+6Q,b+13Q)$ and leave bounded words throughout
+memory. At $b+6Q+a(v)$ the result is exactly $r(v)+1$, where
+$r$ is the output of \lean{RamScc.program} on $g,f,V,L,n,m$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.ResidualPass.execute,Flat.ResidualPass.reset}
+Use the label reset of Section~\ref{sec:sccreset} with the cursor
+and limit set to $i$ and $i+2n$. Each diagonal supplies a key,
+and each store is in $[b+6Q,b+7Q)$. The input and the two tables
+survive. Completeness of $V$ gives a zero label at every live key.
+
+Run the search of Section~\ref{sec:sccpass} with reverse heads,
+the diagonal records as roots, and output ending at $b+11Q$.
+By \lean{RamScc.residualRows} the two tables represent precisely
+the residual relation and its reverse. Thus \lean{RamScc.passes}
+gives a finishing list of length $n$. Its records start at
+$b+11Q-2n\ge b+9Q$. Reset the labels again using the original
+diagonal records. This writes below the finishing list and
+above the table area.
+
+The forward search takes the finishing list in place as its
+roots. Its output ends at $b+13Q$ and starts no lower than
+$b+11Q$. The two calls therefore meet the separation conditions
+of Section~\ref{sec:sccsim}. The forward search marks every node,
+so the label representation gives its indexed tag plus one at
+every live key. The two searches use the same row and root orders
+and the same $2n+2m$ ticks per pass as the indexed program.
+Consequently \lean{RamScc.program_spec} identifies the tags
+pointwise with $r$. The four memory bounds and restrictions on
+writes compose in call order.
+\end{proof}
+
+\begin{lemma}[Cost after table construction]
+\leanstatement{Flat.ResidualPass.Done.measured,Flat.ResidualPass.cost_eq,Flat.ResidualPass.cost_le}
+The four calls return, in order, $0$, $b+11Q-2n$, $0$ and
+$b+13Q-2n$. Including halts they take at most $100n+88m+8$
+instructions, at most eighteen times the indexed component
+program time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.ResidualPass.Done.measured,Flat.ResidualPass.cost_eq,Flat.ResidualPass.cost_le}
+Both searches finish every node exactly once. Their halt words
+are the starting addresses of the two lists of $n$ diagonal
+pairs. Each reset returns zero in $6n+2$ instructions. Each
+search costs at most $22(2n+2m)+2$. The total is bounded by
+\[
+  2\bigl(6n+2+22(2n+2m)+2\bigr)
+   =100n+88m+8\le18(7n+5m+13).
+\]
+The expression in parentheses on the right is the time of the
+indexed program. The instruction count on the left starts with
+the residual tables already present.
+\end{proof}

@@ -29,7 +29,7 @@ SECTIONS = [
     ("20", "limbs", "RamLimb"),
     ("21", "flat", "Frontier Stack"),
     ("22", "recursion", "RamRecBase RamRecSafe RamRecStorage RamRecTrace RamRecDriver RamRec Control InitControl Induce Keys Merge Store Ports"),
-    ("23", "slots", "Copy Scatter SplitStart Reinsert Isolate Slots Transfer Replies PackRoot GuessInput SubsetLoop Interleave GuessGuard Guesses SccBase SccStore SccUpdate SccStep SccSim SccPass SccRows SccReset PivotScan Pivot PivotReply SplitPivot Publish Restoration Accumulator Ascent Budgets Rounds Gates RegionStage RegionBanks RegionTest Regions RegionRounds Timeline Visit Archive Schedule Account Joint Dedup Raw"),
+    ("23", "slots", "Copy Scatter SplitStart Reinsert Isolate Slots Transfer Replies PackRoot GuessInput SubsetLoop Interleave GuessGuard Guesses SccBase SccStore SccUpdate SccStep SccSim SccPass SccRows SccReset PivotScan Pivot PivotReply SplitPivot Publish Restoration Accumulator Ascent Budgets Rounds Gates RegionStage RegionBanks RegionTest Regions RegionRounds MedianClear NetMasks NetNodes NetVertex NetArc NetLayout NetBuild FlowData FlowSetup FlowLink FlowRows FlowStep FlowLive FlowSim FlowScan FlowPath FlowRun FlowCall FlowReverse FlowFee NetFlow ResidualEdges ResidualRows ResidualPass Residual MedianRead MedianFill MedianScan MedianPair NetMedian RootQuery QueryRounds Timeline Visit Archive Schedule Account Joint Dedup Raw"),
     ("24", "search", "RamRelax Search Boot Trial Branch DFS Solve Guarantees"),
 ]
 EXTRA = {p.stem for p in (ROOT / "frontier").glob("*.lean")

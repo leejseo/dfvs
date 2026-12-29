@@ -81,7 +81,7 @@ def Bank.pop (b : Bank) : Bank :=
 
 /-- The caller may carry the previous scratch values into the next tick. -/
 def Tick (w : ℕ) (b c : Bank) : Prop :=
-  ∀ x y z, ∃ x' y' z' t, t ≤ 64 ∧
+  ∀ x y z, ∃ x' y' z' t, t ≤ 22 ∧
     Runs w program (atPC 0 b x y z) (atPC 0 c x' y' z') t
 
 variable {w i l : ℕ} {X Y : Data 15} {dst : State 15}

@@ -83,7 +83,7 @@ def charge (d : Indexed.Data V) (A : Mask V) :=
     Pivot.charge (d.induce A).val + copyTime d + 2
 
 theorem charge_detail (d : Indexed.Data V) (A : Mask V) :
-    charge d A ≤ 335*d.vs.length + 211*d.es.length + 39 := by
+    charge d A ≤ 167*d.vs.length + 127*d.es.length + 39 := by
   obtain ⟨hv,he⟩ := sizes d A
   have hp := Pivot.charge_detail (d.induce A).val
   unfold charge Publish.cost copyTime Indexed.Data.vol

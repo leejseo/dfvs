@@ -2,7 +2,9 @@
 
 We replace each region call of Section~\ref{sec:rounds} by the
 preceding computation and pass its final memory on to the next
-instruction. The root query still uses \lean{Indexed.Data.rootPair}.
+instruction. For this intermediate result we use \lean{Indexed.Data.rootPair}.
+Section~\ref{sec:queryrounds} includes the memory changes of
+the query itself.
 The controller keeps its budget and count across both calls.
 The masks passed to the next round are the indexed masks identified
 by the region computation.

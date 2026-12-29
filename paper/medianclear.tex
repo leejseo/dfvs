@@ -1,0 +1,16 @@
+\subsection{Preparing the histogram}\label{sec:medianclear}
+
+\begin{lemma}[Clearing the histogram]
+\leanstatement{Flat.MedianClear.execute}
+For a bin base $b$ with $b+n+1$ in range, one program sets
+the $n+1$ bins to zero in $4(n+1)+2$ instructions, preserving
+all other memory.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.MedianClear.execute,Flat.MedianClear.loop}
+Set the cursor to $b$ and the limit to $b+n+1$. Before each
+store test for equality. While the two differ, write zero,
+increment the cursor and jump back. Inducting on the difference
+shows that the tail leaves each cleared cell intact. At equality
+the test branches directly to the halt.
+\end{proof}

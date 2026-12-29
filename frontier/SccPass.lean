@@ -16,7 +16,7 @@ open SccStep (atPC program)
 variable {V : Type} {key : V → ℕ} {A : V → List V} {L : List V} {M N : Mem}
   {w q b h r o n m t : ℕ}
 
-def cost (n m : ℕ) := 64*(2*n+m)+2
+def cost (n m : ℕ) := 22*(2*n+m)+2
 
 def entry (q b h r o n m : ℕ) (L : List V) (M : Mem) : State 15 :=
   atPC 0 (bank b q h r o (2*n+m) (RamScc.start L) M) 0 0 0
@@ -64,7 +64,7 @@ theorem clock {c : RamScc.Config V}
     (hq : n < q) (he : 2*n ≤ r) (hc : Fintype.card V = n)
     (hb : RamScc.Bounded n c) (ha : Live key A b q h r o c M)
     (x y z : ℕ) :
-    ∃ N x' y' z' l, l ≤ 64*t ∧
+    ∃ N x' y' z' l, l ≤ 22*t ∧
       Runs w program (atPC 0 (bank b q h r o t c M) x y z)
         (atPC 0 (bank b q h r o 0 (RamScc.clock A t c) N) x' y' z') l ∧
       WritesIn M N (b+6*q) o ∧ Live key A b q h r o (RamScc.clock A t c) N := by

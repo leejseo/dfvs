@@ -1,0 +1,74 @@
+\subsection{Charging the two network searches}\label{sec:flowfee}
+
+\leandef{Flat.FlowFee.one,Flat.FlowFee.charge}
+Write $n,m$ for the lengths of the vertex and arc lists of $d$,
+and $N,M$ for the numbers of nodes and wires of the split network.
+For a budget $p$ put
+\[
+  T_p=(p+1)(4N+2M+3).
+\]
+This is the number of indexed steps reserved after initialization.
+We charge the reverse search only when the first call returns a
+flow. It uses the same wire order, with the endpoints exchanged,
+and starts from the returned flow with budget zero.
+
+\begin{lemma}[Charges on failure and success]
+\leanstatement{Flat.FlowFee.time_eq,Flat.FlowFee.charge_eq}
+Let $I$ be the indexed time of \lean{Indexed.Data.flowTables}
+and $C$ the instruction allowance for building the network and
+obtaining the flow tables. On failure they are
+\[
+\begin{aligned}
+ I_0 &= 4n+2m+3(N+M)+T_p+15,\\
+ C_0 &= 100n+13m+6N+43M+30T_p+40 .
+\end{aligned}
+\]
+On success they are
+\[
+\begin{aligned}
+ I_1 &= I_0+3(N+M)+T_0+8,\\
+ C_1 &= C_0+6N+54M+30T_0+7 .
+\end{aligned}
+\]
+The formulas give the exact allowances. The instruction run
+can finish before it uses the full allowance.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowFee.time_eq,Flat.FlowFee.charge_eq}
+The indexed node and wire lists cost $2n+1$ and
+$(2m+1)+(2n+1)+1$, respectively. Their two binds bring the
+sum to $4n+2m+6$. A call to the indexed loop counts the lists
+and runs its clock. Its time is
+\[
+ (N+M+2+T_p)+2(N+M)+5=3(N+M)+T_p+7 .
+\]
+The bind for the first call and the return add two. If a flow
+is returned, the reverse call and its bind add
+$3(N+M)+T_0+8$. This gives both indexed times.
+
+The network construction charge is $100n+13m+29$
+(\lean{Flat.FlowFee.build_eq}). It comprises $6(6n+2)$ for
+publishing the masks, $13n+12$ for the node list, $51n+2$
+for the vertex wires and $13m+3$ for the arc wires.
+Clearing the initial flow array, including its spare word,
+takes $4M+6$ instructions. In either orientation the rows
+cost $6N+39M+4$ instructions and the search is allotted
+$30T_p+1$, including its halt (\lean{Flat.FlowFee.one_eq}).
+Adding these terms gives $C_0$. On success, reversing the
+wire triples costs $15M+2$. Rebuilding the rows and running
+the search with budget zero gives the rest of $C_1-C_0$.
+The flow array is initialized only once.
+\end{proof}
+
+\begin{corollary}[Comparison with indexed time]
+\leanstatement{Flat.FlowFee.charge_le_thirty,Flat.FlowFee.charge_le}
+For every choice of the six input masks and the budget,
+$C\le 30I\le 32I$.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.FlowFee.charge_le_thirty,Flat.FlowFee.charge_le}
+The clock terms cancel in $30I_0-C_0$, leaving
+$20n+47m+84N+47M+410$. Success adds
+$84N+36M+233$ to this difference. Both expressions are
+nonnegative.
+\end{proof}

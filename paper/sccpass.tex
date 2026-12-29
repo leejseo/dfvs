@@ -18,7 +18,7 @@ hold the rows $A$, the root records for $L$ and zero labels at
 the live keys. Write $U$ for the output list of the indexed
 pass \lean{RamScc.pass} on these inputs.
 
-The program halts within $64(2n+m)+2$ instructions and returns
+The program halts within $22(2n+m)+2$ instructions and returns
 $o-2|U|$. The diagonal records of $U$ occupy $[o-2|U|,o)$.
 Each live label is zero for an unmarked vertex and the indexed
 tag plus one for a marked vertex. The memory outside $[b+6q,o)$
@@ -36,7 +36,7 @@ Induct on the number of remaining ticks, allowing any three
 temporary register values at the start of a tick. At zero
 ticks the current records already describe the required state.
 Otherwise \lean{Flat.SccStore.simulate} supplies a run of at
-most 64 instructions from position zero back to position zero.
+most 22 instructions from position zero back to position zero.
 It reduces the fuel by one, realizes the next indexed state
 and preserves all cells outside the indicated interval.
 The indexed bounds persist by \lean{RamScc.Bounded.step}. In

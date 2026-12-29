@@ -1,0 +1,81 @@
+\subsection{Assembling the split network}\label{sec:netbuild}
+
+\leandef{Flat.NetLayout.record,Flat.NetLayout.stream,Flat.NetBuild.wireBase}
+Let $d$ have $n$ vertices and $m$ arcs. For masks $W,S,T,U,I,D$
+and budget $p$, let $g$ be the network of \lean{Indexed.Data.net}.
+Its indexed lists contain $n'=2n+2$ nodes and $m'=4n+m$ wires.
+The record of a wire consists of its tail key, head key and
+capacity, in that order. The array of these triples in indexed
+order therefore has length $3m'$ (\lean{Flat.NetLayout.length}).
+
+\begin{lemma}[Order of the wire triples]
+\leanstatement{Flat.NetLayout.ordered,Flat.NetBuild.order}
+The triple array consists of the four records of
+Section~\ref{sec:netvertex} for each vertex in order, followed
+by the record of Section~\ref{sec:netarc} for each arc in order.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.NetLayout.ordered,Flat.NetBuild.order}
+First consider the indexed list of arc wires. Its recursion
+prepends the wire of the first arc to the list constructed
+from the remaining arcs. Induction therefore gives the arc
+records in input order. The vertex computation is a right fold
+with this list as its initial value. Each step prepends four
+wires in the prescribed order. Substitution in
+\lean{Indexed.Data.wireAt} gives the four corresponding triples
+for every choice of the mask bits. A second induction now
+gives the stated concatenation. No equality test on the records
+occurs in either argument, so coincident triples keep their
+separate positions.
+\end{proof}
+
+\begin{proposition}[Network inputs in the graph memory]
+\leanstatement{Flat.NetBuild.execute}
+Let $d$ be valid, with $n+m+1\le Q$, distinct vertex keys below
+$Q$ and records starting at $8Q$. Take $p\le Q$ and bounded
+initial memory at the width of Section~\ref{sec:netmasks}.
+Put $A=43Q^2$. Given the six mask streams, the scans construct
+the diagonal node records at $A$ and the wire triples at $A+4Q$.
+They preserve the graph records and the entire interval
+$[14Q,42Q^2)$, and all final words fit.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.NetBuild.execute,Flat.NetBuild.order}
+Receive the six masks below $6Q$. In the resulting memory run
+the node scan of Section~\ref{sec:netnodes}. Its $4n+4$ output
+words fit in $[A,A+4Q)$, leaving the six masks and the original
+graph intact. The vertex scan now writes $12n$ words starting
+at $A+4Q$. Start the arc scan immediately after them. By the
+lemma these two consecutive blocks give the required array.
+Since $12n+3m\le12Q$, both outputs end by $A+16Q$.
+The address bound of \lean{Flat.NetMasks.room} covers every
+cursor. Each scan receives the memory left by its predecessor.
+The only writes are below $6Q$ or at and above $A$, and the
+original graph lies in $[8Q,10Q)$. This proves both preservation
+claims.
+\end{proof}
+
+\begin{lemma}[Construction charge]
+\leanstatement{Flat.NetBuild.cost_le,Flat.NetLayout.budget,Flat.NetBuild.paid}
+The construction costs at most $136(n+m+1)$ instructions and
+at most twenty times the indexed time of
+\lean{Indexed.Data.flowTables} for the same query.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.NetBuild.cost_le,Flat.NetLayout.budget,Flat.NetBuild.paid}
+The four charges, including the six mask scans in the first,
+are $36n+12$, $13n+12$, $51n+2$ and $13m+3$. Their respective
+bounds in units of $n+m+1$ are $36,24,60,16$.
+
+Let $C$ be the indexed time of the query and put
+$D_p=n'+m'+2+(p+1)(4n'+2m'+3)$. Producing the two lists
+takes $2n+1$ and $2m+2n+3$ indexed steps. Counting the lists
+and running the forward search takes $2(n'+m')+D_p+5$.
+Keeping only these costs and dropping some constant steps gives
+\[
+  C\ge 4n+2m+5+D_p+2(n'+m')
+\]
+by \lean{Flat.NetLayout.lower}. Substitute $n'=2n+2$ and
+$m'=4n+m$, and use $p+1\ge1$. This gives $C\ge7(n+m+1)$,
+whence $136(n+m+1)\le20C$.
+\end{proof}

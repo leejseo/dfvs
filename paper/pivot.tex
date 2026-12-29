@@ -66,7 +66,7 @@ the split (\lean{Flat.Pivot.Computed.reply}).
 
 \begin{lemma}[Instruction bound]
 \leanstatement{Flat.Pivot.Computed.measured,Flat.Pivot.charge_detail,Flat.Pivot.charge_sharp}
-Counting each halt, the six calls take at most $277n+159m+13$
+Counting each halt, the six calls take at most $109n+75m+13$
 instructions. This is at most eighteen times the indexed pivot
 time. The comparison with a factor of forty-eight used in the
 schedule follows as well (\lean{Flat.Pivot.charge_le}).
@@ -74,9 +74,9 @@ schedule follows as well (\lean{Flat.Pivot.charge_le}).
 \begin{proof}
 \leanproof{Flat.Pivot.Computed.measured,Flat.Pivot.charge_detail,Flat.Pivot.charge_sharp}
 The row construction costs $9n+20m+3$. Each reset costs $6n+2$
-and each search costs at most $64(2n+m)+2$. The final scan
+and each search costs at most $22(2n+m)+2$. The final scan
 costs at most $11m+2$. Adding these bounds gives the claim,
-since $277n+159m+13\le18(46n+9m+39)$ and the expression in
+since $109n+75m+13\le18(46n+9m+39)$ and the expression in
 parentheses is a lower bound from Section~\ref{sec:pivotscan}.
 The count assumes the prescribed entry registers for each call.
 \end{proof}

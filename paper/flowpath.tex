@@ -1,0 +1,68 @@
+\subsection{Recovering a path and updating its flow}\label{sec:flowpath}
+
+\leandef{Flat.FlowLive.PathAt,Flat.FlowLive.ParentWord}
+After a successful search the stack used for pending rows is
+empty. We reuse its words for pointers to dart cells. If the
+path list is $d::D$ and the stack base is $b$, the word at
+$b+|D|$ points to the cell of $d$, and the preceding $|D|$
+words represent $D$ by the same rule. The stack pointer is
+the first free address. A parent word is zero for an unmarked
+node, one at the source, and a dart pointer for any other
+marked node. All such pointers are at least two.
+
+\begin{lemma}[Path steps in the flow program]
+\leanstatement{Flat.FlowLive.backSim,Flat.FlowLive.sendSim}
+Assume the layout conditions of \lean{Flat.FlowLive.Space},
+the memory representation \lean{Flat.FlowLive.Live} and the
+indexed safety invariant before and after the next step.
+For a flow update assume also that the current memory words
+fit the word width. Each step in the backward or sending phase
+is simulated by at most thirty instructions of the flow
+program, with the resulting memory representing the indexed
+successor state.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowLive.backSim,Flat.FlowLive.sendSim}
+In the backward phase, read the parent of the current vertex.
+For a value below two, the indexed parent carries no dart.
+The machine clears the current vertex register and enters
+the sending phase with the same stack and memory
+(\lean{Flat.FlowStep.beginSend}). Otherwise the word is a
+pointer $j$ to the entering dart. The cell is still intact
+by \lean{Flat.FlowLive.Space.cell}. The machine reads its
+origin at $j+5$, pushes $j$ and continues at that origin
+(\lean{Flat.FlowStep.back}). The safety bound for the
+successor gives room for the additional word. The push
+preserves the earlier pointers, all parents and the flow
+array, so the new stack represents the dart prepended to the
+old list (\lean{Flat.FlowLive.pushPath}). The two branches
+take five and eight instructions respectively.
+
+During sending, an empty stack causes the program to reset
+the input cursor and return to the parent clear in three
+instructions (\lean{Flat.FlowStep.restart}). The diagonal
+records precede the flow array and have remained unchanged.
+Hence they still represent the entire node enumeration
+(\lean{Flat.FlowLive.restartLive}).
+
+Otherwise the program decrements the stack pointer and
+loads the exposed pointer $j$. If the corresponding dart
+uses wire $e$, the words at $j+2$ and $j+4$ give the address
+of its flow and its direction bit. The computed value is
+$f(e)+1$ on a forward dart and $f(e)-1$ on a backward dart
+(\lean{Flat.FlowLive.value_eq}). The indexed safety invariant
+ensures a positive old value in the backward case. To justify
+the word bound on the new value, use the flow bound of the
+successor state. The new value is at most the capacity
+of $e$, which is itself the word at $j+3$.
+
+The store changes exactly the flow word for $e$, since distinct
+wires have distinct addresses. It leaves the remaining path
+pointers, all parent words and all dart cells unchanged
+(\lean{Flat.FlowLive.updateFlow}). The forward and backward
+updates take thirteen and twelve instructions respectively
+(\lean{Flat.FlowStep.send}). In all cases the next control
+label and persistent registers agree with those of the indexed
+successor. Each instruction segment accepts arbitrary incoming
+temporary registers.
+\end{proof}

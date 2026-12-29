@@ -40,6 +40,13 @@ run_cmd liftCoreM do
            `PivotReply, `SplitPivot, `Publish, `Restoration, `Accumulator,
            `Ascent, `Budgets, `Rounds,
            `Gates, `RegionStage, `RegionBanks, `RegionTest, `Regions, `RegionRounds,
+           `MedianClear, `NetMasks, `NetNodes, `NetVertex, `NetArc,
+           `NetLayout, `NetBuild, `FlowData, `FlowSetup, `FlowLink,
+           `FlowRows, `FlowStep, `FlowLive, `FlowSim, `FlowScan,
+           `FlowPath, `FlowRun, `FlowCall, `FlowReverse, `FlowFee,
+           `NetFlow, `ResidualEdges, `ResidualRows, `ResidualPass, `Residual,
+           `MedianRead, `MedianFill, `MedianScan, `MedianPair, `NetMedian,
+           `RootQuery, `QueryRounds,
            `Timeline, `Visit, `Archive,
            `Schedule, `Account, `Joint, `Dedup, `Raw].contains mod
     if (`DFVS).isPrefixOf mod || extra then

@@ -1,0 +1,49 @@
+\subsection{Residual labels from the three input arrays}\label{sec:residual}
+
+\leandef{Flat.Residual.Computed,Flat.Residual.cost}
+Let $g$ be a network with lists $V,L$ enumerating its $n$ nodes
+and $m$ wires without repetition. Use distinct node keys
+$h(v)<Q$ and fix the wire values $f$. Suppose the diagonal
+records, the wire triples and the flow words in order of $L$
+start at $i,c,p$, respectively. We use $j$ for a copy of the
+diagonal records followed by the residual arcs, and $b$ for
+the start of the adjacency tables.
+
+\begin{proposition}[Residual labels in one memory]
+\leanstatement{Flat.Residual.execute,Flat.Residual.cost_eq}
+Assume $n+2m+1\le Q$, that each of the three input arrays
+ends at or before $j$, and that $j+2Q\le b$. Let the initial
+memory and $b+13Q$ fit the word width. For each node $v$, the
+programs leave $r(v)+1$ at $b+6Q+h(v)$, where $r$ is the
+result of \lean{RamScc.program} on $g,f,V,L,n,m$.
+The final memory remains bounded and is unchanged outside
+$[j,b+13Q)$. The charge is $121n+149m+15$ instructions.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Residual.execute,Flat.Residual.cost_eq}
+Copy the $2n$ diagonal words to $j$ by Lemma~\ref{lem:copy}.
+The wire and flow arrays end by $j$, so both remain available.
+Starting at $j+2n$, write the list $E$ of residual arcs by
+Section~\ref{sec:residualedges}. Its length is at most $2m$.
+Hence the two adjacent blocks end by $j+2n+4m\le b$, and
+$n+|E|+1\le Q$. The copy and the new arc block together
+meet the input condition of Section~\ref{sec:residualrows}
+(\lean{Flat.ResidualEdges.Built.append}).
+
+Construct the two adjacency tables at $b$. By
+\lean{Flat.ResidualEdges.tables}, they are the very lists
+of \lean{RamScc.tables} in both orientations. The scans
+therefore encounter neighbors in the indexed order, even
+when a pair occurs several times. The diagonal copy at $j$
+survives both the arc scan and the construction of the tables.
+Thus the two resets and searches of
+Section~\ref{sec:residualpass} start with the required records
+and yield the claimed labels. Each step leaves bounded words.
+The copy and arc scan write in $[j,b)$, the row construction
+in $[b,b+6Q)$ and the searches and resets in $[b+6Q,b+13Q)$.
+
+The copy costs $12n+2$ and the residual scan at most $21m+2$.
+The rows require $9n+20|E|+3\le9n+40m+3$ instructions.
+Adding the bound $100n+88m+8$ for the resets and searches
+gives the stated charge.
+\end{proof}

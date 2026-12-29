@@ -91,7 +91,7 @@ def charge (d : Indexed.Data V) :=
 
 omit [Fintype V] in
 theorem charge_detail (d : Indexed.Data V) :
-    charge d ≤ 277*d.vs.length + 159*d.es.length + 13 := by
+    charge d ≤ 109*d.vs.length + 75*d.es.length + 13 := by
   have h := PivotScan.cost_le d
   unfold charge SccRows.cost SccReset.cost SccPass.cost
   omega

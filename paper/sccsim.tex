@@ -47,7 +47,7 @@ invariant holds. Assume the indexed bounds of \lean{RamScc.Bounded},
 namely $i+|L|=n$, $|S|+|U|$ equals the number of marked vertices,
 and all tags are at most $n$. For $0<f<2^w$, one tick realizes
 \lean{RamScc.step} with fuel $f-1$, returns to instruction zero
-within 64 instructions and restores the invariant for the new state.
+within 22 instructions and restores the invariant for the new state.
 Memory outside $[\ell,o)$ is unchanged.
 \end{lemma}
 \begin{proof}

@@ -82,7 +82,7 @@ Induct on fuel. Zero fuel returns failure. For positive fuel
 and no vertices the successful empty answer has no keys to
 check. Otherwise run the prefix and the two searches for strong
 components. On a positive return with a pivot, use the controller
-of Section~\ref{sec:regionrounds}. Its calls preserve the parent
+of Section~\ref{sec:queryrounds}. Its calls preserve the parent
 records and the protected interval. Store the three returned masks
 at $0,Q,2Q$, in this order. Each publication preserves the earlier
 ones and the graph (\lean{Flat.Slots.plans_spec}). The prefix alone
@@ -145,11 +145,13 @@ $b$, use monotonicity of $\logstar$ and absorb $80\le2^7$.
 
 The two memories have the same event list and the same answer.
 The caller transfers control between programs and supplies entry
-registers. Two computations still have indexed costs. The root
-query uses a flow computation, component labels on the residual
-network and a median cut. A guess with a nonempty remainder can
-call the disjoint solver on an isolated graph. The returned masks
-are passed as bits. Section~\ref{sec:publish} counts the instructions
-that store those bits. This bound concerns the stated calls and
-their costs. A bound for a single program would also require
-implementing the indexed calls and the exchanges between programs.
+registers. For the split it supplies the input mask streams.
+The network construction, the two flow searches, the residual
+numbering and the two median masks use the shared data memory.
+During restoration the continuation of a guess with nonempty
+remainder still uses indexed operations to isolate vertices,
+solve the disjoint problem and combine the masks. The receiving
+scans of Section~\ref{sec:publish} count the stores for masks
+passed as bits. A time bound for a single instruction sequence
+would also have to include the implementation of this continuation
+and the exchanges between programs.

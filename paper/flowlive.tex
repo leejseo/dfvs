@@ -1,0 +1,93 @@
+\subsection{Representing an indexed search state}\label{sec:flowlive}
+
+\leandef{Flat.FlowLive.Layout,Flat.FlowLive.Space}
+Let $U,L$ be the node and wire lists, of lengths $n,m$.
+Write $M_0$ for the memory just after the rows have been built.
+The diagonal records of $U$ begin at $i$ and end at $e=i+2n$.
+Each node $v$ has a distinct key $h(v)<q$, and each wire has
+a distinct flow address $A(\ell)\in[b,b+m)$. Let $r,a,s$ be
+the bases of the parent array, row heads and stack, respectively.
+The layout conditions are
+\[
+  e\le b,\qquad b+m\le r,\qquad r+q\le a,\qquad
+  a+q\le s,\qquad 2\le a,\qquad 5\le s+n<2^w .
+\]
+The cell pool occupies $[a+q,s)$. The last inequality covers
+both the largest constant register and the address just beyond
+a full stack.
+
+\leandef{Flat.FlowLive.Frame,Flat.FlowLive.Live}
+Write $M$ for the current memory. The frame condition requires
+agreement with $M_0$ outside
+\[
+       [b,b+m)\ \cup\ [r,r+q)\ \cup\ [s,s+n).
+\]
+For an indexed state with rows $R$, flow $f$ and parents $P$,
+we require $M(A(\ell))=f(\ell)$ for each wire. The head
+$M_0(a+h(v))$ must represent $R(v)$ using the cells of $M_0$
+as in Section~\ref{sec:flowrows}. All dart and row pointers
+in the representation are interpreted in this same memory.
+
+\begin{lemma}[Reading the fixed arrays]
+\leanstatement{Flat.FlowLive.Space.head_at,Flat.FlowLive.Space.cell}
+Under the layout and frame conditions every row head retains
+its value. A pointer to a dart cell in $M_0$ represents the
+same dart in $M$, and its next pointer has the same value.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowLive.Space.head_at,Flat.FlowLive.Space.cell}
+The head address lies in $[a,a+q)$, and the six words of
+the cell all lie in $[a+q,s)$. Both intervals lie in
+$[r+q,s)$, where the memories agree. Applying this equality
+to the five data fields gives the cell assertion. Applying
+it at offset one gives the assertion about the link.
+\end{proof}
+
+\leandef{Flat.FlowLive.PhaseAt,Flat.FlowLive.PendingAt}
+The remaining conditions depend on the control state.
+At a node $v$ the parent word is $M(r+h(v))$. Zero represents
+an unmarked node, one a mark without a predecessor, and a dart
+pointer a mark with that entering dart. These cases distinguish
+zero from every mark since the cell pool begins at or above two
+(\lean{Flat.FlowLive.Space.parent_zero}).
+\begin{itemize}
+\item During clearing, if $D$ is the remaining node list,
+its diagonal records start at $e-2|D|$. Only nodes outside $D$
+must have parent words representing $P$.
+\item During the search all parent words must agree with $P$.
+For a stack $H::T$ with top row $H$, the word at $s+|T|$
+represents row $H$, and the first $|T|$ stack words recursively
+represent $T$. The empty stack imposes no conditions.
+\item During reconstruction and sending, the same parent
+condition holds and the stack represents a list of darts.
+At either halt only the parent condition remains. The earlier
+row initialization and loading phases are excluded.
+\end{itemize}
+
+\begin{lemma}[Preserving the live words]
+\leanstatement{Flat.FlowLive.Space.setMark,Flat.FlowLive.PendingAt.frame,Flat.FlowLive.PathAt.frame}
+With the given layout, if all parent words agree with $P$,
+storing a word for a new parent at $r+h(v)$ represents the
+corresponding update to $P(v)$. A represented stack of length
+$j$ in either phase retains its representation under any
+change preserving $[s,s+j)$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowLive.Space.setMark,Flat.FlowLive.PendingAt.frame,Flat.FlowLive.PathAt.frame}
+At $v$ the new word supplies the representation. Injectivity
+of $h$ preserves every other parent word. For the stack, induct
+on the list. When $j>0$, the pointer at $s+j-1$ is unchanged.
+It has the same meaning since it is interpreted in $M_0$.
+Apply the induction hypothesis to the first $j-1$ words.
+\end{proof}
+
+\leandef{Flat.FlowLive.bank,Flat.FlowLive.Sim}
+The indexed phase determines the instruction label and the
+persistent registers of Section~\ref{sec:flowstep}. The cursor
+is $e-2|D|$ during clearing and $e$ otherwise. The stack pointer
+is $s$ plus the current list length, taking length zero during
+clearing and at a halt. The current key is zero except on the
+backward walk. To simulate a step we exhibit one resulting
+memory representing the indexed successor and a tick to its
+label and registers for every choice of the five temporary
+words. The temporary outputs may depend on their initial values.

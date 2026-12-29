@@ -1,5 +1,5 @@
 Build completed successfully (1194 jobs).
-Checked 6659 declarations in 74 modules
+Checked 8890 declarations in 106 modules
 DFVS.Flat.verify {n w : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) (z : Vector ℕ n)
   (hf : Cslib.WordRAM.InputFits w (DFVS.Flat.encode es k z)) :
   DFVS.Flat.Checks w 0 (Cslib.WordRAM.Data.init (DFVS.Flat.encode es k z))
@@ -153,6 +153,40 @@ DFVS.Flat.Slots.joint {n : ℕ} {es : List (Fin n × Fin n)} (he : es.Nodup) (k 
 'DFVS.Flat.Regions.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.RegionRounds.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.RegionRounds.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.MedianClear.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.NetMasks.room' depends on axioms: [propext, Quot.sound]
+'DFVS.Flat.NetMasks.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.NetNodes.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.NetVertex.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.NetArc.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.NetLayout.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.NetBuild.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FlowSetup.setup' depends on axioms: [propext, Quot.sound]
+'DFVS.Flat.FlowRows.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FlowStep.fixed' depends on axioms: [propext, Quot.sound]
+'DFVS.Flat.FlowLive.clearSim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FlowLive.scanSim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FlowLive.backSim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FlowLive.sendSim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FlowLive.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FlowCall.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FlowReverse.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FlowReverse.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FlowFee.charge_le_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.NetFlow.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.ResidualEdges.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.ResidualRows.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.ResidualPass.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Residual.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.MedianRead.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.MedianFill.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.MedianScan.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.MedianPair.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.NetMedian.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.RootQuery.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.RootQuery.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.RootQuery.Computed.at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.QueryRounds.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Slots.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Slots.siblings' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Slots.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -225,6 +259,38 @@ replaying Schedule
 replaying Archive
 replaying Visit
 replaying Timeline
+replaying QueryRounds
+replaying RootQuery
+replaying NetMedian
+replaying MedianPair
+replaying MedianScan
+replaying MedianFill
+replaying MedianRead
+replaying Residual
+replaying ResidualPass
+replaying ResidualRows
+replaying ResidualEdges
+replaying NetFlow
+replaying FlowFee
+replaying FlowReverse
+replaying FlowCall
+replaying FlowRun
+replaying FlowPath
+replaying FlowScan
+replaying FlowSim
+replaying FlowLive
+replaying FlowStep
+replaying FlowRows
+replaying FlowLink
+replaying FlowSetup
+replaying FlowData
+replaying NetBuild
+replaying NetLayout
+replaying NetArc
+replaying NetVertex
+replaying NetNodes
+replaying NetMasks
+replaying MedianClear
 replaying RegionRounds
 replaying Regions
 replaying RegionTest

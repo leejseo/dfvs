@@ -1,0 +1,81 @@
+\subsection{The two searches of a split network query}\label{sec:netflow}
+
+\leandef{Flat.NetFlow.Forward,Flat.NetFlow.Backward,Flat.NetFlow.Tables}
+Use the graph $d$, the network $g$ and the base $A=43Q^2$
+of Section~\ref{sec:netbuild}. Denote the network node key
+by $H$ and put $q=2Q+2$, so $H(x)<q$ for every node $x$.
+The two searches use the same flow array and each builds its
+own rows in the same area. We retain the positive parent words
+of the forward search in a separate bank. The following offsets
+are relative to $A$.
+\[
+\begin{array}{rl}
+0 & \text{diagonal node records}\\
+4Q & \text{original wire triples}\\
+16Q & \text{flow array}\\
+20Q & \text{forward parents}\\
+24Q & \text{reverse parents}\\
+28Q & \text{reversed wire triples}\\
+40Q & \text{row heads, dart cells and stack}
+\end{array}
+\]
+
+\begin{proposition}[The three tables of a network query]
+\leanstatement{Flat.NetFlow.execute,Flat.NetLayout.value}
+Under the hypotheses of Section~\ref{sec:netbuild}, the forward
+halt bit is one exactly when \lean{Indexed.Data.flowTables}
+returns a triple. If the bit is zero, the calls end with the
+forward search. If it is one, a reverse search with budget zero
+gives a final memory representing the indexed triple. The flow
+words occur in wire order. For each node $x$, the two Boolean
+entries are the positivity tests at offsets $20Q+H(x)$ and
+$24Q+H(x)$, respectively. Both outcomes leave bounded words
+and preserve the graph records, the interval $[14Q,42Q^2)$,
+the node records and the original wire triples.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.NetFlow.execute,Flat.NetLayout.value,Flat.NetFlow.preserve}
+Assemble the network. It has $n'=2n+2\le2Q$ nodes and
+$m'=4n+m$ wires, with $m'+1\le4Q$ since $n+m+1\le Q$.
+Thus the node array and the original triple array end by offsets
+$4Q$ and $16Q$, respectively. The flow array, including its
+padding word, ends by $20Q$. Each parent bank needs $q\le4Q$
+words, and the reverse triples need at most $12Q$.
+The upper limit of the stack is
+\[
+       A+40Q+q+12m'+n'\le A+94Q.
+\]
+This fits the word width by \lean{Flat.NetMasks.room}.
+All calls following the assembly preserve every address below
+$A+16Q$. This includes the two constructed input arrays, the
+original graph and the protected interval.
+
+Clear the flow array by \lean{Flat.FlowReverse.zero}. The indexed
+run from zero has a halt state and a flow certificate
+(\lean{RamFlow.run_spec}). Apply Section~\ref{sec:flowcall}
+to this state with budget $p$. Unfolding
+\lean{RamFlow.solveWith} in \lean{Flat.NetLayout.value} shows
+that the halt bit decides whether the indexed result is present.
+A zero bit accounts for the failure case.
+
+On success write $f$ for the forward flow. The certificate gives
+the capacity bounds for $f$. Reverse the triples as in
+Section~\ref{sec:flowreverse}, leaving the flow array intact.
+Capacities and wire positions are unchanged, so this same array
+can serve as the initial assignment on the reversed network.
+By \lean{RamFlow.reach_run}, budget zero gives a halt state with
+flow $f$ and the parents of the reverse search. Apply the flow
+call again with the new triples and the parent base $A+24Q$.
+The reverse copy writes above the forward parent bank, and that
+bank lies between the flow array and the reverse parents. Hence
+the second call also preserves the forward marks. Reusing the
+row area is harmless because only the positivity of the saved
+parent words is tested.
+
+The two sets of marks are consequently those in the formula of
+\lean{Flat.NetLayout.value}. Together with the flow array they
+represent the indexed triple, as claimed. In particular, by
+\lean{Indexed.Data.Valid.flowTables_spec}, the forward marks
+give the nodes reachable from the source in the residual graph
+and the reverse marks give the nodes that can reach the sink.
+\end{proof}

@@ -1,0 +1,69 @@
+\subsection{The two sides of a root query}\label{sec:rootquery}
+
+\leandef{Flat.RootQuery.network,Flat.RootQuery.flow,Flat.RootQuery.labels}
+Fix a root $v$, a mask $B$ of permitted boundary vertices and a
+budget $k$. An allowed side $A$ contains $v$, has $\bd A\subseteq B$
+and has no arc from $A$ to $v$. Set $W=V\setminus B$ and
+$S=U=\{v\}$ in the network of Section~\ref{sec:netbuild}.
+The other three masks are empty. We supply these six masks in
+vertex order, as in Section~\ref{sec:netmasks}.
+
+\begin{proposition}[Root query in one data memory]
+\leanstatement{Flat.RootQuery.execute,Flat.RootQuery.Computed.read,Flat.RootQuery.Computed.at_root}
+Suppose $d$ is valid, the volume and $k$ are at most $Q$, and
+the live keys $h(u)<Q$ are distinct. Start with the graph at
+$8Q$ in bounded memory of width $2\lfloor\log_2 Q\rfloor+8$.
+On failure every allowed side has boundary size greater than $k$.
+On success the words at $h(u)$ and $Q+h(u)$ give the two sides
+returned by \lean{Indexed.Data.rootPair}. They form a junction
+at the minimum boundary size, which is at most $k$. Either
+outcome preserves the graph, the words in $[14Q,42Q^2)$ and the
+word bound.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.RootQuery.execute,Flat.RootQuery.Computed.read,Flat.RootQuery.Computed.at_root}
+Materializing a mask on the vertex list of a valid graph preserves
+its values. Unfolding the indexed query therefore identifies its
+answer with the result of applying the median calculation to the
+flow tables when present (\lean{Flat.RootQuery.value}).
+
+Run \lean{Flat.NetFlow.execute}. If the forward search fails,
+return its memory. The cut bound follows from
+\lean{Indexed.Data.Valid.flowTables_spec}. On success the flow
+array and the two parent banks describe the triple $(f,s,t)$ of
+the indexed computation. The source mark $s$ and the sink mark
+$t$ record reachability from the source and to the sink in the
+residual network of $f$. Starting in that same memory, apply
+\lean{Flat.NetMedian.execute}. The two arrays it writes encode
+the required median masks. Comparing each word to one recovers
+the masks pointwise (\lean{Flat.RootQuery.output_eq}). Hence
+the returned option is exactly the indexed option, including the
+choice among minimum sides. The junction property now follows
+from \lean{Indexed.Data.Valid.rootPair}.
+\end{proof}
+
+\begin{lemma}[Charge for a root query]
+\leanstatement{Flat.RootQuery.time_eq,Flat.RootQuery.charge_le}
+The instruction allowance for the calls is at most thirty times
+the indexed time of the query.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RootQuery.time_eq,Flat.RootQuery.charge_le}
+Let $n$ count original vertices. Write $F$ for the indexed time
+of the flow tables and, on success, $L$ and $H$ for the times
+of labeling and finding the median. The indexed time is
+\[
+3(2n+1)+4+F+
+\begin{cases}
+  1 & \text{on failure},\\
+  L+H+3 & \text{on success}.
+\end{cases}
+\]
+Three initial materializations cost $2n+1$ each. Their binds
+and the bind for the flow tables add four. The successful path
+has two more binds, and each path returns once. The calls through
+the flow tables cost at most $30F$ by
+\lean{Flat.FlowFee.charge_le_thirty}. Only the successful path
+pays for the remaining calls, at most $16(L+H)$ by
+\lean{Flat.NetMedian.charge_sharp}. Adding gives the claim.
+\end{proof}

@@ -1,0 +1,57 @@
+\subsection{Node records of the split network}\label{sec:netnodes}
+
+\leandef{Flat.NetNodes.key,Flat.NetNodes.entry}
+Let $h(v)<Q$ be the inherited key of vertex $v$. Write $o_v$ for
+its original node and $g_v$ for its gate in the split network.
+The program assigns keys
+\[
+  H(o_v)=h(v),\qquad H(g_v)=Q+h(v),\qquad
+  H(s)=2Q,\qquad H(t)=2Q+1
+\]
+to these nodes, the source $s$ and the sink $t$. If $h$ is
+injective, then so is $H$. Indeed the four ranges are disjoint,
+and translation preserves injectivity in the gate range. Thus
+all node keys are distinct and below $2Q+2$
+(\lean{Flat.NetNodes.names}). The node records form a contiguous
+list even when there are gaps in the key ranges.
+
+\begin{proposition}[Building the node list]
+\leanstatement{Flat.NetNodes.execute,Flat.NetNodes.Built.halt,Flat.NetNodes.cost_le}
+Let the valid graph $d$ have $n$ vertices and volume at most
+$Q$, with distinct inherited keys below $Q$ and graph records
+at $8Q$. Take $b\ge14Q$ and suppose the initial memory and
+$b+4Q$ fit the word width. The program writes one pair
+$(H(x),H(x))$ for each node $x$ in the order of
+\lean{Indexed.Data.nodes}, starting at $b$. It preserves every
+word outside $[b,b+4n+4)$, including the original graph, and
+halts with the end address $b+4n+4$. It takes exactly $13n+12$
+instructions, at most $24$ times the volume of $d$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.NetNodes.execute,Flat.NetNodes.Built.halt,Flat.NetNodes.cost_le}
+The program has twenty-four instructions and seven registers
+(\lean{Flat.NetNodes.fixed}). The first three registers hold
+$1,2,Q$. Two delimit the unread diagonal records, initially
+$[8Q,8Q+2n)$. The output cursor starts at $b$ and the last
+register holds the current key. To emit a node record, store
+the key and increment the output cursor, then repeat these two
+instructions (\lean{Flat.NetNodes.emit}).
+
+For each vertex $v$, test the input cursor, load $h(v)$ from
+the first word of the pair and advance the cursor by two.
+Emit the original node, add $Q$ to the current key, emit the
+gate and jump back to the test. These thirteen instructions
+append exactly the two records for $v$. All stores are above
+the unread input, so induction on the vertex list gives the
+records in input order. When the test detects the end of the
+list, add $Q$ to itself and emit the source. Increment this key,
+emit the sink and halt. Including the last test, this takes
+twelve instructions even when the vertex list is empty.
+Appending the two terminal records agrees with the initial
+list $[s,t]$ in the indexed right fold.
+
+The output occupies $4n+4$ words (\lean{Flat.NetNodes.length}).
+Since $n+1\le Q$, the final cursor is at most $b+4Q$. This
+also bounds every key and input cursor, so the word bound
+holds throughout the run (\lean{Flat.NetNodes.Built.bounded}).
+\end{proof}

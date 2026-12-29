@@ -173,8 +173,13 @@ records in the data memory. SplitPivot connects SplitStart
 to Pivot. Follow SccRows, SccReset, SccStep, SccSim and SccPass
 for the two searches. SccBase, SccStore and SccUpdate describe
 their memory. PivotScan returns the tail of the first internal arc and
-PivotReply decodes its result. Rounds and RegionRounds control
-the split. RegionStage and RegionBanks use Gates to compute the
+PivotReply decodes its result. QueryRounds connects RootQuery
+to the split controller of Rounds and RegionRounds. NetBuild
+writes the network. NetFlow runs FlowCall on it and, on success,
+on its reverse. FlowRun proves that FlowStep implements each
+search. NetMedian uses Residual for the two labeling passes, then
+MedianRead, MedianClear, MedianFill, MedianScan and MedianPair
+for the two masks. RegionStage and RegionBanks use Gates to compute the
 masks for Regions. RegionTest checks each induced graph.
 At each fork follow the proof in
 Schedule. Archive saves the two children and the parent, Visit

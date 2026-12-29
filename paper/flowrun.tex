@@ -1,0 +1,73 @@
+\subsection{From indexed steps to a single flow run}\label{sec:flowrun}
+
+\leandef{Flat.FlowLive.config}
+Fix the layout of Section~\ref{sec:flowlive} and an initial
+assignment $f_0$. Write $F$ for the indexed transition
+\lean{RamFlow.step} with the given network, node and wire
+lists and $f_0$. A configuration for memory $M$ and indexed
+state $z$ consists of the label and persistent registers
+determined by $z$, the memory $M$, and five temporary words.
+
+\begin{lemma}[Iteration of the simulation]
+\leanstatement{Flat.FlowLive.simulate,Flat.FlowLive.iterate}
+Assume the node list enumerates all nodes without repetition
+and $f_0$ respects capacities. Suppose $M$ represents $z$,
+the indexed safety invariant holds at $z$, and the configuration
+has bounded words. For each $t\ge0$ there is a run of at most
+$30t$ instructions from this configuration to one for $F^t(z)$,
+with final memory representing $F^t(z)$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowLive.simulate,Flat.FlowLive.iterate}
+First consider a single step. Safety passes to $F(z)$ by
+\lean{RamFlow.Safe.step}. The initial word bound supplies
+both the memory bound and the bound on the remaining budget
+in register 15. Thus the clearing, search and path lemmas
+apply in their respective phases. The representation excludes
+the two initialization phases. A halt state is fixed by $F$,
+and a run of length zero leaves the machine at the same halt
+instruction.
+
+Now induct on $t$. For zero take the initial configuration.
+For $t+1$, apply the first tick to the actual five temporary
+words. The instruction semantics preserve the word bounds,
+so the induction hypothesis applies with the five outputs of
+this tick. The two runs have identical configurations at their
+common endpoint. Concatenating them costs at most $30+30t$
+instructions and gives the stated final representation.
+\end{proof}
+
+\begin{proposition}[Execution from initialized rows]
+\leanstatement{Flat.FlowLive.beginRun,Flat.FlowLive.execute}
+Suppose $U$ and $L$ enumerate the nodes and wires without
+repetition, and $f_0$ respects capacities. Let $M_0$ have
+bounded words, with each head
+representing its row in \lean{Flat.FlowData.rows} and
+$M_0(A(\ell))=f_0(\ell)$ for each wire $\ell$. Let the
+budget $p$ fit in a word. If the indexed run from blank banks
+returns a halt state with bit $\eta$, then the flow program
+from \lean{Flat.FlowLive.entry} halts with that bit within
+\[
+                30(p+1)(4n+2m+3)+1
+\]
+instructions. Its final memory has bounded words and represents
+the indexed halt state.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.FlowLive.beginRun,Flat.FlowLive.execute}
+At the first parent clear all of $U$ remains to be read. Thus
+the cursor is $e-2n=i$ and the parent condition outside $U$
+is vacuous. The assumed rows and flow give the rest of the
+representation in $M_0$. Start with the stack pointer at $s$
+and all five temporary words zero. The layout bounds all
+initial addresses and keys by $s+n$, which also bounds the
+constants through five. The budget has its own word bound.
+
+By Section~\ref{sec:flowsetup} this indexed state is safe and
+$T=(p+1)(4n+2m+3)$ further indexed steps give the specified
+halt state. Apply the iteration lemma with $t=T$. The resulting
+configuration is at the instruction returning $\eta$, and
+executing that halt costs one more instruction. The word
+bound follows along the same run. In particular $T$ is used
+only in the proof of the running time.
+\end{proof}

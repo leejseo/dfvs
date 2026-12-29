@@ -1,0 +1,65 @@
+\subsection{Flow addresses and the state after initialization}\label{sec:flowsetup}
+
+\leandef{Flat.FlowData.wire,Flat.FlowData.rows}
+Let $U$ and $L$ enumerate the nodes and wires of a network
+$g$, respectively, each without repetition. Put $n=|U|$ and
+$m=|L|$. With flow array base $b$, write $A(e)=b+j$ for the
+address of the wire in position $j$ of $L$, counting from zero.
+This numbering depends only on the enumeration. Wires with the
+same endpoints and capacity still have separate words.
+
+\begin{lemma}[The shared flow word]
+\leanstatement{Flat.FlowSetup.holds_iff,Flat.FlowSetup.write_word}
+Memory $M$ contains the flow array $(f(e))_{e\in L}$ starting at
+$b$ if and only if $M(A(e))=f(e)$ for every wire $e$. A store of
+$y$ at $A(e)$ then represents the assignment $f(e)\gets y$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowSetup.holds_iff,Flat.FlowSetup.write_word}
+Every wire occurs, so its index is less than $m$. Reading the
+wire at this index returns the wire itself. Hence $A$ is
+injective with values in $[b,b+m)$
+(\lean{Flat.FlowSetup.wire_injective}, \lean{Flat.FlowSetup.wire_range}).
+For the converse direction take any $j<m$. Since the list has
+no repetitions, the wire at position $j$ has first occurrence
+$j$ and address $b+j$ (\lean{Flat.FlowSetup.wire_at}). This
+gives the stated equivalence. After a store at $A(e)$, the new
+word is $y$, and injectivity preserves the word of each other
+wire. In particular both orientations of $e$ can use $A(e)$.
+\end{proof}
+
+\leandef{Flat.FlowSetup.ready,Flat.FlowSetup.ticks}
+Let $R$ be the rows obtained from empty lists by taking wires
+in order of $L$ and prepending first the forward and then the
+backward dart to their respective rows. Let $f_0$ be the
+starting assignment and $p$ the budget.
+
+\begin{lemma}[Exact state at the first parent clear]
+\leanstatement{Flat.FlowSetup.setup,Flat.FlowSetup.run_eq,Flat.FlowSetup.safe}
+Starting from blank banks, after $n+m+2$ indexed steps the
+budget is $p$, the control is at the start of clearing the
+parents over $U$, and the banks are $R$, $f_0$ and the
+everywhere unmarked parent array. Running a further
+$(p+1)(4n+2m+3)$ indexed steps gives the exact state returned
+by \lean{RamFlow.run}. If $f_0$ respects capacities, the
+state at the start of clearing satisfies \lean{RamFlow.Safe}.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowSetup.setup,Flat.FlowSetup.run_eq,Flat.FlowSetup.safe}
+Clearing a row of the blank table leaves it empty. After $n$
+such steps the next step changes control to the wire list
+(\lean{Flat.FlowSetup.wipe}). For any remaining wire list $D$
+and current rows and assignment, the loading loop applies
+\lean{RamFlow.loadWire} in list order. The final assignment is
+$f_0$ on $D$ and agrees with the current assignment elsewhere.
+Indeed each step applies the two prepends for the head wire
+and sets exactly its flow word, so induction on the tail proves
+both claims. The step on the empty list enters the parent clear
+(\lean{Flat.FlowSetup.load}). Taking $D=L$ gives $R$ and $f_0$,
+with the parents and budget unchanged. Splitting the indexed
+deadline at $n+m+2$ proves the second assertion. The last
+follows by applying \lean{RamFlow.safe_iterate} at that index.
+These counts concern the indexed machine. The memory layout
+allows the instruction simulation to begin at the parent clear
+once the rows and flow array have been built.
+\end{proof}

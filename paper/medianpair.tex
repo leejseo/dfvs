@@ -1,0 +1,66 @@
+\subsection{Writing the two masks at a crossing}\label{sec:medianpair}
+
+\leandef{RamMedian.pair,Flat.MedianPair.entry}
+Let $n$ be the last histogram index and $a(v)\in[0,n+1]$ the
+entry time of vertex $v$. The value $n+1$ means that the vertex
+never enters. Write $i$ for the index of the first crossing,
+using $i=n+1$ when there is no crossing.
+
+\begin{lemma}[Thresholds at the endpoints]
+\leanstatement{Flat.MedianPair.pair_eq}
+The two masks of \lean{RamMedian.pair} are the indicators of
+$a(v)<i$ and $a(v)\le i$, respectively.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.MedianPair.pair_eq}
+For a crossing at $j+1$ the two sides use the weak thresholds
+$j$ and $j+1$. The first is equivalent to the strict threshold
+$j+1$. For a crossing at zero the strict test always fails, and
+the weak test selects precisely the vertices present at time zero.
+In the absence of a crossing, the strict test selects the vertices
+present by time $n$ and the weak test includes every vertex.
+\end{proof}
+
+\leandef{Flat.MedianPair.program,Flat.MedianPair.Written}
+Suppose the current valid graph has $p$ vertices and $m$ arcs,
+with $p+m+1\le q$. Give each vertex $v$ a distinct key $u(v)<q$.
+The graph records begin at $8q$. The time $a(v)$ is in cell
+$u(v)+g$, where $2q\le g$ and $g+q\le8q$. The program receives
+the threshold $i$ in register 7.
+
+\begin{proposition}[Writing both masks]
+\leanstatement{Flat.MedianPair.execute,Flat.MedianPair.bounded,Flat.MedianPair.cost_le}
+Assume the initial memory words, $14q$ and $n+1$ fit in a word.
+A fixed program writes the two bits for each vertex $v$ at
+$u(v)$ and $u(v)+q$, respectively. It preserves every other
+word, including the time and graph records. All registers and
+memory words remain bounded. The program halts with zero after
+exactly $13p+2\le24(p+m+1)$ instructions.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.MedianPair.execute,Flat.MedianPair.bounded,Flat.MedianPair.cost_le}
+The program has eighteen instructions and eleven registers
+(\lean{Flat.MedianPair.fixed}). Registers 3 and 4 initially hold
+$8q$ and $8q+2p$. Registers 5 and 6 hold $g$ and $q$. At a
+nonterminal cursor the loop test, key load, time address addition,
+time load and second output address addition take five instructions
+(\lean{Flat.MedianPair.fetch}). A branch on $a(v)<i$, a store
+of the corresponding bit and a jump take three. The second
+comparison branches on $i<a(v)$, storing zero on that branch
+and one otherwise. This takes another three instructions
+(\lean{Flat.MedianPair.strict}, \lean{Flat.MedianPair.weak}).
+Adding two to the cursor and jumping back completes the thirteen
+instructions.
+
+Induct on the unread diagonal pairs. Both writes occur below
+$2q$, preserving the remaining input and all event times.
+Distinct keys and disjoint output banks ensure that subsequent
+iterations preserve both new bits. Thus the scan writes exactly
+the prescribed bits at all live keys (\lean{Flat.MedianPair.scan}).
+The last cursor test and halt take two more instructions.
+The cursor never exceeds $8q+2p\le10q$, and every computed bank
+address is less than $8q$. The threshold fits since $i\le n+1$.
+These bounds justify the address additions at the given width
+and give bounded initial registers. The instruction semantics
+preserve the word bounds.
+\end{proof}

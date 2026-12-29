@@ -26,6 +26,13 @@ run_cmd liftCoreM do
            `PivotReply, `SplitPivot, `Publish, `Restoration, `Accumulator,
            `Ascent, `Budgets, `Rounds,
            `Gates, `RegionStage, `RegionBanks, `RegionTest, `Regions, `RegionRounds,
+           `MedianClear, `NetMasks, `NetNodes, `NetVertex, `NetArc,
+           `NetLayout, `NetBuild, `FlowData, `FlowSetup, `FlowLink,
+           `FlowRows, `FlowStep, `FlowLive, `FlowSim, `FlowScan,
+           `FlowPath, `FlowRun, `FlowCall, `FlowReverse, `FlowFee,
+           `NetFlow, `ResidualEdges, `ResidualRows, `ResidualPass, `Residual,
+           `MedianRead, `MedianFill, `MedianScan, `MedianPair, `NetMedian,
+           `RootQuery, `QueryRounds,
            `Timeline, `Visit, `Archive,
            `Schedule, `Account, `Joint, `Dedup, `Raw].contains mod then
       modules := modules + 1
@@ -34,7 +41,7 @@ run_cmd liftCoreM do
           unless permitted.contains ax do
             throwError "Unexpected axiom {ax} in {name}"
         checked := checked + 1
-  unless modules == 74 do throwError "Unexpected module count {modules}"
+  unless modules == 106 do throwError "Unexpected module count {modules}"
   logInfo m!"Checked {checked} declarations in {modules} modules"
 
 #check DFVS.Flat.verify
@@ -119,6 +126,40 @@ run_cmd liftCoreM do
 #print axioms DFVS.Flat.Regions.execute
 #print axioms DFVS.Flat.RegionRounds.execute
 #print axioms DFVS.Flat.RegionRounds.charge_le
+#print axioms DFVS.Flat.MedianClear.execute
+#print axioms DFVS.Flat.NetMasks.room
+#print axioms DFVS.Flat.NetMasks.execute
+#print axioms DFVS.Flat.NetNodes.execute
+#print axioms DFVS.Flat.NetVertex.execute
+#print axioms DFVS.Flat.NetArc.execute
+#print axioms DFVS.Flat.NetLayout.value
+#print axioms DFVS.Flat.NetBuild.execute
+#print axioms DFVS.Flat.FlowSetup.setup
+#print axioms DFVS.Flat.FlowRows.execute
+#print axioms DFVS.Flat.FlowStep.fixed
+#print axioms DFVS.Flat.FlowLive.clearSim
+#print axioms DFVS.Flat.FlowLive.scanSim
+#print axioms DFVS.Flat.FlowLive.backSim
+#print axioms DFVS.Flat.FlowLive.sendSim
+#print axioms DFVS.Flat.FlowLive.execute
+#print axioms DFVS.Flat.FlowCall.execute
+#print axioms DFVS.Flat.FlowReverse.zero
+#print axioms DFVS.Flat.FlowReverse.execute
+#print axioms DFVS.Flat.FlowFee.charge_le_thirty
+#print axioms DFVS.Flat.NetFlow.execute
+#print axioms DFVS.Flat.ResidualEdges.execute
+#print axioms DFVS.Flat.ResidualRows.execute
+#print axioms DFVS.Flat.ResidualPass.execute
+#print axioms DFVS.Flat.Residual.execute
+#print axioms DFVS.Flat.MedianRead.execute
+#print axioms DFVS.Flat.MedianFill.execute
+#print axioms DFVS.Flat.MedianScan.execute
+#print axioms DFVS.Flat.MedianPair.execute
+#print axioms DFVS.Flat.NetMedian.execute
+#print axioms DFVS.Flat.RootQuery.charge_le
+#print axioms DFVS.Flat.RootQuery.execute
+#print axioms DFVS.Flat.RootQuery.Computed.at_root
+#print axioms DFVS.Flat.QueryRounds.execute
 #print axioms DFVS.Flat.Slots.launch
 #print axioms DFVS.Flat.Slots.siblings
 #print axioms DFVS.Flat.Slots.finish

@@ -49,14 +49,14 @@ the empty region.
 \begin{lemma}[Cost of the region test]
 \leanstatement{Flat.RegionTest.Computed.measured,Flat.RegionTest.charge_detail,Flat.RegionTest.charge_le}
 With the prescribed entry registers and mask bits, the calls
-including halts cost at most $335n+211m+39$ instructions, and
+including halts cost at most $167n+127m+39$ instructions, and
 at most thirty times the indexed region test.
 \end{lemma}
 \begin{proof}
 \leanproof{Flat.RegionTest.Computed.measured,Flat.RegionTest.charge_detail,Flat.RegionTest.charge_le}
 Writing the bits takes $6n+2$ instructions and the restriction
 takes at most $16(n+m+1)$. Each of the three copies costs at most
-$12(n+m)+2$. The pivot bound is $277n'+159m'+13$, and the final
+$12(n+m)+2$. The pivot bound is $109n'+75m'+13$, and the final
 test costs two instructions. Summing gives the first bound.
 The indexed pivot on the parent still costs at least
 $46n+9m+39$, because the dimensions of the walk network in

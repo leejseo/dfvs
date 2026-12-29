@@ -1,0 +1,81 @@
+\subsection{Clearing the parents and scanning the residual rows}\label{sec:flowscan}
+
+We use the layout and representation of Section~\ref{sec:flowlive}.
+Suppose the current memory represents the indexed state and
+\lean{RamFlow.Safe} holds for that state and its successor.
+By \lean{RamFlow.Safe.control}, the remaining node list in a
+clear and the stack of pending rows in a search each have
+length at most $n$. The bound for the successor will justify
+each push.
+
+\begin{lemma}[Clearing and seeding]
+\leanstatement{Flat.FlowLive.clearSim}
+Each step of the indexed parent clear, including the transition
+to the search, is simulated by one tick of the flow program.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowLive.clearSim}
+With $v::D$ remaining, the cursor is
+$i'=e-2(|D|+1)$. Since $|D|+1\le n$, it lies at or above
+$i$ and $i'+2=e-2|D|$. The first word at the cursor is $h(v)$.
+The clear tick stores zero at $r+h(v)$ and advances the cursor
+by two. This store preserves the remaining diagonal pairs and
+all flow values since both arrays end by $r$. The parent of
+$v$ now represents the unmarked state. For any other node
+outside $D$ the previous parent condition applies and the
+word is unchanged by injectivity of the keys. This proves
+the representation for the shorter list.
+
+When no node remains, every parent is represented and the cursor
+is $e$. The seed tick stores one for the source and pushes
+its row head. More generally, to mark a node and push its row
+onto $T$, store the parent word at its key and the row head
+at $s+|T|$ (\lean{Flat.FlowLive.push}). The latter word is
+free by the successor depth bound. The two stores preserve
+the flow and the first $|T|$ stack words, and the head still
+represents the entire indexed row. Taking $T$ empty gives
+the required first search state. The head and parent addresses
+fit by \lean{Flat.FlowLive.Space.fitHead} and
+\lean{Flat.FlowLive.Space.fitParent}.
+\end{proof}
+
+\begin{lemma}[Scanning and deciding the search]
+\leanstatement{Flat.FlowLive.scanSim}
+Suppose the remaining budget fits in a word. Each indexed
+search step is simulated by one tick, including the decisions
+to halt or start an augmentation.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowLive.scanSim}
+First suppose the pending rows are $H::T$
+(\lean{Flat.FlowLive.rowSim}). The first free stack address is
+$s+|T|+1$, so the program reads the pointer at $s+|T|$.
+For $H$ empty the pointer is zero and popping it exposes
+exactly $T$. Otherwise write $H=d::D$ and denote the pointer
+by $j$. The program replaces the pointer by $M(j+1)$.
+The cell lemma gives the original link, which represents $D$.
+The write leaves the lower stack words, parents and flow
+unchanged, hence the stack now represents $D::T$
+(\lean{Flat.FlowLive.advance}).
+
+In this updated memory the cell at $j$ still supplies the
+target key, wire address, capacity and direction. For wire
+$\ell$ the indirect load gives $f(\ell)$. Thus the capacity
+test is $f(\ell)<\operatorname{cap}(\ell)$ for a forward dart
+and $f(\ell)>0$ for a backward dart. The zero test on the
+target parent is equivalent to the target being unmarked.
+Together these are precisely the indexed discovery condition
+(\lean{Flat.FlowLive.ready}). If it fails, $D::T$ is already
+the required stack. If it holds, $j$ represents the entering
+dart at the target. Apply the push argument with this parent
+word and the stack $D::T$. This also explains why an empty
+remainder $D$ stays on the stack until its own pop.
+
+Finally, when the stack is empty, the destination parent word
+is zero exactly when the indexed test reports no mark. In that
+case both controls reach success. With a mark and zero budget
+both reach failure. With a mark and positive budget both
+decrement the counter and start the backward walk at the
+destination with the empty path. None of these three transitions
+changes memory.
+\end{proof}

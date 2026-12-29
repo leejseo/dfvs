@@ -1,0 +1,63 @@
+\subsection{Filling the median histogram in one reverse scan}\label{sec:medianfill}
+
+\leandef{Flat.MedianFill.program,Flat.MedianFill.entry}
+Let $e(u)$ be the entry time of vertex $u$ in the chain of
+Proposition~\ref{prop:indexed-median}, and let $a$ be the largest
+bin index. Associate to each record $(u,v)$ the event time
+$\max(e(u),e(v))$. This gives $e(u)$ on the diagonal record
+$(u,u)$, so the same loop can process the vertex and arc events.
+If a loop arc is present, its record contributes a separate
+event from the diagonal record of that vertex.
+
+\begin{proposition}[Histogram scan]
+\leanstatement{Flat.MedianFill.execute,Flat.MedianFill.Filled.halt,Flat.MedianFill.cost_le}
+Let a valid graph $d$ with $n$ vertices and $m$ arcs have volume
+$n+m+1\le Q$. Suppose its records start at $8Q$, and that for
+distinct keys $h(u)<Q$ the entry times are stored at $g+h(u)$
+with $g+Q\le 8Q$. Let bins $0,\ldots,a$ be initially zero at
+base $b\ge14Q$. Assume that the initial memory and $b+a+1$ fit
+the word width. The program writes the result of
+\lean{RamMedian.fill} in these bins and preserves every other
+word. It halts with one after at most
+$17(n+m)+2\le24(n+m+1)$ instructions.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.MedianFill.execute,Flat.MedianFill.Filled.halt,Flat.MedianFill.cost_le}
+The program has nineteen instructions and nine registers
+(\lean{Flat.MedianFill.fixed}). The cursor starts at
+$8Q+2(n+m)$ with lower limit $8Q$. When the cursor differs from
+this limit, decrement it before each of two loads. This gives the
+second key of the preceding record, then its first key. Two
+additions of $g$ and two loads give the entry times. A comparison
+followed by a copy or a jump puts their maximum $j$ in register~6.
+Including the initial cursor test, these operations take eleven
+instructions (\lean{Flat.MedianFill.fetch}).
+
+If $j>a$ the next branch returns to the cursor test.
+Otherwise the program forms $b+j$, loads the bin, adds one,
+stores the new count and jumps back. These paths take one and
+six further instructions respectively
+(\lean{Flat.MedianFill.skip}, \lean{Flat.MedianFill.increment}).
+In particular a time above $a$ is discarded before any bin
+address is formed.
+
+Induct on the list of pairs. For a nonempty list, first apply
+the induction hypothesis to its tail, keeping the lower cursor
+limit fixed. The scan then stands immediately beyond the first
+pair, and each bin holds the number of corresponding events in
+the tail. The pair and its two entry times are intact, since the
+graph ends by $10Q$ and the only stores are in $[b,b+a+1)$.
+Processing the first pair adds exactly its contribution. The old
+count is at most the length of the tail by \lean{RamMedian.bin_count},
+so the incremented value is at most $n+m$. The cursor and all
+computed addresses also fit. The word bound holds at every
+reachable state (\lean{Flat.MedianFill.Filled.bounded}).
+
+This induction gives the right fold of \lean{RamMedian.add}
+over the event times. In memory the diagonal records precede
+the arcs, so the fold processes the arcs backwards and then
+the vertices backwards, exactly as in \lean{RamMedian.fill_eq}.
+Thus the final bin counts agree with the indexed counts
+(\lean{Flat.MedianFill.Filled.count}). The last cursor test and
+halt add two instructions, including when the graph is empty.
+\end{proof}

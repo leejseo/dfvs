@@ -1,0 +1,52 @@
+\subsection{Wire records for the graph arcs}\label{sec:netarc}
+
+\leandef{Flat.NetArc.records,Flat.NetArc.entry}
+An arc $(u,v)$ of the graph contributes a wire from the original
+node $o_u$ to the gate $g_v$. For budget $p$ its capacity is
+$p+1$, independently of the masks in the query. Using the node
+keys of Section~\ref{sec:netnodes}, its record is
+\[
+  \bigl(h(u),\,Q+h(v),\,p+1\bigr).
+\]
+The input cursor starts just beyond the diagonal pairs. Thus
+a loop arc contributes one wire, and the diagonal pair of its
+vertex contributes none to this part of the wire list.
+
+\begin{proposition}[Writing the arc records]
+\leanstatement{Flat.NetArc.execute,Flat.NetArc.Written.bounded,Flat.NetArc.cost_le}
+Suppose a valid graph with $n$ vertices and $m$ arcs has volume
+$n+m+1\le Q$, distinct keys below $Q$ and graph records starting
+at $8Q$. Let $p\le Q$ and $c\ge14Q$, and suppose the initial
+memory and $c+3m$ fit the word width.
+A fixed program writes the $m$ triples in arc order starting
+at $c$, preserves every word outside $[c,c+3m)$ and halts
+with $c+3m$. All registers and memory words remain bounded.
+The run takes exactly $13m+3\le16(n+m+1)$ instructions.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.NetArc.execute,Flat.NetArc.Written.bounded,Flat.NetArc.cost_le}
+The program has fifteen instructions and eight registers
+(\lean{Flat.NetArc.fixed}). Register 0 holds one. Registers 1
+and 2 delimit the unread input, initially
+$[8Q+2n,8Q+2n+2m)$. Register 3 holds the output cursor,
+initially $c$, and register 4 holds $Q$. The first instruction
+increments register 5 from $p$ to the common capacity $p+1$.
+
+If the input cursor differs from the limit, load the next two
+keys into registers 6 and 7, incrementing the cursor after each
+load. Add $Q$ to register 7. Store registers 6, 7 and 5 in this
+order, incrementing the output cursor after each store, and jump
+back to the test. With the test this takes thirteen instructions
+(\lean{Flat.NetArc.emit}).
+
+Induct on the remaining list of arcs (\lean{Flat.NetArc.loop}).
+The input ends by $10Q$, below every store, so the remaining
+pairs are intact after the three writes. The next output cursor
+is three words farther on, so the induction hypothesis preserves
+the triple just written. Concatenation gives precisely the
+records in order. Empty input takes only the final test and
+halt after initialization. The returned cursor is $c+3m$ by
+\lean{Flat.NetArc.length_records}. This address bounds the
+cursors, the shifted keys and the common capacity throughout
+the run, justifying every addition at the given word width.
+\end{proof}

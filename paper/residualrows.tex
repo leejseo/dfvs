@@ -1,0 +1,42 @@
+\subsection{Adjacency lists with repeated residual arcs}\label{sec:residualrows}
+
+\leandef{Flat.ResidualRows.tables,Flat.ResidualRows.entry}
+Different wires can give the same ordered pair of residual
+endpoints. We keep every occurrence in the input to the
+component search. Let $L$ be an enumeration of the nodes
+without repetition and $E$ a list of ordered pairs of nodes.
+Write $n=|L|$ and $m=|E|$, counting multiplicities. The two
+tables start with empty rows and apply \lean{RamScc.emit}
+to each pair in $E$ from left to right.
+
+\begin{lemma}[Residual rows at an arbitrary input address]
+\leanstatement{Flat.ResidualRows.execute,Flat.ResidualRows.bounded,Flat.ResidualRows.cost_le}
+Give the nodes distinct keys below $Q$, with $n+m+1\le Q$.
+Suppose the diagonal pairs of $L$ followed immediately by the
+pairs of $E$ start at address $i$. Assume $b>0$,
+$i+2n+2m\le b$ and $b+6Q<2^w$. On this input in $w$-bit
+memory, the program of Section~\ref{sec:sccrows} builds both
+tables in $[b,b+6Q)$ and leaves all other words unchanged.
+All registers and memory words remain bounded. The program
+returns one after $9n+20m+3\le64(n+m+1)$ instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.ResidualRows.execute,Flat.ResidualRows.bounded,Flat.ResidualRows.cost_le}
+Supply the input cursor $i$ and limits $e=i+2n$ and $z=e+2m$.
+The first loop clears both heads of every node since every
+node occurs in $L$. Its writes start at $b$, so the pairs
+in $[e,z)$ survive. After $9n+1$ instructions the cursor is
+exactly $e$ and the next instruction is the test at the start
+of the second loop (\lean{Flat.SccRows.clear}).
+
+Apply \lean{Flat.SccRows.scan} to the surviving pairs with both
+tables empty. Each occurrence allocates two fresh cells, one
+in each orientation. Even for a repeated pair the new links
+point to the previous rows, so induction gives the indexed
+lists with all repetitions in their prescribed order. The
+two pools use $2m$ words each and the last free cursor is at
+most $b+6Q$. The second loop takes $20m+1$ instructions, and
+one more instruction halts. The two traces meet at the same
+machine state. All entry registers fit since $0<b$ and
+$e\le z\le b$, and the word bound is preserved at every step.
+\end{proof}

@@ -1,0 +1,74 @@
+\subsection{A flow call in the shared memory}\label{sec:flowcall}
+
+\leandef{Flat.FlowCall.layout,Flat.FlowCall.Computed}
+Let $U,L$ enumerate the nodes and wires of a network $g$ without
+repetition. Put $n=|U|$, $m=|L|$, and let $h$ assign distinct
+keys below $q$ to the nodes. The input consists of the diagonal
+node records at $i$, the wire triples at $c$ and the values of
+an initial assignment $f_0$ in wire order at $b$. Use $r$ for
+the parent base and $a$ for the row head base. The dart cells
+begin at $a+q$ and the stack begins at $s=a+q+12m$.
+
+\begin{proposition}[Flow and parent words at termination]
+\leanstatement{Flat.FlowCall.execute,Flat.FlowCall.Computed.halt}
+Suppose $f_0(e)\le\operatorname{cap}(e)$ for every wire, and
+assume
+\[
+ i+2n\le b,\qquad c+3m\le a,\qquad
+ b+m\le r,\qquad r+q\le a,\qquad 5\le a .
+\]
+Let the initial memory, $s+n$ and the budget $p$ fit the word
+width. Suppose the indexed run from blank banks with these
+inputs reaches a halt state with bit $\eta$, flow $f$ and
+parent table $P$. The row construction followed by the flow
+search halts with bit $\eta$. In the final memory $N$ the array
+at $b$ contains $f$ in wire order, and for each node $v$,
+\[
+             N(r+h(v))>0 \quad\Longleftrightarrow\quad
+             P(v)\text{ is marked}.
+\]
+All final words fit. The memory is unchanged outside
+$[b,b+m)\cup[r,r+q)\cup[a,s+n)$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.FlowCall.execute,Flat.FlowCall.Computed.halt}
+Run the two programs of Section~\ref{sec:flowrows}. They
+write only in $[a,s)$, preserving the diagonal records and the
+initial flow array. For a wire $e$ in position $j$, its two
+darts refer to the same address $b+j$. These addresses are
+distinct across wires and lie in $[b,b+m)$. In particular
+the memory left by row construction has the correct value at
+each such address (\lean{Flat.FlowSetup.holds_iff}). This is
+the entry memory for the search.
+
+The given inequalities place the entire parent bank below the
+heads and allow $n$ stack words beyond the cell pool. Thus the
+rows, flow and layout meet the hypotheses of the instruction
+simulation. At the indexed halt it gives the same halt bit and
+a word of value $f(e)$ at each wire address. The converse
+direction of \lean{Flat.FlowSetup.holds_iff} gives the stated
+array. An unmarked parent has word zero, a marked parent without
+an entering dart has word one, and any entering dart has an
+address at least $a+q$. This proves the marking equivalence
+(\lean{Flat.FlowLive.Space.parent_zero}).
+
+The search preserves the memory outside the flow array, parent
+bank and stack. Combining this with the earlier writes to the
+heads and dart cells gives the claimed intervals. The final
+memory of each call satisfies the word bound required by the
+next.
+\end{proof}
+
+\begin{corollary}[Charge for a flow call]
+\leanstatement{Flat.FlowCall.cost_eq,Flat.FlowCall.cost_le}
+Let $T=(p+1)(4n+2m+3)$. The instruction charge including row
+construction is $6n+39m+30T+5$, at most $33$ times the indexed
+deadline.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.FlowCall.cost_eq,Flat.FlowCall.cost_le}
+The head and wire scans together take $6n+39m+4$ instructions.
+The search takes at most $30T$ instructions before its halt.
+Adding one for that halt gives the charge. The indexed deadline
+is $n+m+2+T$, and $T\ge4n+2m+3$, which gives the comparison.
+\end{proof}

@@ -1,0 +1,58 @@
+\subsection{Reversing the wires and clearing the flow array}\label{sec:flowreverse}
+
+\leandef{Flat.FlowReverse.program,Flat.FlowReverse.entry}
+For a network $g$ with wire list $L$, let $m=|L|$. The network
+$g^{\mathrm{rev}}$ exchanges the terminals and interchanges the
+endpoints of every wire. Its wire list and capacities stay the
+same. We use a second array of triples, so that the forward and
+reverse searches can use the same flow addresses.
+
+\begin{proposition}[Reverse wire records]
+\leanstatement{Flat.FlowReverse.execute,Flat.FlowReverse.Built.halt}
+Suppose the wire triples of $g$ start at $c$, the destination
+satisfies $c+3m\le r$, and the memory and $r+3m$ fit the word
+width. The program writes the triples of $g^{\mathrm{rev}}$ in
+order of $L$ starting at $r$. It leaves all words outside
+$[r,r+3m)$ unchanged and halts with $r+3m$ after $15m+2$
+instructions.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.FlowReverse.execute,Flat.FlowReverse.Built.halt}
+The program has sixteen instructions and seven registers
+(\lean{Flat.FlowReverse.fixed}). A cursor and limit delimit the
+remaining source triples. A second cursor points to the next
+destination. After testing the input cursor, the program sets
+a register to one and loads the tail key, head key and capacity
+into the remaining three registers. It increments the input
+cursor after each load. Three stores, each followed by an
+increment of the output cursor, write the head key, tail key
+and capacity in that order. A jump returns to the test. This
+takes fifteen instructions per triple.
+
+Since all stores are at or above $r$, the suffix of input triples
+remains intact. Induction on this suffix proves that the output
+consists of the reversed triples in their original order. In
+particular, distinct wires with equal triples retain their
+separate positions. All addresses are bounded by $r+3m$, and
+the stored values are input words. The constant one is needed
+only if a triple remains, when it necessarily fits
+(\lean{Flat.FlowReverse.Built.bounded}). The last cursor test
+and the halt account for two more instructions.
+\end{proof}
+
+\begin{lemma}[Zero initial flow]
+\leanstatement{Flat.FlowReverse.zero,Flat.FlowReverse.Zeroed.halt,Flat.FlowReverse.zeroCost_eq}
+Reserve $m+1$ words at the flow base $b$. If the initial memory
+and $b+m+1$ fit, the flow array for $L$ can be initialized to
+zero in $4m+6$ instructions. Memory outside $[b,b+m+1)$ is
+unchanged.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowReverse.zero,Flat.FlowReverse.Zeroed.halt,Flat.FlowReverse.zeroCost_eq}
+Apply the histogram clearing program with last index $m$. It
+stores zero at $b+j$ for every $0\le j\le m$. Restricting to
+$j<m$ gives exactly the array of values of the zero assignment
+in wire order. The word at $b+m$ is padding. Each of the
+$m+1$ stores takes four instructions with its cursor test,
+increment and jump, and the last test and halt take two.
+\end{proof}

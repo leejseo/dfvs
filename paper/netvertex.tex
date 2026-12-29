@@ -1,0 +1,69 @@
+\subsection{Wire records for the vertices}\label{sec:netvertex}
+
+\leandef{Flat.NetVertex.records,Flat.NetVertex.entry}
+Each vertex $v$ contributes four wires. Use the six mask banks
+of Section~\ref{sec:netmasks} and the keys of
+Section~\ref{sec:netnodes}. Write $x=h(v)$, $y=Q+x$,
+$\sigma=2Q$, $\tau=2Q+1$ and $C=p+1$. For this vertex let
+$[A](u,z)$ mean $u$ if $v\in A$ and $z$ otherwise.
+The records, in order, are
+\[
+\begin{array}{ccc}
+\text{tail}&\text{head}&\text{capacity}\\
+\sigma &[S\cup I](x,\sigma)&C\\
+{[U](y,\tau)}&\tau&C\\
+y&x&[W](C,1)\\
+{[D\cup T](x,\tau)}&\tau&[D](C,1).
+\end{array}
+\]
+Thus an inactive terminal wire retains its position as a loop.
+These are the vertex cases of \lean{Indexed.Data.wireAt}.
+
+\begin{proposition}[Writing the vertex records]
+\leanstatement{Flat.NetVertex.execute,Flat.NetVertex.Written.bounded,Flat.NetVertex.cost_le}
+Suppose a valid graph with $n$ vertices and $m$ arcs has volume
+$n+m+1\le Q$, distinct keys below $Q$ and records at $8Q$.
+Let $p\le Q$, assume the six input masks are present, and take
+$c\ge14Q$ with $c+12Q$ and the initial memory words fitting the
+word width. A fixed program writes the four triples per vertex
+in vertex list order starting at $c$, preserves every cell
+outside $[c,c+12n)$ and halts with $c+12n$. All registers and
+memory words remain bounded. The exact instruction count is
+$51n+2\le60(n+m+1)$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.NetVertex.execute,Flat.NetVertex.Written.bounded,Flat.NetVertex.cost_le}
+The program has 62 instructions on 17 registers
+(\lean{Flat.NetVertex.fixed}). Registers 0 through 9 hold
+$0,1,2,Q,\sigma,\tau,3Q,4Q,5Q,C$. Registers 10 through 12
+start at $8Q,8Q+2n,c$. They give the input cursor, input
+limit and output cursor. The remaining four registers suffice
+for $x,y$ and two temporary words. Each unconditional output
+word costs a store and an increment. For a conditional word
+each branch executes one store and jumps to the common cursor
+increment. With the branch test this takes four instructions
+(\lean{Flat.NetVertex.choose}).
+
+The first part tests for the end of the list, loads $x$,
+advances the input cursor by two and forms $y$. Read the bits
+at $y$ and $x+4Q$ and take their bitwise union. This gives the
+test for the head of the source wire. Including the three output
+words, this part takes sixteen instructions. Reading $U$ at
+$x+3Q$ and writing the second triple takes ten. Write $y,x$,
+read $W$ at $x$ and write the selected capacity, taking nine.
+Finally read $T$ and $D$ at $x+2Q$ and $x+5Q$. Their union
+selects the tail of the last wire, while the retained $D$ bit
+selects its capacity. With the jump back this takes sixteen
+instructions. These four parts give the 51 instructions of
+\lean{Flat.NetVertex.iteration}.
+
+Induct on the unread diagonal pairs (\lean{Flat.NetVertex.scan}).
+All mask addresses are below $6Q$, and the graph ends by $10Q$.
+Thus the twelve stores leave every input intact. The next
+iteration begins twelve words farther along the output, so the
+tail preserves the records just written. The output length is
+$12n$ by \lean{Flat.NetVertex.length_records}. The final test
+and halt take two instructions even if $n=0$. All computed
+addresses and the final cursor are at most $c+12Q$, and the
+capacity and terminal keys also fit this bound.
+\end{proof}

@@ -1,0 +1,77 @@
+\subsection{Passing the query masks to the region test}\label{sec:queryrounds}
+
+\leandef{Flat.QueryRounds.Ports,Flat.QueryRounds.Trace}
+For a pivot $v$ and a positive budget $k$, let $S$ and $B$ be the
+current masks of a round. The controller of Section~\ref{sec:rounds}
+first asks for a pair of sides. On success the two banks written
+by the query determine the inputs to the region computation.
+The caller supplies the current masks $S$ and $B$ through the
+mask interface, including on a retry.
+
+\begin{lemma}[Successive calls in a round]
+\leanstatement{Flat.QueryRounds.Ports.inputs,Flat.QueryRounds.Ports.called,Flat.QueryRounds.Ports.decoded}
+Let $P$ be the memory returned by a successful query and $N$ the
+memory returned by the following region computation. Reading the
+two output banks of $P$ gives the indexed pair $(R,Y)$. The region
+call on these banks therefore gives the same decision as the
+indexed call on $S,B,R,Y$. In memory $N$ the selector and decoder
+return the controller's reply bit and budget.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.QueryRounds.Ports.inputs,Flat.QueryRounds.Ports.called,Flat.QueryRounds.Ports.decoded}
+For every live key $a(x)$ the words at $a(x)$ and $a(x)+q$ are
+the bits of $R(x)$ and $Y(x)$. Comparing each word with one
+recovers the corresponding Boolean value, so the two masks agree
+pointwise with the indexed masks (\lean{Flat.RootQuery.output_eq}).
+The branch at instruction 1 uses $P$ and leaves it unchanged.
+The mask publications at the start of the region computation
+are still charged, including the two that write these same values.
+Substitution of the recovered masks identifies all four acyclicity
+tests and hence the selector inputs. Apply the decoder of
+Section~\ref{sec:regionrounds} on $N$. The selector takes at most
+six instructions and the decoder takes three, including their
+halts.
+\end{proof}
+
+\begin{proposition}[Split with both calls included]
+\leanstatement{Flat.QueryRounds.execute,Flat.QueryRounds.Trace.correct,Flat.QueryRounds.charge_le}
+Assume a valid graph of volume at most $q$, distinct keys below
+$q$, bounded words, graph records at $8q$ and $k\le q$. The split
+agrees with the indexed split. Its final memory has bounded words
+and the original graph records, and it agrees with the initial
+memory throughout $[14q,42q^2)$. The charge including the allowance
+for three final mask publications is at most forty times the
+indexed split time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.QueryRounds.execute,Flat.QueryRounds.Trace.correct,Flat.QueryRounds.charge_le}
+Start with the pivot computation of Section~\ref{sec:splitpivot}.
+If the graph is acyclic or the budget is zero, the initial reply
+already settles the split. Otherwise start with $k+1$ rounds.
+Induct on the controller trace, allowing any current memory
+satisfying the word and graph hypotheses
+(\lean{Flat.QueryRounds.liftTrace}). At zero remaining rounds the
+controller returns the smaller budget without a query. At positive
+count it calls the root query. Register 4 receives the success
+bit of the capped flow. The query returns a pair exactly on
+that branch (\lean{Flat.QueryRounds.flag}). Failure takes the
+smaller-budget exit on the returned memory. On success use the
+preceding lemma.
+The controller either accepts the selected budget or decrements
+the count in memory $N$ and continues with the new masks.
+Both calls preserve the records and word bounds needed for the
+next invocation. Agreement on the protected interval is transitive
+(\lean{Flat.QueryRounds.Trace.preserve}). At either exit the halt
+word is the budget of the returned division
+(\lean{Flat.QueryRounds.Trace.exit}).
+
+The query and region charges are at most $30$ and $32$ times
+their respective indexed times. The controller and decoder use
+three instructions on exhaustion, four on a failed query, seven
+on selection and eight before a retry. In the indexed recurrence
+each case pays for at least one return or continuation in addition
+to the calls. Thus the sum of both charges and the control cost is
+at most $32$ times the indexed rounds time, by the same induction.
+This fits the rounds allowance of Section~\ref{sec:regionrounds},
+so the factor forty for the whole split is unchanged.
+\end{proof}

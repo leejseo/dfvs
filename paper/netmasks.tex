@@ -1,0 +1,46 @@
+\subsection{The six mask banks of a network query}\label{sec:netmasks}
+
+\leandef{Flat.NetMasks.Built,Flat.NetMasks.cost}
+The network of \lean{Indexed.Data.net} takes six masks
+$W,S,T,U,I,D$ and a budget. The masks determine the endpoints
+and capacities in \lean{Indexed.Data.wireAt}. Store them in
+this order at bases $0,Q,2Q,3Q,4Q,5Q$. All six banks use the
+inherited vertex keys, so a wire calculation for vertex $v$
+uses the same offset in each bank.
+
+\begin{proposition}[Mask inputs in one memory]
+\leanstatement{Flat.NetMasks.execute,Flat.NetMasks.cost_le}
+Suppose a valid graph $d$ with $n$ vertices has volume at most
+$Q$, distinct keys below $Q$ and records at $8Q$. Start with
+bounded memory and supply each mask as a stream of bits in
+vertex list order. The six receiving scans leave all six masks
+available simultaneously. They preserve the word bound and
+every address at or above $6Q$, including the graph. They take
+$36n+12$ instructions, at most $36$ times the graph volume.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.NetMasks.emit,Flat.NetMasks.execute,Flat.NetMasks.cost_le}
+Apply the program of Section~\ref{sec:publish} six times,
+starting each scan in the final memory of the preceding one.
+The scan at base $jQ$ writes only in $[jQ,(j+1)Q)$, below the
+diagonal records used by the next scan. Its output words fit.
+The scans following it write only in $[(j+1)Q,6Q)$, so each
+live word of its bank retains the supplied bit. This proves the
+six assertions about the final memory. Each scan costs $6n+2$
+instructions, including its halt.
+\end{proof}
+
+\begin{lemma}[Address bound for network storage]
+\leanstatement{Flat.NetMasks.room}
+For every positive $Q$, the address $43Q^2+180Q$ fits in a
+word of width $w=2\lfloor\log_2 Q\rfloor+8$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.NetMasks.room}
+Write $h=\lfloor\log_2 Q\rfloor$. Since $Q<2^{h+1}$,
+we have $2^w=64(2^{h+1})^2>64Q^2$. For $Q\ge9$ the linear
+term $180Q$ is at most $20Q^2$, so the claimed address is at
+most $63Q^2$. For $Q=1,\ldots,8$ the respective addresses
+$223,532,927,1408,1975,2628,3367,4192$ are below the respective limits
+$256,1024,1024,4096,4096,4096,4096,16384$.
+\end{proof}

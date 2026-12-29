@@ -1,0 +1,51 @@
+\subsection{Reading entry times from the residual arrays}\label{sec:medianread}
+
+\leandef{Flat.MedianRead.event,Flat.MedianRead.entry}
+Write $a$ for the last histogram index, and $h(v)$ for the
+inherited key of $v$. Let $s$ and $t$ be the marks for reachability
+from the source and to the sink, and let $r$ be the residual
+component numbering. We use three arrays at bases $b_s,b_t,b_r$.
+At key $h(v)$ the first two words are positive exactly when
+$s(o_v)$ and $t(o_v)$ hold, respectively, and the third word
+equals $r(o_v)+1$. Thus the two mark arrays can contain pointers.
+Only the distinction between zero and positive values matters.
+
+\begin{proposition}[Entry times in a single run]
+\leanstatement{Flat.MedianRead.execute,Flat.MedianRead.Stored.bounded,Flat.MedianRead.cost_le}
+Assume the valid graph $d$ has $n$ vertices, volume at most $Q$,
+distinct keys below $Q$ and records at $8Q$. Let each input
+base $b$ be at least $14Q$ and let $b+Q$ fit the word width.
+Suppose also that the initial memory and $a+1$ fit this width
+and $r(o_v)<a$ for every $v$. A fixed program writes the entry
+time of $v$ at address $2Q+h(v)$, leaves every word outside
+$[2Q,3Q)$ unchanged and returns zero in exactly $17n+2$
+instructions. Every entry time is at most $a+1$, and all
+registers and memory words stay bounded.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.MedianRead.execute,Flat.MedianRead.Stored.bounded,Flat.MedianRead.cost_le}
+The program has twenty-two instructions and thirteen registers
+(\lean{Flat.MedianRead.fixed}). The cursor and limit are initially
+$8Q$ and $8Q+2n$. Each iteration tests the cursor, loads the key
+from the current diagonal pair, and uses three additions and three
+loads to obtain the input words. Adding $2Q$ to the key gives the
+output address. These nine instructions leave all three input
+words in registers (\lean{Flat.MedianRead.fetch}).
+
+A test, a copy and a jump select $a+1$ if the sink mark is
+positive, and the loaded rank word otherwise. Another test,
+a store and a jump write zero if the source mark is positive
+and the selected word otherwise. This is the priority order in
+\lean{RamMedian.entry}. Advancing the cursor by two and jumping
+back complete the seventeen instructions in either case
+(\lean{Flat.MedianRead.iteration}).
+
+All stores lie below the graph and the three arrays. Hence each
+later iteration reads the original words. Distinct keys and the
+vertex enumeration ensure that each output cell at a live key
+is written exactly once. Induction on the remaining diagonal
+records gives the claim, with two further instructions for the
+final test and halt (\lean{Flat.MedianRead.scan}). The bounds
+on the array ends cover all addresses, and the only possible
+outputs are $0$, $a+1$ and $r(o_v)+1\le a$.
+\end{proof}

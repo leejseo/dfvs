@@ -1,12 +1,12 @@
 import Budgets
-import RegionRounds
+import QueryRounds
 
 /-!
 # A common data memory for the recursive trace
 
-The caller prepares the entry registers of each fixed program. The root-pair
-and region computations and the guarded disjoint searches retain indexed
-semantics. The store loop writes their returned masks at live keys. There is no intervening replacement of the graph memory.
+The caller prepares the entry registers of each fixed program and
+delivers the input mask streams. The root query runs on the graph
+memory. The guarded disjoint searches retain indexed semantics.
 -/
 namespace DFVS.Flat.Slots
 open Cslib.WordRAM Induce Indexed.RecControl
@@ -66,11 +66,11 @@ def Outputs (q : ℕ) (M : Mem) (key : V → ℕ) (d : Indexed.Data V) (k : ℕ)
 
 theorem launch (hm : Words (width q) M) (hd : d.Valid) (hn : Keys.Names key q)
     (hg : GraphAt M key d (8*q)) (hv : d.vol ≤ q) (hk : k ≤ q) :
-    ∃ T, RegionRounds.Started q M T key d k ∧
+    ∃ T, QueryRounds.Started q M T key d k ∧
       let N := afterSplit q T key d k
       Words (width q) N ∧ Keep M N (stride q) (42*(q*q)) ∧
       Outputs q T key d k ∧ ∀ p, (d.split k).val = some p → Store.Parent N q key d p := by
-  obtain ⟨T,hT⟩ := RegionRounds.execute hm hd hn hg hv hk
+  obtain ⟨T,hT⟩ := QueryRounds.execute hm hd hn hg hv hk
   have ht := hT.words
   have hf := hT.keep
   refine ⟨T,hT,?_⟩
@@ -99,10 +99,10 @@ inductive Path (q : ℕ) : Mem → Mem → List Tag → ℕ → Prop where
   | right (M : Mem) : Path q M M [.right] 0
   | halt (M : Mem) : Path q M M [.halt] 0
   | plan {V : Type} [Fintype V] [DecidableEq V] {M T : Mem} {key : V → ℕ}
-      {d : Indexed.Data V} {k : ℕ} (h : RegionRounds.Started q M T key d k)
+      {d : Indexed.Data V} {k : ℕ} (h : QueryRounds.Started q M T key d k)
       (out : Outputs q T key d k) :
       Path q M (afterSplit q T key d k)
-        [if (d.split k).val.isSome then .fork else .leaf] (RegionRounds.charge d k)
+        [if (d.split k).val.isSome then .fork else .leaf] (QueryRounds.charge d k)
   | children {V : Type} [Fintype V] {M T N : Mem}
       {key : V → ℕ} {d : Indexed.Data V} {p : Indexed.Division V}
       (a : Produces (width q) M T key d p.A (8*q) (8*q+(pack key d).length) 0)

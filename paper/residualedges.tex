@@ -1,0 +1,73 @@
+\subsection{The residual arc array}\label{sec:residualedges}
+
+\leandef{Flat.ResidualEdges.orientations,Flat.ResidualEdges.edges}
+Let $L$ be a list of wires of a network $g$, with a flow word
+$f(e)$ for each wire $e$. For a wire from $x$ to $y$ of capacity
+$c_e$, append $(x,y)$ if $f(e)<c_e$ and then append $(y,x)$ if
+$f(e)>0$. Write $A$ for the resulting list in wire order.
+Both tests are made even for a loop, and each occurrence of a
+wire is processed separately.
+
+\begin{lemma}[Order of the residual rows]
+\leanstatement{Flat.ResidualEdges.length_le,Flat.ResidualEdges.tables}
+The list $A$ has at most $2|L|$ pairs. Starting with empty
+forward and reverse rows and applying \lean{RamScc.emit} to
+these pairs in order gives exactly \lean{RamScc.tables} for
+$g,f,L$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.ResidualEdges.length_le,Flat.ResidualEdges.tables}
+Allow arbitrary starting rows. Each wire emits at most two
+pairs. A forward pair prepends $y$ to the forward row of $x$
+and $x$ to the reverse row of $y$. A backward pair interchanges
+the roles of $x$ and $y$. The two tests and their order agree
+with \lean{RamScc.load}, so in each of the four cases the rows
+after processing this wire agree. Induction on the remaining
+wires gives equality of the entire lists in both tables,
+including the order of repetitions.
+\end{proof}
+
+\begin{proposition}[Packing the residual arcs]
+\leanstatement{Flat.ResidualEdges.execute,Flat.ResidualEdges.Built.halt,Flat.ResidualEdges.cost_le}
+Let $m=|L|$. Suppose memory holds the $m$ consecutive triples
+of tail key, head key and capacity starting at $c$, and the
+$m$ flow words in the same order starting at $p$. Assume
+$c+3m\le b$, $p+m\le b$, and that the initial memory and
+$b+4m$ fit the word width. The program writes the endpoint
+keys of $A$ starting at $b$, preserves every word outside
+$[b,b+2|A|)$ and halts with $b+2|A|$. It takes at most
+$21m+2\le32m+4$ instructions.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.ResidualEdges.execute,Flat.ResidualEdges.Built.halt,Flat.ResidualEdges.cost_le}
+The program uses ten registers and twenty-three instructions
+(\lean{Flat.ResidualEdges.fixed}). It tests the triple cursor
+against $c+3m$. If there is a wire left, the program sets a
+register to one and reads the four words, advancing the
+appropriate cursor after each load. Including the test, this
+takes ten instructions. Setting the constant after the test
+also permits an empty run when only zero fits in a word.
+
+The capacity comparison branches to four instructions that
+store the two keys in forward order and advance the output
+cursor after each store. Otherwise a jump skips this code.
+Thus the forward test and its stores take at most five
+instructions (\lean{Flat.ResidualEdges.forward}). A zero flow
+branches directly back to the loop head. For a positive flow,
+four instructions write the reverse pair and advance the cursor,
+and a jump returns to the loop head. This takes at most six
+instructions including the test (\lean{Flat.ResidualEdges.backward}).
+
+After one wire the two input cursors have advanced by three
+and one, and the output cursor by zero, two or four. All
+remaining input words are below $b$ and unchanged. The output
+space remaining up to $b+4m$ is at least four words per
+remaining wire. Induction therefore concatenates exactly the
+required lists of keys. The last test and halt add two
+instructions. Every cursor fits and the stores copy existing
+words, so the word bound is preserved
+(\lean{Flat.ResidualEdges.Built.bounded}). In particular, when
+the node records end at $b$, the two arrays now form one
+contiguous input to the row scan
+(\lean{Flat.ResidualEdges.Built.append}).
+\end{proof}

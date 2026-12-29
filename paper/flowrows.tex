@@ -1,0 +1,87 @@
+\subsection{Linked lists for the flow search}\label{sec:flowrows}
+
+\leandef{Flat.FlowData.Cell,Flat.FlowData.Row}
+Let $U$ and $L$ enumerate the nodes and wires, with
+$n=|U|$ and $m=|L|$. Write $h$ for distinct node keys below
+$q$, and $A(e)=b+j$ for the flow address of the wire at
+position $j$ of $L$, counting from zero. Store the head of
+the list for node $v$ at $a+h(v)$, with zero denoting an
+empty list. The cells start at $a+q$. Each dart from $u$
+to $v$ on wire $e$ occupies six consecutive words,
+\[
+     h(v),\qquad \text{next pointer},\qquad A(e),\qquad
+     \operatorname{cap}(e),\qquad \varepsilon,\qquad h(u),
+\]
+where $\varepsilon$ is one for a forward dart and zero for a
+backward dart. A row represents a given list if its first
+cell represents the first dart, its next pointer represents
+the remaining list by the same rule, and the final pointer is
+zero. Each whole cell must lie in the occupied interval.
+
+\begin{lemma}[Prepending one dart]
+\leanstatement{Flat.FlowRows.extend,Flat.FlowRows.extendPair}
+Suppose the current rows occupy cells in $[a+q,p)$. To prepend
+a dart with origin $u$, save the head at $a+h(u)$, replace it
+by $p$, and write the cell at $p$ with the saved head as its
+next pointer. The rows in $[a+q,p+6)$ now represent the indexed
+lists with this dart prepended to the list of $u$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FlowRows.extend,Flat.FlowRows.extendPair}
+The head is strictly below the occupied cells and the new cell
+starts at their upper limit. Thus each old cell retains its
+fields, including the next pointer. By induction on a list, its
+old starting pointer still represents that list when the upper
+limit is increased to $p+6$ (\lean{Flat.FlowData.Cell.move}).
+Distinct keys keep every other head unchanged. The new head of
+$u$ points to a cell with the prescribed five data fields and
+a link to its old list, as required.
+\end{proof}
+
+\begin{proposition}[Construction in wire order]
+\leanstatement{Flat.FlowRows.execute,Flat.FlowRows.Built.halt,Flat.FlowRows.cost_le}
+Suppose the diagonal records of $U$, the wire triples in order
+of $L$, and the interval $[b,b+m)$ all end at or before $a$.
+Assume $a\ge2$, and suppose the input memory and $a+q+12m$
+fit the word width. The two programs construct the rows of
+\lean{Flat.FlowData.rows} in the same memory. They preserve
+all words outside $[a,a+q+12m)$, including the flow array.
+They take exactly $6n+39m+4$ instructions, including both halts.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.FlowRows.execute,Flat.FlowRows.Built.halt,Flat.FlowRows.cost_le}
+Use the clearing scan of Section~\ref{sec:sccreset} at head base
+$a$. It visits the diagonal records and sets each live head to
+zero in $6n+2$ instructions. Thus the first free cell is at
+$a+q$ and all rows represent the empty list.
+
+The linking program has forty instructions and twelve registers
+(\lean{Flat.FlowLink.fixed}). Initially the wire cursor points to
+the first triple and the flow cursor holds $b$. The loop tests
+the wire cursor against its limit and loads the two keys and
+capacity, advancing the cursor after each load. These seven
+instructions are followed by two insertions. Each insertion
+computes the head address, loads the old head and stores the
+first free address there. Six stores alternating with six
+increments fill the cell, for fifteen instructions per dart.
+
+First insert the forward dart, then the backward dart. The second
+insertion reads the head after the first insertion. Thus on a
+loop the backward dart links to the forward dart just added.
+Both darts use the same flow address. Only then does the
+program increment the flow cursor and jump to the loop head.
+After $j$ wires it holds $b+j$, the first free cell is at
+$a+q+12j$, and the preceding lemma gives exactly the rows
+obtained by the first $j$ applications of \lean{RamFlow.loadWire}.
+Since the enumeration has no repetitions, the next wire has
+index $j$. This use of the index is confined to the proof.
+The program advances the address by one.
+
+All writes during linking lie in the head bank or newly
+allocated cells. The input triples are therefore unchanged.
+The bounds in the statement cover every cursor and address,
+and the remaining fields are input words or bits. The final
+test and halt return $a+q+12m$ and add two instructions to
+the $39m$ spent on wires. This proves the count and the word
+bound for the full construction.
+\end{proof}

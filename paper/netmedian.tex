@@ -1,0 +1,63 @@
+\subsection{From the flow arrays to the median masks}\label{sec:netmedian}
+
+\leandef{Flat.NetMedian.Computed}
+Let $d$ have $v$ vertices and $m$ arcs, with $v+m+1\le Q$.
+Use the split network's $n=2v+2$ nodes and $p=4v+m$ wire
+positions. Write $b=43Q^2$. The input memory contains the node
+diagonals, wire triples and flow values at bases $b$, $b+4Q$
+and $b+16Q$, respectively. The last two arrays use the same
+wire order. The parent arrays at $b+20Q$ and $b+24Q$ encode
+masks $s,t$ on the nodes by positivity of the stored words.
+
+\begin{proposition}[Median masks from the stored network]
+\leanstatement{Flat.NetMedian.execute,Flat.NetMedian.charge_eq,Flat.NetMedian.charge_sharp}
+Assume the graph is valid, its records start at $8Q$, its keys
+are distinct and below $Q$, and all memory words fit the prescribed
+width. For network $g$ and flow array $f$ in the layout above, let
+$r$ be the result of \lean{Indexed.Data.labels} on $g,f$.
+A sequence of fixed programs in one memory writes the two masks
+of \lean{RamMedian.program} on $d,r,s,t$ at bases zero and $Q$.
+It preserves the graph and $[14Q,42Q^2)$ and leaves all words
+bounded. Its instruction bound is $909v+166m+303$, at most
+sixteen times the sum of the indexed labeling and median times.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.NetMedian.execute,Flat.NetMedian.charge_eq,Flat.NetMedian.charge_sharp}
+Apply \lean{Flat.Residual.execute} with residual records at
+$b+28Q$, row storage at $b+48Q$ and volume bound $10Q$.
+Indeed, $n+2p+1=10v+2m+3\le10Q$, and the network keys are
+below $2Q+2$. The three input lists occupy $2n$, $3p$ and
+$p$ words. Each ends before the residual records. The work
+area ends at $b+178Q$, within \lean{Flat.NetMasks.room}.
+Both parent arrays survive, and the rank array now starts at
+$b+48Q+6(10Q)=b+108Q$. Its word at each node is the indexed
+rank plus one, since the same node and wire lists and their
+lengths enter the two component calculations.
+
+An original node $o_x$ retains the graph key of $x$. Hence
+\lean{Flat.MedianRead.execute} can load both parent words and
+the rank word directly at that key. By \lean{Indexed.Data.Valid.labels}
+each rank is less than $n$. The entry time at base $2Q$ is zero
+when $s(o_x)$ holds, $n+1$ when only $t(o_x)$ holds, and
+$r(o_x)+1$ when neither holds. The node diagonals are now
+expendable. Reuse their base $b$ for the $n+1\le 3Q$ bins.
+Clearing, filling and scanning the histogram and writing both
+masks use the same graph and the entry times stored at $2Q$. The
+threshold returned by the crossing scan is the input of the last
+call (\lean{Flat.MedianScan.pair_eq}). The writes at
+low addresses stay below $3Q$ and the other writes start at
+or above $b$.
+
+The residual computation costs at most $121n+149p+15$
+instructions by \lean{Flat.Residual.cost_eq}. The five remaining
+bounds sum to
+\[
+ (17v+2)+(4(n+1)+2)+(17(v+m)+2)+(8(n+1)+2)+(13v+2).
+\]
+Substitution gives the stated total. The two indexed length
+computations, four binds and component program alone cost
+$9n+7p+19$ by \lean{Indexed.Code.time_size} and
+\lean{RamScc.time_programFrom}. Including the indexed median
+adds $12v+4m+23$, so the comparison follows from
+$909v+166m+303\le16(58v+11m+60)$.
+\end{proof}
