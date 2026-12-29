@@ -3,8 +3,9 @@
 \leandef{Flat.TicketSearch.Ready,Flat.TicketSearch.Attempt,Flat.TicketSearch.Trace}
 The graph starts at $8q$ and $W$ at $14q$ in the search memory.
 A visit with a saved answer leaves this memory unchanged. On a
-visit without an answer, run the queries of the ticket, write
-its proposed set $X$ at base zero and test it there.
+visit without an answer, clear the deletion bank and copy $W$ to
+the active bank. Run the traversal and copy the final deletion
+bank to base zero. Test this proposal $X$ there.
 The verifier needs only the presence bit on return, since
 the successful proposal is already in the answer bank.
 
@@ -20,9 +21,12 @@ No following ticket changes those cells.
 \begin{proof}
 \leanproof{Flat.TicketSearch.attempt,Flat.TicketSearch.loop,Flat.TicketSearch.execute}
 The number of forbidden vertices is at most $n\le q$.
-The query runs preserve $W$ since $15q\le42q^2$. The traversal
-supplies its proposal in vertex order. The writing scan changes
-only the first bank. The count and conflict test can read $W$
+By \lean{Flat.WalkState.start}, the initial banks represent
+the pair $(\varnothing,W)$. The traversal preserves $W$
+and leaves its deletion set at $20q$. This is precisely
+the first projection defining \lean{Indexed.Data.proposal}.
+The final copy (\lean{Flat.WalkState.finish}) changes only
+the first bank. The count and conflict test can read $W$
 at $14q$ since $15q$ fits, and the cycle test preserves both
 banks. Thus a successful verification leaves the answer in
 place. Induct over the remaining list with the current optional
@@ -48,8 +52,9 @@ including enumeration, is at most 33 times its indexed time.
 \leanproof{Flat.TicketSearch.fee_le,Flat.TicketSearch.bill_le,Flat.TicketSearch.charge_le}
 For a tested ticket retain the indexed cost of preparing the
 profile and the two binds. Charge its traversal as in
-Section~\ref{sec:walkcalls}. The $6n+2$ instructions for writing
-the proposal fit within one indexed verification time by
+Section~\ref{sec:walkcalls}. The reset and the two endpoint copies
+cost $24n+6$ instructions (\lean{Flat.WalkState.update_eq}).
+This fits within one indexed verification time by
 \lean{Flat.CheckSet.lower}. The verification itself costs at
 most fifteen such times. A skipped ticket costs one.
 Thus the sum of the charges is at most $33B$, where $B$ is the

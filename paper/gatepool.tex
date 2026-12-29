@@ -21,25 +21,30 @@ candidate family occurs for a ticket
 \end{proposition}
 \begin{proof}
 \leanproof{Flat.GatePool.execute,Flat.GatePool.coverage,Flat.GatePool.charge_le}
-Count $T$ as in Section~\ref{sec:gatefilter}. If the size
-exceeds $h$ or $D+s>h+b$, the output stream consists of
-zeros and the call makes no queries. Otherwise $D+s\le2Q$,
-so every path satisfies the extended query bound. Install the
-graph with $C$ isolated once. Use this graph and source mask
-$S\setminus C$ for all the subset tests. They preserve the
-saved arcs, so restore the original graph after the last test.
-Publish the selected accumulator mask at zero. In both branches
-publication uses the original diagonal list, and
-\lean{Flat.GatePool.value} identifies the published stream
-with the indexed result.
+Count $T$ as in Section~\ref{sec:gatefilter}. If the count exceeds
+$h$ or $D+s>h+b$, clear the temporary bank and scatter zero bits
+to the answer bank, as in the failure case of
+Section~\ref{sec:pool}. There are no side queries in this case.
 
-The reserve $12n+2$ from counting $T$ pays $6n+2$ for
-publication and the extra $6n$ in the transfer estimate of
-Section~\ref{sec:cutstage}. The tests have the charge bound
-of Section~\ref{sec:gatefilter}, and the remaining indexed
-operations retain their original charges. This proves the
-combined bound (\lean{Flat.GatePool.paid}).
+Otherwise $s\le D+s\le 2Q$. Isolate $C$ once. Run
+Section~\ref{sec:gatemachine} on this graph, with source mask
+$S\setminus C$, using the same graph for every subset and
+every path. The selector writes the answer at zero and preserves
+the archived arcs. Restore the original graph. This changes
+no answer bit. Expanding \lean{Indexed.Data.traceChoice} on
+the two branches gives the claimed value.
+
+Allow $3n$ beyond the count estimate of Section~\ref{sec:gatefilter}
+for placing $T$ from memory. If the guard succeeds, the
+installation and restoration estimate needs a further $6n$,
+with $3n$ more for copying $C$ from memory. The reserve of
+$12n+2$ covers all three amounts. On rejection the count,
+the extra $3n$, the clearing and the scatter together cost
+at most $35n+9\le30(2n+1)$. The selector has the bound just
+proved. This gives \lean{Flat.GatePool.paid}, with the guard
+and outer sequencing still charged to the indexed caller.
+
 Finally \lean{Indexed.Data.Valid.trace_exists} supplies a
-ticket in the stated range for each candidate. Apply the
-memory assertion at that ticket.
+ticket in the indicated range for each candidate. Apply
+the memory assertion to that ticket.
 \end{proof}

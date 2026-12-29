@@ -6,6 +6,8 @@ import Control
 import Ports
 import Raw
 import LinkWork
+import LinkRound
+import CutBridge
 import Guarantees
 
 /-! Location data for the manuscript. Use the elaborated environment for the
@@ -57,7 +59,21 @@ run_cmd liftCoreM do
            `Mixed, `MixedCall, `MixedFeed, `Pool, `TicketCost,
            `TicketCredit, `TicketDigits, `TicketLink, `TicketSupply, `TicketLoop, `TicketPort,
            `TicketSearch, `WalkBuild, `WalkCalls, `WalkReach, `WalkRun,
-           `WorkMemory, `WorkTransfer].contains mod
+           `WorkMemory, `WorkTransfer,
+           `GateLive, `MaskLoad, `GateMachine, `GateMove, `GateVisit,
+           `GateLoop, `GateStart, `GateSelect, `WalkState, `WalkUpdate,
+           `MaskDiff, `CutLoad, `CutFeed, `PoolResident, `GateResident,
+           `GateResult, `Shade, `ShadeMark, `ShadeWrite, `ShadeRead,
+           `ShadeFeed, `ShadeColor, `WalkBlock, `ThinCounter, `ThinStep,
+           `ThinRun, `ThinNest, `WalkBranch, `WalkSelect, `FieldScan,
+           `ProfileParse, `ParsedLoop, `RadixStep, `RadixRun, `RadixList,
+           `ProfileScore, `ProfileAnchor, `ProfileLayout, `OuterInit, `RadixBatch,
+           `RadixCharge, `CutControl, `CutDrive, `CutSide, `CutBridge,
+           `LinkInput, `LinkScale, `LinkLaunch, `LinkDispatch, `LinkRows,
+           `LinkPass, `LinkPivot, `LinkZero, `LinkReply, `LinkSplit,
+           `LinkFront, `LinkBanks, `LinkMasks, `LinkWires, `LinkNet,
+           `LinkFlow, `LinkForward, `LinkOut, `LinkBack, `LinkGuard,
+           `LinkTables, `LinkQuery, `LinkRound].contains mod
     if (`DFVS).isPrefixOf mod || extra then
       let path := (if extra then "frontier/" else "") ++ mod.toString.replace "." "/" ++ ".lean"
       let lines := ((← IO.FS.readFile path).splitOn "\n").toArray

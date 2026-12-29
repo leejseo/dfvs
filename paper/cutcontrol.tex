@@ -1,0 +1,78 @@
+\subsection{Reading a path ticket in one word}\label{sec:cutcontrol}
+
+\leandef{Flat.CutControl.program,Flat.CutControl.Trace}
+When a ticket fits in a word, we can compute each branch
+bit and the remaining ticket in the controller itself.
+Its 11 instructions use 12 registers. Address 11 calls
+the first query, address 12 a child query and address 13
+the boundary and pivot calculation. The query returns
+its success bit to instruction 1. The pivot calculation
+returns its hit bit to instruction 5.
+
+\begin{proposition}[Path control]
+\leanstatement{Flat.CutControl.control,Flat.CutControl.drive,Flat.CutControl.Driven.link}
+Take a stored path of Section~\ref{sec:maskload}, with budget
+$p\le2Q$, initial depth $2p$ and ticket $j<2^w$ where
+$w\ge2\lfloor\log_2 Q\rfloor+8$. The controller with these
+calls reaches the same final memory and halts with one
+exactly when the path returns a side. Its allowance is
+the instruction component of the path account plus the
+initial transfer excess of Section~\ref{sec:maskload}
+and nine instructions. If appended code satisfies
+\lean{Flat.CutControl.Handles} at the three addresses,
+the concatenated program has the same result within
+this allowance.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.CutControl.control,Flat.CutControl.drive,Flat.CutControl.Driven.link}
+Initialize the depth and ticket registers, the graph sizes,
+budget, mode and constants. In particular $2p\le4Q$ fits.
+The initial jump calls the first query. Induct on the depth
+at query entry. On failure halt with zero. On success at
+depth zero halt with one. Otherwise compute $j\bmod2$
+and call the pivot routine with this bit. A missing pivot
+ends the search with one. On a hit divide $j$ by two,
+decrement the depth and enter the child query. Both new
+values fit by monotonicity. The child receives the actual
+stores of the pivot calculation, so induction gives the
+claimed output.
+
+After a query, at most eight controller instructions are
+needed through the next call to a query or the final halt.
+The longest case uses two tests, a remainder, a jump to the
+pivot routine, a test, a division, a subtraction and a jump.
+For a child query the saving on mask preparation is
+$(36n+12)-(18n+4)\ge8$. The initial query incurs its
+transfer excess plus at most eight instructions, with
+one more for the initial jump
+(\lean{Flat.CutControl.queryFee_le}). The charges thus add
+along the actual path. The linking assertion follows by
+induction on the controller trace. Keep every ordinary
+instruction segment and substitute the stipulated runs
+for the calls. Their endpoints agree and the old halt
+remains in place.
+\end{proof}
+
+\begin{corollary}[Charges at the two call sites]
+\leanstatement{Flat.CutControl.cut_fee,Flat.CutControl.witness_fee}
+The controller fits the allowances already given for the
+separator and witness computations.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.CutControl.cut_fee,Flat.CutControl.witness_fee}
+By \lean{Flat.CutControl.cut}, on a cut run the controller
+between the installation and
+the final boundary or failure calculation. The extra cost
+over the earlier account is at most $3n+36n+9$. By
+\lean{Flat.CutControl.gate}, on a witness run it before projection. A successful projection
+needs the two additional mask transfers of
+Section~\ref{sec:gateresident}, so the excess is at most
+$42n+9+6n$. A failed path omits the projection. In both
+cases the unused indexed sequencing time is nonnegative.
+\end{proof}
+
+The path result uses actual instruction segments with
+separate calls on the same memory. As for the terminal
+selector, the single-program assertion requires the worker
+hypothesis. The assertion does not establish a linked
+implementation of the network calls.

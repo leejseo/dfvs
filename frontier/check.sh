@@ -7,9 +7,5 @@ cd "$(dirname "$0")/.."
 for test in frontier/*Tests.lean; do
   ./frontier/env.sh lean --run "$test"
 done
-set -- Cslib CslibFrontier
-while read -r module; do
-  set -- "$@" "$module"
-done < frontier/modules.txt
-LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-3}" ./frontier/env.sh leanchecker -v "$@"
+LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-3}" ./frontier/env.sh lean frontier/Replay.lean
 echo "CSLib, CSLib Frontier and DFVS Word-RAM proofs passed kernel replay"

@@ -1,0 +1,82 @@
+\subsection{Continuing into the first separator search}\label{sec:linkround}
+
+We retain the 820 instructions preceding the final halt of the
+status program. These instructions also leave the pivot, the current
+block and the accumulated separator in memory. We now use them to
+start the first separator query. Put $b=43q^2$. All addresses below
+refer to the same memory as the raw input.
+
+\begin{lemma}[The two searches]
+\leanstatement{Flat.LinkTables.execute,Flat.LinkTables.cost_le}
+Suppose the graph is valid, its keys are distinct and below $q$,
+and its volume and the budget are at most $q$. Given the six network
+masks in consecutive banks of $q$ words and the graph registers of
+\lean{Flat.LinkBanks.StateAt}, a fixed segment constructs the node
+and wire arrays and returns the success bit of the indexed flow
+computation. On success the final flows and both parent arrays are
+available in memory. Writes are confined to $[b,b+180q)$. The time
+is at most $60T+169$, where $T$ is the indexed time of
+\lean{Indexed.Data.flowTables} on these masks.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.LinkTables.execute,Flat.LinkTables.cost_le}
+By \lean{Flat.LinkWires.execute}, the node and wire scans write the
+two arrays at $b$ and $b+4q$. They take $128n+26\ell+75$ steps for
+$n$ live vertices and $\ell$ distinct arcs. Subtracting the wire
+base from the returned cursor and dividing by three gives the number
+of wires. The forward call clears the corresponding flow words and
+one sentinel at $b+16q$, then builds adjacency lists. The end of the
+last dart becomes the stack base. The linked search writes parents
+at $b+20q$ and returns its flag in register 25. The clear of the row
+heads, the dart construction and the search together cost at most
+twice the corresponding \lean{Flat.FlowCall.cost} plus 49 by
+\lean{Flat.LinkFlow.simulate}.
+
+Two instructions test the flag. A zero skips the whole reverse
+computation. Otherwise the machine reverses the wires at $b+28q$,
+exchanges the terminals and repeats the search with budget zero,
+keeping the flows and using a fresh parent array at $b+24q$.
+The result of \lean{Flat.LinkBack.execute} identifies both parent
+arrays by nonzero tests. A final assignment restores the success bit.
+The construction and searches preserve the graph registers and the
+mask banks. Adding their costs in the two cases and applying
+\lean{Flat.FlowFee.charge_le_thirty} gives the bound.
+\end{proof}
+
+\begin{theorem}[A prefix starting from the input]
+\leanstatement{Flat.LinkRound.execute,Flat.LinkRound.good,Flat.LinkRound.size}
+The first 2061 instructions are fixed, deterministic and independent
+of the width. In any extension without width reads, an acyclic input
+or a zero budget gives a final answer within $369q$ steps. Otherwise
+the machine reaches instruction 2061 within
+\[
+   \bigl(42000(k+1)+384\bigr)q
+\]
+steps, with bounded words, the graph, the pivot singleton $P$,
+the block $B=V\setminus P$, the separator $P$ and the result of the
+two-search procedure above. The bit in register 25 tells whether
+the indexed root query returns a pair.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.LinkRound.execute,Flat.LinkRound.good,Flat.LinkRound.size}
+For a nonempty graph, the next branch tests whether the status exceeds
+one. Only a cyclic graph with positive budget continues. Fifteen
+assignments save the graph parameters, the controller address and the
+round counter, and compute the network bases.
+
+The split has left an empty mask at zero, $B$ at $q$ and $P$ at $2q$.
+First copy $P$ to $3q$, then save $B$ and the separator at $6q$ and
+$7q$. Copy the empty mask to $2q,4q,5q$. The strict comparison with
+one on the saved bits of $B$ produces its complement at zero.
+Copying $P$ to $q$ completes the six masks
+\[
+   (V\setminus B,\ P,\ \varnothing,\ P,\ \varnothing,\ \varnothing).
+\]
+Each transfer scans the live diagonal. These steps take $152n+138$
+instructions by \lean{Flat.LinkBanks.execute}. The saved masks survive
+the searches. By \lean{Flat.LinkQuery.run}, their preparation and
+the preceding lemma cost at most 60 times the indexed root query time.
+The latter is at most $700(k'+1)q$. Adding the dispatch and setup
+costs gives the asserted time. On success the two parent arrays and
+the final flow provide the input for computing the median.
+\end{proof}

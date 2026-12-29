@@ -1,0 +1,85 @@
+\subsection{Computing the hierarchy from the width array}\label{sec:profilescore}
+
+\leandef{Flat.ProfileScore.program,Flat.ProfileScore.Bank,Flat.ProfileScore.entry}
+The number of levels and the minimizing offset can be computed
+together. Let $H$ be the height returned by the parser, and let
+$D_i=\tau_i^2$ with $\tau_0=1$ and $\tau_{i+1}=2^{\tau_i}$.
+Put $\ell=\min\{i:H\le D_i\}$ and $C=D_{\max(0,\ell-1)}$.
+The program takes the base address of the widths and $H$.
+It has 35 instructions and 16 registers
+(\lean{Flat.ProfileScore.fixed}). It uses no additional
+memory.
+
+\begin{lemma}[One candidate offset]
+\leanstatement{Flat.ProfileScore.anchorPrefix,Flat.ProfileScore.levelPrefix,Flat.ProfileScore.candidate}
+Given the width array of a parsed profile, the candidate loop
+at residue $r$ computes $\ell,C$ and
+\[
+ A(r)=\sum_{i<\ell} \tau_i
+      \sum_{\substack{1\le j\le H\\ j\equiv r\bmod D_i}} w_j
+\]
+within $7+\ell(12+9H)$ instructions. The word width must
+cover $4(h+b+1)$ bits and the address just beyond the array.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.ProfileScore.anchorPrefix,Flat.ProfileScore.levelPrefix,Flat.ProfileScore.candidate}
+Start with $i=0$, tower value one, previous period one
+and total zero. Square the tower value. If the result is at
+least $H$, the loop is finished. Otherwise retain the residue
+$r\bmod D_i$ and zero the index and the partial width.
+When $j$ entries have been scanned, the partial width is
+the inner sum restricted to these entries. Increment $j$,
+compare its residue, and on a match add the word at offset
+$j-1$ from the width base. The two paths take nine and five
+instructions (\lean{Flat.ProfileScore.matchRow},
+\lean{Flat.ProfileScore.skipRow}).
+
+Multiply the resulting width by the tower value and add the
+product to the total. Save the current period, shift one left
+by the tower value, increment $i$ and repeat. Thus the total
+at the next test is the sum over all earlier levels and the
+saved period is $D_{\max(0,i-1)}$. At termination these give
+the stated results, including $H\le 1$ when the level body
+never runs. Each completed level uses five setup and seven
+closing instructions in addition to its layer scan. Entry
+and the final test account for seven more.
+
+Every partial width is at most $h$, since it sums a subset of
+the width array. The tower values and their squares fit up to
+level $\ell$ by \lean{RamTicket.tower_fits}. Each product and
+each partial total is bounded by the full nonnegative score
+(\lean{Flat.ProfileScore.partial_fits},
+\lean{RamTicket.score_fits}).
+\end{proof}
+
+\begin{proposition}[Computing the cached parameters]
+\leanstatement{Flat.ProfileScore.execute,Flat.ProfileScore.Selected.halt,Flat.ProfileScore.cost_le}
+On the parser's output, with the same bounds and a bounded
+memory, the program halts with the first minimizing offset
+and retains the number of levels in a register. These are
+the two values of \lean{RamTicket.prepare}. The charge
+$C(14+\ell(12+9H))$ is at most five times the indexed cost
+of that preparation.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.ProfileScore.execute,Flat.ProfileScore.Selected.halt,Flat.ProfileScore.cost_le}
+In \lean{Flat.ProfileScore.offsets}, save the candidate at $r=0$. For every subsequent candidate
+overwrite the saved pair only on a strict improvement. By
+induction, after processing $r$ the pair is exactly the
+result of \lean{RamTicket.best} through $r$, with its
+first-minimum tie rule. Increment $r$ and compare it with
+the saved period. This quantity is $C$ at every iteration,
+so the first comparison suffices even when $C=1$.
+Saving the minimum and advancing or halting cost at most
+seven instructions per residue.
+
+The indexed layer scan takes $4H+1$ steps. Expanding the
+binds in one indexed level gives at least $4H+12$ steps,
+including the tower and period calculations. Thus one
+indexed score costs at least $1+\ell(4H+12)$. The indexed
+minimum adds two steps for the first residue and three
+for each later one. Five times these combined costs covers
+the stated charge, by induction over the residues
+(\lean{Flat.ProfileScore.score_time},
+\lean{Flat.ProfileScore.best_time}).
+\end{proof}

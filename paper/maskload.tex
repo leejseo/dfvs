@@ -1,0 +1,115 @@
+\subsection{Replacing mask streams by memory reads}\label{sec:maskload}
+
+\leandef{Flat.MaskLoad.Setup,Flat.MaskLoad.Minus}
+A bank represents a mask only at the keys of vertices.
+Two computations writing the same mask could therefore
+disagree elsewhere. To use the subsequent execution unchanged
+we show equality at every address.
+
+\begin{lemma}[Replacing one publication]
+\leanstatement{Flat.MaskLoad.move,Flat.MaskLoad.stay,Flat.MaskLoad.minus}
+Assume the layout of Section~\ref{sec:cutstage}. Suppose the
+publication of $X$ at $c$ with $c+Q\le8Q$ takes memory $M$ to
+$N$. If $X$ is already at $c$, then $N=M$. A copy from a
+disjoint bank at $a\le A$ holding $X$ gives precisely $N$ in
+$9n+2$ instructions. If $X=Y\setminus Z$ and the two masks
+are at $a,b\in[c+Q,A]$, the difference program gives $N$
+in $15n+2$ instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.MaskLoad.move,Flat.MaskLoad.stay,Flat.MaskLoad.minus}
+The initial registers, memory and bit stream determine the
+final memory of publication. Indeed, two runs of the same
+length from a given state have the same final state, by
+induction on the length and determinism of the instruction
+step. Apply this first to the instructions before each bit
+transfer, then after setting the bit register to the same
+value in both executions. Induction on the stream proves
+uniqueness. Conversely, any memory with the specified bits
+that agrees with $M$ away from the named cells satisfies the
+publication scan, by the scan lemma of Section~\ref{sec:publish}.
+Thus it equals $N$ (\lean{Flat.MaskLoad.same}).
+
+This criterion applies to the original memory if $X$ is already
+present. It also applies to the scatter routine, whose frame
+assertion includes unused keys. For the difference, start the
+program of \lean{Flat.Gates.program} in difference mode at the
+first diagonal pair. Its two equal keys address the two source
+banks. Truncated subtraction produces the bit for $Y\setminus Z$
+without reading the old destination. The store is below
+both source banks and below the diagonals. The remaining
+diagonals use different keys. Induction therefore gives the
+required bits and preserves all unnamed cells. Each pair
+takes 15 instructions, followed by one final test and the
+halt. Reading the same bank twice implements clearing
+(\lean{Flat.MaskLoad.clear}).
+\end{proof}
+
+\leandef{Flat.CutLoad.Input,Flat.CutLoad.Moves}
+For a sweep request let $L$ denote its left set and $C$ the
+deletions already made. The following are the source banks,
+in multiples of $Q$. The cut and trace requests use the
+same first three entries.
+\[
+\begin{array}{c|ccccc}
+       & W & C & L & U\ \text{for a cut} & T\ \text{for a trace}\\ \hline
+  \text{base}/Q &14&20&22&21&23
+\end{array}
+\]
+All lie in $[14Q,42Q^2)$. The network itself uses six banks
+in order $W,S,T,U,I,D$ at $0,Q,\ldots,5Q$, where here $D$
+denotes the exclusion mask.
+
+\begin{lemma}[Successive queries of one path]
+\leanstatement{Flat.CutLoad.moves,Flat.CutLoad.path,Flat.CutLoad.cost_le}
+With these source banks, every query along the path of
+Section~\ref{sec:cutpath} can use memory reads for all six
+network masks. The first preparation costs $72n+12$ for a cut
+and $78n+12$ for a trace. Each later preparation costs $18n+4$.
+The final memory is unchanged by the replacement.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.CutLoad.moves,Flat.CutLoad.path,Flat.CutLoad.cost_le}
+The cut starts with $S=L$, empty $T$ and empty $I,D$.
+Copy $W,L,U$ and clear the other three banks by subtracting
+$W$ from itself. For a trace copy $W,T$, form
+$S=L\setminus C$ and clear $U,I,D$. In either case the
+previous lemma applies at every bank.
+
+The side readout overwrites bank zero. The network and
+readout leave $S,T,U$ intact, as well as $W$ at $14Q$
+(\lean{Flat.CutLoad.query}). A pivot store can touch only
+bank zero or $5Q$ (\lean{Flat.CutLoad.Live.through}).
+Consequently a child already has $S,T,U,D$ in place
+and its new inclusion mask at zero. Copy this mask to $4Q$
+\emph{before} copying $W$ to zero. The two target banks
+are disjoint. The final bits at their keys are the desired
+ones and all other cells are unchanged. Hence the two copies
+give exactly the memory obtained by publishing the six
+masks in their original order. Apply induction on the remaining
+depth. On failure, at depth zero or when there is no pivot,
+there is no child.
+
+The counts follow by charging $9n+2$ per copy and $15n+2$
+per difference or clearing. The six publications previously
+cost $36n+12$. Thus the only excess is on the first query,
+at most $36n$ for a cut or $42n$ for a trace.
+\end{proof}
+
+\begin{corollary}[A separator from stored request masks]
+\leanstatement{Flat.CutLoad.choose,Flat.CutLoad.charge_le}
+Given $W,C,U,L$ in the indicated banks, the cut computation
+of Section~\ref{sec:pool} has a refinement using these
+transfers, at most thirty times the indexed cut time.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.CutLoad.choose,Flat.CutLoad.charge_le}
+Copy $C$ to zero for the isolation, thereby adding $3n$
+to the installation estimate. The source banks survive
+installation. Use the preceding lemma and retain the final
+boundary or failure calculation and restoration. The
+combined increase for transfers is $39n$. Add nine instructions
+for the controller in Section~\ref{sec:cutcontrol}. The path reserve $60n+60$
+covers this increase, the earlier installation excess
+$6n$ and, even on failure, the final $15n+4$.
+\end{proof}

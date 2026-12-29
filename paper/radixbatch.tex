@@ -1,0 +1,113 @@
+\subsection{Computing successive maximum rows}\label{sec:radixbatch}
+
+\leandef{Flat.RadixList.Builder,Flat.RadixList.commands,Flat.RadixList.build}
+For each accepted profile the indexed routine now supplies
+the arguments of the scalar operations in ticket order.
+The hierarchy queries and the construction of the key lists
+remain indexed operations. The four arithmetic paths of
+Section~\ref{sec:radixstep} produce the individual words
+in the memory of the counter.
+
+\begin{lemma}[Order and cost of the requests]
+\leanstatement{Flat.RadixList.valid,Flat.RadixList.value,Flat.RadixList.time}
+Every request for a profile $p$ satisfies the bounds in
+Section~\ref{sec:radixstep}. In order, its maximum words
+give the exact row of Section~\ref{sec:ticketsupply}.
+The indexed cost of constructing the requests plus the
+sum of their instruction bounds is at most eight times
+the indexed cost of supplying the row.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RadixList.valid,Flat.RadixList.value,Flat.RadixList.time}
+For the subset mode use the two counts in the binomial
+radix. The later count is at most the earlier one, which
+is at most $h$. A cut request reads the same layer value
+as the cut radix. Its argument is at most $b$. For the
+first interval the trace radix is one. For all others the
+request carries the same budget and width as the trace
+radix, bounded by $b$ and $h$. A slot has level at most
+the root level, so the period bound of
+\lean{RamTicket.tower_fits} applies.
+
+For one cell, keep the same argument computations and
+replace the final arithmetic by construction of a request.
+The coefficient loops in the indexed supplier take $2k+1$
+or $2s+1$ steps. The period computation takes $i+3$.
+Together with the binds, subtraction and return of the
+supplier these costs, multiplied by eight, cover the
+command and the corresponding row of the preceding table.
+This also holds for the constant cut and first-interval
+paths (\lean{Flat.RadixList.cut_spec},
+\lean{Flat.RadixList.option_spec}).
+
+The induction carries an arbitrary suffix on each of
+the two lists being compared. A product prepends the
+second list, then the first. The maximum words agree by
+concatenation and the two time bounds add, with one bind
+on each side. Iterate this rule over the same key list
+and include the construction of that list on both sides
+(\lean{Flat.RadixList.combine}, \lean{Flat.RadixList.onTable}).
+This proves the bound with the common indexed profile
+preparation. Replacing that part of the builder by the
+instruction bound of Section~\ref{sec:profilescore} still
+fits the same factor of eight, since its factor is at most
+five (\lean{Flat.RadixBatch.preparation}).
+\end{proof}
+
+\leandef{Flat.OuterInit.program,Flat.RadixBatch.Trace,Flat.RadixBatch.Computed}
+The two outer maxima depend only on $h,b$. The inner maxima
+depend on the current profile. In both cases the routine that
+initializes the counter copies the row as soon as the last
+maximum has been stored.
+
+\begin{proposition}[Replacing the maximum word inputs]
+\leanstatement{Flat.RadixBatch.execute,Flat.RadixBatch.search,Flat.RadixBatch.charge_le}
+Under the hypotheses of Section~\ref{sec:parsedloop}, the
+scheduled execution can initialize the outer counter from
+$h,b$ and fill the inner rows by scalar instructions.
+The verifier starts and ends with the same worker memories
+and answer as before. For a valid graph the resulting
+charge is at most $33$ times the indexed disjoint search
+time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.RadixBatch.execute,Flat.RadixBatch.search,Flat.RadixBatch.charge_le}
+The outer initializer shifts one by $h$, subtracts one and
+stores it. Add $b$ to the shift count, advance the address
+and repeat. These operations and the halt take nine
+instructions (\lean{Flat.OuterInit.execute},
+\lean{Flat.OuterInit.Initialized.halt}).
+
+At each accepted code the profile computation reads the
+width array left by the parser without changing any cell.
+The parser's deletion base bounds the first address beyond
+the widths. Issue the requests of the lemma to
+successive addresses starting at $i+4$. Each scalar store
+changes just its own cell. Induct on the request list.
+After the first store, the desired final memory agrees
+with the current one outside the remaining suffix, including
+at the cell just written. The induction therefore gives
+exactly the memory at which the counter copy began in the
+earlier trace (\lean{Flat.RadixBatch.filled}). We can keep
+that copy, the entire inner countdown and the worker
+transactions. Apply this replacement to every batch,
+retaining the intervening instructions of the outer
+counter (\lean{Flat.RadixBatch.upgrade}).
+
+For a fixed profile let $t$ be the indexed time of the
+ticket loop including preparation, and $b_0$ its visit
+cost. The request builder and scalar instructions cost at
+most $8(t-b_0)$ by the lemma and
+\lean{Flat.TicketSupply.supply_time}. The copy and counter
+cost at most $18(t-b_0)+7$ by the prefix bound of
+Section~\ref{sec:ticketdigits}. Their sum is at most
+$26(t-b_0)+7$ (\lean{Flat.RadixBatch.inner}).
+The field scans and the test of their return bit fit
+within the previous batch inequality with coefficient
+$32$. The nine outer initialization instructions fit the
+earlier allowance of ten. Thus the total counter charge
+is at most $32(T_f-B)$ by \lean{Flat.RadixBatch.paid}.
+Add the initial count of the forbidden vertices, the call
+transition and the verifier bill, which is at most $33B$.
+This gives the claimed factor.
+\end{proof}

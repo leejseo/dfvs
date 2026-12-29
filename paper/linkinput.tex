@@ -1,0 +1,83 @@
+\subsection{From the raw edge list to the first split}\label{sec:linkinput}
+
+Let $n$ be the number of vertices and $m$ the length of the input list,
+including repetitions. Write $q=n+m+1$, $k'=\min(k,n)$,
+$w=2\lfloor\log_2 q\rfloor+8$ and $W=w+2$.
+We start a standard machine with 48 registers using the input of
+\lean{Flat.Dedup.input}. The header contains $n,m,k'$.
+The machine has at most $1024q^2$ addressable words by
+\lean{Flat.LinkLaunch.capacity}. We use the first $2^w$ words for the
+graph and its work arrays. The controller has a separate interval of
+$2^w$ words beginning at $2\cdot 2^w$.
+
+\begin{lemma}[Graph preparation and dispatch]
+\leanstatement{Flat.LinkInput.execute,Flat.LinkLaunch.execute,Flat.LinkDispatch.execute}
+The first 354 instructions of the linked program suffice to prepare
+the graph and dispatch the controller. On an empty vertex set the
+machine halts with one. Otherwise it reaches instruction 354 with
+the simple graph at $8q$, the two end cursors of its record arrays
+and a representation of the initial recursive task. The elapsed
+time in either case is at most $122q$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.LinkInput.execute,Flat.LinkLaunch.execute,Flat.LinkDispatch.execute}
+The duplicate removal code starts with the zero registers of the
+initial state. Its return word gives the number $\ell\le m$ of distinct
+arcs. Three loads recover the header. The next call copies $2\ell$
+words from $4+2m$ to $8q+2n$. The last call enters the diagonal loop
+of the packing program at its local instruction 49, writing the $n$
+diagonal records at $8q$. Registers 22 and 23 receive the two
+returned cursors $8q+2n+2\ell$ and $8q+2n$. These calls and their
+argument instructions take $14n+20m+38\ell+72$ steps.
+
+Starting with $q$ and 8, the next loop halves the former and adds
+two to the latter until the quotient is one. Thus register 24 receives
+$w$ in $8\lfloor\log_2 q\rfloor+11$ further steps by
+\lean{Flat.LinkScale.execute}. Seventeen instructions construct the
+controller state. They include a shift of two by $w$ to form the
+controller base, additions for the fuel $n+\ell+k'+1$ and truncated
+subtraction for the empty test $1-n$. The graph words are unchanged.
+The view of the upper interval satisfies the initial representation
+by \lean{Flat.LinkLaunch.Started.rep}.
+
+The controller's split instruction now jumps past the return code.
+When $n>0$, the first two tests and this jump take six linked steps
+and leave the data unchanged. For $n=0$ the controller returns in
+fourteen steps including the final halt. Adding the preceding costs
+gives the bound by \lean{Flat.LinkDispatch.time_le}.
+\end{proof}
+
+\begin{theorem}[A closed program for the initial status]
+\leanstatement{Flat.LinkFront.fixed,Flat.LinkFront.closed,Flat.LinkFront.zero_budget}
+The 821-instruction program \lean{Flat.LinkFront.program} takes at
+most $366q$ steps. It returns one for an acyclic graph, zero for a
+cyclic graph with $k=0$, and $k'+1$ otherwise. In particular it
+decides the case $k=0$. It uses neither randomness nor a width read.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.LinkFront.fixed,Flat.LinkFront.closed,Flat.LinkFront.zero_budget}
+For $n>0$ we append a split computation to the dispatch code.
+The first loop clears the mask. We cut the program at its first
+visit to local instruction 5 and temporarily replace that instruction
+by a halt. The proof of \lean{Flat.LinkSplit.first} verifies that the
+earlier instructions have the same trace.
+
+The linked pivot computation builds both adjacency tables, clears
+the tags and executes the reverse component pass. Its returned
+cursor survives a second clearing loop and becomes the start of the
+forward pass. The final scan inspects the original arcs in order and
+returns zero if every arc joins different components. Otherwise
+it returns the tail key of the first internal arc plus one.
+The time bound of \lean{Flat.LinkPivot.execute} is twice the pivot
+charge plus 105. The reply code decodes this word and supplies the
+registers for resumption at local instruction 5. The graph parameters
+are still in the saved registers. In particular the resumed loop
+receives no externally chosen pivot.
+
+By \lean{Flat.LinkSplit.execute} and \lean{Flat.LinkSplit.time_le}
+the entire split takes at most $244n+150\ell+200$ steps. The graph
+has the same arc relation as the input. Thus the pivot is absent
+exactly in the acyclic case. Register 14 now holds the specified
+status by \lean{Flat.LinkFront.status}. Halting on this register
+gives the claimed total, including the empty case handled earlier.
+\end{proof}

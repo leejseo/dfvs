@@ -5,6 +5,8 @@ import Guarantees
 import Ports
 import Raw
 import LinkWork
+import LinkRound
+import CutBridge
 import Lean
 
 /-! Check the local proofs and the dependency slice used to define the machine. -/
@@ -43,14 +45,28 @@ run_cmd liftCoreM do
            `Mixed, `MixedCall, `MixedFeed, `Pool, `TicketCost,
            `TicketCredit, `TicketDigits, `TicketLink, `TicketSupply, `TicketLoop, `TicketPort,
            `TicketSearch, `WalkBuild, `WalkCalls, `WalkReach, `WalkRun,
-           `WorkMemory, `WorkTransfer].contains mod then
+           `WorkMemory, `WorkTransfer,
+           `GateLive, `MaskLoad, `GateMachine, `GateMove, `GateVisit,
+           `GateLoop, `GateStart, `GateSelect, `WalkState, `WalkUpdate,
+           `MaskDiff, `CutLoad, `CutFeed, `PoolResident, `GateResident,
+           `GateResult, `Shade, `ShadeMark, `ShadeWrite, `ShadeRead,
+           `ShadeFeed, `ShadeColor, `WalkBlock, `ThinCounter, `ThinStep,
+           `ThinRun, `ThinNest, `WalkBranch, `WalkSelect, `FieldScan,
+           `ProfileParse, `ParsedLoop, `RadixStep, `RadixRun, `RadixList,
+           `ProfileScore, `ProfileAnchor, `ProfileLayout, `OuterInit, `RadixBatch,
+           `RadixCharge, `CutControl, `CutDrive, `CutSide, `CutBridge,
+           `LinkInput, `LinkScale, `LinkLaunch, `LinkDispatch, `LinkRows,
+           `LinkPass, `LinkPivot, `LinkZero, `LinkReply, `LinkSplit,
+           `LinkFront, `LinkBanks, `LinkMasks, `LinkWires, `LinkNet,
+           `LinkFlow, `LinkForward, `LinkOut, `LinkBack, `LinkGuard,
+           `LinkTables, `LinkQuery, `LinkRound].contains mod then
       modules := modules + 1
       for name in data.constNames do
         for ax in ← collectAxioms name do
           unless permitted.contains ax do
             throwError "Unexpected axiom {ax} in {name}"
         checked := checked + 1
-  unless modules == 144 do throwError "Unexpected module count {modules}"
+  unless modules == 212 do throwError "Unexpected module count {modules}"
   logInfo m!"Checked {checked} declarations in {modules} modules"
 
 #check DFVS.Flat.verify
@@ -143,6 +159,25 @@ run_cmd liftCoreM do
 #print axioms DFVS.Flat.WalkRun.execute
 #print axioms DFVS.Flat.WalkRun.charge_le
 #print axioms DFVS.Flat.WorkTransfer.execute
+#print axioms DFVS.Flat.CutControl.cut
+#print axioms DFVS.Flat.CutControl.gate
+#print axioms DFVS.Flat.CutLoad.choose
+#print axioms DFVS.Flat.CutLoad.charge_le
+#print axioms DFVS.Flat.GateResident.execute
+#print axioms DFVS.Flat.LinkFront.zero_budget
+#print axioms DFVS.Flat.LinkRound.execute
+#print axioms DFVS.Flat.ProfileScore.execute
+#print axioms DFVS.Flat.RadixBatch.search
+#print axioms DFVS.Flat.RadixBatch.charge_le
+#print axioms DFVS.Flat.Shade.color
+#print axioms DFVS.Flat.ThinCounter.counted
+#print axioms DFVS.Flat.ThinNest.execute
+#print axioms DFVS.Flat.ThinNest.cost_le
+#print axioms DFVS.Flat.WalkBlock.get
+#print axioms DFVS.Flat.WalkSelect.choose
+#print axioms DFVS.Flat.WalkState.start
+#print axioms DFVS.Flat.WalkState.update
+#print axioms DFVS.Flat.WalkState.finish
 #print axioms DFVS.Flat.Guesses.execute
 #print axioms DFVS.Flat.Restoration.execute
 #print axioms DFVS.Flat.Restoration.Execution.measured

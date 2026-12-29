@@ -1,7 +1,8 @@
 \subsection{The sequence of terminal tests}\label{sec:gatefilter}
 
 \leandef{Flat.GateFilter.Witnesses,Flat.GateFilter.Test,Flat.GateFilter.Trace}
-For a fixed $B$, the indexed caller first checks $\card B=s$.
+We first account for the calls made by the indexed selector.
+For a fixed $B$, the caller first checks $\card B=s$.
 If the sizes agree it tries tickets in descending order from
 $4^p-1$ to $0$, stopping at the first witness. This stops the
 ticket loop for $B$ only. The selector tests every subset of
@@ -64,6 +65,7 @@ saves the tested subset if the previous counter was one.
 A negative test preserves both entries. The fold description
 of \lean{Indexed.Data.Valid.subsets} identifies its second
 component with the selected mask, including when fewer than
-$j+1$ tests succeed. Subset enumeration and the accumulator
-update remain indexed operations.
+$j+1$ tests succeed. This first calculation keeps the enumeration
+and accumulator update in the indexed caller. Section~\ref{sec:gatemachine}
+implements both operations.
 \end{proof}

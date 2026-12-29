@@ -1,0 +1,65 @@
+\subsection{Parsing at each outer visit}\label{sec:parsedloop}
+
+\leandef{Flat.ParsedLoop.limit,Flat.ParsedLoop.Batch,Flat.ParsedLoop.Computed}
+Write $J=i+4+32(h+1)^3$ for the exclusive end of the
+two counters placed at $i$. We place the two profile rows
+at $J$ and $J+h$. Their reserved area ends just before
+$K=J+2h+b$.
+
+The inner counter must use the profile through its last
+ticket. The separation at $J$ lets the parser reuse the
+same two rows at the next outer visit, even if the preceding
+profile had more layers.
+
+\begin{proposition}[Scheduled execution with a stored profile]
+\leanstatement{Flat.ParsedLoop.execute,Flat.ParsedLoop.Batch.rows,Flat.ParsedLoop.search}
+Suppose the counter memory is bounded, its width is at
+least $4(h+b+1)$ and $K+1$ fits. For any worker chain
+on the branch schedule the outer and inner counters can
+execute that chain with the parser of
+Section~\ref{sec:profileparse} operating on the live
+outer digits. Each accepted batch leaves its two profile
+rows intact. The private memory changes only on $[i,K)$.
+At base zero $4(h+b+1)+2$ bits still suffice.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.ParsedLoop.execute,Flat.ParsedLoop.Batch.rows,Flat.ParsedLoop.search}
+At each outer visit the current pair occupies $i+2,i+3$.
+The parser starts in that memory and writes at or above
+$J$. Its final memory becomes the input to the batch, and
+its return bit equals the bit consumed by the batch gate.
+A rejection preserves the worker state. An acceptance
+opens the ticket counter, whose writes lie between $i+4$
+and $J$, excluding $J$. The two profile rows therefore
+survive the batch, and the outer rows survive both calls.
+Apply the nested call lemma of Section~\ref{sec:mixed}
+and the synchronization lemma of Section~\ref{sec:ticketloop}.
+The proposal verifier uses the same chain and hence has
+the same first and last worker memories.
+
+At base zero, $(h+1)^3\le2^{3h+b}$ and $3h+b<2^{3h+b}$
+give $K+1<2^{3h+b+6}\le2^{4(h+b+1)+2}$
+(\lean{Flat.ParsedLoop.room}).
+\end{proof}
+
+\begin{lemma}[Charge including the field scans]
+\leanstatement{Flat.ParsedLoop.paid,Flat.ParsedLoop.charge_le,Flat.ParsedLoop.total}
+For a valid graph, including the field scans leaves the
+total charge for supply, counters and verifier at most
+$33$ times the indexed disjoint search time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.ParsedLoop.paid,Flat.ParsedLoop.charge_le,Flat.ParsedLoop.total}
+Retain the previous charges, including the indexed parser
+charge, and add the instruction bound for the field scans
+for every outer pair. This costs at most six times the
+indexed parser time in total for the two parser charges.
+The coefficient $32$ used for each indexed batch in
+Section~\ref{sec:ticketdigits} therefore still covers both,
+with all other terms unchanged
+(\lean{Flat.ParsedLoop.batch_charge}). Summing in countdown
+order gives the same factor $32$ for the work outside the
+visits. The separate supply pass and the bill for the
+visits satisfy the bounds of Section~\ref{sec:ticketlink}.
+Adding as there gives the claim.
+\end{proof}

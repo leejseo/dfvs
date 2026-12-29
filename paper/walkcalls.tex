@@ -1,59 +1,96 @@
-\subsection{Queries made by a ticket}\label{sec:walkcalls}
+\subsection{Running a ticket}\label{sec:walkcalls}
 
-\leandef{Flat.WalkCalls.Request,Flat.WalkCalls.call,Flat.WalkCalls.Plan}
-Fix a profile with parameters $h,b$ and its prepared hierarchy.
-A cut request carries the four masks, a budget $k\le b$ and
-the index for \lean{Indexed.Data.chooseCut}. A selection request
-carries the arguments of \lean{Indexed.Data.traceChoice},
-including the index. Record the masks at the time of each call.
-A plan for an indexed computation lists its requests and bounds
-the sum of their indexed times by the time of the computation.
+\leandef{Flat.WalkCalls.Node,Flat.WalkCalls.Request,Flat.WalkCalls.Flow}
+Fix a ticket with profile parameters $h,b$. Write $C$ for the
+current deletion set and $U$ for the active vertices. A cut
+request carries the current block $L$, the budget $k\le b$
+and its choice index. A split request carries a height, a valid
+start and the fields of the ticket for that division. In the
+traversal relation a split encloses all its children. It specifies
+which table supplies their blocks. Each child receives the
+state left by its predecessor.
 
-\leandef{Flat.WalkCalls.bind,Flat.WalkCalls.bottom,Flat.WalkCalls.divide}
-An empty list costs zero. A single request pays its own cost.
-At a bind concatenate the first plan and the plan for the
-continuation at the first computation's value. The indexed time
-is the sum of the two times plus one. At level zero a valid
-position $j$ gives one cut with budget $z_j\le b$. An invalid
-position gives none. At a division starting at $a=1$ use the
-entire intersection. Otherwise record the selection with the
-computed width and budget.
+\leandef{Flat.WalkCalls.Plan,Flat.WalkCalls.debit,Flat.WalkCalls.descend}
+The debit of a cut is its indexed cost plus $4n+2$ for the
+two state updates. The debit of a split is the indexed cost
+of its nested subset and division, including their bind.
+A plan lists the requests, gives a derivation of the traversal
+relation and bounds the sum of debits by the indexed time.
+Concatenate plans at a bind. At a split prepend its request to
+the plan for the children.
 
-\leandef{Flat.WalkCalls.children,Flat.WalkCalls.traverse,Flat.WalkCalls.ticket}
-Induct on the number of remaining children. After finding the
-next start $j$, take the child's plan, then continue at $j-1$
-with the child's result. Induction on the level gives the
-traversal plan. A failed level or start check needs no request.
-At the top the deletion mask is empty and the active mask is
-the forbidden set. This construction also covers tickets that
-propose infeasible sets.
+\leandef{Flat.WalkCalls.bottom,Flat.WalkCalls.children,Flat.WalkCalls.traverse}
+At height zero a valid start gives one cut, and an invalid
+start gives none. For the children use induction on their
+remaining number. Having found the next start $j$, take its
+child's plan and continue at $j-1$. Induction on the height
+then gives the traversal plan, including failed level and
+start tests. At the root $C$ is empty and $U=W$.
 
-\leandef{Flat.WalkRun.Ran,Flat.WalkRun.Trace,Flat.WalkRun.charge}
-For the request list $L$ of a ticket, let $T$ be the indexed
-run time and $t(u)$ the indexed time of request $u$. Write
-$c(u)$ for \lean{Flat.Pool.charge} or \lean{Flat.GatePool.charge},
-according to its kind. We charge
+\leandef{Flat.WalkState.Held,Flat.WalkState.Started,Flat.WalkState.Updated}
+The two changing banks are $20q$ for $C$ and $21q$ for $U$.
+The input $W$ stays at $14q$. The current block $L$ goes to
+$22q$ and the intersection $T$ used in selection goes to $23q$.
+The latter two banks can be reused at the next request.
+The tables start at $24q$.
+
+\begin{lemma}[A split]
+\leanstatement{Flat.WalkSelect.expand,Flat.WalkSelect.choose,Flat.WalkCalls.Node.agrees}
+Suppose $h=|W|$, $h,b\le q$ and the four input sets $W,C,U,L$
+are in their banks. A split starting at $a$ places at zero
+the set to be colored by the indexed division. The graph,
+$W,C,U$ and the tables are unchanged.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkSelect.expand,Flat.WalkSelect.choose,Flat.WalkCalls.Node.agrees}
+By \lean{Flat.WalkCalls.Node.fields} the start and width are bounded by $h$ and the child height
+$i$ is below $h$. Recover the nested subset $A$ at depth $i$.
+Intersect its bank with $U$ and copy $T=U\cap A$ to $23q$.
+If $a=1$, copy $T$ to zero. Otherwise use the selector on
+$W,C,L,T$ with the budget, width and index for this split.
+In both cases the bank at zero holds the argument of the
+indexed coloring. The frame bounds at each step preserve
+the stated banks.
+\end{proof}
+
+\leandef{Flat.WalkRun.Trace,Flat.WalkRun.Finished,Flat.WalkRun.charge}
+For the request list $R$, write $T_0$ for the indexed run
+time and $t(u)$ for the debit of request $u$. The charge
+replaces these debits by the costs $c(u)$ of the operations
+just described, counting each occurrence separately,
 \[
-        T-\sum_{u\in L}t(u)+\sum_{u\in L}c(u),
+       T_0-\sum_{u\in R}t(u)+\sum_{u\in R}c(u).
 \]
-where both sums count occurrences.
+The indexed traversal still chooses the order of calls and
+supplies scalar parameters, including the clipped color digits.
 
-\begin{proposition}[Successive queries in the same memory]
+\begin{proposition}[The state of a ticket]
 \leanstatement{Flat.WalkRun.execute,Flat.WalkRun.charge_le}
-Assume $h,b\le q$, a valid graph of volume at most $q$ with
-distinct keys below $q$, and bounded memory containing its
-records at $8q$. The queries run successively, each with its
-result at base zero on return. The graph and the cells in
-$[14q,42q^2)$ survive the traversal. The charge is at most $30T$.
+For a valid graph of volume at most $q$ with distinct keys
+below $q$, suppose $h=|W|$ and $h,b\le q$. Given the initial
+banks and the source of the blocks at the current height,
+the traversal produces the indexed final state. It preserves
+the graph, $W$ and the tables of the ancestors. The charge
+is at most $30T_0$.
 \end{proposition}
 \begin{proof}
 \leanproof{Flat.WalkRun.execute,Flat.WalkRun.charge_le}
-For a cut use $k\le b\le q$. For a selection apply the two
-bounds on the profile parameters. Both procedures return
-bounded memory with the required graph and saved cells.
-Induction on the list passes this memory to the next call.
-The indexed traversal still determines the order of the requests
-and provides the input masks. By the two query bounds,
-$c(u)\le30t(u)$, and the plan gives $\sum t(u)\le T$.
-Substitution proves the cost claim.
+Induct on the traversal derivation. At a cut read $L$, compute
+$Z$ at zero and form $C\cup Z$ and $U\setminus L$ in scratch
+space before copying them back (\lean{Flat.WalkState.update}). The cut procedure preserves
+the bank of $L$. At a split read $L$, apply the lemma and
+write the new table. The children preserve this table because
+their height is one less. In a sequence this gives the second
+call the same source of blocks and the updated state.
+
+The $12n+2$ instructions for reading a block and $60n+12$
+for updating a cut fit within $30(4n+2)$. At a split the
+intersection, copies, reading a block, digit stores and coloring
+together cost at most $69n+12$, since the width is bounded by
+$h\le n$. The two indexed scans for forming the intersection
+and listing the selected vertices alone pay for these at
+factor 30. Retain the indexed budget and width computations.
+Apply the separate bounds for nested selection and the two
+query procedures. Thus $c(u)\le30t(u)$ by \lean{Flat.WalkRun.price_le}, and the plan gives
+$\sum t(u)\le T_0$.
 \end{proof}

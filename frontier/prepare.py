@@ -162,6 +162,7 @@ def main(args):
         return
     if args[0] == "lean" and not any(x == "-R" or x.startswith("--root") for x in args):
         args[1:1] = ["-R", "frontier"]
+    os.environ["DFVS_REPLAY_UPSTREAM"] = " ".join(m.replace("/", ".") for m in MODULES)
     os.execvp(args[0], args)
 
 

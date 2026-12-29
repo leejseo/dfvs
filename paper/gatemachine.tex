@@ -1,0 +1,145 @@
+\subsection{Maintaining the terminal subset in memory}\label{sec:gatemachine}
+
+\leandef{Flat.GateMachine.program,Flat.GateMachine.Trace}
+We now implement the selector of Section~\ref{sec:gatefilter}.
+Its 41 instructions use 17 registers. The only external address is
+41, for a witness test. The return address is 12. The arguments of
+a test include the current subset $B$ at $6Q$ and a path index in
+register 12. Register 11 receives the Boolean result. The other
+registers survive the call. The saved answer occupies $7Q$.
+As before, $A=43Q^2$. Write $j$ for the requested rank starting
+at zero and $\ell$ for a path index.
+
+\begin{lemma}[Witness calls with a stored subset]
+\leanstatement{Flat.GateLive.execute,Flat.GateLive.subset,Flat.GateMachine.fee_le}
+With $B$ in its bank and $p\le2Q$, the call for $\ell$ gives
+\lean{Indexed.Data.witness} and preserves $[6Q,A)$. Its allowance
+plus six instructions is at most thirty times the indexed
+witness time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.GateLive.execute,Flat.GateLive.subset,Flat.GateMachine.fee_le}
+The queries and pivot scans of a path write below $6Q$ or at
+and above $A$. The same holds for the reachability calculation
+on a returned side (\lean{Flat.GateLive.path_safe},
+\lean{Flat.GateLive.walkStable}). On success copy the reached
+set from zero to $5Q$ and $B$ from $6Q$ to $A$. The pivot
+scan on these banks detects an element of $B$ missed by the
+search. A store at zero on a hit is harmless since the reached
+set has already been copied. On a failed path there is no
+containment test. In either case both subset banks survive.
+
+The allowance retains the estimate of
+Section~\ref{sec:gatewitness}, which paid for an additional
+publication of $B$. We include $48n$ for transfers from
+resident masks, itemized in Section~\ref{sec:gateresident},
+and nine instructions for path control in
+Section~\ref{sec:cutcontrol}.
+The path reserve of $60n+60$ covers these transfers and
+the six instructions in the statement.
+\end{proof}
+
+\leandef{Flat.GateMachine.Holds,Flat.GateMachine.bits}
+The current cardinality is $c$, and the number of successes
+still required is $k$. The controller starts at
+$(c,k)=(0,j+1)$. Use word width
+\[
+ w=\max\left\{2\lfloor\log_2 Q\rfloor+8,\ 2p+1,\
+                      \lfloor\log_2(j+1)\rfloor+1\right\}.
+\]
+Thus $4^p$ and $j+1$ fit. For $p\le h+b$ and
+$j+1<2^{4(h+b+1)}$ the last two terms are at most $4(h+b+1)$
+(\lean{Flat.GateMachine.bits_le}). This applies to the admissible
+trace digits by \lean{RamTicket.option_fits}. The larger
+register width does not increase the required width of stored
+memory words.
+
+\begin{lemma}[One visit to a subset]
+\leanstatement{Flat.GateMachine.visit,Flat.GateMachine.anyWalk,Flat.GateMachine.capture}
+Assume $s\le p\le2Q$, $c=\card B$ and that the two banks and
+$k$ represent the input subset and accumulator. Starting at
+instruction zero, the controller reaches 28 with the accumulator
+of \lean{Flat.GateFilter.choose} and the same $B,c$. The charge
+plus 18 is at most thirty times the indexed time of this visit.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.GateMachine.visit,Flat.GateMachine.anyWalk,Flat.GateMachine.capture}
+A size mismatch reaches 27 in two instructions. Otherwise set
+the two working registers to $p$ and 1. Double the second twice
+and decrement the first until it reaches zero. After $u$
+iterations the registers contain $p-u$ and $4^u$, so both
+doublings fit. Reaching instruction 9 takes $5p+4$ instructions
+(\lean{Flat.GateMachine.beginCount}).
+
+With $r>0$ tickets remaining, three instructions decrement $r$
+and call the witness routine on $r-1$. One instruction on return
+branches back on failure. On success control reaches 13.
+At $r=0$ the test instead reaches 27 in one instruction. Induction
+on $r$ gives precisely the stopping rule of
+\lean{Indexed.Data.anyPath}. The preceding lemma pays for
+these instructions with each call, and the empty case costs one.
+
+At 13 a zero counter skips the update. Otherwise decrement $k$.
+Exactly when the old counter was one, scan the diagonals and
+copy each bit from $6Q$ to $7Q$. The keys are distinct and
+exhaustive, so this replaces the entire saved mask. The copy
+takes $9n+2$ instructions. The whole update takes at most
+$9n+5$. Instruction 27 resets the cursor to the end of the
+terminal list. Adding these counts gives the claimed margin,
+using the indexed cardinality time $2n+1$, the radix time
+$p+1$ when needed and the indexed sequencing costs.
+\end{proof}
+
+\begin{proposition}[Enumerating the subsets]
+\leanstatement{Flat.GateMachine.loop,Flat.GateMachine.execute,Flat.GateMachine.cost_le}
+Starting with the isolated graph and bounded memory, the
+selector returns the mask of \lean{Indexed.Data.select} at
+zero. It preserves the graph, $[10Q,12Q)$ and $[14Q,42Q^2)$.
+Its charge is at most thirty times the indexed selection time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.GateMachine.loop,Flat.GateMachine.execute,Flat.GateMachine.cost_le}
+Place $T$ at zero and extract its keys in vertex order at
+$12Q$. The list ends by $13Q$. Clear the temporary bank at
+$A+6Q$ and scatter it to $6Q$ and $7Q$
+(\lean{Flat.GateMachine.prepare}). None of these steps disturbs
+the saved arcs. The list replaces the temporary copy of the
+surviving arcs only after installation.
+
+The carry at 28 proceeds from the right end of the list.
+For a nonempty prefix it decrements the cursor and reads
+the key there. A one bit is cleared, $c$ decreases by one
+and the carry continues. A zero bit is set, $c$ increases
+by one and the next visit starts. Each change takes nine
+instructions. The update of $c$ is exact because a set bit
+names a present vertex and a clear bit an absent one.
+No count exceeds $n$.
+
+Induct on a suffix of the list, initially all clear. We
+claim that the program performs the corresponding indexed
+enumeration and reaches 28 with the suffix again clear and
+the cursor at its beginning. For the empty suffix this is
+one visit. For a suffix starting with $v$, first enumerate
+the rest with $v$ absent. The returned cursor permits a
+carry onto $v$. Set it and repeat the enumeration of the
+rest with the new accumulator. The next carry clears $v$
+and leaves the cursor at its key. Distinctness ensures that
+the two enumerations leave the bit for $v$ undisturbed.
+These two parts occur in the order prescribed by
+\lean{Indexed.Data.enumSub}.
+
+Each part leaves 18 instructions in reserve. The two bit
+changes consume 18 in total, leaving the same reserve for
+the combined enumeration. At the beginning of the full
+list one branch and a halt suffice. The saved answer is
+therefore the second projection of the indexed accumulator
+(\lean{Flat.GateMachine.walk}, \lean{Flat.GateMachine.select_val}).
+The policy also returns the empty mask when the requested
+success never occurs.
+
+Preparation costs at most $44n+11$, allowing $9n+2$ for
+placing $T$. Scattering the answer from $7Q$ to zero costs
+$9n+2$. The indexed selection time exceeds the enumeration
+time by $2n+4$ (\lean{Flat.GateMachine.select_time}), which
+pays both transfers and preparation at the stated factor.
+\end{proof}

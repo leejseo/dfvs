@@ -1,5 +1,4 @@
 import CheckSet
-import Publish
 import Replies
 import TicketCredit
 import WalkRun
@@ -23,7 +22,7 @@ def fee (d : Indexed.Data V) (W : Mask V) : Option (Mask V) → Branch h b → �
   | some _, _ => 1
   | none, r =>
     (prepare r.1).time + WalkRun.charge d W r +
-      Publish.cost d + CheckSet.charge d (d.proposal W r) + 2
+      WalkState.endpoints d + CheckSet.charge d (d.proposal W r) + 2
 
 theorem fee_le (hd : d.Valid) (W : Mask V) (a : Option (Mask V)) (r : Branch h b) :
     fee d W a r ≤ 33*(d.visit W a r).time := by
@@ -33,7 +32,7 @@ theorem fee_le (hd : d.Valid) (W : Mask V) (a : Option (Mask V)) (r : Branch h b
     have := WalkRun.charge_le hd W r
     have := CheckSet.lower d W (d.proposal W r) b
     have := CheckSet.charge_le d W (d.proposal W r) b
-    simp only [fee,Indexed.Data.visit,Code.time_bind,Indexed.Data.proposal,Publish.cost] at *
+    simp only [fee,Indexed.Data.visit,Code.time_bind,Indexed.Data.proposal,(WalkState.update_eq d).2] at *
     omega
 
 def bill (d : Indexed.Data V) (W : Mask V) : Option (Mask V) → List (Branch h b) → ℕ
@@ -63,31 +62,31 @@ theorem charge_le (hd : d.Valid) (W : Mask V) (b : ℕ) :
 
 structure Attempt (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V) (r : Branch h b)
     (M N : Mem) : Prop where
-  trace : ∃ A P, WalkRun.Trace q key d M A (WalkCalls.ticket d W r).requests ∧
-    Publish.Written q A P key d (d.proposal W r) 0 ∧
+  trace : ∃ B A P, WalkState.Started q M B key d W ∧
+    WalkRun.Trace q key d B A (Indexed.zero,W) (WalkCalls.ticket d W r).requests
+      (d.run (prepare r.1).val W r.2).val ∧
+    WalkState.Moved q A P key d (d.proposal W r) (20*q) 0 ∧
     CheckSet.Tested q 0 (14*q) b P N key d (d.proposal W r) W
   ready : Ready q key d W N
   result : Reply N key (d.visit W none r).val 0
 
 set_option maxHeartbeats 800000 in
 theorem attempt (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hb : b ≤ q)
-    (hh : h ≤ q) (hm : Ready q key d W M) (r : Branch h b) :
+    (hh : h ≤ q) (hs : (d.card W).val = h) (hm : Ready q key d W M) (r : Branch h b) :
     ∃ N, Attempt q key d W r M N := by
   have hq : 0 < q := lt_of_lt_of_le (Nat.succ_pos _) hv
   have hqq : q ≤ q*q := Nat.le_mul_of_pos_left _ hq
-  obtain ⟨A,go,finished⟩ := WalkRun.execute hd hn hv hh hb hm.words hm.graph
-    (WalkCalls.ticket d W r).requests
-  have saved := hm.forbidden.frame hn.lt (finished.keep.sub le_rfl (by omega))
-  have z := Publish.execute (g := 0) finished.words hd hn hv finished.graph.diagonal
-    (by omega) (d.proposal W r)
+  obtain ⟨B,start⟩ := WalkState.start hd hn hv hm.words hm.graph hm.forbidden
+  obtain ⟨A,go,finished⟩ := WalkRun.execute ⟨hd,hn,hv,start.words,start.graph⟩ hh hb hs
+    start.saved start.state .root (WalkCalls.ticket d W r).flow
+  have saved := start.saved.frame hn.lt (finished.keep.sub le_rfl (by omega))
+  obtain ⟨P,z⟩ := WalkState.finish hd hn hv finished.output.hm finished.output.hg finished.state
   have hw := saved.frame hn.lt (z.frame.keep (.inr (by omega)))
-  have hg := finished.graph.frame (mem' := Slots.put A 0 q key d (d.proposal W r))
-    (fun i lo _ => z.frame i (.inr (by omega)))
   have room := Slots.room hq (i := 1) (by omega)
   unfold Slots.stride at room
-  obtain ⟨N,t⟩ := CheckSet.execute hd hn hv hb z.words hg z.result hw (by omega)
+  obtain ⟨N,t⟩ := CheckSet.execute hd hn hv hb z.words z.graph z.result hw (by omega)
     (room.of_le (by omega))
-  refine ⟨N,⟨A,_,go,z,t⟩,⟨t.words,t.graph,hw.frame hn.lt (t.high.sub le_rfl (by omega))⟩,?_⟩
+  refine ⟨N,⟨B,A,P,start,go,z,t⟩,⟨t.words,t.graph,hw.frame hn.lt (t.high.sub le_rfl (by omega))⟩,?_⟩
   simp only [Indexed.Data.visit,Code.val_bind]
   rw [CheckSet.agrees]
   split
@@ -108,7 +107,7 @@ inductive Trace (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V) :
       Trace q key d W M N none (r::rs) (fee d W none r+t)
 
 theorem loop (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hb : b ≤ q)
-    (hh : h ≤ q) (hm : Ready q key d W M) (rs : List (Branch h b)) (a : Option (Mask V))
+    (hh : h ≤ q) (hs : (d.card W).val = h) (hm : Ready q key d W M) (rs : List (Branch h b)) (a : Option (Mask V))
     (ha : Reply M key a 0) :
     ∃ N, Trace q key d W M N a rs (bill d W a rs) ∧ Ready q key d W N ∧
       Reply N key (rs.foldl (fun z r => (d.visit W z r).val) a) 0 := by
@@ -121,7 +120,7 @@ theorem loop (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hb : b �
       obtain ⟨N,t,s,y⟩ := ih hm (some X) ha
       exact ⟨N,.skip t,s,y⟩
     | none =>
-      obtain ⟨P,p⟩ := attempt hd hn hv hb hh hm r
+      obtain ⟨P,p⟩ := attempt hd hn hv hb hh hs hm r
       obtain ⟨N,t,s,y⟩ := ih p.ready _ p.result
       exact ⟨N,.test p t,s,y⟩
 
@@ -137,7 +136,7 @@ theorem execute (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hb : 
   have hh : (d.card W).val ≤ q := by
     rw [Indexed.Data.val_card]
     exact (List.length_filter_le _ _).trans (by unfold Indexed.Data.vol at hv; omega)
-  obtain ⟨N,t,s,y⟩ := loop hd hn hv hb hh hm (schedule (d.card W).val b) none (by intro _ e; cases e)
+  obtain ⟨N,t,s,y⟩ := loop hd hn hv hb hh rfl hm (schedule (d.card W).val b) none (by intro _ e; cases e)
   refine ⟨N,t,s,?_⟩
   simp only [Indexed.Data.disjoint,Code.val_bind,RamTicket.program_val]
   exact y

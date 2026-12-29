@@ -1,11 +1,11 @@
-import GateFilter
+import GateSelect
 
 /-!
 # A candidate at a prescribed position in the stream
 
 The guard is checked before installation. All accepted paths and
 unsuccessful trials on all tested subsets share one isolated graph.
-The indexed selector publishes its accumulator at the end.
+The selector writes its own accumulator. On rejection clear the result.
 -/
 namespace DFVS.Flat.GatePool
 open Cslib.WordRAM
@@ -39,42 +39,32 @@ structure Computed (q : ℕ) (M N : Mem) (key : V → ℕ) (d : Indexed.Data V)
   graph : GraphAt N key d (8*q)
   keep : Keep M N (stride q) (42*(q*q))
   result : BankAt N key (d.traceChoice W C S T h b D s j).val 0
-  trace : ∃ P L, GateWitness.Counted q M P key d T ∧
+  trace : ∃ P, GateWitness.Counted q M P key d T ∧
     (if (d.card T).val ≤ h ∧ D+s ≤ h+b then
       let r := (d.isolate C).val
       ∃ X Y, CutStage.Opened q P X key d C ∧
-        GateFilter.Trace q key r W (diff S C) T (D+s) s (r.seq T) X Y ∧
-        CutStage.Closed q Y L key d
-    else L = P) ∧
-    Publish.Written q L N key d (output d W C S T h b D s j) 0
+        GateMachine.Computed q X Y key r W (diff S C) T (D+s) s j ∧
+        CutStage.Closed q Y N key d
+    else Pool.Finish q P N key d none)
 
 theorem execute (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hh : h ≤ q) (hb : b ≤ q)
     (hm : Words (width q) M) (hg : GraphAt M key d (8*q)) (W C S T : Mask V) (D s j : ℕ) :
     ∃ N, Computed q M N key d W C S T h b D s j := by
   obtain ⟨P,t⟩ := GateWitness.count hd hn hv hm hg T
-  obtain ⟨L,w,g,k,steps⟩ : ∃ L, Words (width q) L ∧ GraphAt L key d (8*q) ∧
-      Keep P L (stride q) (42*(q*q)) ∧
-      (if (d.card T).val ≤ h ∧ D+s ≤ h+b then
-        let r := (d.isolate C).val
-        ∃ X Y, CutStage.Opened q P X key d C ∧
-          GateFilter.Trace q key r W (diff S C) T (D+s) s (r.seq T) X Y ∧
-          CutStage.Closed q Y L key d
-      else L = P) := by
-    by_cases e : (d.card T).val ≤ h ∧ D+s ≤ h+b
-    · obtain ⟨X,x⟩ := CutStage.install hd hn hv t.words t.graph C
-      have hp : D+s ≤ 2*q := by omega
-      obtain ⟨Y,y,r⟩ := GateFilter.execute (hd.isolate C) hn ((d.isolate_vol C).trans hv)
-        hp x.words x.graph W (diff S C) T s ((d.isolate C).val.seq T)
-      obtain ⟨L,l⟩ := CutStage.close hv y.words y.graph (x.saved.frame hv y.stable)
-      exact ⟨L,l.words,l.graph,(x.keep.trans y.stable.keep).trans l.keep,
-        by rw [if_pos e]; exact ⟨X,Y,x,r,l⟩⟩
-    · exact ⟨P,t.words,t.graph,Keep.refl _ _ _,by rw [if_neg e]⟩
-  have n := Publish.execute (g := 0) w hd hn hv g.diagonal (by omega) (output d W C S T h b D s j)
-  refine ⟨_,n.words,Block.HoldsList.frame g (fun _ a _ => n.frame _ (.inr (by omega))),
-    (t.stable.keep.trans k).trans (n.frame.keep (.inr (by unfold stride; omega))),
-    ?_,P,L,t,steps,n⟩
-  rw [value hd]
-  exact n.result
+  by_cases e : (d.card T).val ≤ h ∧ D+s ≤ h+b
+  · obtain ⟨X,x⟩ := CutStage.install hd hn hv t.words t.graph C
+    have hp : D+s ≤ 2*q := by omega
+    obtain ⟨Y,y⟩ := GateMachine.execute (hd.isolate C) hn ((d.isolate_vol C).trans hv)
+      hp (s := s) (by omega) x.words x.graph W (diff S C) T j
+    obtain ⟨N,n⟩ := CutStage.close hv y.words y.graph (y.frame.arcs hv x.saved)
+    refine ⟨N,n.words,n.graph,((t.stable.keep.trans x.keep).trans y.frame.keep).trans n.keep,
+      ?_,P,t,by rw [if_pos e]; exact ⟨X,Y,x,y,n⟩⟩
+    rw [Indexed.Data.traceChoice,Code.val_bind,if_pos e,Code.val_bind]
+    exact y.result.frame hn.lt (n.front.sub le_rfl (by omega))
+  · obtain ⟨N,n⟩ := Pool.finish hd hn hv t.words t.graph none (by simp)
+    refine ⟨N,n.words,n.graph,t.stable.keep.trans n.stable.keep,?_,P,t,by rw [if_neg e]; exact n⟩
+    rw [Indexed.Data.traceChoice,Code.val_bind,if_neg e,Code.val_pure]
+    exact n.result
 
 theorem Computed.read (e : Computed q M N key d W C S T h b D s j) :
     (fun v => decide (N (key v) = 1)) = (d.traceChoice W C S T h b D s j).val := by
@@ -94,27 +84,32 @@ theorem coverage (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hh :
   obtain ⟨N,e⟩ := execute hd hn hv hh hb hm hg W C S T D s j.val
   exact ⟨j,N,e,e.read ▸ hj⟩
 
-def meter (d : Indexed.Data V) (W C S T : Mask V) (h b D s : ℕ) : Meter :=
-  let z := (GateWitness.countMeter d T).add ⟨0,0,Publish.cost d⟩
+def meter (d : Indexed.Data V) (W C S T : Mask V) (h b D s j : ℕ) : Meter :=
+  let z := (GateWitness.countMeter d T).add ⟨0,0,3*d.vs.length⟩
   if (d.card T).val ≤ h ∧ D+s ≤ h+b then
     let r := (d.isolate C).val
-    let iso : Meter := ⟨0,(d.isolate C).time,CutStage.cost d C⟩
-    (z.add iso).add (GateFilter.allMeter r W (diff S C) T (D+s) s (r.seq T))
-  else z
+    let iso : Meter := ⟨0,(d.isolate C).time,CutStage.cost d C+3*d.vs.length⟩
+    (z.add iso).add ⟨(GateFilter.allMeter r W (diff S C) T (D+s) s (r.seq T)).query,
+      (r.select T (r.test W (diff S C) T (D+s) s) j).time,
+      GateMachine.cost r W (diff S C) T (D+s) s j⟩
+  else z.add (Pool.finishMeter d none)
 
 def charge (d : Indexed.Data V) (W C S T : Mask V) (h b D s j : ℕ) :=
-  (meter d W C S T h b D s).charge (d.traceChoice W C S T h b D s j).time
+  (meter d W C S T h b D s j).charge (d.traceChoice W C S T h b D s j).time
 
 theorem paid (hd : d.Valid) (W C S T : Mask V) (h b D s j : ℕ) :
-    Paid (meter d W C S T h b D s) (d.traceChoice W C S T h b D s j).time 0 := by
+    Paid (meter d W C S T h b D s j) (d.traceChoice W C S T h b D s j).time 0 := by
   obtain ⟨cq,cl,cr⟩ := GateWitness.count_paid d T
+  rw [Publish.cost] at cr
   have iso := CutStage.paid d C
   rw [meter,Indexed.Data.traceChoice,Code.time_bind]
   split
   · rw [Code.time_bind]
     obtain ⟨sq,sl,sr⟩ := GateFilter.paid (hd.isolate C) W (diff S C) T (D+s) s j
+    have bill := GateMachine.cost_le (d.isolate C).val W (diff S C) T (D+s) s j
     constructor <;> simp only [Meter.add] <;> omega
-  · constructor <;> simp only [Meter.add] <;> omega
+  · constructor <;> simp only [Meter.add,Pool.finishMeter,GateWitness.countMeter,Indexed.Data.time_card,
+      Publish.cost,SccReset.cost,CheckMask.cost] <;> omega
 
 theorem charge_le (hd : d.Valid) (W C S T : Mask V) (h b D s j : ℕ) :
     charge d W C S T h b D s j ≤ 30*(d.traceChoice W C S T h b D s j).time :=

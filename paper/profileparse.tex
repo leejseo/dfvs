@@ -1,0 +1,94 @@
+\subsection{Decoding both fields in counter memory}\label{sec:profileparse}
+
+\leandef{Flat.FieldScan.program,Flat.FieldScan.Bank,Flat.ProfileParse.entry}
+At an outer visit the two mutable cells contain an $h$-bit
+width field and an $(h+b)$-bit deletion field. We can obtain
+the parser bit and both layer arrays by one fixed instruction
+list. Read each field from the least significant end. A one
+closes a block. If there were $a$ preceding zeros, the entry
+is $a+1$ in the first field and $a$ in the second. Ignore
+the remaining zeros when no one remains.
+
+\begin{lemma}[A field with an unfinished block]
+\leanstatement{Flat.FieldScan.scan,Flat.FieldScan.zeroBit,Flat.FieldScan.oneBit}
+Let $n<2^k$ be the remaining field and $d\in\{0,1\}$
+the initial value of a new block. Enter the bit loop with
+current block value $x$, output cursor $j$, count $r$ and
+sum $s$. Assume $n,j+k,r+k,s+x+k$ fit the word width.
+The loop takes at most $10k$ instructions to reach a zero
+remaining field. It writes the decoded list, using $x$
+in place of $d$ at the first entry. It advances the cursor
+and count by the length of this list and adds its sum to $s$.
+No other memory changes.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FieldScan.scan,Flat.FieldScan.zeroBit,Flat.FieldScan.oneBit}
+Write $E(d,x,L)$ for the empty list if $L$ is empty, and
+otherwise for the list obtained by adding $x$ to its first
+entry and $d$ to each later entry
+(\lean{Flat.FieldScan.emit}). Take $L$ to be the list of zero
+counts from \lean{RamTicket.unpack} on the remaining field.
+If $n=0$, this list is empty, even if some high padding
+positions remain.
+
+For $n>0$ the test, remainder and quotient instructions
+give the low bit and the remaining field $\lfloor n/2\rfloor$.
+A zero bit adds one to the unfinished block and returns to
+the test in six instructions in all. This agrees with adding
+one to the first zero count, if present, by
+\lean{Flat.FieldScan.emit_bump}. A one bit stores $x$,
+increments the cursor and count, adds $x$ to the sum and
+resets the block to $d$. This takes ten instructions in all
+and agrees with \lean{Flat.FieldScan.emit_zero}. In each
+case the new remaining field fits $k-1$ bits. On a one,
+the new bound on the partial sum is $s+x+d+k-1\le s+x+k$.
+On a zero the bound is unchanged. Induction on $k$ gives
+the claim, with every store at the head of the remaining
+output interval.
+\end{proof}
+
+\leandef{Flat.ProfileParse.Parsed,Flat.ProfileParse.Rows,Flat.ProfileParse.cost}
+The first field gives layer widths, the second their deletion
+counts. Only the first scan decides how many layers there are.
+The second scan must produce exactly that many entries. This is
+why the two scans have different tests at the end of a field.
+
+\begin{proposition}[Two-field parser]
+\leanstatement{Flat.ProfileParse.execute,Flat.ProfileParse.Parsed.halt,Flat.ProfileParse.Parsed.rows}
+Suppose the input cells start at $i$, the output rows
+at $j,z$ with $i+2\le j$ and $j+h\le z$, and all memory
+words and $z+h+b+1$ fit. The program returns the presence
+bit of \lean{RamTicket.parser} on the input pair. On acceptance
+it leaves the profile height in register 13 and the $H$
+widths and deletion counts in the two rows in layer order.
+All writes lie in $[j,z+h+b)$. The time including the halt
+is at most $10(2h+b)+19$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.ProfileParse.execute,Flat.ProfileParse.Parsed.halt,Flat.ProfileParse.Parsed.rows}
+The program has 29 instructions on 16 registers
+(\lean{Flat.FieldScan.fixed}). Load the width field and
+apply the lemma with $x=d=1$ and zero count and sum. The
+width row cannot overwrite the second field. At the
+end of the field save the count and sum in registers 13
+and 14, move to the second output row and set the mode,
+current value, count and sum to zero. This change of fields,
+including the next load, takes twelve instructions
+(\lean{Flat.FieldScan.switch}). Apply the lemma again.
+
+The final tests compare the width sum with $h$, the two
+counts with each other, and the deletion sum with $b$.
+They take at most five instructions before the halt
+(\lean{Flat.FieldScan.verify}). The first count is already
+at most $h$, since each entry closes at a distinct one-bit.
+The sum of a stored row equals the sum of its one-based
+read function over the occupied indices, by induction
+appending one entry at a time (\lean{Flat.ProfileParse.read_sum}).
+With equal counts this gives exactly the parser conditions.
+On acceptance its two functions agree with the row reads
+by \lean{Flat.ProfileParse.accepted}. The initial load,
+the two scans, the switch and the tests give the stated
+bound. Even the two indexed bit scans and their surrounding
+calls suffice for five times the indexed parser time to
+cover it (\lean{Flat.ProfileParse.cost_le}).
+\end{proof}

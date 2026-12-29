@@ -193,8 +193,13 @@ memory states. Reinsert, Isolate and GuessInput prepare the
 calls. SubsetLoop and Interleave describe the counter and
 its visits. GuessGuard runs the test and Guesses connects
 the residual computation to Accumulator. LinkTransfer passes
-the filtered graph to the disjoint search. TicketLoop visits
-the tickets. WalkRun handles their cut and selection requests.
+the filtered graph to the disjoint search. ProfileParse and
+ProfileLayout read the profile and compute the offset. RadixBatch
+fills the rows and calls the worker on each ticket. ThinNest selects
+the nested subsets. ShadeColor saves the colors used by WalkBlock.
+WalkRun threads the deletion and active banks through the children.
+LinkRound starts from the raw input and links the code through the
+first flow computation.
 CheckSet verifies a proposal, and GuessWork returns the answer
 to the subset counter. Scatter copies the first success to the
 output bank. Ascent and Budgets control the reverse traversal

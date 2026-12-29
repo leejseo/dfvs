@@ -1,0 +1,77 @@
+\subsection{Terminal requests from stored masks}\label{sec:gateresident}
+
+\leandef{Flat.GateResident.Inputs,Flat.GateResident.Trace}
+Use the trace request layout of Section~\ref{sec:maskload}.
+The four sources $W,C,L,T$ are needed throughout the
+selector. The same memory also holds the two mutable subsets
+and the installed graph.
+
+\begin{proposition}[Transferring a terminal request]
+\leanstatement{Flat.GateResident.execute,Flat.GateResident.refineResult,Flat.GateResident.replay}
+Every execution of Section~\ref{sec:gatepool} with these source
+banks admits the following refinement, with the same final
+memory and charge bound. The count and the terminal list
+read $T$ from memory. The installation reads $C$ from memory.
+Each witness uses the transfers of Section~\ref{sec:maskload}
+and reads both masks for the projection from memory.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.GateResident.execute,Flat.GateResident.refineResult,Flat.GateResident.replay}
+The first copy of $T$ goes to zero for counting. If the
+guard fails, the only remaining operations on masks are a
+clearing and a scatter. Otherwise copy $C$ for the installation,
+then copy $T$ again to extract the keys. Each of these three
+copies adds $3n$ to its publication estimate. Section~\ref{sec:gatepool}
+allows the first two increases, and the preparation estimate
+of Section~\ref{sec:gatemachine} allows the third.
+
+For one witness apply the path lemma to the four sources
+(\lean{Flat.GateResident.witness}). On a successful path the
+source $L\setminus C$ is still at $Q$. Compute the boundary
+of the returned side at $A$. Copy the source to zero, then
+the boundary to $Q$. This order retains the source until
+it is read. The two copies give precisely the inputs and
+memory of the reachability network
+(\lean{Flat.GateResident.reach}). The containment test
+uses the stored candidate at $6Q$. The extra cost is at
+most $42n$ on the path and $6n$ for the projection, as allowed
+in the witness estimate. That estimate also allows nine
+instructions for path control.
+
+Finally induct over the selector trace. Each instruction
+segment preserves $[8Q,A)$ and every witness preserves
+$[6Q,A)$. Thus all four sources still have the required values
+at the next call. The register bound passes along instruction
+segments by the machine semantics and across a return because
+the only replaced register receives a bit
+(\lean{Flat.GateMachine.Trace.bounded}). The last scatter and
+the restoration therefore start with exactly the same memories
+as before.
+\end{proof}
+
+\begin{lemma}[The selector call site]
+\leanstatement{Flat.GateResident.Trace.link,Flat.GateResident.Run.link}
+Suppose a worker appended at address 41 satisfies
+\lean{Flat.GateResident.Handles}. The resulting single program,
+started with the prepared banks, reaches instruction 40 with
+the specified final memory and halts with word one. Its time
+including the halt is at most thirty times the indexed
+enumeration time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.GateResident.Trace.link,Flat.GateResident.Run.link}
+Appending code preserves a successful instruction step within
+the original program, since the instruction at the old address
+is unchanged. Induct on the trace, retaining each ordinary
+segment and using the worker hypothesis from 41 to 12 on
+each call. This hypothesis requires the indicated return
+registers and memory within the witness allowance. Concatenate
+the runs and add their lengths. The final halt instruction
+is also unchanged. The bound now follows from the enumeration
+estimate.
+\end{proof}
+
+The preceding linking lemma is conditional. The transfer
+proposition establishes actual calls on successive memories.
+It does not supply the appended program for all the network
+and projection steps.

@@ -1,0 +1,59 @@
+\subsection{Recovering a nested subset}\label{sec:thinnest}
+
+\leandef{Flat.ThinCounter.program,Flat.ThinCounter.choose,Flat.ThinCounter.task}
+Let $T$ be the current set and let $s,j$ be a size and a
+zero-based index. We need the $j$th subset of $T$ of size $s$
+in enumeration order. If the index is too large, we need the
+empty set. We use the terminal selector with its two size
+registers set to $s$. Its witness site, address 41, now holds
+a jump to the rank comparison at 13. Thus a size match alone
+reaches that comparison.
+
+\begin{lemma}[Selecting by size]
+\leanstatement{Flat.ThinCounter.fixed,Flat.ThinCounter.counted,Flat.ThinCounter.execute}
+Suppose the bank for $T$ starts at $u$ with
+$q\le u$ and $u+q\le20q$. If $|T|\le h$ and $s\le2q$,
+the preparation scans and the 42-instruction selector leave
+\lean{Indexed.Data.thin} at $7q$. The result has size at most $h$.
+The graph and $[14q,42q^2)$ are preserved.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.ThinCounter.fixed,Flat.ThinCounter.counted,Flat.ThinCounter.execute}
+Copy $T$ to zero, extract the keys of $T$ to $12q$ and
+clear both subset banks at $6q,7q$ (\lean{Flat.ThinCounter.load}). The size of the candidate
+starts at zero. On each carry we change it by one for each
+bit turned on or off. At a leaf the size comparison therefore
+implements \lean{Indexed.Data.hasSize}. When the comparison succeeds,
+decrement the rank, initially $j+1$, with subtraction truncated
+at zero. Copy the candidate only on the transition from one to
+zero. Induction on the key list gives the same answer as the
+indexed fold (\lean{Flat.ThinCounter.loop}).
+The empty answer and every candidate are subsets of $T$.
+By \lean{Flat.ThinCounter.subset} this proves the size bound even when no leaf was copied.
+\end{proof}
+
+\leandef{Flat.ThinNest.bank,Flat.ThinNest.Trace,Flat.ThinNest.cost}
+At depth zero use $W$ at $14q$. At each subsequent depth
+copy the previous answer before clearing the answer bank.
+The source can therefore stay at $7q$ after the first call.
+The next size comes from the count at this depth in the
+profile. The ticket supplies the next subset index.
+
+\begin{proposition}[The chain of choices]
+\leanstatement{Flat.ThinNest.execute,Flat.ThinNest.cost_le}
+If $|W|\le h\le q$ and $i\le L-1$, where $L$ is the number
+of levels, the chain returns \lean{Indexed.Data.nested} at depth
+$i$. Its charge is at most 30 times the indexed time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.ThinNest.execute,Flat.ThinNest.cost_le,Flat.ThinCounter.cost_le}
+Induct on $i$. The initial bank already holds $W$. All requested
+sizes are bounded by $h$ by \lean{RamTicket.mask_size}. The preceding
+lemma propagates the size bound on the answers and the frame
+condition. For a single selection write $t$ for the indexed time
+of the subset fold. Selection takes $t+2n+4$ indexed units.
+Preparation costs at most $44n+11$, including the extra $3n$
+for reading the old bank. The counter uses at most $30t$
+instructions including its halt. Add the indexed count computation
+and the two binds at each recursive step.
+\end{proof}

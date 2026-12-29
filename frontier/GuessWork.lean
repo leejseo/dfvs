@@ -1,5 +1,5 @@
 import LinkTransfer
-import TicketLink
+import RadixCharge
 import GuessUnion
 
 /-! # A checked ticket reply in the restoration bank -/
@@ -26,7 +26,7 @@ def after (d : Indexed.Data V) (W : Mask V) (j : ℕ) (I : Mask V) :=
   if status d W j I = 0 then 1 else
   if status d W j I = 1 then GuessUnion.cost d else
     LinkTransfer.time d I +
-    TicketSearch.charge (d.isolate I).val (diff W I) (j-(d.card I).val) + GuessUnion.cost d + 2
+    RadixBatch.charge (d.isolate I).val (diff W I) (j-(d.card I).val) + GuessUnion.cost d + 2
 
 def charge (d : Indexed.Data V) (W : Mask V) (j : ℕ) (I : Mask V) :=
   GuessGuard.ram d + after d W j I
@@ -34,7 +34,7 @@ def charge (d : Indexed.Data V) (W : Mask V) (j : ℕ) (I : Mask V) :=
 theorem charge_le (hd : d.Valid) (W I : Mask V) (j : ℕ) :
     charge d W j I ≤ 33*(d.tryGuess oracleFree W j I).time := by
   have := GuessIsolate.size_le d I
-  have := TicketSearch.charge_le (hd.isolate I) (diff W I) (j-(d.card I).val)
+  have := RadixBatch.charge_le (hd.isolate I) (diff W I) (j-(d.card I).val)
   rw [(GuessGuard.agreement d W j I hd).2]
   simp only [charge,GuessGuard.ram,after,GuessGuard.residual,GuessGuard.resume,
     oracleFree,
@@ -96,7 +96,7 @@ theorem bounded (hv : d.vol ≤ q) (hm : Words (width q) M) (ha : Words (width q
 def Counters (q : ℕ) (B C : Mem) (key : V → ℕ) (H : Indexed.Data V) (R : Mask V)
     (b : ℕ) : Prop :=
   let h := (H.card R).val
-  ∀ P, Words (TicketLoop.width h b) P → ∃ Q, TicketLoop.Computed (TicketLoop.width h b) 0
+  ∀ P, Words (TicketLoop.width h b) P → ∃ Q, RadixBatch.Computed (TicketLoop.width h b) 0
     (TicketLink.Step (h := h) (b := b) q key H R) P Q (B,none) (C,(H.disjoint R b).val)
 
 def Search (q i : ℕ) (M N : Mem) (key : V → ℕ) (d : Indexed.Data V)
@@ -139,7 +139,7 @@ theorem resume (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q)
       (header q i M A d) (bounded hv hm ha hg.limit) rfl
     obtain ⟨C,u⟩ := TicketSearch.execute (hd.isolate I) hn ((d.isolate_vol I).trans hv)
       (show j-(d.card I).val ≤ q by omega) t.payload.ready
-    refine ⟨B,C,t,u,TicketLink.extend u,?_⟩
+    refine ⟨B,C,t,u,RadixBatch.search u,?_⟩
     simp only [Code.val_bind,oracleFree]
     exact merge hd hn hv hm u.ready.words hg hx _ u.result
 

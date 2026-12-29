@@ -1,0 +1,68 @@
+\subsection{Saving the colors for the children}\label{sec:shade}
+
+\leandef{Flat.Shade.program,Flat.Shade.slot,Flat.Shade.Labels}
+A node at height $i+1$ leaves its table for the children at
+$24q+iq$. There is one cell per key. A zero denotes absence,
+and a positive integer denotes a block start. For $i\le q$
+the end of this bank is at most $42q^2$. Every descendant
+writes its own table below this one. The program has three
+entry points. Addresses 0, 17 and 31 start the reverse scan,
+the forward scan and a single digit store, respectively.
+
+\leandef{Flat.Shade.clip,Flat.Shade.Digits,Flat.Shade.Feed}
+Let the split start at $a\ge1$ and have width $s$.
+The decoder supplies $s$ numbers $f(k)$ for $0\le k<s$.
+These numbers are offsets in a period and may be much larger
+than $q$. At $q+k$ the worker stores $\min(q,f(k))$.
+For $1\le j\le q$,
+\[
+  a+\min(q,f(k))=j \quad\Longleftrightarrow\quad a+f(k)=j.
+\]
+Indeed, both tests fail if $f(k)>q$. No larger $j$ is used
+to read the table.
+
+\begin{proposition}[Writing the table]
+\leanstatement{Flat.Shade.fixed,Flat.Shade.color,Flat.Shade.equal}
+Suppose that the selected set $B$ is at zero, $s,i\le q$
+and $1\le a\le q$. After the digit stores and the reverse
+scan, the table represents \lean{Indexed.Data.color} on every
+start $1\le j\le q$. These operations preserve the graph and
+the tables above this one. They cost at most $2s+16n+2$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Shade.fixed,Flat.Shade.color,Flat.Shade.equal}
+In \lean{Flat.Shade.feed} the store at 31 and its halt take two instructions per digit.
+Use the diagonal records at $8q$ to visit vertices in reverse
+order. Before visiting $v$, the rank register holds the number
+of selected vertices strictly after $v$. This is exactly the
+suffix length used by \lean{Indexed.Data.rankStep}. If $v\in B$
+and the rank $k$ is below $s$, write $a+\min(q,f(k))$.
+Otherwise write zero. Increment the rank precisely for members
+of $B$ (\lean{Flat.Shade.mark}). Induction on the list, processing the tail first, proves
+the rank invariant (\lean{Flat.Shade.reverseScan}). Distinct keys ensure the write for $v$
+leaves the tail's answers intact. Each iteration takes at most
+16 instructions. The final test and halt take two more.
+\end{proof}
+
+\leandef{Flat.WalkBlock.Source,Flat.WalkBlock.Read,Flat.Shade.config}
+At the root the block is $W$. At any other node the block
+comes from the saved table of the parent. Both cases put the
+answer at $22q$. We use the same forward order as the other
+scans of diagonal records.
+
+\begin{lemma}[Reading a block]
+\leanstatement{Flat.WalkBlock.get,Flat.WalkBlock.Source.frame}
+A request at a valid start $j$ produces the mask of that block
+in at most $12n+2$ instructions. No other bank changes.
+Preserving the table and the cells above it preserves the
+source for another child.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkBlock.get,Flat.WalkBlock.Source.frame}
+At the root copy $W$ from $14q$ for $9n+2$ instructions.
+In a child, read the cell of each vertex and compare it with
+$j$. Store the result at the corresponding key in the output
+bank. Each iteration takes at most twelve instructions (\lean{Flat.Shade.one}). The
+output bank is disjoint from the table and the diagonal records,
+so induction on the unprocessed suffix proves the claim (\lean{Flat.Shade.forwardScan}).
+\end{proof}

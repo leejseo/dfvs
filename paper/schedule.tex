@@ -151,9 +151,10 @@ numbering and the two median masks use the shared data memory.
 During restoration the linked transfer passes the graph to the
 disjoint search. Its separate ticket counter uses
 $4(h+b+1)+2$ bits for $h$ forbidden vertices and local budget $b$.
-The indexed routines still supply the parsing decisions, the
-digit maxima, the traversal and the selection of masks. Their
-costs are included in the mixed charge. The receiving scans of
+The indexed routines still generate requests for the digit
+maxima and direct the ticket traversal. They supply scalar
+fields such as choice indices and color offsets. Their costs
+are included in the mixed charge. The receiving scans of
 Section~\ref{sec:publish} count the stores for masks passed as bits.
 The charge does not cover all register transfers, all mask
 sources or dispatch between the individual programs.

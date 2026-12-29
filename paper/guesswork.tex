@@ -26,8 +26,9 @@ $q,n,m,i,w$ in its five input registers
 (\lean{Flat.GuessWork.header}, \lean{Flat.GuessWork.bounded}).
 Its upper graph and forbidden set meet the hypotheses of
 Section~\ref{sec:ticketsearch}. Take budget $j-|I|$ and run
-the ticket program. The counter trace uses exactly the same
-worker transactions (\lean{Flat.TicketLink.extend}).
+the parser, hierarchy, radix and countdown routines. The
+counter trace uses exactly the same
+worker transactions (\lean{Flat.RadixBatch.search}).
 
 On failure leave the lower memory as it stands. On success
 the upper bank has $Y$ at zero, so the combined memory has

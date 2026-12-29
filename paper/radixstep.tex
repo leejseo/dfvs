@@ -1,0 +1,64 @@
+\subsection{Arithmetic for a maximum digit}\label{sec:radixstep}
+
+\leandef{Flat.RadixStep.Request,Flat.RadixStep.program,Flat.RadixStep.entry}
+The scalar routine takes a destination and a request in
+registers. A request specifies a mode and at most two arguments.
+For a subset index the arguments are the two anchor counts.
+For a cut they give the layer deletion count. A trace index
+uses the interval budget and width, and a slot uses the level
+of its period. The program has 32 instructions on 13 registers
+(\lean{Flat.RadixStep.fixed}).
+
+\begin{proposition}[Scalar requests]
+\leanstatement{Flat.RadixStep.execute,Flat.RadixStep.Written.halt,Flat.RadixStep.Request.Valid.pos}
+Assume bounded memory, a destination fitting the word width,
+and $w\ge4(h+b+1)$. The following requests write and return
+the displayed radix minus one. The last column includes the
+store and halt.
+\[
+\begin{array}{lll}
+ \text{arguments} & \text{radix} & \text{time at most} \\
+ 0\le k\le n\le h & \binom nk &6k+8\\
+ z\le b &4^z &7\\
+ d\le b,\ s\le h & B(d,s) &6s+18\\
+ i\le h &\operatorname{period}(i)&4i+8
+\end{array}
+\]
+For the last row assume also that the period fits
+$4(h+b+1)$ bits. Each radix is positive. The program leaves
+all other memory cells unchanged.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.RadixStep.execute,Flat.RadixStep.Written.halt,Flat.RadixStep.Request.Valid.pos}
+The subset and trace modes both use the binomial loop
+of \lean{Flat.RadixStep.binomial}. Its current index $j$ starts
+at zero and register nine starts at one. Given
+$x=\binom nj$ and $j<k$, subtract $j$ from $n$, multiply
+$x$ by this difference, advance $j$, and divide the product
+by the advanced index. The binomial recurrence gives the
+next coefficient exactly. With the test and jump this takes
+six instructions, and the last test costs one. The product
+is at most $2^{2n}$ by \lean{RamTicket.binom_numerator}.
+The largest upper argument needed is $2(h+b)$, so even
+this intermediate product fits.
+
+In the trace mode put $a=d+s$. Before the loop compute
+$2^{3a}$ and $2^{a+1}$ by shifts, and set the binomial
+arguments to $2a,s$. Multiply the second power by the
+coefficient, then compare with the first power and retain
+the smaller. The product fits since it is at most
+$2^{3a+1}$. This gives exactly $B(d,s)$
+(\lean{Flat.RadixStep.optionRun}). At the first interval
+the calling routine instead requests $\binom00=1$.
+
+For a cut, shift one by $2z$. For a slot, start at one
+and repeat $t\gets2^t$ exactly $i$ times. Each iteration
+takes four instructions. Squaring the final value gives
+the period. All preceding tower values are bounded by the
+requested period (\lean{Flat.RadixStep.towerLoop}).
+The four paths meet at instruction 20, subtract one,
+store the result and halt. Counting the entry tests and
+final instructions gives the four bounds
+(\lean{Flat.RadixStep.pickRun}, \lean{Flat.RadixStep.cutRun},
+\lean{Flat.RadixStep.slotRun}).
+\end{proof}
