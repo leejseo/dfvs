@@ -1,0 +1,49 @@
+\subsection{Writing a returned mask at inherited keys}\label{sec:publish}
+
+\leandef{Flat.Publish.program,Flat.Publish.Trace}
+Suppose a call returns a mask $X$ on the vertices of the current
+graph. To store it at base $g$, the caller accepts the bits of
+$X$ in vertex list order. A port supplies each bit in register~5.
+The program computes the destination address from the graph
+records. A port transfer leaves the memory and all other registers
+unchanged. The cost below counts the instructions of the receiving
+program, excluding the computation of the mask itself.
+
+\begin{proposition}[Writing the live bits]
+\leanstatement{Flat.Publish.execute}
+Let $d$ be valid, with $n$ vertices, volume at most $Q$ and
+distinct keys $h(v)<Q$. Suppose the diagonal records begin at
+$8Q$, the initial memory $M$ satisfies the word bound and
+$g+Q\le 8Q$. Given the bits in the stated order, the program
+stores $X(v)$ at $g+h(v)$ for each vertex $v$ and preserves
+every other word. It maintains the word bound and takes
+$6n+2$ instructions, including the halt. Its final memory
+is exactly \lean{Flat.Slots.put} applied to $M$ and $X$ at
+base $g$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Publish.scan,Flat.Publish.execute,Flat.Slots.put_spec}
+The trace in \lean{Flat.Publish.Written} uses seven instructions and six registers
+(\lean{Flat.Publish.fixed}). In order, they hold the constant
+two, a cursor $i$, the limit $e=8Q+2n$, the base $g$, a
+destination address and the incoming bit. The cursor starts
+at $8Q$. When $i<e$ the program tests the cursor, loads the
+first word of the next diagonal pair and adds $g$. At this
+point the port supplies the bit for the corresponding vertex.
+The program stores the bit, advances $i$ by two and jumps back
+to the test (\lean{Flat.Publish.load}, \lean{Flat.Publish.save}).
+Each store is below the diagonal records. The limit is at most
+$10Q$, the destination is below $8Q$, and every supplied bit fits.
+
+Let $N$ be the memory specified by \lean{Flat.Slots.put}.
+Validity and injectivity of the keys give $N(g+h(v))=X(v)$,
+with bits viewed as words. By definition $N$ agrees with $M$
+at every address outside the listed destinations, including
+unused positions in the bank. Induct on the remaining list,
+maintaining agreement of the current memory with $N$ except
+possibly at destinations still to come. The store establishes
+agreement at the current destination and leaves all others
+unchanged. On exhaustion the memories agree everywhere.
+The test at $i=e$ branches to a halt returning two, accounting
+for the last two instructions.
+\end{proof}

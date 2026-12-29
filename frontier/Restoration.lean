@@ -1,4 +1,5 @@
 import Guesses
+import Publish
 import Isolate
 import Replies
 
@@ -8,8 +9,7 @@ import Replies
 Extract the live keys once and save all the graphs once. Every budget
 uses this read-only archive. The two result banks alternate on the
 way back. The subset loop restores its zero bank after the final carry.
-The indexed accumulator returns its bits at the input keys. The other mask writes are program
-runs on word memory. The control of the trial loop is charged separately.
+The publication loop writes the returned bits at the live keys. The control of the trial loop is charged separately.
 -/
 namespace DFVS.Flat.Restoration
 open Cslib.WordRAM
@@ -34,7 +34,7 @@ def continuation (d : Indexed.Data V) (X : Mask V) (v : V) (j : ℕ) :=
 
 def insert (d : Indexed.Data V) (X : Mask V) (v : V) (j : ℕ) : Result V :=
   let a := continuation d X v j
-  (a.val, Reinsert.insertTime d X v + 40*a.time)
+  (a.val, Reinsert.insertTime d X v + 40*a.time + Publish.cost d)
 
 theorem insert_eq (d : Indexed.Data V) (X : Mask V) (v : V) (j : ℕ) :
     (insert d X v j).1 = (d.restoreOne oracleFree j v X).val ∧
@@ -42,7 +42,7 @@ theorem insert_eq (d : Indexed.Data V) (X : Mask V) (v : V) (j : ℕ) :
   have hl : Reinsert.size d X v ≤ d.vs.length := by
     rw [Reinsert.size,Indexed.Data.val_card]
     exact List.length_filter_le _ _
-  simp only [insert,continuation,Reinsert.resume,flag,Reinsert.insertTime,Reinsert.size,
+  simp only [insert,continuation,Reinsert.resume,flag,Publish.cost,Reinsert.insertTime,Reinsert.size,
     Reinsert.enlarged,Indexed.Data.restoreOne,Code.time_bind,Code.val_bind,
     Indexed.Data.time_materialize,Indexed.Data.time_card] at *
   by_cases hh : (d.card (d.materialize (Indexed.cup (Indexed.single v) X)).val).val ≤ j <;>
@@ -484,6 +484,15 @@ def delivered (q g : ℕ) (T : Mem) (key : V → ℕ) (d : Indexed.Data V)
     | none => T
     | some Y => Slots.put T g q key d Y
 
+/-- Compression returns a bit stream only when it succeeds.
+The insertion itself already wrote the answer in the small case. -/
+def Delivery (q g : ℕ) (T N : Mem) (key : V → ℕ) (d : Indexed.Data V)
+    (X : Mask V) (v : V) (j : ℕ) : Prop :=
+  if flag d X v j = 1 then N = T else
+    match (insert d X v j).1 with
+    | none => N = T
+    | some Y => Publish.Written q T N key d Y g
+
 structure Applied (q : ℕ) (key : V → ℕ) (i h j : ℕ) (M N : Mem)
     (d : Indexed.Data V) (X : Mask V) (v : V) (t : ℕ) : Prop where
   site : Location q M key i d v
@@ -497,11 +506,11 @@ structure Applied (q : ℕ) (key : V → ℕ) (i h j : ℕ) (M N : Mem)
     Reinsert.stored T key (other q h) = Reinsert.enlarged d X v ∧
     Location q T key i d v ∧ Words (width q) T ∧
     (∃ B, Guesses.Resume q key d (Reinsert.enlarged d X v) (other q h) j (flag d X v j) T B ∧
-      N = delivered q (other q h) B key d X v j) ∧
+      N = delivered q (other q h) B key d X v j ∧ Delivery q (other q h) B N key d X v j) ∧
     let a := Reinsert.resume oracleFree d (Reinsert.stored T key (other q h)) j (flag d X v j)
     a.val = (insert d X v j).1 ∧
     Guesses.charge d (Reinsert.stored T key (other q h)) j (flag d X v j) ≤ 40*a.time ∧
-    t = Reinsert.insertTime d X v + 40*a.time
+    t = Reinsert.insertTime d X v + 40*a.time + Publish.cost d
 
 private theorem act (hl : Location q M key i d v) (hn : Keys.Names key q)
     (hh : h = 0 ∨ h = q ∨ h = 2*q) (hj : j ≤ q) (hm : Words (width q) M)
@@ -522,8 +531,15 @@ private theorem act (hl : Location q M key i d v) (hn : Keys.Names key q)
   obtain ⟨B,program,frb,wb,input⟩ := Guesses.execute hl.valid hl.vol hn wt (hl.frame ht).diagonal
     zt step.output.read lo hi hj (flag d X v j)
   have hb := ht.trans (frb.widen (by omega) le_rfl)
-  refine ⟨_,⟨hl,hx,hj,hm,T,step,?_,step.stored_eq,hl.frame ht,wt,⟨B,program,rfl⟩,?_⟩,?_⟩
+  refine ⟨_,⟨hl,hx,hj,hm,T,step,?_,step.stored_eq,hl.frame ht,wt,⟨B,program,rfl,?_⟩,?_⟩,?_⟩
   · rw [hl.pivot]; exact step.halt
+  · unfold Delivery delivered
+    split
+    · rfl
+    cases (insert d X v j).1 with
+    | none => rfl
+    | some Y =>
+      exact Publish.execute wb hl.valid hn hl.vol (hl.frame hb).diagonal (by omega) Y
   · rw [step.stored_eq]
     have h := Guesses.charge_le hl.valid (Reinsert.enlarged d X v) j (flag d X v j)
     exact ⟨rfl,h,rfl⟩

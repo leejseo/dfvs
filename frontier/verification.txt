@@ -1,5 +1,5 @@
 Build completed successfully (1194 jobs).
-Checked 4764 declarations in 51 modules
+Checked 6659 declarations in 74 modules
 DFVS.Flat.verify {n w : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) (z : Vector ℕ n)
   (hf : Cslib.WordRAM.InputFits w (DFVS.Flat.encode es k z)) :
   DFVS.Flat.Checks w 0 (Cslib.WordRAM.Data.init (DFVS.Flat.encode es k z))
@@ -129,6 +129,31 @@ DFVS.Flat.Slots.joint {n : ℕ} {es : List (Fin n × Fin n)} (he : es.Nodup) (k 
 'DFVS.Flat.Guesses.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Restoration.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Restoration.Execution.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.SccRows.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.SccStep.fixed' depends on axioms: [propext, Quot.sound]
+'DFVS.Flat.SccStore.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.SccPass.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.SccReset.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.PivotScan.pivot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Pivot.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Pivot.Computed.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.PivotReply.handoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.SplitPivot.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Publish.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Accumulator.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Ascent.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Ascent.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Budgets.Execution.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Budgets.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Rounds.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Rounds.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Gates.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.RegionBanks.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.RegionTest.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Regions.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.RegionRounds.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.RegionRounds.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Slots.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Slots.siblings' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Slots.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Slots.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -182,6 +207,7 @@ Word-RAM guess guard passed 769 runs and 657 indexed comparisons.
 Isolation passed 24 orders and five boundary cases, with exact times and all 256 cells checked.
 Merge passed all four flag cases on sparse keys, including dirty cells, frame and exact times.
 Word-RAM root packing passed 80 complete input runs.
+Recursive controller and data memory agreed with indexed search on 56 raw inputs.
 Word-RAM restoration passed 17 list scans and 192 insertion tests.
 Restoration passed 8 merges and descents, 7 archive copies, 5 retries, 20 insertions, 13 compressions, 30 guesses and 22 guard runs.
 6 final scatters, 2 failures, 4160 RAM instructions. Each case preserved all 2576 protected words.
@@ -199,7 +225,30 @@ replaying Schedule
 replaying Archive
 replaying Visit
 replaying Timeline
+replaying RegionRounds
+replaying Regions
+replaying RegionTest
+replaying RegionBanks
+replaying RegionStage
+replaying Gates
+replaying Rounds
+replaying Budgets
+replaying Ascent
+replaying Accumulator
 replaying Restoration
+replaying Publish
+replaying SplitPivot
+replaying PivotReply
+replaying Pivot
+replaying PivotScan
+replaying SccReset
+replaying SccRows
+replaying SccPass
+replaying SccSim
+replaying SccStep
+replaying SccUpdate
+replaying SccStore
+replaying SccBase
 replaying Guesses
 replaying GuessGuard
 replaying Interleave
@@ -243,9 +292,3 @@ replaying Cslib.Computability.Circuit.Signature
 replaying Cslib.Foundations.Relation.RelatesInSteps
 replaying Cslib.Init
 CSLib, CSLib Frontier and DFVS Word-RAM proofs passed kernel replay
-
-$ ./frontier/env.sh --offline lean --run frontier/RawTests.lean
-Recursive controller and data memory agreed with indexed search on 56 raw inputs.
-
-$ ./frontier/env.sh --offline lean --run frontier/SearchTests.lean --three
-All 2048 graph-budget pairs passed.

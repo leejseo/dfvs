@@ -1,0 +1,82 @@
+\subsection{The pivot calls in a single memory}\label{sec:pivot}
+
+\leandef{Flat.Pivot.base,Flat.Pivot.Computed}
+Let $d$ be the current graph, with $n$ vertices and $m$ arcs,
+and let $q\ge n+m+1$ be the root volume. We use the slot width
+$w=2\lfloor\log_2 q\rfloor+8$ and the original records at $8q$.
+The pivot computation uses scratch space beginning at
+$b=43q^2$, above the saved recursive calls. It can share this
+space with the restoration archive since restoration starts after
+the pivot computation has finished.
+
+The following intervals have addresses relative to $b$.
+Each pair in either output list contains two copies of a key.
+\[
+\begin{array}{ll}
+{}[0,q),\ [q,2q) & \text{forward and reverse row heads}\\
+{}[2q,4q),\ [4q,6q) & \text{forward and reverse row entries}\\
+{}[6q,7q) & \text{marks and ranks}\\
+{}[7q,9q) & \text{search stack}\\
+{}[9q,11q) & \text{finishing list of the first pass}\\
+{}[11q,13q) & \text{finishing list of the second pass}
+\end{array}
+\]
+The outputs grow downwards from the right endpoints of their
+respective intervals.
+
+\begin{proposition}[Pivot computation]
+\leanstatement{Flat.Pivot.execute,Flat.Pivot.room}
+Suppose the graph is valid and the keys are distinct and below
+$q$. Starting from its records and arbitrary bounded scratch
+contents, six calls in the same data memory return the encoded
+indexed pivot of Section~\ref{sec:pivotscan}. All words remain
+bounded. The final memory agrees with the input outside
+$[b,b+13q)$ and holds the one-based ranks at the live keys in
+the rank bank.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Pivot.execute,Flat.Pivot.room}
+The records end by $10q$ and $14q\le b$. The endpoint of the
+scratch interval fits, since
+\[
+ b+13q\le56q^2<64\bigl(2^{\lfloor\log_2 q\rfloor+1}\bigr)^2
+ =2^w .
+\]
+Build the two tables from the records and clear the rank cells.
+The first pass reads the reverse rows, using the vertex records
+at $8q$ as its roots. Neither the reset nor the search writes
+to either table. By \lean{RamScc.passes} the first output has
+length $n$ (\lean{Flat.Pivot.roots_length}). Thus its first
+pair starts at $b+11q-2n$, at or above $b+9q$.
+
+The second reset uses the original vertex records and changes
+only rank cells. The first output can therefore serve as the
+second root list in place. Run the second pass on the forward
+rows. Its output begins no lower than $b+11q$, so it cannot
+overwrite an unread root. At completion every vertex is marked.
+The label representation then gives exactly $r(v)+1$ at
+$b+6q+a(v)$ for each key $a(v)$ (\lean{Flat.Pivot.ranks}).
+The original arc array is still intact. Apply the read-only
+scan of Section~\ref{sec:pivotscan} with rank base $b+6q$.
+The interpreter may use the bound $11m+2$ for this last call.
+For a returned word $z$, the bit testing $z>0$ and the truncated
+difference $z-1$ give precisely the two reply words expected at
+the split (\lean{Flat.Pivot.Computed.reply}).
+\end{proof}
+
+\begin{lemma}[Instruction bound]
+\leanstatement{Flat.Pivot.Computed.measured,Flat.Pivot.charge_detail,Flat.Pivot.charge_sharp}
+Counting each halt, the six calls take at most $277n+159m+13$
+instructions. This is at most eighteen times the indexed pivot
+time. The comparison with a factor of forty-eight used in the
+schedule follows as well (\lean{Flat.Pivot.charge_le}).
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Pivot.Computed.measured,Flat.Pivot.charge_detail,Flat.Pivot.charge_sharp}
+The row construction costs $9n+20m+3$. Each reset costs $6n+2$
+and each search costs at most $64(2n+m)+2$. The final scan
+costs at most $11m+2$. Adding these bounds gives the claim,
+since $277n+159m+13\le18(46n+9m+39)$ and the expression in
+parentheses is a lower bound from Section~\ref{sec:pivotscan}.
+The count assumes the prescribed entry registers for each call.
+\end{proof}

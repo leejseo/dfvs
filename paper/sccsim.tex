@@ -1,0 +1,106 @@
+\subsection{Representing a search state in memory}\label{sec:sccsim}
+
+\leandef{Flat.SccStore.Space,Flat.SccStore.bank}
+Fix a row list $A(v)$ for each vertex $v$, and give the vertices
+distinct keys $a(v)$ in $[0,q)$. Write $b$ for the beginning of
+the table area, $h$ for the base of the chosen row heads, $r$ for
+the end of the root records and $o$ for the end of the output area.
+Set $\ell=b+6q$ and $s=b+7q$. At word width $w$ the layout requires
+\[
+  0<b\le h,\qquad h+q\le\ell,\qquad
+  r+2q\le o,\qquad b+11q\le o<2^w .
+\]
+We also require either $r\le\ell$ or $r\ge b+11q$. These two
+possibilities allow the roots to come from the original graph
+or from the output of a preceding pass.
+
+\leandef{Flat.SccStore.Live,Flat.SccStore.Frames,Flat.SccStore.Tagged}
+Write an indexed configuration as $(u,i,L,S)$. The work record $u$
+contains the marks, the tags and the output list $U$. The counter
+$i$ counts the roots consumed, $L$ lists the unread roots and
+$S$ is the stack, with the top frame first. A diagonal record of
+$v$ consists of two copies of $a(v)$. The memory invariant has
+the following six parts.
+\begin{enumerate}
+\item For every $v$, the pointer in cell $h+a(v)$ represents
+$A(v)$ by the row convention of Section~\ref{sec:sccrows}.
+Every nonempty row node occupies two cells in $[b,\ell)$.
+\item The diagonal records of $L$ occupy $[r-2|L|,r)$ in order.
+\item The diagonal records of $U$ occupy $[o-2|U|,o)$ in order.
+\item At $\ell+a(v)$ the word is zero if $v$ is unmarked and
+$u.\mathrm{tag}(v)+1$ otherwise.
+\item A frame $(x,R)$ with $j$ frames below it occupies the two
+cells starting at $s+2j$. The first contains $a(x)$ and the second
+points to the list $R$ of unread neighbors in $[b,\ell)$.
+\item If the stack is nonempty then $i>0$.
+\end{enumerate}
+With fuel $f$, registers 3 through 11 of Section~\ref{sec:sccstep}
+are, in order,
+\[
+  f,\ h,\ \ell,\ s,\ s+2|S|,\ r-2|L|,\ r,\ o-2|U|,\ i .
+\]
+
+\begin{lemma}[One indexed step]
+\leanstatement{Flat.SccStore.simulate,Flat.SccStore.visit}
+Suppose the vertex set has size $n<q$, $2n\le r$, and the memory
+invariant holds. Assume the indexed bounds of \lean{RamScc.Bounded},
+namely $i+|L|=n$, $|S|+|U|$ equals the number of marked vertices,
+and all tags are at most $n$. For $0<f<2^w$, one tick realizes
+\lean{RamScc.step} with fuel $f-1$, returns to instruction zero
+within 64 instructions and restores the invariant for the new state.
+Memory outside $[\ell,o)$ is unchanged.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.SccStore.simulate,Flat.SccStore.visit}
+We have $|S|+|U|\le n$ and $|L|\le n$. Thus even one additional
+frame or output pair fits in its allotted $2q$ words.
+All label and stack writes lie in $[\ell,b+9q)$. The root records
+lie below this interval or begin at or above $b+9q$, and the
+output also begins at or above $b+9q$. A write to a new output
+pair is at or above $o-2q\ge r$. These bounds separate the writes
+from the unread input. They also preserve all row nodes and heads.
+In particular, induction down a row shows that every saved
+pointer still describes the same list when $[b,\ell)$ is unchanged.
+Induction down the stack then preserves every frame whose two
+cells are unchanged (\lean{Flat.SccStore.row_frame},
+\lean{Flat.SccStore.frames_frame}).
+
+First consider the test of a candidate vertex $y$ after a root
+or row entry has been consumed. The label cell determines precisely
+whether $y$ has been marked. If so the test changes nothing.
+Otherwise, let $j$ be the current root count. In either case
+giving rise to a test we have $j>0$. The indexed tag on discovery
+is $j-1$, so the program stores $j$ at $\ell+a(y)$. Injectivity
+preserves the other label cells. The next two free stack cells
+receive $a(y)$ and the pointer from $h+a(y)$, giving the new
+frame $(y,A(y))$ above the old frames
+(\lean{Flat.SccStore.Live.push}). All these addresses and the
+advanced stack pointer are at most $o$.
+
+If the stack is empty and $L$ is empty, the idle tick suffices.
+Otherwise, with empty stack, read the first key of the next root
+pair. Removing the pair advances the root cursor by two since
+$2|L|\le r$. The new count $i+1$ is positive and at most $n$.
+Apply the candidate test with this count, even if the root
+was already marked (\lean{Flat.SccStore.Live.root},
+\lean{Flat.SccStore.rootCase}).
+
+On a nonempty stack let the top frame be $(x,R)$. If $R$ begins
+with $y$, its pointer $p$ satisfies $b\le p$ and $p+2\le\ell$.
+In particular $p\ne0$. The program reads $a(y)$ at $p$ and
+replaces the top frame's pointer by the word at $p+1$.
+This represents the tail of $R$ and leaves the labels unchanged.
+The candidate test now uses the unchanged count $i$, positive
+by the last part of the invariant (\lean{Flat.SccStore.Live.arc},
+\lean{Flat.SccStore.arcCase}).
+
+Finally, an empty $R$ gives a zero pointer. Pop the frame and
+write $a(x)$ twice starting at $o-2|U|-2$. The new pair ends
+where the old output started, so the result represents $x$ followed
+by $U$. The remaining frames and labels are unchanged
+(\lean{Flat.SccStore.Live.pop}, \lean{Flat.SccStore.popCase}).
+In each case the cursor equalities give the register values for
+the successor configuration. The tick bounds of
+Section~\ref{sec:sccstep} apply for every choice of the three
+initial temporary registers.
+\end{proof}

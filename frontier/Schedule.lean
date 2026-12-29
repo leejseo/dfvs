@@ -43,8 +43,8 @@ theorem fork (hs : Space (width q) q j) (hn : Keys.Names key q) (hv : t.d.vol �
     (lim : j ≤ 42*(q*q)) (hk : t.k ≤ q) (ht : t.fuel ≠ 0) (hg : t.d.vs.isEmpty ≠ true) (he : t.split.val = some p)
     {T : Mem} (hw : Words (width q) T)
     (hp : Store.Parent T q key t.d p)
-    (pre : Path q M T [.fork] (@SplitStart.charge V t.ty t.eq t.d t.k))
-    (hf : WritesIn M T 0 (3*q))
+    (pre : Path q M T [.fork] (@RegionRounds.charge V t.ty t.eq t.d t.k))
+    (hf : Keep M T (stride q) (42*(q*q)))
     (wa : Works q (j+stride q) (subkey t key p.A) (t.child p.A p.budget))
     (wb : Works q (j+stride q) (subkey t key p.B) (t.child p.B p.budget)) :
     Target q j key t M := by
@@ -71,12 +71,12 @@ theorem fork (hs : Space (width q) q j) (hn : Keys.Names key q) (hv : t.d.vol �
     simp only [List.cons_append,List.nil_append,List.append_assoc] at path
     refine path.mono ?_
     rw [time,Indexed.RecControl.Task.prep,if_neg ht,if_neg hg,he]
-    have h0 : SplitStart.charge t.d t.k ≤ 7*t.split.time := SplitStart.charge_le t.hd t.k
+    have h0 : RegionRounds.charge t.d t.k ≤ 40*t.split.time := RegionRounds.charge_le t.hd t.k
     have h1 := cheap t p.A
     have h2 := cheap t p.B
     simp only [Parent.join,a,b]
     omega
-  · exact (hf.keep (.inr (by unfold stride; omega))).trans (ku.trans (ks.trans kn))
+  · exact (hf.sub le_rfl lim).trans (ku.trans (ks.trans kn))
   · rw [val]
     exact ans
 
@@ -99,11 +99,11 @@ theorem schedule {V : Type} {key : V → ℕ} {j : ℕ} (t : Indexed.RecControl.
   have space : Space (width q) q j :=
     ⟨hq,hj,hc.of_le (Nat.add_le_add_left
       (Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero ht)) _)⟩
-  obtain ⟨T,go,hw,hf,hp⟩ := launch hm t.hd hn ha hv hk
-  have path := Path.plan go
+  obtain ⟨T,go,hw,hf,out,hp⟩ := launch hm t.hd hn ha hv hk
+  have path := Path.plan go out
   change ∀ p, t.split.val = some p → _ at hp
   change Path q _ _ [if t.split.val.isSome then .fork else .leaf] _ at path
-  have he : SplitStart.charge t.d t.k ≤ 7*t.split.time := SplitStart.charge_le t.hd t.k
+  have he : RegionRounds.charge t.d t.k ≤ 40*t.split.time := RegionRounds.charge_le t.hd t.k
   cases eq : t.split.val with
   | none =>
     have e : branch t = .leaf none := by rw [branch,if_neg ht,if_neg hg,eq]
@@ -111,7 +111,7 @@ theorem schedule {V : Type} {key : V → ℕ} {j : ℕ} (t : Indexed.RecControl.
     rw [e] at h
     obtain ⟨val,time⟩ := h
     rw [eq] at path
-    refine ⟨_,?_,hw,hf.keep (.inr (by unfold stride; omega)),?_⟩
+    refine ⟨_,?_,hw,hf.sub le_rfl (by omega),?_⟩
     · rw [tree,e]
       refine path.mono ?_
       rw [time,Indexed.RecControl.Task.prep,if_neg ht,if_neg hg,eq]

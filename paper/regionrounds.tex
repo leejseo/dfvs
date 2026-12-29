@@ -1,0 +1,78 @@
+\subsection{Returning from a region call}\label{sec:regionrounds}
+
+We replace each region call of Section~\ref{sec:rounds} by the
+preceding computation and pass its final memory on to the next
+instruction. The root query still uses \lean{Indexed.Data.rootPair}.
+The controller keeps its budget and count across both calls.
+The masks passed to the next round are the indexed masks identified
+by the region computation.
+
+\begin{lemma}[From a side code to a reply bit]
+\leanstatement{Flat.RegionRounds.selector,Flat.RegionRounds.handoff,Flat.RegionRounds.Reply.interpreted}
+The selector and the controller can use the same memory. Given the
+selector's return word and final budget, a fixed program produces
+the controller's two reply registers in three instructions,
+including the halt.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RegionRounds.selector,Flat.RegionRounds.handoff,Flat.RegionRounds.Reply.interpreted}
+The four acyclicity bits of the region trace agree with the indexed
+bits, since each is read from the halt of the same two-instruction
+test. The selector thus returns the prescribed side and leaves the
+corresponding budget in its register 7. Pass the side and budget
+in registers 4 and 5 of the controller bank.
+
+The decoder branches on the side. For side zero it clears register
+5, giving two zero reply words. For either nonzero side it copies
+one into register 4, retaining the budget in register 5. Both paths
+halt with register 4. These are exactly the responses for a retry
+and a selected division, respectively, by \lean{Flat.Regions.agreement}.
+The side is at most two and the returned budget is at most the
+original budget. No data word in memory changes.
+\end{proof}
+
+\begin{proposition}[One memory through all rounds]
+\leanstatement{Flat.RegionRounds.execute,Flat.RegionRounds.Trace.correct,Flat.RegionRounds.charge_le}
+For valid data of volume at most $Q$, distinct keys below $Q$ and
+$k\le Q$, start with the parent records at $8Q$ and bounded
+memory. The split selects the indexed answer. The final memory
+is bounded, contains the parent records and preserves
+$[14Q,42Q^2)$. The charge, including three eventual mask
+publications, is at most forty times the indexed split time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.RegionRounds.execute,Flat.RegionRounds.Trace.correct,Flat.RegionRounds.charge_le}
+Induct on the controller trace of Section~\ref{sec:rounds},
+allowing an arbitrary current memory with the stated records
+and word bound (\lean{Flat.RegionRounds.liftTrace}).
+Exhaustion and failure of the root query leave memory unchanged.
+On a successful root query, use its pair of masks in the region
+computation. Apply the lemma in the memory returned by that call.
+If a plan is selected, the controller halts in this memory with
+its budget. Otherwise the decrement and jump run in this memory
+and the induction hypothesis applies to it and the new masks.
+The graph and word bounds needed by the hypothesis hold after
+the call. Transitivity of agreement on the protected interval
+proves preservation through all retries
+(\lean{Flat.RegionRounds.Trace.preserve}).
+
+Let $D$ denote the original indexed rounds time, taken to be
+zero if there is no pivot or the budget is zero. On either of
+those branches the prefix is already sufficient. In particular,
+in the acyclic case its three empty masks are still present.
+During the rounds the controller and decoder together cost
+three instructions on exhaustion, four on a failed query, seven
+on selection and eight before a retry. Each region charge is
+at most $32$ times its indexed cost, and root queries retain
+their indexed time. Induction using the indexed continuation
+steps therefore bounds the total for the rounds by $32D$.
+
+Write $P$ for the indexed pivot time and $n$ for the number
+of vertices. Including publication as in Section~\ref{sec:rounds},
+the split charge is bounded by
+\[
+             13n+12+18P+8+32D+3(6n+2)
+             \le40(P+D+2n+4).
+\]
+The indexed split costs at least $P+D+2n+4$.
+\end{proof}

@@ -1,0 +1,89 @@
+\subsection{The budget controller}\label{sec:budgets}
+
+\leandef{Flat.Budgets.program,Flat.Budgets.entry,Flat.Budgets.port}
+The restoration archive is built once. The budget controller
+calls the ascent routine on that archive, starting at budget
+zero. It uses five registers containing the constants zero and
+one, the current budget $j$, the inclusive limit $k$ and a
+reply bit. At position zero the controller passes $j$ and the
+current memory to the ascent routine. On return it resumes at
+that position with the new memory and the success bit supplied
+by the ascent. The other four registers are unchanged.
+
+\begin{lemma}[Retry sequence]
+\leanstatement{Flat.Budgets.control,Flat.Budgets.Complete.expand}
+Fix a restoration history with budget limit $k\le Q$, and let
+$F$ be its list of saved frames. The program invokes the ascents
+at budgets $0,1,\ldots,j$ for some $j\le k$. Every trial before
+$j$ fails. The last trial gives the result of the indexed trial
+sequence, and if it fails then $j=k$. Calls use the same budgets
+and the same initial and final memories as the restoration
+history. The outer controller takes $4j+2$ instructions on
+success and $4j+3$ on failure.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Budgets.control,Flat.Budgets.Complete.expand,Flat.Budgets.prefixRun}
+The program consists of six instructions
+(\lean{Flat.Budgets.fixed}). The first tests the reply bit.
+A one branches to the success halt. On zero the second
+instruction compares the two budgets. Equality leads to the
+failure halt. Otherwise the program increments the current
+budget and jumps back to the call position. These four retry
+instructions preserve memory, and the increment is at most $k$
+(\lean{Flat.Budgets.retry}). The two terminating paths take
+two and three instructions respectively
+(\lean{Flat.Budgets.success}, \lean{Flat.Budgets.exhausted}).
+In particular the program tries budget zero even when $k=0$.
+
+Induct over \lean{Flat.Restoration.Attempts}, keeping the
+controller's register for $k$ fixed. For a history through
+limit $i\le k$, stop the trace immediately after the last
+reply, before its bit is tested. The first history consists of
+the ascent at zero. If a history through $i$ fails, its last
+budget must be $i$. Extending it to $i+1$ uses the four retry
+instructions followed by the next ascent in exactly the memory
+left by the preceding one. If the history already succeeds,
+the extension retains the same reply and adds no instructions.
+At limit $k$ we append the appropriate terminating path.
+For each ascent, \lean{Flat.Budgets.Path.expand} uses the
+inner program trace with the same starting memory, final
+memory and budget. Its halt supplies precisely the reply bit.
+The controller registers fit because the current budget never
+exceeds $k\le Q$ and the reply is a bit. The inner controller
+preserves bounded memory, so the same word width suffices across
+the calls (\lean{Flat.Budgets.entry_bounded},
+\lean{Flat.Budgets.Trace.bounded}).
+\end{proof}
+
+\begin{proposition}[Restoration with both controllers]
+\leanstatement{Flat.Budgets.Execution.physical,Flat.Budgets.charge_le}
+For every restoration execution in Section~\ref{sec:restoration},
+both the ascent and budget controllers can be included in the
+same memory history. The result at the join is unchanged.
+The total charge, including the insertion calls, is at most
+48 times the indexed restoration time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Budgets.Execution.physical,Flat.Budgets.allowance_le,Flat.Budgets.charge_le}
+Let $r=|F|$. The cleared bank, extracted keys and saved frames
+of the original execution precede the first trial. The frame
+count satisfies $r\le Q$ since the keys come from a filtered
+vertex list. The preceding lemma and the ascent traces now
+replace the corresponding trial history. The resulting final
+memory and answer are those used by the original transfer
+(\lean{Flat.Budgets.lift}, \lean{Flat.Budgets.Execution.measured}).
+
+If the original ascent charge is $t$, its controller and
+insertion calls together cost at most $t+4r+2$. Reserve a
+further four instructions for the outer controller. Thus
+$4r+6$ additional instructions per attempted budget suffice.
+The allowance increases only on an actual retry
+(\lean{Flat.Budgets.allowance}). In the indexed computation,
+one ascent costs at least $2r+1$ steps, from the empty return
+and two continuations per frame. Hence
+$4r+6\le 6(2r+1)$ even when $r=0$.
+Induction on the trial limit bounds the added allowance by
+six times the indexed cost of trying budgets. Adding this
+to the factor 42 of Section~\ref{sec:restoration} gives the
+stated factor 48 for the whole restoration.
+\end{proof}

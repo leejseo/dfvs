@@ -1,0 +1,51 @@
+\subsection{Computing the sets for a split round}\label{sec:regionbanks}
+
+\leandef{Flat.RegionStage.Trace,Flat.RegionBanks.Computed}
+We use $S$ for the vertices set aside, $B$ for the current
+region and $R,Y$ for the two masks returned by the root query.
+Let $b=43Q^2$. The four input banks start at
+$0,Q,2Q,3Q$ in the order $R,Y,S,B$. The ten work banks
+start at $b+iQ$ for $0\le i<10$. We use this space between
+searches for strong components.
+
+\begin{lemma}[The ten work banks]
+\leanstatement{Flat.RegionBanks.execute,Flat.RegionStage.applyGate}
+Assume a valid packed graph of volume $n+m+1\le Q$, distinct
+keys below $Q$ and bounded initial memory. Given the four
+input bit streams, the programs leave the following sets in
+successive work banks.
+\[
+\begin{array}{rll}
+ 0,1 & \bd R,\ \bd Y & \\
+ 2,3 & K=\bd R\cup\bd Y, & S'=S\cup K \\
+ 4,5 & E=B\setminus K, & L=E\cap R\\
+ 6,7 & D=E\setminus Y, & U=E\setminus R\\
+ 8,9 & V_0=E\cap Y, & B'=V_0\setminus R
+\end{array}
+\]
+The graph, the four input masks and every cell in
+$[14Q,42Q^2)$ are available at the end. The charge is
+$204n+30m+48$ instructions, including halts.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RegionBanks.execute,Flat.RegionStage.applyGate,Flat.RegionBanks.equalities}
+Use Section~\ref{sec:publish} four times to store the inputs
+(\lean{Flat.RegionStage.send}). To fill a work bank at $c$,
+first clear its live keys by running the label reset at
+base $c-6Q$. This base is at least $14Q$ since $b\ge20Q$.
+The last address bound $c+Q\le b+13Q$ follows from the
+layout of the pivot search. The pair scan then reads two
+earlier banks. No write can change them or the graph.
+Inducting over the table preserves each result at every
+later stage (\lean{Flat.RegionStage.Stage.carry}).
+
+The first two scans use the arc array. The other eight use
+the diagonal records. Computing $E$ once saves repeating the
+difference with $K$. For example,
+$V_0\setminus R=(B\cap(Y\setminus R))\setminus K$.
+The same pointwise identity moves the difference with $K$
+to the end of the formulas for $L,D,U,V_0$. These are the
+masks used by \lean{Indexed.Data.regions}.
+Four input writes and ten resets cost $6n+2$ each. Add two
+scans of $15m+2$ instructions and eight of $15n+2$.
+\end{proof}

@@ -2,10 +2,11 @@
 
 We use a single memory for the list scan, the descent and all
 the return scans. We include the cost of preparing the first arc
-slot and of moving the final answer back to the caller. An insertion
-that exceeds its trial budget uses the enumeration and tests of
-Section~\ref{sec:guesses} with \lean{Indexed.oracleFree} as
-the indexed disjoint solver.
+slot, writing the answers of successful compressions and moving
+the final answer back to the caller. An insertion that exceeds
+its trial budget uses the enumeration of Section~\ref{sec:guesses}
+and the saved bit of Section~\ref{sec:accumulator}. The disjoint
+solver in the indexed continuation is \lean{Indexed.oracleFree}.
 
 Let $d$ have $n$ vertices and $m$ arcs, and take $Q\ge n+m+1$.
 Use distinct vertex keys in $[0,Q)$ and words of width
@@ -28,9 +29,8 @@ $[14Q,42Q^2)$. The calls use one extraction of $L$ and one descent
 for all the trial budgets.
 \end{proposition}
 \begin{proof}
-\leanproof{Flat.Restoration.execute,Flat.Restoration.Execution.measured}
-The three banks previously used for the split are free after the
-merge. In the first, prepare the empty mask for the trials.
+\leanproof{Flat.Restoration.execute,Flat.Restoration.act,Flat.Restoration.Execution.measured}
+After the merge, prepare the empty mask at base zero for the trials.
 Starting at the diagonal records, test the cursor, load the key,
 store zero at that address, advance by two and jump back. Every
 live key is visited. The last test and halt give $5n+2$
@@ -56,7 +56,7 @@ at $10Q+i$, the common vertex records at $8Q$ and the arc slot
 at $b+iC$ (\lean{Flat.Restoration.Location}). Every $d_i$ is
 valid and has volume at most $Q$, since isolation keeps the
 vertex list and filters the arcs. The upper limit $b+(r+1)C$
-fits by the space bound of Section~\ref{sec:isolate}. The new
+fits by the space bound of Section~\ref{sec:isolate}. The
 clear and header programs preserve the word bound on their
 runs (\lean{Flat.Restoration.clear_bounded},
 \lean{Flat.Restoration.header_bounded}).
@@ -67,14 +67,24 @@ answer at base $h$, use output base $2Q$ if $h=Q$ and $Q$
 otherwise. This separates the input and output banks even
 on the first insertion. The scan of Section~\ref{sec:reinsert}
 uses the key at $10Q+i$ and yields the bit deciding whether
-the enlarged mask fits the budget. If it fits, keep that mask.
-Otherwise list the enlarged mask at $4Q$. The counter
-uses the bank at zero and restores it. Each test can write
-the residual mask at $5Q$. A successful compression replaces
-the enlarged mask in its bank at $Q$ or $2Q$, as specified by
-\lean{Flat.Slots.put}.
-Failure propagates through the remaining frames without further
-scans (\lean{Flat.Restoration.Applied}, \lean{Flat.Restoration.Ascent}).
+the enlarged mask fits the budget. If it fits, the output bank
+already contains the answer. Otherwise list the enlarged mask
+at $4Q$. The counter uses the bank at zero and restores it.
+Each test can write the residual mask at $5Q$. The accumulator
+retains the first successful indexed reply and suppresses later
+tests. Its register trace has the same initial and final memories
+as the corresponding visits (\lean{Flat.Accumulator.resume_iff}).
+
+The delivery rule \lean{Flat.Restoration.Delivery} distinguishes
+three cases. Immediate acceptance and failed compression require
+no further writes. On successful compression, the scan of
+Section~\ref{sec:publish} receives the answer bits in the common
+vertex order and overwrites the enlarged mask in its bank at
+$Q$ or $2Q$. Its output memory is precisely the one specified
+by \lean{Flat.Restoration.delivered}. The insertion returns
+success in either case that produces a mask. On failure the
+remaining frames require no more scans
+(\lean{Flat.Restoration.Applied}, \lean{Flat.Restoration.Ascent}).
 
 The counter temporarily writes below $Q$. The net changes
 between insertions are confined to $[Q,6Q)$.
@@ -91,26 +101,27 @@ All writes in these calls lie below $14Q$ or at and above
 $43Q^2$, which proves the preservation assertion.
 \end{proof}
 
-% Restoration charge comparison. The insertion, trial and final
-% factors are all given in the following paragraph and proposition.
 \paragraph{Counting the calls.}
 \leandef{Flat.Restoration.charge,Flat.Restoration.trials}
-We count the instructions of each word program including its
-halt. After an insertion we allow forty times the indexed
-continuation cost. This covers the enumeration, the tests and
-the indexed work that remains. A returned mask is represented
-by its live bits in the output bank. The choice of subroutine
-and the passing of its entry registers belong to the calling
-convention. The trial loop and the continuations of the list
-recursion retain their indexed control charges.
+We first compute a charge with the indexed control costs for the
+reverse traversal and the budget trials. For each insertion we
+count the scan including its halt, allow forty times the indexed
+continuation cost, and reserve $6n+2$ instructions for receiving
+a mask even if no delivery is needed (\lean{Flat.Publish.cost}).
+The continuation allowance includes the counter, the accumulator
+instructions, the tests and the remaining indexed work
+(\lean{Flat.Accumulator.Resume.measured}, \lean{Flat.Ascent.port}).
+Sections~\ref{sec:ascent} and~\ref{sec:budgets} account for the
+instructions of the two outer controllers on this same sequence
+of memories.
 
-\begin{proposition}[Total restoration charge]
+\begin{proposition}[Restoration charge before the two outer controllers]
 \leanstatement{Flat.Restoration.result_eq,Flat.Restoration.charge_le}
 The resulting computation has the indexed restoration value.
 Its charge is at most $42$ times the indexed restoration time.
 \end{proposition}
 \begin{proof}
-\leanproof{Flat.Restoration.result_eq,Flat.Restoration.charge_le}
+\leanproof{Flat.Restoration.result_eq,Flat.Restoration.trials_eq,Flat.Restoration.charge_le}
 Write $I=\sum_{i<r}(2m_i+3)$ for the indexed isolation cost and
 $A$ for the sum of the preparation cost of slot zero and the
 descent bound. The preparation costs zero if $r=0$ and otherwise
@@ -119,14 +130,18 @@ $A\le12I+2$ (\lean{Flat.Restoration.archive_le}).
 
 Let $U_j$ denote the indexed return cost for budget $j$ in
 Section~\ref{sec:isolate}, and $U'_j$ its value with the new
-insertion charges. For an enlarged mask of size $c$, the
-insertion program costs $12n+2c+4\le4(4n+4)$ since $c\le n$.
-The indexed prefix costs $4n+4$. Both computations select the
-same continuation on the same mask
-(\lean{Flat.Restoration.insert_eq}). Both pay one for the
-empty return, two per frame for the continuations and one for
-a propagated failure. Induction on the frames therefore gives
-the same value and $U'_j\le40U_j$. Since $U_j\ge1$,
+insertion charges. Let $c$ be the size of an enlarged mask
+and $C_j$ the time of its indexed continuation. Both computations
+select the same continuation on the same mask. The indexed
+prefix costs $4n+4$. Since $c\le n$, the insertion charge satisfies
+\[
+  (12n+2c+4)+40C_j+(6n+2)\le 40(4n+4+C_j)
+\]
+by \lean{Flat.Restoration.insert_eq}. Both recurrences pay one
+for the empty return, two per frame for the continuations and
+one for a propagated failure. Induction on the frames gives
+the same value and $U'_j\le40U_j$
+(\lean{Flat.Restoration.unwind_eq}). Since $U_j\ge1$,
 \[
                 A+U'_j\le12I+2+40U_j\le42(I+U_j).
 \]
@@ -150,3 +165,10 @@ the full charge is at most
 \]
 The last parenthesis is precisely the indexed restoration time.
 \end{proof}
+
+For the full controller trace, \lean{Flat.Budgets.Execution.physical}
+keeps the extraction, archive and final transfer above. Between
+them the budget controller invokes the reverse traversals through
+the first success or the last permitted budget. Its charge with
+these calls is included in the factor $48$ proved in
+Section~\ref{sec:budgets}.

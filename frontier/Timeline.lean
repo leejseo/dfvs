@@ -1,13 +1,12 @@
-import Restoration
-import SplitStart
+import Budgets
+import RegionRounds
 
 /-!
 # A common data memory for the recursive trace
 
-Each invocation of a fixed program gets its entry registers. The pivot
-and positive-return rounds of a split and the guarded disjoint searches made
-during restoration retain indexed semantics. Their output bits are written at the live
-keys. There is no intervening replacement of the graph memory.
+The caller prepares the entry registers of each fixed program. The root-pair
+and region computations and the guarded disjoint searches retain indexed
+semantics. The store loop writes their returned masks at live keys. There is no intervening replacement of the graph memory.
 -/
 namespace DFVS.Flat.Slots
 open Cslib.WordRAM Induce Indexed.RecControl
@@ -18,25 +17,33 @@ variable {V : Type} {key : V → ℕ} {d : Indexed.Data V} {p : Indexed.Division
 def plans (q : ℕ) (M : Mem) (key : V → ℕ) (d : Indexed.Data V) (p : Indexed.Division V) :=
   put (put (put M 0 q key d p.A) q q key d p.B) (2*q) q key d p.S
 
+def Published (q : ℕ) (M N : Mem) (key : V → ℕ) (d : Indexed.Data V)
+    (p : Indexed.Division V) : Prop :=
+  ∃ U T, Publish.Written q M U key d p.A 0 ∧ Publish.Written q U T key d p.B q ∧
+    Publish.Written q T N key d p.S (2*q)
+
 theorem plans_spec (hm : Words (width q) M) (hd : d.Valid) (hn : Keys.Names key q)
-    (hg : GraphAt M key d (8*q)) (p : Indexed.Division V) :
+    (hg : GraphAt M key d (8*q)) (hv : d.vol ≤ q) (p : Indexed.Division V) :
     let N := plans q M key d p
-    Store.Parent N q key d p ∧ WritesIn M N 0 (3*q) ∧ Words (width q) N := by
-  have ho : Fits (width q) 1 := by
-    unfold Fits width
-    have h := Nat.two_pow_pos (2*q.log2+7)
-    rw [show 2*q.log2+8 = (2*q.log2+7)+1 by omega, pow_succ]; omega
-  obtain ⟨a,h₁,w₁⟩ := put_spec hm ho hd hn 0 p.A
-  obtain ⟨b,h₂,w₂⟩ := put_spec w₁ ho hd hn q p.B
-  obtain ⟨s,h₃,w₃⟩ := put_spec w₂ ho hd hn (2*q) p.S
+    Store.Parent N q key d p ∧ WritesIn M N 0 (3*q) ∧ Words (width q) N ∧
+      Published q M N key d p := by
+  have A := Publish.execute (g := 0) hm hd hn hv hg.diagonal (by omega) p.A
+  have B := Publish.execute (g := q) A.words hd hn hv
+    (hg.diagonal.frame (fun z l _ => A.frame z (.inr (by omega)))) (by omega) p.B
+  have S := Publish.execute (g := 2*q) B.words hd hn hv
+    (hg.diagonal.frame (fun z l _ => (B.frame z (.inr (by omega))).trans
+      (A.frame z (.inr (by omega))))) (by omega) p.S
+  have h₁ := A.frame
+  have h₂ := B.frame
+  have h₃ := S.frame
   have hf : WritesIn M (plans q M key d p) 0 (3*q) := by
     intro z hz
     exact (h₃ z (by omega)).trans ((h₂ z (by omega)).trans (h₁ z (by omega)))
   refine ⟨⟨⟨fun v => by have := hn.lt v; omega,?_⟩,
     ⟨fun v => by have := hn.lt v; omega,?_⟩,
-    ⟨fun v => by have := hn.lt v; omega,s⟩,?_⟩,hf,w₃⟩
-  · exact a.frame hn.lt fun z l r => (h₃ z (by omega)).trans (h₂ z (by omega))
-  · exact b.frame hn.lt (h₃.keep (by omega))
+    ⟨fun v => by have := hn.lt v; omega,S.result⟩,?_⟩,hf,S.words,_,_,A,B,S⟩
+  · exact A.result.frame hn.lt fun z l r => (h₃ z (by omega)).trans (h₂ z (by omega))
+  · exact B.result.frame hn.lt (h₃.keep (by omega))
   · exact Block.HoldsList.frame hg (hf.keep (by omega))
 
 section
@@ -49,33 +56,38 @@ def afterSplit (q : ℕ) (M : Mem) (key : V → ℕ) (d : Indexed.Data V) (k : �
     plans q M key d (d.rounds v k (k+1) (Indexed.single v)
       (Indexed.diff Indexed.one (Indexed.single v))).val
 
+def Outputs (q : ℕ) (M : Mem) (key : V → ℕ) (d : Indexed.Data V) (k : ℕ) : Prop :=
+  match (d.pivot Indexed.zero).val with
+  | none => True
+  | some v => if k = 0 then True else
+    let p := (d.rounds v k (k+1) (Indexed.single v)
+      (Indexed.diff Indexed.one (Indexed.single v))).val
+    Published q M (plans q M key d p) key d p
+
 theorem launch (hm : Words (width q) M) (hd : d.Valid) (hn : Keys.Names key q)
     (hg : GraphAt M key d (8*q)) (hv : d.vol ≤ q) (hk : k ≤ q) :
-    ∃ T, SplitStart.Produces (width q) M T key d q k ∧
+    ∃ T, RegionRounds.Started q M T key d k ∧
       let N := afterSplit q T key d k
-      Words (width q) N ∧ WritesIn M N 0 (3*q) ∧
-      ∀ p, (d.split k).val = some p → Store.Parent N q key d p := by
-  have hw : Store.width q ≤ width q := by unfold Store.width width; omega
-  obtain ⟨T,hT⟩ := SplitStart.setup_at hd hn.inj hn.lt hv le_rfl hk hg hw
-  have ht : Words (width q) T := hT.bounded hn.lt hv le_rfl hk hw hm
-  have hf : WritesIn M T 0 (3*q) := fun z l => hT.frame z (by omega)
+      Words (width q) N ∧ Keep M N (stride q) (42*(q*q)) ∧
+      Outputs q T key d k ∧ ∀ p, (d.split k).val = some p → Store.Parent N q key d p := by
+  obtain ⟨T,hT⟩ := RegionRounds.execute hm hd hn hg hv hk
+  have ht := hT.words
+  have hf := hT.keep
   refine ⟨T,hT,?_⟩
-  have hr := hT.ready
   rw [← SplitStart.agreement hd k]
-  unfold afterSplit SplitStart.answer
-  unfold SplitStart.Ready at hr
+  unfold afterSplit Outputs SplitStart.answer
   cases he : (d.pivot Indexed.zero).val with
   | none =>
-    rw [he] at hr
-    exact ⟨ht,hf,fun _ eq => Option.some.inj eq ▸ hr⟩
+    have hr := hT.dag he
+    exact ⟨ht,hf,trivial,fun _ eq => Option.some.inj eq ▸ hr⟩
   | some v =>
     by_cases hz : k = 0
     · simp only [hz,↓reduceIte]
-      exact ⟨ht,hf,by simp⟩
+      exact ⟨ht,hf,trivial,by simp⟩
     simp only [hz,↓reduceIte]
-    obtain ⟨hp,hf',hw'⟩ := plans_spec ht hd hn hT.graph
+    obtain ⟨hp,hf',hw',publish⟩ := plans_spec ht hd hn hT.graph hv
       (d.rounds v k (k+1) (Indexed.single v) (Indexed.diff Indexed.one (Indexed.single v))).val
-    exact ⟨hw',hf.trans hf',fun _ eq => Option.some.inj eq ▸ hp⟩
+    exact ⟨hw',hf.trans (hf'.keep (.inr (by unfold stride; omega))),publish,fun _ eq => Option.some.inj eq ▸ hp⟩
 
 end
 
@@ -87,9 +99,10 @@ inductive Path (q : ℕ) : Mem → Mem → List Tag → ℕ → Prop where
   | right (M : Mem) : Path q M M [.right] 0
   | halt (M : Mem) : Path q M M [.halt] 0
   | plan {V : Type} [Fintype V] [DecidableEq V] {M T : Mem} {key : V → ℕ}
-      {d : Indexed.Data V} {k : ℕ} (h : SplitStart.Produces (width q) M T key d q k) :
+      {d : Indexed.Data V} {k : ℕ} (h : RegionRounds.Started q M T key d k)
+      (out : Outputs q T key d k) :
       Path q M (afterSplit q T key d k)
-        [if (d.split k).val.isSome then .fork else .leaf] (SplitStart.charge d k)
+        [if (d.split k).val.isSome then .fork else .leaf] (RegionRounds.charge d k)
   | children {V : Type} [Fintype V] {M T N : Mem}
       {key : V → ℕ} {d : Indexed.Data V} {p : Indexed.Division V}
       (a : Produces (width q) M T key d p.A (8*q) (8*q+(pack key d).length) 0)
@@ -104,8 +117,8 @@ inductive Path (q : ℕ) : Mem → Mem → List Tag → ℕ → Prop where
       {M N : Mem} {key : V → ℕ} {d : Indexed.Data V} {p : Indexed.Division V}
       {l : Indexed.Mask ↥(Indexed.read p.A)} {r : Indexed.Mask ↥(Indexed.read p.B)}
       {P : Mem} (k : ℕ) (h : Merge.Merged (width q) M N key d p l r q (8*q))
-      (hR : Restoration.Execution q N P key d (Merge.W d p l r) k) :
-      Path q M P [.join] (24*d.vs.length+4+Restoration.charge d (Merge.W d p l r) k)
+      (hR : Budgets.Execution q N P key d (Merge.W d p l r) k) :
+      Path q M P [.join] (24*d.vs.length+4+Budgets.charge d (Merge.W d p l r) k)
   | seq {M N P : Mem} {A B : List Tag} {a b : ℕ}
       (x : Path q M N A a) (y : Path q N P B b) : Path q M P (A++B) (a+b)
   | mono {M N : Mem} {A : List Tag} {a b : ℕ} (x : Path q M N A a)

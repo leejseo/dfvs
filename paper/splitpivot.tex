@@ -1,0 +1,72 @@
+\subsection{Running the pivot search inside the split}\label{sec:splitpivot}
+
+\leandef{Flat.SplitPivot.Started}
+In Section~\ref{sec:splitstart} the split stops at instruction 5
+to receive a pivot reply. We now run the pivot search on the
+memory at that point. The decoder receives its result, and the
+split resumes on the memory left by the search.
+
+\begin{proposition}[Split with a computed pivot]
+\leanstatement{Flat.SplitPivot.execute}
+Let $d$ be a valid graph with $n$ vertices and $m$ arcs, with
+records at $8q$ and distinct keys in $[0,q)$. Suppose
+$n+m+1\le q$, $k\le q$ and the initial memory words fit the
+slot width. The split, pivot routines and decoder give the status
+word and initial masks of Lemma~\ref{lem:splitstart} for the
+indexed pivot on $d$. The final memory is bounded and agrees
+with the input on $[3q,43q^2)$, including the graph records.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.SplitPivot.execute}
+The first $5n+1$ instructions clear the mask at zero and leave
+both cursor and limit at $8q+2n$ (\lean{Flat.SplitStart.prefixRun}).
+Retain the split registers. The search of Section~\ref{sec:pivot}
+takes the graph from this memory and returns the encoded pivot.
+In particular the final arc scan can use the bound $11m+2$.
+All search writes are at or above $43q^2$, so both the cleared
+mask and the graph are intact.
+
+Combine the saved registers with the resulting memory and put
+the scan word in register 9. The decoder of
+Section~\ref{sec:pivotreply} halts with the presence bit and
+leaves the register values required at instruction 5 of the split.
+All the entry words fit, and the decoder retains the search memory.
+Thus \lean{Flat.SplitStart.finish} applies directly.
+
+If there is no pivot, the split returns one with all three masks
+empty. If a pivot exists and $k=0$, the split returns zero with
+the mask at zero still empty. Otherwise, for the returned pivot
+$v$, the split initializes $A=\varnothing$, $B=V\setminus\{v\}$
+and $S=\{v\}$, and returns $k+1$ for the rounds. Both portions of
+the split write only below $3q$. This proves the memory assertion,
+and the instruction bounds on words persist across the calls.
+\end{proof}
+
+\begin{lemma}[Charge including the pivot search]
+\leanstatement{Flat.SplitPivot.charge_le}
+Counting the split instructions, the pivot calls and the decoder,
+and charging any subsequent rounds at their indexed time, the
+total is at most eighteen times the indexed split time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.SplitPivot.charge_le}
+Let $P$ be the indexed pivot time and $T$ the indexed time of the
+rounds, zero unless a pivot exists and $k>0$
+(\lean{Flat.SplitPivot.rounds}). The pivot calls cost at most
+$18P$ by Section~\ref{sec:pivot}. Allow eight instructions for
+the decoder, including its halt (\lean{Flat.PivotReply.cost_le}).
+Write $C$ for the two portions of the split program including
+the final halt. By \lean{Flat.SplitStart.indexed_time}, the
+indexed split time is $P+T+D$, where the three cases give
+\[
+\begin{array}{lrr}
+ & C & D\\
+\text{no pivot} & 13n+6 & 2n+4\\
+\text{pivot and } k=0 & 5n+4 & 2n+4\\
+\text{pivot and } k>0 & 13n+12 & 6n+9 .
+\end{array}
+\]
+In every row $C+8\le18D$. Hence the charge is at most
+$C+18P+8+T\le18(P+T+D)$. As in the individual call bounds, the
+entry registers of each routine are supplied at the call.
+\end{proof}

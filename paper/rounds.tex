@@ -1,0 +1,72 @@
+\subsection{Control of the positive-return rounds}\label{sec:rounds}
+
+\leandef{Flat.Rounds.program,Flat.Rounds.Trace}
+For a pivot $v$ and positive budget $k$, the split prefix returns
+$k+1$, the initial number of rounds. The first masks are
+$S=\{v\}$ and $B=V\setminus S$. At this stage the two calls
+\lean{Indexed.Data.rootPair} and \lean{Indexed.Data.regions}
+operate on indexed masks. We implement the tests, repetition
+and return of the selected budget by a fixed instruction list.
+
+\begin{lemma}[One controller for all rounds]
+\leanstatement{Flat.Rounds.execute,Flat.Rounds.Trace.correct,Flat.Rounds.Trace.exit}
+For any two masks $S,B$ and remaining count $t$, the controller
+selects the division returned by \lean{Indexed.Data.rounds}
+and halts with that division's budget. If the input memory and
+$1,k,t$ fit in a word, all segments run at this width. The total
+of instruction counts and indexed calls is at most eight times
+the indexed time of the rounds.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Rounds.execute,Flat.Rounds.Trace.correct,Flat.Rounds.Trace.exit}
+There are eight instructions and six registers
+(\lean{Flat.Rounds.fixed}). The first four registers hold zero,
+one, $k$ and $t$. A zero count branches to the subtraction
+$k-1$ and the halt. As in the indexed algorithm subtraction
+is truncated at zero. This path selects $(S,B,\varnothing,k-1)$.
+
+At positive count the controller reaches instruction 1. The root
+query on $v,B,k$ supplies a presence bit in register 4. A zero
+branches to the same subtraction and halt. A one leads to
+instruction 2 and the region call on the pair just obtained.
+If this call gives a plan, it supplies one and the plan budget
+in registers 4 and 5. The controller halts with register 5.
+The selected budget fits, since either choice of outer region
+gives $k$ or $k-1$ (\lean{Flat.Rounds.region_budget}).
+If the call gives no plan it supplies two zeros and new masks.
+The controller decrements the positive count and jumps back
+to instruction 0. Every segment starts with bounded registers
+and the same bounded memory.
+
+Induct on the count. The three terminating cases take three,
+four and four instructions, respectively, including the halt.
+On a retry five instructions precede the shorter trace with
+the returned masks. The indexed computations make exactly
+the same calls and pay at least one further step in every case.
+These recurrences give both equality of the plan and the stated
+time comparison.
+\end{proof}
+
+\begin{proposition}[Split charge including three output masks]
+\leanstatement{Flat.Rounds.lift,Flat.Rounds.Started.result,Flat.Rounds.charge_le}
+For valid data of volume at most $Q$ and $k\le Q$, extend the
+split prefix by the rounds on a positive pivot branch. The
+charge, including an allowance for publishing the three masks,
+is at most $24$ times the indexed split time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Rounds.lift,Flat.Rounds.Started.result,Flat.Rounds.charge_le}
+The initial count fits at the width of the split
+(\lean{Flat.Rounds.counter_fits}). If a pivot exists and $k>0$,
+apply the lemma to the masks produced by the prefix. Agreement
+with the split follows from \lean{Flat.SplitStart.agreement}.
+Neither of the other branches needs a round.
+
+Let $P$ be the indexed pivot time, $D$ the indexed rounds time
+if used and zero otherwise, and $n$ the current number of vertices.
+The prefix outside the pivot and decoder costs at most $13n+12$.
+The pivot costs at most $18P$ and the decoder at most eight.
+Allow $8D$ for the rounds and $3(6n+2)$ for publication.
+Their sum is at most $24(P+D+2n+4)$, which suffices by
+\lean{Flat.SplitStart.indexed_time}.
+\end{proof}

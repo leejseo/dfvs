@@ -1,0 +1,40 @@
+\subsection{Clearing the labels before each pass}\label{sec:sccreset}
+
+\leandef{Flat.SccReset.program,Flat.SccReset.entry}
+Both depth-first searches start with zero labels at the live
+vertex keys. We clear these labels by scanning the original
+diagonal vertex records at $8q$. The same scan works before the
+second pass, even though that pass takes its roots in the order
+produced by the first.
+
+\begin{lemma}[Label initialization]
+\leanstatement{Flat.SccReset.execute,Flat.SccReset.cost_le}
+Let the current indexed graph be valid, with $n$ vertices,
+volume at most $q$ and distinct inherited keys in $[0,q)$.
+Suppose $b\ge14q$, the initial memory is bounded and $b+7q$
+fits in a word. The program writes zero at $b+6q+a$ for each
+live key $a$, preserves all other cells and halts after
+$6n+2$ instructions. Its cost is at most ten times the graph
+volume.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.SccReset.execute,Flat.SccReset.cost_le,Flat.SccReset.scan}
+The seven-instruction program uses six registers
+(\lean{Flat.SccReset.fixed}). Its two cursor registers start
+at $8q$ and $8q+2n$. Each iteration compares the cursors,
+loads the first key of a pair, adds the label base $b+6q$,
+stores zero at that address, advances the read cursor by two
+and jumps back. These six instructions write to exactly one
+designated cell, with the same effect regardless of its previous
+contents (\lean{Flat.SccReset.iteration}).
+
+The read cursor stays at or below $8q+2n\le10q$. Every store
+lies in $[b+6q,b+7q)$, so the unread vertex records are
+preserved. Induction on the remaining records proves that every
+listed key has a zero label at the end and that all addresses
+outside this set retain their values. Validity ensures that
+the list contains every vertex. Both cursor advances and label
+addresses fit by the assumed word bound (\lean{Flat.SccReset.bounded}).
+The final comparison and halt account for the remaining two
+instructions.
+\end{proof}

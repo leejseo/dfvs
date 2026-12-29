@@ -63,7 +63,7 @@ theorem finish (hs : Space (width q) q j) (hd : d.Valid) (hn : Keys.Names key q)
     (hl : Reply M (childKey key p.A) l (3*q))
     (hr : Reply M (childKey key p.B) r (4*q)) :
     let c := d.join Indexed.oracleFree k p l r
-    ∃ N, Path q M N [.join] (42*c.time) ∧ Words (width q) N ∧
+    ∃ N, Path q M N [.join] (48*c.time) ∧ Words (width q) N ∧
       Keep M N (stride q) j ∧ Reply N key c.val (7*q) := by
   dsimp only
   by_cases hf : l = none ∨ r = none
@@ -88,11 +88,11 @@ theorem finish (hs : Space (width q) q j) (hd : d.Valid) (hn : Keys.Names key q)
     exact (Merge.bounded hm le_rfl h1 hs.one hz).2
   have hg : GraphAt T key d (8*q) :=
     h.graph.frame fun z l _ => hT.frame _ (.inr l)
-  obtain ⟨N,exec,hN,keep,reply⟩ := Restoration.execute hd hv hk hn hw hg hT.union
+  obtain ⟨N,exec,hN,keep,reply⟩ := Budgets.execute hd hv hk hn hw hg hT.union
   obtain ⟨e,tc⟩ := Merge.join_eq d Indexed.oracleFree k p x y
   rw [e,tc]
   refine ⟨N,(Path.join k hT exec).mono ?_,hN,?_,reply⟩
-  · have := Restoration.charge_le d (Merge.W d p x y) k
+  · have := Budgets.charge_le d (Merge.W d p x y) k
     omega
   · intro z hz hz'
     exact (keep z hz (hz'.trans_le lim)).trans (hT.frame z (.inr (by unfold stride at hz; omega)))

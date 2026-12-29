@@ -34,7 +34,7 @@ including the one reserved for this parent. After the split,
 forming and saving the records costs at most $103D$.
 Loading the children, moving their replies and restoring
 the parent costs at most $120D$, apart from the two child
-computations. The join costs at most $42$ times its indexed time.
+computations. The join costs at most $48$ times its indexed time.
 \end{lemma}
 \begin{proof}
 \leanproof{Flat.Slots.archive,Flat.Slots.siblings,Flat.Slots.finish}
@@ -59,9 +59,9 @@ words and each reply scan visits at most $v$ vertices. Thus
 If either child fails the merge takes at most three instructions.
 Otherwise it deposits the union at $7Q$, where restoration
 starts. For indexed restoration time $R$, the two costs together
-are at most $24v+4+42R$. The indexed join costs $6v+6+R$
+are at most $24v+4+48R$. The indexed join costs $6v+6+R$
 (\lean{Flat.Merge.join_eq}). The preservation interval from
-Section~\ref{sec:restoration} contains all live parent regions.
+Section~\ref{sec:budgets} contains all live parent regions.
 \end{proof}
 
 \subsection{The complete sequence of calls}
@@ -80,11 +80,15 @@ the task's answer at $7Q$ in bounded memory.
 \leanproof{Flat.Slots.schedule,Flat.Slots.fork}
 Induct on fuel. Zero fuel returns failure. For positive fuel
 and no vertices the successful empty answer has no keys to
-check. Otherwise initialize the split. The pivot and, if needed,
-the split rounds use the indexed computation. The masks it
-produces change only live keys of the first three banks
-(\lean{Flat.Slots.launch}). The split costs at most seven times
-its indexed time. A failed split ends the path.
+check. Otherwise run the prefix and the two searches for strong
+components. On a positive return with a pivot, use the controller
+of Section~\ref{sec:regionrounds}. Its calls preserve the parent
+records and the protected interval. Store the three returned masks
+at $0,Q,2Q$, in this order. Each publication preserves the earlier
+ones and the graph (\lean{Flat.Slots.plans_spec}). The prefix alone
+has already cleared these masks if the graph is acyclic.
+The split therefore costs at most forty times its indexed time
+(\lean{Flat.Slots.launch}). A failed split ends the path.
 
 For a fork the children inherit keys and have no larger volume
 or budget. The first free address advances by $14Q$ and fuel
@@ -139,14 +143,13 @@ indexed work (\lean{Flat.Slots.total_le}). Apply its bound at
 $b$, use monotonicity of $\logstar$ and absorb $80\le2^7$.
 \end{proof}
 
-The event lists and final answers agree. The theorem does
-not implement the individual exchanges between the two memories.
-The caller supplies the entry registers of each data program.
-For the indexed split rounds and the compressed answer,
-\lean{Flat.Slots.plans} and \lean{Flat.Restoration.delivered}
-place the returned bits at the live keys. These writes are an
-output convention, with no separate transfer charge. The pivot, split rounds, trial control, accumulator
-and the remaining work after a successful guess test use
-indexed operations. The bound counts these operations at their
-indexed cost. In particular, it does not bound a single list
-of standard instructions for the parameterized algorithm.
+The two memories have the same event list and the same answer.
+The caller transfers control between programs and supplies entry
+registers. Two computations still have indexed costs. The root
+query uses a flow computation, component labels on the residual
+network and a median cut. A guess with a nonempty remainder can
+call the disjoint solver on an isolated graph. The returned masks
+are passed as bits. Section~\ref{sec:publish} counts the instructions
+that store those bits. This bound concerns the stated calls and
+their costs. A bound for a single program would also require
+implementing the indexed calls and the exchanges between programs.

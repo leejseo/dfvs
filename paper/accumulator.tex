@@ -1,0 +1,84 @@
+\subsection{A register for the first success}\label{sec:accumulator}
+
+We can make the decision to call the guess test with one persistent
+bit. The answer mask remains an indexed value. At a call to the
+test, its indexed continuation supplies the bit indicating whether
+it returned a mask. In particular, the status of the guard alone
+does not decide success when a disjoint search remains to be done.
+
+\leandef{Flat.Accumulator.program,Flat.Accumulator.Visit}
+Register 0 holds zero, register 1 the saved bit and register 2
+the reply bit. Initially all three are zero. At each presentation
+of a mask by the subset counter, start the controller at
+instruction 0 with the two bit registers equal. Branch to
+instruction 2 if register 1 is zero. Otherwise instruction 1
+halts with the saved one. In the zero case, suspend the controller
+at instruction 2 for the call of Section~\ref{sec:guesses}.
+Resume there with the returned memory and the continuation's
+success bit in register 2. Instruction 2 copies it into register 1
+and instruction 3 halts with that bit. The two bit registers
+therefore agree again. The counter resumes with the same memory
+as the controller at its halt.
+
+\begin{proposition}[The saved bit and the indexed answer]
+\leanstatement{Flat.Accumulator.resume_iff,Flat.Accumulator.Trace.first,Flat.Accumulator.Trace.bypass}
+The controller gives the same possible initial and final memories
+as the visits of Section~\ref{sec:guesses}. On a traversal starting
+with no answer and a zero bit, the final indexed value is the first
+successful reply in presentation order, or failure if all guesses
+fail. The final bit is one precisely in the former case. Once set,
+it suppresses all further calls to the test.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Accumulator.resume_iff,Flat.Accumulator.Trace.first,Flat.Accumulator.Trace.bypass}
+Index the trace separately by the payload and the register bit at
+each end (\lean{Flat.Accumulator.Trace}). Suppose that the bit
+agrees with the presence of a payload on entry. For a one the
+two-instruction path preserves both the payload and the entire
+memory. For a zero the guard runs on the current mask. Its count
+register, halt word and residual bank determine the indexed reply.
+The copy instruction makes the outgoing bit agree with this reply.
+Hence both paths implement the corresponding update of
+\lean{Indexed.Data.saveFirst} (\lean{Flat.Accumulator.Visit.correct}).
+
+Induct on the trace. A carry step changes neither the bit nor the
+payload. At a presentation apply the update just proved and run
+the counter reset on the resulting memory. In a concatenation,
+the outgoing bit of the first part meets the hypothesis of the
+second. This gives the original counter trace. Conversely,
+inserting the two or three controller instructions at each visit
+lifts any such trace with all intermediate counter states unchanged
+(\lean{Flat.Accumulator.liftTrace}). Each bit fits in a word, and
+the call returns bounded memory, so the two register banks remain
+bounded (\lean{Flat.Accumulator.Trace.bounded}).
+
+Folding the updates from an empty accumulator selects the first
+successful reply by induction on the list of presentations.
+For a suffix entered with a one, induction on its trace gives
+the ordinary uninterrupted counter run on the same starting and
+ending memories. The payload stays fixed, every visit costs two
+controller instructions and the total cost of calls is zero.
+\end{proof}
+
+\begin{lemma}[Controller charge]
+\leanstatement{Flat.Accumulator.Resume.measured,Flat.Accumulator.charge_le}
+Allowing three controller instructions per presentation, including
+the halt, keeps the total charge within forty times the indexed
+continuation cost after the insertion test.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Accumulator.Resume.measured,Flat.Accumulator.charge_le}
+An immediate acceptance costs one return. Otherwise let $C$ be
+the indexed compression time, $B$ the indexed update sum and
+$s$ the size of the enlarged mask. Summing over the trace gives
+at most $3\cdot2^s$ controller instructions and at most the
+previous bill for the tests with their indexed continuations
+(\lean{Flat.Accumulator.Trace.correct}). The two final counter
+instructions are included in its cost. For the listing on $n$
+vertices use $8n+3s+3\le6(2n+1)\le6C$. The counter together
+with $B$ costs at most $16C$, the bill is at most $4B$, and
+$2^s\le B\le C$. Thus the full charge is at most
+\[
+                 6C+16C+3B+3\cdot 2^s\le 28C\le40C .
+\]
+\end{proof}

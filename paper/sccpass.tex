@@ -1,0 +1,59 @@
+\subsection{Executing one clocked depth-first pass}\label{sec:sccpass}
+
+\leandef{Flat.SccPass.entry,Flat.SccPass.Done}
+Let $L$ be the list of $n$ roots and $A(v)$ the row of vertex
+$v$. Write $r$ for the address just beyond the root records,
+$o$ for the initial output cursor and $h$ for the base of the
+row heads. We start the program of Section~\ref{sec:sccstep}
+with $2n+m$ ticks of fuel, both stack registers at $b+7q$, the
+root cursor at $r-2n$ and the root count at zero. The three
+temporary registers start at zero.
+
+\begin{proposition}[One pass on the word RAM]
+\leanstatement{Flat.SccPass.execute,Flat.SccPass.initial}
+Suppose the vertex set has size $n$, its distinct keys lie in
+$[0,q)$ and $n+m+1\le q$. Assume the layout of
+\lean{Flat.SccStore.Space}, with $2n\le r$. Let bounded memory
+hold the rows $A$, the root records for $L$ and zero labels at
+the live keys. Write $U$ for the output list of the indexed
+pass \lean{RamScc.pass} on these inputs.
+
+The program halts within $64(2n+m)+2$ instructions and returns
+$o-2|U|$. The diagonal records of $U$ occupy $[o-2|U|,o)$.
+Each live label is zero for an unmarked vertex and the indexed
+tag plus one for a marked vertex. The memory outside $[b+6q,o)$
+is unchanged, and all words remain bounded.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.SccPass.execute,Flat.SccPass.initial,Flat.SccPass.clock}
+Initially the unread roots are all of $L$. The stack and output
+are empty, and the cleared labels represent the blank search
+state. The layout places the label and stack bases, the root
+limit and all initial cursors at or below $o$. The fuel fits
+as well, since $2n+m\le 2q$ and $b+11q\le o$.
+
+Induct on the number of remaining ticks, allowing any three
+temporary register values at the start of a tick. At zero
+ticks the current records already describe the required state.
+Otherwise \lean{Flat.SccStore.simulate} supplies a run of at
+most 64 instructions from position zero back to position zero.
+It reduces the fuel by one, realizes the next indexed state
+and preserves all cells outside the indicated interval.
+The indexed bounds persist by \lean{RamScc.Bounded.step}. In
+particular, the stack length plus the output length equals
+the number of marked vertices and hence is at most $n$.
+
+The induction hypothesis applies directly to the new memory
+and the temporary registers left by this run. Concatenation
+adds the instruction counts and preserves the common memory
+restriction. At the end, testing the exhausted fuel and halting
+take two more instructions. Register 10 holds the first address
+of the output, and the final representation gives its records
+and the labels. Boundedness follows from the entry bounds and
+the instruction semantics.
+\end{proof}
+
+The proposition identifies the output after the specified number
+of ticks. When $L$ covers the vertex set and $m$ bounds the sum
+of the row lengths, \lean{RamScc.pass_spec} additionally gives
+completion of the search for the graph represented by the rows.

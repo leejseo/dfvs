@@ -15,7 +15,7 @@ SECTIONS = [
     ("6", "branching", "Hierarchy Branching Profile Choices"),
     ("7", "algorithm", "Traversal Algorithm Meter Accounting Visits"),
     ("8", "compression", "Compression Lift Reduction Measured Arcs"),
-    ("9", "recursive", "Recursive Blocks RootCut Median Pivot Decompose Chain Select SelectionCost SplitCost"),
+    ("9", "recursive", "Recursive Blocks RootCut Median DFVS.Pivot Decompose Chain Select SelectionCost SplitCost"),
     ("10", "conclusion", "Full Main"),
     ("11", "ram", "RamInput RamRows RamLayout RamCycle RamReach RamFilter RamCheck RamBridge RamStream RamMachine RamLabel RamLift RamMain"),
     ("12", "indexed", "RamProgram RamData RamLoad RamSubsets"),
@@ -29,22 +29,32 @@ SECTIONS = [
     ("20", "limbs", "RamLimb"),
     ("21", "flat", "Frontier Stack"),
     ("22", "recursion", "RamRecBase RamRecSafe RamRecStorage RamRecTrace RamRecDriver RamRec Control InitControl Induce Keys Merge Store Ports"),
-    ("23", "slots", "Copy Scatter SplitStart Reinsert Isolate Slots Transfer Replies PackRoot GuessInput SubsetLoop Interleave GuessGuard Guesses Restoration Timeline Visit Archive Schedule Account Joint Dedup Raw"),
+    ("23", "slots", "Copy Scatter SplitStart Reinsert Isolate Slots Transfer Replies PackRoot GuessInput SubsetLoop Interleave GuessGuard Guesses SccBase SccStore SccUpdate SccStep SccSim SccPass SccRows SccReset PivotScan Pivot PivotReply SplitPivot Publish Restoration Accumulator Ascent Budgets Rounds Gates RegionStage RegionBanks RegionTest Regions RegionRounds Timeline Visit Archive Schedule Account Joint Dedup Raw"),
     ("24", "search", "RamRelax Search Boot Trial Branch DFS Solve Guarantees"),
 ]
 EXTRA = {p.stem for p in (ROOT / "frontier").glob("*.lean")
          if p.stem != "Audit" and not p.stem.endswith("Tests")}
 if EXTRA != set((ROOT / "frontier/modules.txt").read_text().split()):
     raise SystemExit("Update frontier/modules.txt")
-sections = {m: (num, sec) for num, sec, ms in SECTIONS for m in ms.split()}
-if set(sections) != EXTRA | {p.stem for p in (ROOT / "DFVS").glob("*.lean")}:
+
+
+def module_key(name):
+    """Keep the qualified name when a frontier module has the same file name."""
+    short = name.removeprefix("DFVS.")
+    return name if short in EXTRA else short
+
+
+sections = [m for _, _, ms in SECTIONS for m in ms.split()]
+core = {module_key("DFVS." + p.stem) for p in (ROOT / "DFVS").glob("*.lean")}
+if set(sections) != EXTRA | core or len(sections) != len(set(sections)):
     raise SystemExit("Update the module concordance in paper/index.py")
 
 
 def source_path(module):
     if module in EXTRA:
         return f"frontier/{module}.lean"
-    return "Tests.lean" if module == "Tests" else f"DFVS/{module}.lean"
+    file = module.removeprefix("DFVS.")
+    return "Tests.lean" if file == "Tests" else f"DFVS/{file}.lean"
 
 
 @lru_cache(maxsize=None)
@@ -61,7 +71,7 @@ for row in records:
     module, name, start, end, raw, sig_end, body = row.split("\t")
     start, end, sig_end, body = map(int, (start, end, sig_end, body))
     if start:
-        module = module.removeprefix("DFVS.")
+        module = module_key(module)
         name = name.removeprefix("DFVS.")
         if not 1 <= start <= end <= len(source_lines(module)):
             raise SystemExit(f"Invalid source range for {name}")
@@ -92,7 +102,7 @@ def margin_row(role, ref):
     if not start or not end:
         raise SystemExit(f"No {role} for {ref}. Check the referenced Lean declaration.")
     lines = f"{start}--{end}" if start != end else str(start)
-    return rf"\sourcerow{{{tex_link(module, start, end)}}}{{{module}.lean}}{{{lines}}}"
+    return rf"\sourcerow{{{tex_link(module, start, end)}}}{{{Path(source_path(module)).name}}}{{{lines}}}"
 
 
 # A tag in the margin may cite several declarations for a combined statement.

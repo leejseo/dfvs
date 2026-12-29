@@ -1,0 +1,68 @@
+\subsection{Testing a returned region for cycles}\label{sec:regiontest}
+
+\leandef{Flat.RegionTest.Computed,Flat.RegionTest.program}
+Let $A$ be a mask returned to the split routine on a valid graph
+$d$ with $n$ vertices and $m$ arcs. We use the same keys $a(v)$,
+root volume $q$ and word width as in Section~\ref{sec:pivot}.
+The indexed routine \lean{Indexed.Data.acyclicRegion} marks all
+vertices outside $A$ for deletion and tests for the absence of
+a pivot. We can perform the test on the smaller graph induced by
+$A$, where the deletion mask is empty.
+
+\begin{proposition}[Acyclicity test]
+\leanstatement{Flat.RegionTest.agrees,Flat.RegionTest.execute,Flat.RegionTest.halt}
+Start with bounded words and the graph records at $8q$. Given the
+bits of $A$ in vertex order, the calls return the bit computed by
+\lean{Indexed.Data.acyclicRegion}. The original records are restored,
+the interval $[14q,42q^2)$ is preserved, and all final memory words
+fit the slot width.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.RegionTest.agrees,Flat.RegionTest.execute,Flat.RegionTest.halt}
+Write $g$ for the graph obtained by restricting $d$ to $A$.
+By \lean{Indexed.Data.Valid.acyclicRegion}, the indexed test
+succeeds precisely when deleting the empty set from $g$ leaves an
+acyclic graph. By \lean{Indexed.Data.Valid.pivot}, this is precisely
+the condition that the empty-mask pivot of $g$ is absent.
+The two descriptions of $g$ agree by \lean{Indexed.Data.induce_graph}.
+
+The bit port of \lean{Flat.Publish.execute} writes the mask at
+$5q$. Apply the restriction of Section~\ref{sec:induce} to obtain
+the records of $g$ at $10q$. Save $d$ from $8q$ to $12q$ and move
+$g$ from $10q$ to $8q$. If $g$ has $n'$ vertices and $m'$ arcs,
+then $n'\le n$ and $m'\le m$, since both lists are obtained by
+filtering (\lean{Flat.RegionTest.sizes}). Thus each copy uses at
+most $2q$ words and has disjoint source and destination. The
+inherited keys are still distinct and less than $q$.
+
+Apply Section~\ref{sec:pivot} to $g$. Its writes begin at or above
+$43q^2$, so the saved records survive. Copy these records back to
+$8q$. All writes outside the pivot computation were below $14q$,
+and each copied word fits because its source fits. The pivot word
+is zero for an absent pivot and $a(v)+1\le q$ for a pivot $v$.
+Supply this word in register 2 of the final call. A comparison
+with zero followed by one of two halts returns one exactly in the
+absence case (\lean{Flat.RegionTest.decode}). This also covers
+the empty region.
+\end{proof}
+
+\begin{lemma}[Cost of the region test]
+\leanstatement{Flat.RegionTest.Computed.measured,Flat.RegionTest.charge_detail,Flat.RegionTest.charge_le}
+With the prescribed entry registers and mask bits, the calls
+including halts cost at most $335n+211m+39$ instructions, and
+at most thirty times the indexed region test.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RegionTest.Computed.measured,Flat.RegionTest.charge_detail,Flat.RegionTest.charge_le}
+Writing the bits takes $6n+2$ instructions and the restriction
+takes at most $16(n+m+1)$. Each of the three copies costs at most
+$12(n+m)+2$. The pivot bound is $277n'+159m'+13$, and the final
+test costs two instructions. Summing gives the first bound.
+The indexed pivot on the parent still costs at least
+$46n+9m+39$, because the dimensions of the walk network in
+Section~\ref{sec:pivotscan} are independent of the deletion mask.
+Materializing the complement costs $2n+1$ and the two continuations
+and return add three steps. Thus the indexed test costs at least
+$48n+9m+43$ (\lean{Flat.RegionTest.lower}), which gives the
+comparison.
+\end{proof}

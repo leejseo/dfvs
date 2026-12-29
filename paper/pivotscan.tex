@@ -1,0 +1,90 @@
+\subsection{Choosing the same pivot as the indexed search}\label{sec:pivotscan}
+
+Let $d$ be a valid graph with $n$ vertices and $m$ arcs.
+The indexed pivot routine of Section~\ref{sec:indexedsplit}
+labels the nodes of a walk network. At the start of a split
+the deletion mask is empty. In this case we can compute labels
+on the original graph, keeping the order of the input arcs for
+the final test.
+
+\leandef{Flat.SccBase.tables,Flat.SccBase.rank}
+For each arc $(u,v)$ in order, prepend $v$ to the forward row
+of $u$ and $u$ to the reverse row of $v$. Let $r$ be the numbering
+obtained by the two passes on these tables, first on the reverse
+rows and then on the forward rows.
+
+\begin{lemma}[Agreement on the first internal arc]
+\leanstatement{Flat.PivotScan.rank_spec,Flat.PivotScan.pivot_eq}
+Each rank is less than $n$. The tail of the first arc $(u,v)$
+with $r(u)=r(v)$ is the pivot returned by \lean{Indexed.Data.pivot}
+on the empty mask. If there is no such arc, both procedures
+return no pivot.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.PivotScan.rank_spec,Flat.PivotScan.pivot_eq}
+After any prefix of $j$ arcs, the forward and reverse tables
+describe exactly those arcs and their reversals. Each insertion
+increases the sum of row lengths by one in each table, including
+when the arc is a loop. Induction gives the row hypotheses with
+$m$ entries in each table (\lean{Flat.PivotScan.rows}).
+By \lean{RamScc.rank_spec}, the ranks are less than $n$, decrease
+weakly along walks, and equal ranks imply reachability in both
+directions.
+
+At zero flow each original arc gives a residual step between
+the corresponding original nodes. Conversely, every residual
+walk starting at an original node stays among original nodes
+and projects to a walk in $d$ (\lean{Flat.PivotScan.walk}).
+The network labels have the same monotonicity and reachability
+properties by \lean{Indexed.Data.Valid.labels}. Thus both equality
+tests express mutual reachability, even if the numerical ranks
+differ (\lean{Flat.PivotScan.tied}). In the indexed right fold,
+an internal arc replaces the value for the suffix by its own
+tail. Induction on the arc list identifies this fold with taking
+the first successful test.
+\end{proof}
+
+\leandef{Flat.PivotScan.program,Flat.PivotScan.entry,Flat.PivotScan.encode}
+Let $q\ge n+m+1$ and let $a(v)<q$ be the distinct inherited keys.
+The graph starts at $8q$. Store $r(v)+1$ at $b+a(v)$, where
+$b\ge14q$. Assume the initial memory words and $b+q$ fit.
+The scan has fourteen instructions and eight registers
+(\lean{Flat.PivotScan.fixed}).
+
+\begin{lemma}[Reading the pivot]
+\leanstatement{Flat.PivotScan.execute,Flat.PivotScan.Scanned.halt,Flat.PivotScan.cost_le}
+The scan preserves memory and returns zero if there is no pivot,
+or $a(u)+1$ for the indexed pivot $u$. If $j$ arcs precede the
+first internal arc, it takes $11j+12$ instructions. If there is
+no such arc, it takes $11m+2$. In particular the cost is at most
+$11m+2$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.PivotScan.execute,Flat.PivotScan.Scanned.halt,Flat.PivotScan.cost_le}
+Registers 2 and 3 initially hold $8q+2n$ and $8q+2n+2m$.
+A cursor test, two endpoint loads, two increments, two address
+additions and two rank loads take nine instructions. Register 5
+retains the tail key. Unequal ranks cost one comparison and
+one jump back. Equal ranks cost the comparison, an increment
+of the tail key and a halt. At the end of the array, the cursor
+test and zero halt cost two instructions. This proves the counts
+by induction on the unread suffix (\lean{Flat.PivotScan.ticks_eq}).
+All cursor and rank addresses
+are at most $b+q$ and the output is at most $q$. No instruction
+writes to memory (\lean{Flat.PivotScan.read_only},
+\lean{Flat.PivotScan.bounded}).
+\end{proof}
+
+\begin{lemma}[Indexed pivot cost]
+\leanstatement{Flat.PivotScan.lower_detail,Flat.PivotScan.lower}
+The original indexed pivot computation costs at least
+$46n+9m+39\ge9(n+m+1)$ transitions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.PivotScan.lower_detail,Flat.PivotScan.lower}
+The walk network has $A=2n+2$ nodes and $B=m+4n$ wires.
+Its component routine costs $7A+5B+13$ transitions. The two
+length scans cost $2A+1$ and $2B+1$, and the final fold costs
+$2m+1$. Adding five continuation steps and omitting the costs
+of constructing the node and wire lists gives the stated bound.
+\end{proof}

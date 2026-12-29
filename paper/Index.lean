@@ -34,7 +34,13 @@ run_cmd liftCoreM do
            `Search, `Boot, `Trial, `Branch, `DFS, `Solve, `Guarantees,
            `Copy, `Scatter, `SplitStart, `Reinsert, `Isolate, `Slots,
            `Transfer, `Replies, `PackRoot, `GuessInput, `SubsetLoop, `Interleave,
-           `GuessGuard, `Guesses, `Restoration, `Timeline, `Visit, `Archive,
+           `GuessGuard, `Guesses,
+           `SccBase, `SccStore, `SccUpdate, `SccStep, `SccSim,
+           `SccPass, `SccRows, `SccReset, `PivotScan, `Pivot,
+           `PivotReply, `SplitPivot, `Publish, `Restoration, `Accumulator,
+           `Ascent, `Budgets, `Rounds,
+           `Gates, `RegionStage, `RegionBanks, `RegionTest, `Regions, `RegionRounds,
+           `Timeline, `Visit, `Archive,
            `Schedule, `Account, `Joint, `Dedup, `Raw].contains mod
     if (`DFVS).isPrefixOf mod || extra then
       let path := (if extra then "frontier/" else "") ++ mod.toString.replace "." "/" ++ ".lean"

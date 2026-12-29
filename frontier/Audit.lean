@@ -20,7 +20,13 @@ run_cmd liftCoreM do
            `Search, `Boot, `Trial, `Branch, `DFS, `Solve, `Guarantees,
            `Copy, `Scatter, `SplitStart, `Reinsert, `Isolate, `Slots,
            `Transfer, `Replies, `PackRoot, `GuessInput, `SubsetLoop, `Interleave,
-           `GuessGuard, `Guesses, `Restoration, `Timeline, `Visit, `Archive,
+           `GuessGuard, `Guesses,
+           `SccBase, `SccStore, `SccUpdate, `SccStep, `SccSim,
+           `SccPass, `SccRows, `SccReset, `PivotScan, `Pivot,
+           `PivotReply, `SplitPivot, `Publish, `Restoration, `Accumulator,
+           `Ascent, `Budgets, `Rounds,
+           `Gates, `RegionStage, `RegionBanks, `RegionTest, `Regions, `RegionRounds,
+           `Timeline, `Visit, `Archive,
            `Schedule, `Account, `Joint, `Dedup, `Raw].contains mod then
       modules := modules + 1
       for name in data.constNames do
@@ -28,7 +34,7 @@ run_cmd liftCoreM do
           unless permitted.contains ax do
             throwError "Unexpected axiom {ax} in {name}"
         checked := checked + 1
-  unless modules == 51 do throwError "Unexpected module count {modules}"
+  unless modules == 74 do throwError "Unexpected module count {modules}"
   logInfo m!"Checked {checked} declarations in {modules} modules"
 
 #check DFVS.Flat.verify
@@ -89,6 +95,31 @@ run_cmd liftCoreM do
 #print axioms DFVS.Flat.Guesses.execute
 #print axioms DFVS.Flat.Restoration.execute
 #print axioms DFVS.Flat.Restoration.Execution.measured
+#print axioms DFVS.Flat.SccRows.execute
+#print axioms DFVS.Flat.SccStep.fixed
+#print axioms DFVS.Flat.SccStore.simulate
+#print axioms DFVS.Flat.SccPass.execute
+#print axioms DFVS.Flat.SccReset.execute
+#print axioms DFVS.Flat.PivotScan.pivot_eq
+#print axioms DFVS.Flat.Pivot.execute
+#print axioms DFVS.Flat.Pivot.Computed.measured
+#print axioms DFVS.Flat.PivotReply.handoff
+#print axioms DFVS.Flat.SplitPivot.execute
+#print axioms DFVS.Flat.Publish.execute
+#print axioms DFVS.Flat.Accumulator.charge_le
+#print axioms DFVS.Flat.Ascent.execute
+#print axioms DFVS.Flat.Ascent.port
+#print axioms DFVS.Flat.Budgets.Execution.physical
+#print axioms DFVS.Flat.Budgets.charge_le
+#print axioms DFVS.Flat.Rounds.lift
+#print axioms DFVS.Flat.Rounds.charge_le
+#print axioms DFVS.Flat.Gates.execute
+#print axioms DFVS.Flat.RegionBanks.execute
+#print axioms DFVS.Flat.RegionTest.execute
+#print axioms DFVS.Flat.Regions.execute
+#print axioms DFVS.Flat.RegionRounds.execute
+#print axioms DFVS.Flat.RegionRounds.charge_le
+#print axioms DFVS.Flat.Slots.launch
 #print axioms DFVS.Flat.Slots.siblings
 #print axioms DFVS.Flat.Slots.finish
 #print axioms DFVS.Flat.Slots.schedule

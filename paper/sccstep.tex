@@ -1,0 +1,92 @@
+\subsection{Instructions for one depth-first search tick}\label{sec:sccstep}
+
+\leandef{Flat.SccStep.Bank,Flat.SccStep.program,Flat.SccStep.atPC}
+The search uses 15 registers. The first three contain the constants
+$0,1,2$. The next nine hold the remaining fuel, the bases of the
+row heads and labels, the stack base and stack pointer, the root
+cursor and its limit, the output cursor and the number of roots
+consumed. Three temporary registers can carry arbitrary values
+between ticks. The program has 35 instructions
+(\lean{Flat.SccStep.fixed}).
+
+Each stack frame contains a vertex key and the pointer to the
+unread part of its row. The stack pointer is the first free word
+above the stack. A nonzero row pointer $P$ addresses the next
+destination key and $P+1$ addresses its successor pointer. Zero
+denotes an exhausted row. Roots and finished vertices occupy
+diagonal pairs. The root cursor advances by two words per root,
+whereas the output cursor retreats by two words per finished
+vertex. A zero label means unseen. A positive label records the
+one-based number of the root whose search discovered the vertex.
+
+\leandef{Flat.SccStep.Tick}
+One tick begins and ends at instruction zero. Its specification
+fixes the new memory and the nine persistent register values,
+leaving the three final temporary values free. In the following
+lemmas we assume that the input words, address calculations,
+counter values and cursor advances fit the word width. We also
+assume that the stack and output cursors have room for the
+indicated operations.
+
+\begin{lemma}[Exhaustion and completion of a row]
+\leanstatement{Flat.SccStep.halt,Flat.SccStep.idle,Flat.SccStep.pop}
+With no fuel the program returns the output cursor in two
+instructions. Otherwise each tick consumes one unit of fuel.
+If both the stack and root list are empty, the tick makes no
+further change. If the top frame has an exhausted row, the tick
+pops that frame and prepends its vertex to the output. Each of
+these ticks uses at most 64 instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.SccStep.halt,Flat.SccStep.idle,Flat.SccStep.pop}
+The fuel test branches to instruction 34 on zero. This instruction
+halts with the value of register 10 (\lean{Flat.SccStep.stop}).
+Otherwise the program subtracts one from the fuel before testing
+the stack pointer against the
+stack base. Equality leads to the root test. With no root left
+the program returns to instruction zero after four instructions.
+
+On a nonempty stack the program loads the second word of the
+top frame. A zero sends control to instruction 11. The program
+decreases the stack pointer by two, reads the finished key,
+decreases the output cursor by two and writes that key at the
+new cursor and the next address. The jump back completes a
+13-instruction tick. The key is loaded before either output
+store (\lean{Flat.SccStep.Bank.pop}).
+\end{proof}
+
+\begin{lemma}[Visiting a candidate vertex]
+\leanstatement{Flat.SccStep.rootSeen,Flat.SccStep.rootFresh}
+With positive fuel and an empty stack, the next available root
+is consumed and the root count increases by one. With positive
+fuel and a nonempty row on the top frame, the program instead
+consumes one entry of that row, leaving the root count unchanged
+(\lean{Flat.SccStep.arcSeen}, \lean{Flat.SccStep.arcFresh}).
+In either case the candidate is skipped if already marked.
+Otherwise it receives the current root count as its label and
+a new frame is pushed. Each tick uses at most 64 instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.SccStep.rootSeen,Flat.SccStep.rootFresh}
+The root path loads the first key of the next diagonal pair,
+advances the cursor and increments the count. This reaches
+instruction 22 after seven instructions, even for a root whose
+key is already marked (\lean{Flat.SccStep.root}). The row path
+loads the destination at $P$ and stores the successor from $P+1$
+in the pointer word of the current frame. It reaches instruction
+22 after eleven instructions (\lean{Flat.SccStep.arc}).
+
+Both paths now use the candidate key to address the label bank.
+In the row case the lookup is in memory after the pointer update.
+A nonzero label returns control to instruction zero in four
+more instructions. For a zero label, the program reads the row
+head before making any further store. It writes the root count
+to the label cell and pushes the candidate key and its row head
+in two consecutive words. This path takes eleven instructions
+from position 22, including the jump back
+(\lean{Flat.SccStep.seen}, \lean{Flat.SccStep.fresh}).
+Thus even the longer row path takes only 22 instructions.
+Given bounded entry registers and memory, the instruction
+semantics preserve boundedness through each tick
+(\lean{Flat.SccStep.Bank.bounded}, \lean{Flat.SccStep.Tick.words}).
+\end{proof}

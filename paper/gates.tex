@@ -1,0 +1,81 @@
+\subsection{Scanning masks and outgoing boundaries}\label{sec:gates}
+
+\leandef{Flat.Gates.program,Flat.Gates.entry,Flat.Gates.pairs}
+Four programs share a loop over pairs of keys. Three read the
+diagonal records $(v,v)$ to form a union, intersection or
+difference. The fourth reads the arc records $(u,v)$ to form
+the outgoing vertex boundary of a set. Each program has sixteen
+instructions and twelve registers (\lean{Flat.Gates.fixed}).
+The choice of program fixes two instructions in the loop.
+
+Write $a,b$ for the bases of two input banks holding masks $X,Y$,
+and $c$ for the base of the output bank. For a vertex $v$ let
+$h(v)$ be its key. Thus the bit of $Y$ at $v$ occupies address
+$b+h(v)$. We use the same input mask twice for a boundary scan.
+If $n$ is the number of vertices and $m$ the number of arcs, the
+diagonal scan begins at $8Q$ and the arc scan at $8Q+2n$.
+
+\begin{lemma}[A scan of pairs]
+\leanstatement{Flat.Gates.execute,Flat.Gates.Applied.halt}
+Suppose the graph records at $8Q$ have volume $n+m+1\le Q$,
+the keys are distinct and below $Q$, and the output bank is
+zero on all live keys. Assume
+\[
+              \max(a+Q,b+Q,10Q)\le c
+\]
+and that the initial memory and $c+Q$ fit the word width.
+For a list of $s$ pairs the program halts with one in $15s+2$
+instructions. It writes only in $[c,c+Q)$ and preserves the
+word bound. Starting with the zero mask, its output is the
+result of the following updates in record order. On $(u,v)$
+put $x=X(u)$ and $y=Y(v)$. The diagonal programs assign
+$x\lor y$, $x\land y$ or $x\land\neg y$ to the bit at $v$.
+The boundary program instead adds $x\land\neg y$ to that bit
+by disjunction.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Gates.execute,Flat.Gates.Applied.halt,Flat.Gates.scan}
+Let $i$ be the cursor and $e$ the address just past the selected
+records. By \lean{Flat.Gates.tick}, if pairs remain, the loop tests $i$ against $e$, loads
+the two keys and increments $i$ after each load. It adds the
+input bases to the respective keys and loads the two bits. An
+addition gives the destination $c+h(v)$. The first instruction
+that depends on the program loads the bit at that destination
+for the boundary scan and copies zero for each diagonal scan.
+The second combines $x,y$ by bitwise disjunction, bitwise
+conjunction or truncated subtraction. On bits the last operation
+is $x\land\neg y$ (\lean{Flat.Gates.eval}). The program takes
+the disjunction with the saved bit, stores the result and jumps
+back to the test. These are fifteen instructions in all.
+
+Induct on the remaining pairs, maintaining the output mask obtained
+from the pairs already read. Distinct keys ensure that the store
+updates exactly the bit for $v$. Both input banks lie below $c$,
+as does the unread part of the list since $e\le 10Q$. Thus the
+next iteration reads the original inputs. The cursor increments
+are bounded by $e$, the computed addresses are below $c+Q$ and
+all mask results are bits. At $i=e$ the last test branches to
+the halt. This accounts for two instructions even on an empty
+list.
+\end{proof}
+
+\begin{corollary}[Agreement with the indexed operations]
+\leanstatement{Flat.Gates.diagonal,Flat.Gates.boundary}
+On a valid graph the three diagonal scans compute $X\cup Y$,
+$X\cap Y$ and $X\setminus Y$ in $15n+2$ instructions each.
+With $Y=X$ the arc scan computes $\bd X$ in $15m+2$
+instructions.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.Gates.diagonal,Flat.Gates.boundary}
+For any list of diagonal records the output at $v$ is the
+specified Boolean combination if $v$ occurs, and its initial
+value otherwise. This follows by induction on the list, since
+each occurrence writes the same value. Validity gives an
+occurrence of every vertex. In the arc scan the update sets
+the bit at $v$ precisely when $u\in X$ and $v\notin X$, leaving
+earlier ones set. Starting with zero therefore marks exactly
+the vertices outside $X$ reached by an arc from $X$. This is
+the fold in \lean{Indexed.Data.boundary}, since materializing
+the initial mask preserves its value.
+\end{proof}

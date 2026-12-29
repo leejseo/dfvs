@@ -1,0 +1,91 @@
+\subsection{Choosing a division from four test results}\label{sec:regions}
+
+\leandef{Flat.Regions.masks,Flat.Regions.decode}
+Consider one call of \lean{Indexed.Data.regions} on a graph $d$
+with budget $k$. Write $S$ for the vertices already set aside,
+$B$ for the current region and $R,Y$ for the two sides supplied
+by the median calculation. Identify a mask with the set it marks.
+With $K=\bd R\cup\bd Y$, the updated sets are
+\[
+ S'=S\cup K,\qquad B'=(B\cap(Y\setminus R))\setminus K.
+\]
+The two candidates and their respective remainders are
+\[
+\begin{aligned}
+ L&=(B\cap R)\setminus K,      & U&=(B\setminus R)\setminus K,\\
+ D&=(B\setminus Y)\setminus K, & V_0&=(B\cap Y)\setminus K.
+\end{aligned}
+\]
+The four tests run in the order $L,D,U,V_0$. Each returns one
+for an acyclic induced graph and zero for a cyclic one.
+
+\begin{lemma}[Division selector]
+\leanstatement{Flat.Regions.select,Flat.Regions.Selected.halt}
+Given these four bits and $k$, the selector returns zero if both
+candidates are acyclic. Otherwise it returns one for $L$ if $L$
+is cyclic, and two for $D$ in the remaining case. It retains the
+chosen remainder exactly when that remainder is cyclic. The child
+budget is $k$ if the remainder is discarded and $\max(k-1,0)$
+if it is retained. The selector preserves memory and halts within
+six instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Regions.select,Flat.Regions.Selected.halt,Flat.Regions.shrink}
+The eleven instructions use nine registers
+(\lean{Flat.Regions.fixed}). Three hold the constants $0,1,2$,
+four hold the input bits, and the last two hold the budget and
+an initially zero flag. A zero in the first test branches to the
+code for $L$. Failing that, a zero in the second test branches to
+the code for $D$. If neither branch is taken the next instruction
+halts with zero.
+
+Each branch tests the corresponding remainder bit. A one goes
+directly to the halt for that side. A zero first sets the flag to
+one and subtracts one from the budget by truncated subtraction.
+The latter result fits whenever $k$ fits. The longest path uses
+two candidate tests, one remainder test, two updates and a halt.
+All words remain bounded when $2$ and $k$ fit and the initial
+memory is bounded (\lean{Flat.Regions.bounded}).
+\end{proof}
+
+\begin{proposition}[One round of region tests]
+\leanstatement{Flat.Regions.execute,Flat.Regions.charge_le}
+Let $d$ be valid, with volume and budget at most $Q$ and
+distinct vertex keys below $Q$. Start with bounded memory and
+the graph records at $8Q$. The preparation, four tests and
+selector give exactly the optional division and the pair
+$(S',B')$ returned by the indexed call. The final memory is
+bounded, again contains the graph at $8Q$, and agrees with the
+initial memory throughout $[14Q,42Q^2)$. The charge is at most
+32 times the indexed time for the call.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Regions.execute,Flat.Regions.charge_le,Flat.Regions.agreement}
+Start with the memory left by \lean{Flat.RegionBanks.execute}.
+Apply \lean{Flat.RegionTest.execute} successively to the four
+masks. Each call restores the graph before returning, so its
+output memory meets the hypotheses of the next call. The four
+halt values supply the selector inputs
+(\lean{Flat.Regions.Tested}). The selector starts in the memory
+left by the fourth test. The protected interval is unchanged
+throughout this composition.
+
+Decode the halt value as the choice of candidate, using the flag
+to select either its remainder or the empty mask. For a nonzero
+halt value the division consists of $S'$, this candidate, the
+selected mask and the final budget register. The zero halt gives
+no division. In all cases return $S',B'$ alongside the optional
+division. Materializing a mask on a valid graph preserves its
+value. Substituting the four test results in the two calls to
+\lean{Indexed.Data.finishRegion} therefore gives exactly this
+decoding (\lean{Flat.Regions.decode_choose}).
+
+For the cost, let $n$ count the vertex records. Let $P$ be the
+sum of the indexed times for the two boundaries, seven mask
+scans of cost $2n+1$ each and nine further steps. Let $T$ be the
+sum of the four indexed acyclicity test times. Expanding the
+indexed call gives $P+T+9$ (\lean{Flat.Regions.time_eq}).
+Preparation costs at most $32P$, and the four test charges sum
+to at most $30T$ by \lean{Flat.RegionTest.charge_le}. Including
+the selector gives $32P+30T+6\le 32(P+T+9)$.
+\end{proof}

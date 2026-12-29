@@ -1,0 +1,70 @@
+\subsection{Building the two adjacency tables}\label{sec:sccrows}
+
+Let $d$ be the current graph with $n$ vertices and $m$ arcs.
+Its packed array starts at $8Q$, with $n$ diagonal pairs followed
+by the $m$ ordered endpoint pairs. Write $a(v)$ for the key of $v$.
+Take the keys distinct in $[0,Q)$ and assume $n+m+1\le Q$.
+The two graph searches use opposite orientations. We build both
+tables in a single pass over the arcs.
+
+\leandef{Flat.SccBase.Row,Flat.SccBase.tables}
+The forward head of $v$ is the word at $b+a(v)$ and the reverse
+head is at $b+Q+a(v)$. A zero pointer denotes the empty row.
+For a nonempty row $(x,L)$ the pointer $p$ addresses two consecutive
+words. The first is $a(x)$ and the second is a pointer representing
+$L$. Both words must lie in the specified cell interval. The
+forward and reverse intervals are respectively
+$[b+2Q,b+4Q)$ and $[b+4Q,b+6Q)$. In the indexed tables each arc
+$(u,v)$ prepends $v$ to the forward row of $u$ and $u$ to the
+reverse row of $v$ (\lean{RamScc.emit}). Thus each row lists its
+neighbors in reverse order of occurrence.
+
+\begin{lemma}[Adjacency tables in word memory]
+\leanstatement{Flat.SccRows.execute,Flat.SccRows.fixed,Flat.SccRows.cost_le}
+Suppose $d$ is valid, $b>0$, $14Q\le b$ and $b+6Q<2^w$.
+Starting with the packed records and arbitrary $w$-bit words
+elsewhere, a fixed program of 30 instructions on 13 registers
+produces both indexed tables. It changes memory only in
+$[b,b+6Q)$. Each cell interval uses its first $2m$ words.
+The program returns one after exactly
+\[
+                 9n+20m+3\le64(n+m+1)
+\]
+instructions, including the halt.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.SccRows.execute,Flat.SccRows.fixed,Flat.SccRows.cost_le}
+The entry registers give the input cursor, the ends of the vertex
+and arc arrays, the two head bases and the two initial cell cursors
+(\lean{Flat.SccRows.entry}). The vertex loop tests the cursor, loads
+the first key of a diagonal pair, forms each head address and stores
+zero there. Two increments and a jump complete the nine instructions.
+The loop writes only zeros in the head arrays. Since the diagonal
+pairs cover every vertex, both tables now represent the empty
+lists (\lean{Flat.SccRows.clear}). The final test transfers control
+to the arc loop with the cursor at the first endpoint pair.
+
+Suppose $j$ arcs have been read. The two free cursors are
+$f=b+2Q+2j$ and $r=b+4Q+2j$. The invariant requires every
+forward row to lie in $[b+2Q,f)$ and every reverse row to lie
+in $[b+4Q,r)$ (\lean{Flat.SccRows.Rows}). For the next arc
+$(u,v)$ the machine computes the forward head address and loads
+the old head. It stores $f$ at the head, then writes $a(v)$
+and the saved link at the two free words, advancing the free
+cursor after each store. The old row remains valid since its
+cells lie strictly before $f$. Injectivity protects every other
+forward head. The same seven instructions with the roles of
+the endpoints exchanged update the reverse row. The address
+ranges are disjoint even for a loop. This proves the two row
+updates of \lean{Flat.SccRows.emit}.
+
+The test and the two loads with their increments cost five
+instructions. The two updates and a jump give twenty in all.
+Induction on the unread arcs gives the indexed fold and the
+stated occupied intervals (\lean{Flat.SccRows.scan}). The two
+final loop tests and the halt account for three more instructions.
+All input words read by the program precede $b$, and neither free
+cursor passes its reserved limit. The initial registers fit in
+$w$ bits, and the word bound holds at every reachable state
+(\lean{Flat.SccRows.bounded}).
+\end{proof}

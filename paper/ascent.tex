@@ -1,0 +1,85 @@
+\subsection{The controller for one reverse traversal}\label{sec:ascent}
+
+\leandef{Flat.Ascent.program,Flat.Ascent.entry,Flat.Ascent.Trace}
+For a fixed trial budget $j$ the saved frames are visited in reverse
+order, until the first failed insertion or the end of the list.
+The controller has eight instructions and eleven registers
+(\lean{Flat.Ascent.fixed}). Let $F$ be the list of $r$ frames
+starting at index $i$ in the restoration archive. Write $b=43q^2$
+for the archive base and $C=2q+1$ for its stride.
+
+The two cursors start at $10q+i+r$ and $b+(i+r)C$. The first
+points just past the last key, and the second starts one slot
+beyond the last frame needed on return. The controller also
+receives the lower key address $10q+i$, the stride, the budget,
+a success bit initially set to one, and the two mask bases.
+The input base starts at zero and the output base at $q$.
+Three registers hold the constants $0,1,3q$.
+
+\begin{proposition}[Reverse traversal at budget $j$]
+\leanstatement{Flat.Ascent.execute,Flat.Ascent.port,Flat.Ascent.Trace.bounded}
+Take $q>0$, $i+r\le q$ and $j\le q$. For each reverse traversal
+of Section~\ref{sec:restoration}, the controller with one insertion
+port visits the same frames in the same order, with the same
+intermediate memories at the calls. It halts with the success
+bit of that traversal. On success register 8 contains the base
+of the resulting mask. Bounded input words stay bounded.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Ascent.execute,Flat.Ascent.port,Flat.Ascent.Trace.bounded}
+At instruction zero the controller tests the key cursor against
+its lower limit. Equality leads to a successful halt. Otherwise
+it subtracts one from the key cursor and $C$ from the slot
+cursor. The cursors for frame $a$ are now $10q+a$ and $b+aC$.
+The port at instruction 3 uses the insertion record of
+\lean{Flat.Restoration.Applied} at that index, with the current
+budget and mask banks. It returns the resulting memory and
+one bit in register 6. This bit records the success of the whole
+call, including compression when the enlarged mask exceeds $j$.
+
+Indeed the insertion program receives the vertex key at the first
+cursor. Its result either accepts the enlarged mask or starts
+the compression visits. In the latter case the accumulator
+determines the success bit of the indexed continuation
+(\lean{Flat.Accumulator.Resume.measured}). The delivery condition
+puts any successful result in the indicated output bank.
+The insertion time, the charge for the accumulator and its calls,
+and the allowance for writing the result all fit within the
+charge of the original insertion record.
+
+The controller copies the output base $g$ to register 8 and sets
+the next output base to $3q-g$. Thus the first insertion reads
+at zero and writes at $q$, and subsequent insertions alternate
+between $q$ and $2q$. A branch returns to instruction zero on
+success and falls through to the failure halt otherwise.
+Induction on the list proves the correspondence. Run the tail
+with the same lower limit. If it fails, its halt already supplies
+the answer for the whole list. Otherwise both cursors are ready
+to step back to the head, and register 8 supplies the input bank.
+This gives precisely the list of visits in
+\lean{Flat.Ascent.visits}.
+
+The bound on $i+r$ puts every slot cursor in the range proved
+in Section~\ref{sec:isolate}. Each key address is at most $11q$.
+The bank addresses and the budget fit as well. The port preserves
+the register bounds because only a bit is returned. Its component
+programs preserve the memory bounds, so induction over the
+controller trace gives the word bound.
+\end{proof}
+
+\begin{lemma}[Cost of one reverse traversal]
+\leanstatement{Flat.Ascent.execute,Flat.Ascent.charge_le}
+Let $t$ be the charge of the original reverse traversal in
+Section~\ref{sec:restoration}. The controller and its calls cost
+at most $t+4r+2$, at most $44$ times the indexed return cost.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Ascent.execute,Flat.Ascent.charge_le}
+Each visited frame takes three instructions before the call and
+three after it. The controller needs at most two further
+instructions to halt. The old charge already included two
+continuation steps per frame, even for frames skipped on failure.
+Thus $4r+2$ additional steps suffice. The indexed return cost
+$U_j$ is at least $2r+1$ by its recurrence. Since $t\le40U_j$,
+the stated bound follows.
+\end{proof}

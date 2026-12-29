@@ -169,7 +169,13 @@ Section~\ref{sec:slots} has two entry points. For arbitrary
 arc lists use \lean{Flat.Raw.solver}, which starts with Dedup.
 For the padded input with distinct arcs use \lean{Flat.Slots.joint}.
 The controller reads a header. PackRoot builds vertex and arc
-records in the data memory. SplitStart initializes the split.
+records in the data memory. SplitPivot connects SplitStart
+to Pivot. Follow SccRows, SccReset, SccStep, SccSim and SccPass
+for the two searches. SccBase, SccStore and SccUpdate describe
+their memory. PivotScan returns the tail of the first internal arc and
+PivotReply decodes its result. Rounds and RegionRounds control
+the split. RegionStage and RegionBanks use Gates to compute the
+masks for Regions. RegionTest checks each induced graph.
 At each fork follow the proof in
 Schedule. Archive saves the two children and the parent, Visit
 moves each child to the active region and Replies transfers
@@ -181,7 +187,9 @@ At a join, Restoration supplies the complete sequence of
 memory states. Reinsert, Isolate and GuessInput prepare the
 calls. SubsetLoop and Interleave describe the counter and
 its visits. GuessGuard runs the test and Guesses connects
-the residual computation to the accumulator. The test files
+the residual computation to Accumulator. Ascent and Budgets
+control the reverse traversal and the retries. Publish writes
+the returned masks in vertex order. The test files
 run the programs on the CSLib interpreter. Their drivers
 supply register arguments at the same call boundaries as in
 the proofs.

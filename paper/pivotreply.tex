@@ -1,0 +1,38 @@
+\subsection{Returning the pivot to the split}\label{sec:pivotreply}
+
+\leandef{Flat.PivotScan.encode,Flat.PivotReply.entry}
+The arc scan returns one word. A zero means that the scan found
+no pivot, and a positive word is the key of the pivot plus one.
+Thus a pivot with key zero has return word one. The split expects
+a presence bit in register 8 and the key in register 9. Pass the
+scan's return word in register 9 of the suspended split, leaving
+the other twelve registers in place.
+
+\begin{lemma}[Decoding the scan result]
+\leanstatement{Flat.PivotReply.fixed,Flat.PivotReply.execute,Flat.PivotReply.handoff}
+A fixed program on the thirteen split registers converts the
+scan's return word to the exact register bank of
+\lean{Flat.SplitStart.reply}. It takes three instructions in the
+absence of a pivot and five otherwise, including the halt.
+Memory is unchanged. If the suspended split bank fits in the
+word width of the scan, so do all states of the decoder.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.PivotReply.fixed,Flat.PivotReply.execute,Flat.PivotReply.handoff}
+Copy the constant zero from register 0 to register 8. If register 9
+is zero, branch directly to the halt. The two reply registers now
+contain zero. Otherwise subtract the constant one in register 1
+from register 9 and copy that one to register 8. The subtraction
+recovers the key and fits since the scan returned a positive
+word. Both paths halt with the presence bit. Neither path reads
+or writes memory.
+
+The scan's final state is bounded, so the register read by its
+halt instruction supplies a word that fits
+(\lean{Flat.PivotReply.scanned_fits}). Placing this value in
+register 9 preserves boundedness, as does each decoder instruction
+(\lean{Flat.PivotReply.bounded}). This argument applies to any
+suspended split bank with the scan's memory. In particular it
+preserves the cursor left by the initial clearing loop. The split
+resumes at its instruction 5 with the decoded bank.
+\end{proof}

@@ -5,7 +5,7 @@ import DFVS.RamDivide
 # Sparse masks and branch control at the start of a split
 
 The first pass writes a zero at every live key of the parent. At PC 5
-the indexed pivot routine supplies its flag and key in two registers.
+the caller supplies the pivot flag and key in two registers.
 The remaining instructions either reject, prepare three empty masks,
 or supply the initial masks and counter of the indexed rounds.
 -/
@@ -413,7 +413,7 @@ private theorem patch_parent [DecidableEq V] (v : V) (hi : Function.Injective ke
 
 /-- The result at an exit is a complete zero plan for a DAG, failure
 for an exhausted budget, or the two masks and count needed by rounds. -/
-private theorem finish [DecidableEq V] (hi : Function.Injective key) (hk : ∀ v, key v < R)
+theorem finish [DecidableEq V] (hi : Function.Injective key) (hk : ∀ v, key v < R)
     (hd : d.Valid) (he : 8*R+2*d.vs.length = e) (hw : Fits w e) (hb : Fits w (k+1))
     (hM : Block.HoldsList (8*R) (Induce.pack key d) M)
     (hz : Marks M key Indexed.zero 0 (8*R)) (o : Option V) :
@@ -461,10 +461,14 @@ private theorem finish [DecidableEq V] (hi : Function.Injective key) (hk : ∀ v
 
 variable [Fintype V] [DecidableEq V]
 
-theorem setup_at (hd : d.Valid) (hi : Function.Injective key) (hk : ∀ v, key v < R)
+omit [Fintype V] [DecidableEq V] in
+theorem prefixRun (hd : d.Valid) (hi : Function.Injective key) (hk : ∀ v, key v < R)
     (hq : d.vol ≤ q) (hr : R ≤ q) (hb : k ≤ q)
     (hM : Block.HoldsList (8*R) (Induce.pack key d) M) (hw : Store.width q ≤ w) :
-    ∃ N, Produces w M N key d R k := by
+    let e := 8*R+2*d.vs.length
+    ∃ T a b, Run w 0 (entry M d R k) 5 ⟨T,e,e,R,k,0,0,a,b,0⟩ (5*d.vs.length+1) ∧
+      Marks T key Indexed.zero 0 (8*R) ∧ Block.HoldsList (8*R) (Induce.pack key d) T ∧
+      (∀ u, 3*R ≤ u → T u = M u) ∧ Fits w e ∧ Fits w (k+1) := by
   let e := 8*R+2*d.vs.length
   have he : Fits w e := by
     apply ((Store.capacity hq hr key).mono hw).of_le
@@ -483,10 +487,19 @@ theorem setup_at (hd : d.Valid) (hi : Function.Injective key) (hk : ∀ v, key v
   have exit : Run w 0 z 5 z 1 := yes (.eq 3 4) 5 rfl rfl (.refl _)
   have zero := zero_marks hd hk ht
   have graph := hM.frame (mem' := T) (fun u h _ => ht.frame hk u (by omega))
+  exact ⟨T,a,b,go.trans exit,zero,graph,ht.frame hk,he,h₁⟩
+
+theorem setup_at (hd : d.Valid) (hi : Function.Injective key) (hk : ∀ v, key v < R)
+    (hq : d.vol ≤ q) (hr : R ≤ q) (hb : k ≤ q)
+    (hM : Block.HoldsList (8*R) (Induce.pack key d) M) (hw : Store.width q ≤ w) :
+    ∃ N, Produces w M N key d R k := by
+  let e := 8*R+2*d.vs.length
+  obtain ⟨T,a,b,go,zero,graph,ht,he,h₁⟩ := prefixRun hd hi hk hq hr hb hM hw
+  let z : Bank := ⟨T,e,e,R,k,0,0,a,b,0⟩
   obtain ⟨y,pc,t,hgo,halt,eq,ready,away⟩ := finish (a := a) (b := b)
     hi hk hd rfl he h₁ graph zero (d.pivot Indexed.zero).val
-  have frame (u : ℕ) (hu : 3*R ≤ u) : y.mem u = M u := (away u hu).trans (ht.frame hk u hu)
-  exact ⟨y.mem,⟨z,y,pc,t,go.trans exit,zero,graph,hgo,halt,rfl,eq⟩,
+  have frame (u : ℕ) (hu : 3*R ≤ u) : y.mem u = M u := (away u hu).trans (ht u hu)
+  exact ⟨y.mem,⟨z,y,pc,t,go,zero,graph,hgo,halt,rfl,eq⟩,
     ready,frame,hM.frame (fun u lo _ => frame u (by omega))⟩
 
 theorem setup (hd : d.Valid) (hi : Function.Injective key) (hk : ∀ v, key v < R)
