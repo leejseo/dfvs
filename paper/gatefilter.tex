@@ -1,0 +1,69 @@
+\subsection{The sequence of terminal tests}\label{sec:gatefilter}
+
+\leandef{Flat.GateFilter.Witnesses,Flat.GateFilter.Test,Flat.GateFilter.Trace}
+For a fixed $B$, the indexed caller first checks $\card B=s$.
+If the sizes agree it tries tickets in descending order from
+$4^p-1$ to $0$, stopping at the first witness. This stops the
+ticket loop for $B$ only. The selector tests every subset of
+$T$, including those following the selected one.
+
+\begin{lemma}[Counting at a test]
+\leanstatement{Flat.GateWitness.count,Flat.GateWitness.count_paid}
+For any mask $X$ the indexed count is available in register~7
+after calls costing $17n+5$. These preserve $[10Q,A)$.
+The count charge leaves a reserve of at least $12n+2$
+against thirty times the indexed count time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.GateWitness.count,Flat.GateWitness.count_paid}
+Publish $X$ at base zero. Run Section~\ref{sec:checkmask}
+with both mask bases zero and budget $Q$. Only the count
+register is used. The memory is unchanged during this
+second call. Adding $6n+2$ and $11n+3$ gives the charge,
+and $17n+5+12n+2\le30(2n+1)$.
+\end{proof}
+
+\begin{proposition}[Accounting for the actual callbacks]
+\leanstatement{Flat.GateFilter.execute,Flat.GateFilter.paid,Flat.GateFilter.select_eq}
+For $p\le2Q$, the sequence of calls on the subset list
+of \lean{Indexed.Data.seq} preserves the graph and $[10Q,A)$.
+Each test gives the indexed result, and the indexed selector
+returns the second component of the accumulator after this
+sequence. The mixed charge is at most thirty times the indexed
+selection time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.GateFilter.execute,Flat.GateFilter.paid,Flat.GateFilter.select_eq}
+Induct first on the number of remaining tickets for $B$.
+For zero there are no calls. With $j+1$ tickets apply
+Section~\ref{sec:gatewitness} at $j$. A positive answer
+ends the test. Otherwise apply the induction hypothesis
+to the memory just obtained. The charges follow these
+same branches (\lean{Flat.GateFilter.any_paid}).
+Prepend the count of $B$, omitting every witness call if
+the sizes disagree (\lean{Flat.GateFilter.test_paid}).
+The indexed code retains the comparisons, the calculation of
+$4^p$ when needed and the control of the ticket loop.
+
+Now induct on the subset enumeration. An empty list of
+remaining elements makes one test of the current subset.
+For a head $v$, the list of tests is the concatenation of
+those excluding $v$ and those including it. By
+\lean{Flat.GateFilter.append} the three entries of the
+account add over this concatenation. The induction hypothesis
+for the second part applies to the accumulator returned by the
+first. The indexed code also pays for preparing the second
+subset and sequencing the parts, so the sum of the removed
+times is bounded by its time (\lean{Flat.GateFilter.enum_paid}).
+Passing the final memory of each test to the next proves the
+preservation statement.
+
+The accumulator starts at $(j+1,\varnothing)$. A positive
+test decrements the counter with truncation at zero and
+saves the tested subset if the previous counter was one.
+A negative test preserves both entries. The fold description
+of \lean{Indexed.Data.Valid.subsets} identifies its second
+component with the selected mask, including when fewer than
+$j+1$ tests succeed. Subset enumeration and the accumulator
+update remain indexed operations.
+\end{proof}

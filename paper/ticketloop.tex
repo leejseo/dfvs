@@ -1,0 +1,90 @@
+\subsection{Calling the worker from the two counters}\label{sec:ticketloop}
+
+\leandef{Flat.TicketLoop.Chain,Flat.TicketLoop.Interleaved,Flat.TicketLoop.Series}
+Let $S$ be a set of worker states. A transaction relates
+an incoming state, a branch and an outgoing state. A chain
+on a list of branches applies one transaction per branch
+in order, passing each outgoing state to the next call.
+The worker may carry its own memory in $S$. The private
+counter memory is shared by the two counters.
+
+\begin{lemma}[Synchronizing calls]
+\leanstatement{Flat.TicketLoop.Chain.split,Flat.TicketLoop.sync,Flat.TicketLoop.series}
+Suppose each counter output $x$ contributes a list $L_x$
+of branches. Given a chain on the concatenation of these
+lists, suppose each visit can execute the corresponding
+part of the chain at the displayed row. Then the counter
+trace admits the same worker states at the two ends,
+with one call at each visit and no state change during
+decrements or carries.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.TicketLoop.Chain.split,Flat.TicketLoop.sync,Flat.TicketLoop.series}
+A chain on a concatenation splits into two chains with a
+common intermediate state, by induction on the first list.
+Apply this fact at each composition in the counter trace.
+At a visit we have both the block of words displayed by
+the counter and the chain on $L_x$. Use the proposed call
+and execute the cursor reset on its returned memory.
+Decrements and carries contribute the empty list, whose
+chain has equal endpoints. This proves the statement by
+induction on the trace. The initial load and copy precede
+the first call, and the last test and halt follow the last
+one. The two counter registers holding the cursor and
+temporary word, like the fixed parameters, pass unchanged
+through a call. Boundedness follows from the returned
+memory bound and the actual instruction transitions
+(\lean{Flat.TicketLoop.Interleaved.bounded}).
+\end{proof}
+
+\leandef{Flat.TicketLoop.Batch,Flat.TicketLoop.Computed,Flat.TicketLoop.width}
+Set $D=16(h+1)^3$. Starting at address $i$, reserve two
+words for the outer maxima, two for the current outer
+digits, then $D$ words for the inner maxima and $D$ for
+the current ticket. Let $H=i+4+2D$.
+
+\begin{proposition}[Scheduled transactions]
+\leanstatement{Flat.TicketLoop.execute,Flat.TicketLoop.start,Flat.TicketLoop.program_run}
+Given a chain on $\mathcal L$, the two counters execute
+its transactions in order. The private memory may start
+with arbitrary bounded contents at any width
+$w\ge4(h+b+1)$ for which $H$ fits. All writes are confined
+to $[i,H)$. For $i=0$ the width $4(h+b+1)+2$ suffices.
+With the indexed update as transaction and initial
+accumulator $s$, the final accumulator is the value of
+\lean{RamTicket.program} on $s$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.TicketLoop.execute,Flat.TicketLoop.start,Flat.TicketLoop.program_run}
+Supply the two outer maxima and enumerate their pairs by
+Section~\ref{sec:mixed}. At each outer visit the parser
+receives the pair. Its presence bit is supplied in register
+one to a comparison with zero followed by one of two halts
+(\lean{Flat.TicketLoop.gate_result}). On rejection the branch
+list is empty and the worker state stays fixed. On acceptance
+with profile $p$, supply its maximum words from
+Section~\ref{sec:ticketsupply}. They fit the reserved row
+by Section~\ref{sec:ticketdigits}. Copy them into the second
+inner row and execute the counter on its occupied portion.
+These operations leave both outer rows unchanged. The
+outer counter can therefore resume on the memory left by
+the previous batch (\lean{Flat.TicketLoop.stage}).
+
+The outer pair contributes its group of branches. Within
+an accepted group a ticket $t$ contributes just $(p,t)$,
+so each inner call consumes one transaction. Apply the
+synchronization lemma to the inner trace and then to the
+outer trace (\lean{Flat.TicketLoop.attach}). This gives
+the schedule in the required order. For the indexed
+update, induction on the list constructs a chain ending
+at the left fold. Theorem~\ref{thm:ticketprogram} identifies
+that fold with the indexed result.
+
+Finally $(h+1)^3\le 2^{3h}$, so for $i=0$,
+$4+32(h+1)^3<2^{3h+6}\le2^{4(h+b+1)+2}$
+(\lean{Flat.TicketLoop.room}). This is a local width
+bound for the counters. The parser and the routines
+producing the input words remain indexed calls. The
+instruction traces begin with the supplied entry registers
+and include the load, copy, counters, tests and halts.
+\end{proof}

@@ -1,0 +1,107 @@
+\subsection{Representing tickets by digit rows}\label{sec:ticketdigits}
+
+\leandef{Flat.TicketDigits.Layout,Flat.TicketDigits.layout}
+For an index $c$ with value type $A$, a layout gives a
+maximum row $R$ and an injection $E$ of $A$ into rows of
+length $\card R$. It requires that applying $E$ to the
+specified enumeration of $c$ gives $D(R)$ in order. Each
+maximum must fit the prescribed width and the length of $R$
+must be at most the decoder node count of $c$.
+
+\begin{proposition}[Digit representation]
+\leanstatement{Flat.TicketDigits.outer_maxima,Flat.TicketDigits.outer_encode,Flat.TicketDigits.cells_le}
+The outer counter has maximum row $(2^h-1,2^{h+b}-1)$ and
+presents the two fields in that order. For every accepted
+profile $p$ there is a layout of its tickets with at most
+$16(h+1)^3$ digits. All these maxima fit $4(h+b+1)$ bits.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.TicketDigits.outer_maxima,Flat.TicketDigits.outer_encode,Flat.TicketDigits.cells_le}
+A digit of radix $n>0$ has maximum $n-1$ and is represented
+by its value. The decreasing index order is the reversed
+list of integers from zero through $n-1$. A change of value
+type by a bijection composes the encoding with the inverse.
+For a product concatenate the two maximum rows and the two
+value rows. Their fixed lengths allow recovery of both
+parts, proving injectivity. Induction on $L$ shows that
+$D(L\mathbin{+\!+}R)$ lists, for each row of $D(L)$ in turn,
+all its extensions by a row of $D(R)$
+(\lean{Flat.Mixed.vectors_append}). This is the product
+order of \lean{RamTicket.Index.order_pair}.
+
+\leandef{Flat.TicketDigits.Layout.digit,Flat.TicketDigits.Layout.pair,Flat.TicketDigits.Layout.table}
+The empty table has one encoding, the empty row. For each
+key in increasing order, concatenate the digits for its
+entry with those for the remaining table. The bijection
+inserting the first cell is the one used in the ticket
+decoder. Each product adds lengths, while the decoder
+also counts the product node. The bound by the node count
+therefore persists. These constructions give the two outer
+fields and, for a fixed profile, the three ticket fields of
+Lemma~\ref{lem:ticketwork}. The maxima for the subset,
+separator, trace and offset choices fit by the radix bounds
+of Proposition~\ref{prop:ticketbits}. Now apply
+\lean{RamTicket.ticket_nodes}.
+\end{proof}
+
+\leandef{Flat.TicketCredit.prefixes,Flat.TicketCredit.Paid}
+For the cost comparison we need to account even for long
+stretches of radix one. Let $P(R)$ be the sum, over nonempty
+prefixes of $R$, of the product of the corresponding radices.
+Thus $P([])=0$ and $P(m::R)=(m+1)(P(R)+1)$.
+
+\begin{lemma}[Payment for the counter]
+\leanstatement{Flat.TicketCredit.cost_le,Flat.TicketCredit.Paid.loops,Flat.TicketCredit.paid}
+The cost of loading, copying and enumerating $R$ is at most
+$18P(R)+7$. Write $C$ for the charge of the outer and inner
+counters, including the parser, the two-instruction test
+of its result and preparation of the accepted profiles.
+For the indexed program time $T_f$ and the visit cost
+$B(s,\mathcal L)$ of Section~\ref{sec:ticketcost},
+\[
+           C+32B(s,\mathcal L)\le 32T_f .
+\]
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.TicketCredit.cost_le,Flat.TicketCredit.Paid.loops,Flat.TicketCredit.paid}
+Induction gives $P(R)\ge\card R$ and $T(R)\le8P(R)+1$.
+The load, copy and final two instructions add $10\card R+6$.
+This gives the first bound.
+
+For each ticket generator strengthen coverage by requiring
+that its indexed time also include $P(R)$ in addition to
+the visit cost. A digit loop of radix $n$ has one bind per
+digit value, contributing $n$. Mapping and computing a
+radix preserve the inequality. For a product use
+\[
+ P(L\mathbin{+\!+}R)=P(L)+\card{D(L)}P(R)
+\]
+(\lean{Flat.TicketCredit.prefix_append}). The outer loop
+contributes the first term, and each inner loop contributes
+$P(R)$. The fold identity ensures that these contributions
+are added to the actual visit costs at each successive
+accumulator (\lean{Flat.TicketCredit.Paid.pair}).
+Induction on keys gives the table rule. Applying it to the
+three ticket fields proves the strengthened inequality for
+the nested loops of one profile.
+
+\leandef{Flat.TicketCredit.fee,Flat.TicketCredit.overhead}
+For a rejected code the charge is the parser time plus two.
+For an accepted code add the indexed preparation time and
+the counter bound $18P(R)+7$. In either case the charge
+plus $32$ times the cost of visits to this batch is at most
+$32$ times its indexed batch time. In the accepted case
+the bound just proved supplies $32P(R)$, and the bind
+transitions more than cover the remaining constants
+(\lean{Flat.TicketCredit.batch_charge}).
+
+Put $U=2^{2h+b}$. With two digits the outer copy and
+counter cost at most $33U$ by Section~\ref{sec:mixed}.
+Loading adds ten instructions, so $43U$ suffices.
+Each iteration of the indexed outer countdown includes a
+step and a bind in addition to the batch, giving $64$
+units after multiplication by $32$. Induct on the number
+of codes, adding the batch inequalities and using the
+concatenation identity for $B$. The resulting bound covers
+all $43U$ units and gives the assertion.
+\end{proof}

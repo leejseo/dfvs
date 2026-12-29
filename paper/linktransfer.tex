@@ -1,0 +1,80 @@
+\subsection{A linked program for transferring a disjoint query}\label{sec:linktransfer}
+
+\leandef{Flat.LinkTransfer.transfer,Flat.LinkTransfer.program,Flat.LinkTransfer.input}
+The transfer of a disjoint query requires three successive
+operations. Copy the diagonal records, filter the arcs by the
+intersection guess, then transfer the forbidden set. Here we
+execute the three operations in one program. In particular the
+destination of the arc filter comes from the preceding copy.
+
+Let the graph have $n$ vertices, $m$ arcs and $n+m+1\le q$.
+Put $w=2\lfloor\log_2 q\rfloor+8$ and $s=2^w$.
+The lower memory $M$ contains the diagonal records at $8q$,
+the arc records at $i\ge8q$ with $i+2m<s$, the intersection
+mask $I$ at zero and the forbidden mask $R$ at $5q$. The
+upper memory $A$ is arbitrary. Both banks hold $w$-bit words.
+The machine uses width $w+1$ and starts with memory
+$\operatorname{pair}_w(M,A)$. Its five input registers, numbered
+12 through 16, hold $q,n,m,i,w$. The other registers may start
+with arbitrary bounded values.
+
+\begin{theorem}[One transfer program]
+\leanstatement{Flat.LinkTransfer.execute,Flat.LinkTransfer.launch,Flat.LinkTransfer.fixed}
+Assume the graph is valid and its inherited keys are distinct
+and below $q$. Put $m'$ equal to the number of arcs with neither
+endpoint in $I$. A fixed program of 117 instructions using
+19 registers produces memory $\operatorname{pair}_w(M,B)$.
+In $B$ the graph records at $8q$ represent the graph obtained by
+isolating $I$, in the original order, and $R$ occupies the bank
+at $14q$. The program returns $s+8q+2n+2m'$. It neither samples
+nor reads the word width.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.LinkTransfer.execute,Flat.LinkTransfer.launch,Flat.LinkTransfer.fixed}
+Use the memory sequence of \lean{Flat.WorkTransfer.execute}.
+We show that a single instruction trace realizes it, including
+the transitions between workers. The first two instructions set
+a register to one and shift that word left by the input $w$,
+replacing register 16 by $s$. All worker images, offset registers
+and scratch registers lie below register 12. Each worker uses
+the entire combined memory at offset zero.
+
+Ten assignments prepare the copy. They calculate $8q$,
+$8q+2n$ and $s+8q$, and initialize the constants, temporary
+and offset register. The returned pointer $s+8q+2n$ goes to
+register 17. The next thirteen assignments prepare the arc
+filter. They load the input cursor from register 15, compute
+the limit $i+2m$ and copy register 17 to the output cursor.
+The filter keeps just the surviving pairs. Its final destination
+$s+8q+2n+2m'$ goes to register 18.
+
+For the last worker fifteen assignments calculate the diagonal
+limits and the source and destination bases $5q$ and $s+14q$.
+The sparse copy follows the diagonal keys and returns one in
+register 17. It preserves register 18, which supplies the final
+halt word. All products and address sums used for setup fit by
+$i+2m<s$, $n+m+1\le q$ and $14q<s$. Each worker reads the
+actual memory left by its predecessor. Applying the preceding
+call proposition three times and concatenating the runs proves
+the claim (\lean{Flat.LinkTransfer.simulate}). In particular
+the conclusion holds with every register outside the five inputs
+initially zero.
+\end{proof}
+
+\begin{lemma}[Transfer time]
+\leanstatement{Flat.LinkTransfer.simulate,Flat.LinkTransfer.time_le,Flat.LinkTransfer.time_vol}
+The exact instruction count is
+\[
+                   42n+24m+8m'+59.
+\]
+It is at most twice the bound of \lean{Flat.WorkTransfer.cost}
+plus 47, and at most $59(n+m+1)$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.LinkTransfer.simulate,Flat.LinkTransfer.time_le,Flat.LinkTransfer.time_vol}
+The original worker times are $12n+2$, $12m+4m'+2$ and $9n+2$.
+Each is doubled. The remaining instructions consist of the two
+initial assignments, $10+13+15$ assignments for the three calls,
+three jumps, three copies of return words and the final halt.
+Their sum is 47. Substitution and $m'\le m$ give the bounds.
+\end{proof}

@@ -1,5 +1,5 @@
 Build completed successfully (1194 jobs).
-Checked 8890 declarations in 106 modules
+Checked 11742 declarations in 144 modules
 DFVS.Flat.verify {n w : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) (z : Vector ℕ n)
   (hf : Cslib.WordRAM.InputFits w (DFVS.Flat.encode es k z)) :
   DFVS.Flat.Checks w 0 (Cslib.WordRAM.Data.init (DFVS.Flat.encode es k z))
@@ -126,6 +126,41 @@ DFVS.Flat.Slots.joint {n : ℕ} {es : List (Fin n × Fin n)} (he : es.Nodup) (k 
 'DFVS.Flat.SubsetLoop.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Interleave.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.GuessGuard.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.CheckCycle.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.CheckMask.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.CheckSet.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.CutStage.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.CutPath.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.FarSide.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.GatePool.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.GatePool.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.GuessIsolate.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.GuessUnion.execute_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.GuessWork.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.GuessWork.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Guesses.Resume.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Link.Linked.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Link.Linked.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Link.Arg.run' depends on axioms: [propext, Quot.sound]
+'DFVS.Flat.Link.invoke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.LinkTransfer.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.LinkTransfer.fixed' depends on axioms: [propext, Quot.sound]
+'DFVS.Flat.Mixed.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.MixedFeed.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Pool.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Pool.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketCost.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketCredit.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketLoop.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketLink.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketLink.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketSearch.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketSearch.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.WalkBuild.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.WalkReach.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.WalkRun.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.WalkRun.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.WorkTransfer.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Guesses.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Restoration.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Restoration.Execution.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -251,6 +286,7 @@ Slot transfers passed nested siblings, a protected outer archive, both failure p
 Split setup passed on six graphs with indexed pivot replies, sparse keys and exact times.
 Subset loop passed 265 inputs, 3045 ordered masks and 42495 instructions, with all memory restored.
 Word-RAM interpreter passed 3136 two-vertex inputs, solver certificates, five exact verifier counts and stack tests.
+replaying LinkWork
 replaying Raw
 replaying Dedup
 replaying Joint
@@ -270,41 +306,72 @@ replaying Residual
 replaying ResidualPass
 replaying ResidualRows
 replaying ResidualEdges
-replaying NetFlow
-replaying FlowFee
-replaying FlowReverse
-replaying FlowCall
-replaying FlowRun
-replaying FlowPath
-replaying FlowScan
-replaying FlowSim
-replaying FlowLive
-replaying FlowStep
-replaying FlowRows
-replaying FlowLink
-replaying FlowSetup
-replaying FlowData
-replaying NetBuild
-replaying NetLayout
-replaying NetArc
-replaying NetVertex
-replaying NetNodes
-replaying NetMasks
-replaying MedianClear
 replaying RegionRounds
 replaying Regions
-replaying RegionTest
 replaying RegionBanks
-replaying RegionStage
-replaying Gates
 replaying Rounds
 replaying Budgets
 replaying Ascent
 replaying Accumulator
 replaying Restoration
-replaying Publish
 replaying SplitPivot
 replaying PivotReply
+replaying Guesses
+replaying GuessWork
+replaying GuessUnion
+replaying TicketLink
+replaying TicketLoop
+replaying TicketSupply
+replaying TicketPort
+replaying LinkTransfer
+replaying WorkTransfer
+replaying TicketSearch
+replaying WalkRun
+replaying GatePool
+replaying GateFilter
+replaying GateWitness
+replaying WalkReach
+replaying WalkBuild
+replaying Pool
+replaying CutPath
+replaying CutPick
+replaying CutStage
+replaying RegionStage
+replaying Gates
+replaying FarSide
+replaying FlowFee
+replaying NetFlow
+replaying FlowReverse
+replaying MedianClear
+replaying FlowCall
+replaying FlowRun
+replaying FlowSetup
+replaying FlowPath
+replaying FlowScan
+replaying FlowSim
+replaying FlowStep
+replaying FlowLive
+replaying FlowRows
+replaying FlowData
+replaying FlowLink
+replaying NetBuild
+replaying NetVertex
+replaying NetArc
+replaying NetMasks
+replaying NetLayout
+replaying NetNodes
+replaying WalkCalls
+replaying TicketCredit
+replaying MixedFeed
+replaying MixedCall
+replaying TicketDigits
+replaying TicketCost
+replaying Mixed
+replaying CheckSet
+replaying CheckMask
+replaying CheckCycle
+replaying RegionTest
+replaying Publish
 replaying Pivot
 replaying PivotScan
 replaying SccReset
@@ -315,7 +382,13 @@ replaying SccStep
 replaying SccUpdate
 replaying SccStore
 replaying SccBase
-replaying Guesses
+replaying GuessIsolate
+replaying WorkMemory
+replaying LinkCall
+replaying LinkArgs
+replaying LinkRun
+replaying LinkStep
+replaying LinkData
 replaying GuessGuard
 replaying Interleave
 replaying SubsetLoop

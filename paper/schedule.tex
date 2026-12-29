@@ -148,10 +148,12 @@ The caller transfers control between programs and supplies entry
 registers. For the split it supplies the input mask streams.
 The network construction, the two flow searches, the residual
 numbering and the two median masks use the shared data memory.
-During restoration the continuation of a guess with nonempty
-remainder still uses indexed operations to isolate vertices,
-solve the disjoint problem and combine the masks. The receiving
-scans of Section~\ref{sec:publish} count the stores for masks
-passed as bits. A time bound for a single instruction sequence
-would also have to include the implementation of this continuation
-and the exchanges between programs.
+During restoration the linked transfer passes the graph to the
+disjoint search. Its separate ticket counter uses
+$4(h+b+1)+2$ bits for $h$ forbidden vertices and local budget $b$.
+The indexed routines still supply the parsing decisions, the
+digit maxima, the traversal and the selection of masks. Their
+costs are included in the mixed charge. The receiving scans of
+Section~\ref{sec:publish} count the stores for masks passed as bits.
+The charge does not cover all register transfers, all mask
+sources or dispatch between the individual programs.

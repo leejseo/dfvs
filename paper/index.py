@@ -9,7 +9,7 @@ PAPER = ROOT / "paper"
 TEMP = ROOT / "tmp" / "pdfs"
 SECTIONS = [
     ("2", "layers", "Basic Depth Exchange Layers"),
-    ("3", "cuts", "Boundary MinCutTree Enumerate Candidate Pool Cut Tree"),
+    ("3", "cuts", "Boundary MinCutTree Enumerate Candidate DFVS.Pool Cut Tree"),
     ("4", "flow", "FlowBasic Path Augment Flow Network"),
     ("5", "primitives", "ReachScan SCC Cycle"),
     ("6", "branching", "Hierarchy Branching Profile Choices"),
@@ -29,7 +29,7 @@ SECTIONS = [
     ("20", "limbs", "RamLimb"),
     ("21", "flat", "Frontier Stack"),
     ("22", "recursion", "RamRecBase RamRecSafe RamRecStorage RamRecTrace RamRecDriver RamRec Control InitControl Induce Keys Merge Store Ports"),
-    ("23", "slots", "Copy Scatter SplitStart Reinsert Isolate Slots Transfer Replies PackRoot GuessInput SubsetLoop Interleave GuessGuard Guesses SccBase SccStore SccUpdate SccStep SccSim SccPass SccRows SccReset PivotScan Pivot PivotReply SplitPivot Publish Restoration Accumulator Ascent Budgets Rounds Gates RegionStage RegionBanks RegionTest Regions RegionRounds MedianClear NetMasks NetNodes NetVertex NetArc NetLayout NetBuild FlowData FlowSetup FlowLink FlowRows FlowStep FlowLive FlowSim FlowScan FlowPath FlowRun FlowCall FlowReverse FlowFee NetFlow ResidualEdges ResidualRows ResidualPass Residual MedianRead MedianFill MedianScan MedianPair NetMedian RootQuery QueryRounds Timeline Visit Archive Schedule Account Joint Dedup Raw"),
+    ("23", "slots", "Copy Scatter SplitStart Reinsert Isolate Slots Transfer Replies PackRoot GuessInput SubsetLoop Interleave GuessGuard Guesses SccBase SccStore SccUpdate SccStep SccSim SccPass SccRows SccReset PivotScan Pivot PivotReply SplitPivot Publish Restoration Accumulator Ascent Budgets Rounds Gates RegionStage RegionBanks RegionTest Regions RegionRounds MedianClear NetMasks NetNodes NetVertex NetArc NetLayout NetBuild FlowData FlowSetup FlowLink FlowRows FlowStep FlowLive FlowSim FlowScan FlowPath FlowRun FlowCall FlowReverse FlowFee NetFlow ResidualEdges ResidualRows ResidualPass Residual MedianRead MedianFill MedianScan MedianPair NetMedian RootQuery QueryRounds Timeline Visit Archive Schedule Account Joint Dedup Raw CheckCycle CheckMask CheckSet CutPath CutPick CutStage FarSide GateFilter GatePool GateWitness GuessIsolate GuessUnion GuessWork LinkArgs LinkCall LinkData LinkRun LinkStep LinkTransfer LinkWork Mixed MixedCall MixedFeed Pool TicketCost TicketCredit TicketDigits TicketLink TicketSupply TicketLoop TicketPort TicketSearch WalkBuild WalkCalls WalkReach WalkRun WorkMemory WorkTransfer"),
     ("24", "search", "RamRelax Search Boot Trial Branch DFS Solve Guarantees"),
 ]
 EXTRA = {p.stem for p in (ROOT / "frontier").glob("*.lean")

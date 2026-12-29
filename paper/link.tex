@@ -1,0 +1,168 @@
+\subsection{Linking a worker into a larger Word RAM}\label{sec:link}
+
+\leandef{Flat.Link.Layout,Flat.Link.View,Flat.Link.Frame}
+Let $P$ be a standard Word RAM program with $r$ registers and word
+width $w$. We call $P$ the worker. Its caller has $R$ registers
+and word width $W$. Choose an injection $\rho$ from the worker's
+registers to the caller's registers and two distinct registers
+$B,T$ outside its image. Register $B$ holds a memory offset $b$,
+and $T$ serves as scratch space and the return register. Assume
+\[
+                    b+2^w\le 2^W.
+\]
+In particular $W\ge w$. We say that caller data $y$ represent
+worker data $x$ when
+\[
+ y[\rho(i)]=x[i],\qquad y[B]=b,\qquad
+ M_y(b+a)=M_x(a)\quad(0\le a<2^w),
+\]
+where brackets denote register contents and $M$ denotes memory.
+The protected registers are those outside the image of $\rho$
+other than $T$, including $B$. The protected addresses are all
+addresses outside $[b,b+2^w)$. A frame assertion means that the
+protected words agree in the two indicated caller states.
+
+\leandef{Flat.Link.compile,Flat.Link.Linked}
+Place the worker at instruction address $l$ and fix a continuation
+address $k$. The translation maps a program counter $i$ to
+$\lambda(i)=l+2i$. Replace each instruction by two instructions
+as follows.
+\begin{itemize}
+\item For a load or store through register $a$, first put
+$y[B]+y[\rho(a)]$ in $T$. Execute the load or store through
+$T$, using the renamed data register.
+\item For a constant, copy or arithmetic instruction, first
+copy $T$ to itself, then execute the instruction with the
+registers renamed by $\rho$.
+\item For a jump or branch, first copy $T$ to itself. Then
+execute the jump or branch, renaming the tested registers and
+replacing each target $j$ by $\lambda(j)$.
+\item For a halt returning register $a$, copy $\rho(a)$ to
+$T$ and jump to $k$.
+\end{itemize}
+The translation also pads and renames a random instruction.
+Such an instruction faults under deterministic execution and
+cannot occur on a successful deterministic path.
+
+\begin{lemma}[Placement and instruction count]
+\leanstatement{Flat.Link.length,Flat.Link.Linked.append,Flat.Link.noWidth}
+The translated block has length $2|P|$. Inserting it between
+any prefix of length $l$ and any suffix places the translated
+pairs at precisely the specified addresses. If $P$ never reads
+the word width, the block never reads it either. A deterministic
+program without sampling instructions produces a block without
+sampling instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Link.length,Flat.Link.Linked.append,Flat.Link.noWidth}
+Each list element yields a list of length two. Induction on the
+program list identifies the two entries at offsets $2i$ and
+$2i+1$ whenever entry $i$ exists (\lean{Flat.Link.fetch}).
+Prepending the prefix adds $l$ to these offsets. Appending the
+suffix leaves both entries unchanged. The only new arithmetic
+operation is addition. The other new instructions are copies and
+jumps. Inspection of each pair therefore proves the two syntactic
+claims, including the one about sampling (\lean{Flat.Link.randFree}).
+\end{proof}
+
+\begin{lemma}[Simulation of one instruction]
+\leanstatement{Flat.Link.View.eval,Flat.Link.Linked.next,Flat.Link.Linked.halt}
+Assume the worker data are bounded at width $w$, the caller data
+represent them, and $P$ does not read the word width. From the
+translated program counter, each successful nonhalting worker
+step gives two caller steps to the translated successor, with
+the new data represented and the frame preserved. A worker halt
+returning $v$ gives two caller steps to $k$ with $T=v$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Link.View.eval,Flat.Link.Linked.next,Flat.Link.Linked.halt}
+Renaming preserves the values of all arguments. Any successful
+arithmetic operation of $P$ gives the same value at width $W$
+by the word-width monotonicity of the standard basis. Constants
+that fit at width $w$ also fit at width $W$. Updating a renamed
+register has the required effect because $\rho$ is injective
+and neither reserved register is in its image.
+
+For a memory instruction the worker address $a$ fits a word.
+Thus $b+a<b+2^w\le 2^W$, so the first addition succeeds.
+Writing the address to $T$ preserves the representation even
+when a worker load uses the same register for the address and
+the destination. A load now obtains the correct word, and a
+store changes exactly the represented cell at $b+a$. The frame
+follows since this address is in the worker interval.
+
+A branch tests the same two words on both machines. If it
+falls through, its successor is $\lambda(i)+2=\lambda(i+1)$.
+Otherwise it goes directly to the translated target, as does
+an unconditional jump. The halt pair changes only $T$ and the
+program counter.
+\end{proof}
+
+\begin{theorem}[Execution with a static continuation]
+\leanstatement{Flat.Link.Linked.runs,Flat.Link.Linked.executes,Flat.Link.Linked.safe}
+Under the preceding hypotheses, a worker run of $m$ nonhalting
+steps gives exactly $2m$ steps between the corresponding caller
+states. If the worker halts in $n$ steps including the halt,
+the caller reaches $k$ in exactly $2n$ steps, with the same
+answer in $T$ and the final worker data represented. The frame
+holds after every prefix of this execution.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.Link.Linked.runs,Flat.Link.Linked.executes,Flat.Link.Linked.safe}
+Induct on the nonhalting run. Boundedness of the worker data
+is preserved by every successful step, so the preceding lemma
+applies at each induction step. Compose the frames by transitivity.
+Applying the halt pair to the final state proves the assertion
+about the answer (\lean{Flat.Link.Linked.terminal}).
+
+For any prefix of even length, determinism identifies its final
+state with that of the simulated worker prefix or the return
+state. For an odd length $2j+1$, the first $2j$ instructions end
+at a translated worker instruction. Its first half can update
+only $T$, so the frame also holds there. If the caller starts
+with bounded data, the Word RAM bounds are therefore available
+at every intermediate state by preservation of boundedness
+along runs.
+
+An independent program can use a single final halt at the
+continuation, returning $T$. This program has length $2|P|+1$
+and executes in $2n+1$ steps
+(\lean{Flat.Link.wrapper_fixed}, \lean{Flat.Link.wrapper_executes}).
+The simulation concerns successful executions. A failing
+arithmetic operation at the narrower width need not fail at the
+larger width.
+\end{proof}
+
+\begin{corollary}[Worker in the upper bank]
+\leanstatement{Flat.Link.Frame.pair,Flat.Link.Linked.upper,Flat.Link.Linked.call}
+Suppose $W\ge w+1$ and $b=2^w$. Put the caller memory $M$ below
+$b$ and worker memory $A$ at $b$, so that the combined memory is
+\[
+ \operatorname{pair}_w(M,A)(z)=
+ \begin{cases}
+ M(z)&z<b,\\
+ A(z-b)&z\ge b.
+ \end{cases}
+\]
+If the worker finishes with memory $A'$, the caller returns
+with memory exactly $\operatorname{pair}_w(M,A')$. In particular
+the lower bank is unchanged. With $R\ge r+2$ one can use the
+first $r$ registers for the worker and the next two for $B,T$.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.Link.Frame.pair,Flat.Link.Linked.upper,Flat.Link.Linked.call}
+The required space follows from $2^w+2^w=2^{w+1}\le2^W$.
+The lower bank is protected and the representation gives the
+new words at all upper addresses $2^w+a$ with $a<2^w$.
+At larger addresses the caller memory is unchanged. The worker
+cannot store beyond its word range either, since each address
+comes from a bounded register (\lean{Flat.Link.source_outside}).
+Thus the equality holds on the entire memory function.
+
+The stated register assignment is \lean{Flat.Link.Layout.low}.
+The entry configuration of \lean{Flat.Link.upper} satisfies
+the representation and the target word bounds whenever the
+two input configurations are bounded. This describes the data
+required at entry. The step count begins with those data in
+place and ends upon arrival at the continuation.
+\end{proof}

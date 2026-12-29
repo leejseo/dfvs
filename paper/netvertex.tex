@@ -20,10 +20,10 @@ Thus an inactive terminal wire retains its position as a loop.
 These are the vertex cases of \lean{Indexed.Data.wireAt}.
 
 \begin{proposition}[Writing the vertex records]
-\leanstatement{Flat.NetVertex.execute,Flat.NetVertex.Written.bounded,Flat.NetVertex.cost_le}
+\leanstatement{Flat.NetVertex.executeWide,Flat.NetVertex.Written.bounded,Flat.NetVertex.cost_le}
 Suppose a valid graph with $n$ vertices and $m$ arcs has volume
 $n+m+1\le Q$, distinct keys below $Q$ and records at $8Q$.
-Let $p\le Q$, assume the six input masks are present, and take
+Let $p\le 2Q$, assume the six input masks are present, and take
 $c\ge14Q$ with $c+12Q$ and the initial memory words fitting the
 word width. A fixed program writes the four triples per vertex
 in vertex list order starting at $c$, preserves every cell
@@ -32,7 +32,7 @@ memory words remain bounded. The exact instruction count is
 $51n+2\le60(n+m+1)$.
 \end{proposition}
 \begin{proof}
-\leanproof{Flat.NetVertex.execute,Flat.NetVertex.Written.bounded,Flat.NetVertex.cost_le}
+\leanproof{Flat.NetVertex.executeWide,Flat.NetVertex.Written.bounded,Flat.NetVertex.cost_le}
 The program has 62 instructions on 17 registers
 (\lean{Flat.NetVertex.fixed}). Registers 0 through 9 hold
 $0,1,2,Q,\sigma,\tau,3Q,4Q,5Q,C$. Registers 10 through 12

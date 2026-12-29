@@ -5,6 +5,7 @@ import Stack
 import Control
 import Ports
 import Raw
+import LinkWork
 import Guarantees
 
 /-! Location data for the manuscript. Use the elaborated environment for the
@@ -48,7 +49,15 @@ run_cmd liftCoreM do
            `MedianRead, `MedianFill, `MedianScan, `MedianPair, `NetMedian,
            `RootQuery, `QueryRounds,
            `Timeline, `Visit, `Archive,
-           `Schedule, `Account, `Joint, `Dedup, `Raw].contains mod
+           `Schedule, `Account, `Joint, `Dedup, `Raw,
+           `CheckCycle, `CheckMask, `CheckSet, `CutPath, `CutPick,
+           `CutStage, `FarSide, `GateFilter, `GatePool, `GateWitness,
+           `GuessIsolate, `GuessUnion, `GuessWork, `LinkArgs, `LinkCall,
+           `LinkData, `LinkRun, `LinkStep, `LinkTransfer, `LinkWork,
+           `Mixed, `MixedCall, `MixedFeed, `Pool, `TicketCost,
+           `TicketCredit, `TicketDigits, `TicketLink, `TicketSupply, `TicketLoop, `TicketPort,
+           `TicketSearch, `WalkBuild, `WalkCalls, `WalkReach, `WalkRun,
+           `WorkMemory, `WorkTransfer].contains mod
     if (`DFVS).isPrefixOf mod || extra then
       let path := (if extra then "frontier/" else "") ++ mod.toString.replace "." "/" ++ ".lean"
       let lines := ((← IO.FS.readFile path).splitOn "\n").toArray

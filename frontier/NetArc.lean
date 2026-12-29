@@ -212,7 +212,7 @@ theorem Written.written (h : Written w q c M N a d p) :
   rw [length_records]
   exact h.frame
 
-theorem execute (_hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p ≤ q)
+theorem executeWide (_hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p ≤ 2*q)
     (hm : Words w M) (hg : GraphAt M a d (8*q)) (hc : 14*q ≤ c)
     (hw : Fits w (c+3*d.es.length)) : ∃ N, Written w q c M N a d p := by
   have arcs : Block.HoldsList (first q d) (Induce.words a d.es) M := by
@@ -245,5 +245,10 @@ theorem execute (_hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p
   apply Block.HoldsList.frame hg
   intro z _ hl
   exact frame z (.inl (by have := Slots.length_le a d; omega))
+
+theorem execute (_hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p ≤ q)
+    (hm : Words w M) (hg : GraphAt M a d (8*q)) (hc : 14*q ≤ c)
+    (hw : Fits w (c+3*d.es.length)) : ∃ N, Written w q c M N a d p :=
+  executeWide _hd hn hv (by omega) hm hg hc hw
 
 end DFVS.Flat.NetArc

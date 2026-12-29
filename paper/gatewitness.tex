@@ -1,0 +1,63 @@
+\subsection{Testing a proposed terminal trace}\label{sec:gatewitness}
+
+\leandef{Flat.GateWitness.Computed,Flat.GateWitness.answer}
+In a terminal query the mask $T$ can be nonempty, while
+$U=\varnothing$. Given a proposed subset $B$ of $T$, a path
+witnesses $B$ if it returns a side $X$ with
+\[
+          B\subseteq R,\qquad
+          R=\Reach_{d-\bd X}(S).
+\]
+Here $d$ denotes the graph on which the path runs, so any
+previously specified isolations are already in effect.
+
+\begin{lemma}[Containment from the reachability bank]
+\leanstatement{Flat.GateWitness.subset,Flat.GateWitness.subset_eq,Flat.GateWitness.subset_paid}
+With $R$ at base zero, containment is equivalent to a zero
+halt bit of the pivot program on suitable banks. The calls
+to prepare these banks and test containment cost at most
+$33n+10$ and preserve $[10Q,A)$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.GateWitness.subset,Flat.GateWitness.subset_eq,Flat.GateWitness.subset_paid}
+Scatter $R$ to $5Q$, publish the proposed $B$ at zero,
+then scatter $B$ to $A$. The scan of Section~\ref{sec:cutpick}
+now looks for the first vertex in $B\setminus R$.
+With input bit zero, a hit stores one in a cell of the
+copy of $B$ at zero that already holds one. A hit certifies
+noncontainment. If there is no hit, $B\setminus R$ is empty
+because the diagonal list is exhaustive. These alternatives
+give the indexed subset test by negating the halt bit.
+The two scatters cost $9n+2$ each, publication costs $6n+2$
+and the scan costs at most $9n+4$. Their sum is at most
+$30(2n+1)$, with $2n+1$ the indexed subset time.
+\end{proof}
+
+\begin{proposition}[A witness for one ticket]
+\leanstatement{Flat.GateWitness.execute,Flat.GateWitness.value,Flat.GateWitness.paid}
+Under the layout assumptions of Section~\ref{sec:cutstage}
+and $p\le2Q$, the witness calculation gives the Boolean
+value of \lean{Indexed.Data.witness}, preserves the graph
+and $[10Q,A)$, and has charge at most thirty times its
+indexed time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.GateWitness.execute,Flat.GateWitness.value,Flat.GateWitness.paid}
+Follow the path with initially empty inclusion and exclusion
+masks. A failed path gives false immediately. Otherwise
+compute the boundary of its side as in Section~\ref{sec:cutpick}.
+Use $S$ and this boundary as the two input masks of the
+reachability calculation in Section~\ref{sec:walkreach}.
+It publishes the two masks, constructs the network and
+reads $R$ back at bank zero. Publication and the last read
+write below $2Q$. All network writes are at or above $A$,
+so the saved interval survives (\lean{Flat.GateWitness.walkStable}).
+Apply the preceding lemma to $B,R$ on this same memory.
+
+For a successful path add the cost $6n+15m+4$ of forming
+the boundary, the reachability allowance and the containment
+allowance. Each is at most thirty times its indexed counterpart,
+using the factor nineteen for reachability. Remove precisely
+these three indexed times in addition to the operations already
+removed for the path. A failed path requires none of them.
+\end{proof}

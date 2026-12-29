@@ -1,0 +1,89 @@
+\subsection{Following a ticket through the separator tree}\label{sec:cutpath}
+
+\leandef{Flat.CutPath.Trace,Flat.CutPath.Computed}
+For terminal traces the budget can be the sum of two parameters,
+each at most $Q$. The query construction still works for
+$p\le 2Q$. The array lengths are independent of $p$, and $p+1$
+fits since $2Q+1\le14Q$. The same instruction proofs therefore
+apply to the vertex and arc triples
+(\lean{Flat.NetVertex.executeWide}, \lean{Flat.NetArc.executeWide}).
+The extended bounds pass through \lean{Flat.NetBuild.executeWide}
+and \lean{Flat.NetFlow.executeWide} to \lean{Flat.FarSide.executeWide}.
+
+\begin{proposition}[One path of the tree]
+\leanstatement{Flat.CutPath.executeWide,Flat.CutPath.inspect}
+Assume the layout of Section~\ref{sec:cutstage}, $p\le 2Q$,
+an initial inclusion mask $I$, an exclusion mask $D$, a depth
+limit $\ell$ and a ticket $j$. The sequence of calls for
+\lean{Indexed.Data.path} preserves the graph and $[10Q,A)$.
+Whenever the path returns a side, its mask is at bank zero.
+Each call starts with the memory left by the preceding one.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.CutPath.executeWide,Flat.CutPath.inspect}
+Induct on $\ell$. At depth zero the only call is the side
+query with the current masks. For positive depth make the
+same query first. Failure ends the path. On success let $X$
+be the side returned. By Section~\ref{sec:cutstage} the
+exclusion bank is still present. Compute $\bd X$ at $A$
+and run Section~\ref{sec:cutpick}. If there is no pivot,
+the answer remains $X$. Otherwise the two banks hold the
+new inclusion and exclusion masks. These are the masks of
+the indexed child because materializing a mask on a valid
+vertex list preserves it pointwise. Apply the induction
+hypothesis with those masks, depth $\ell-1$ and ticket
+$\lfloor j/2\rfloor$. The query preserves the saved interval,
+the boundary scan writes at or above $A$ and the pivot
+program writes below $6Q$. This proves preservation throughout.
+
+The indexed caller supplies each ticket bit and sequences the
+calls. Each new query receives the six mask streams through
+the publication interface of Section~\ref{sec:publish}, including
+the two masks just identified with the stored child banks.
+The trace requires no single register containing $j$.
+\end{proof}
+
+\leandef{Flat.CutPath.Meter,Flat.CutPath.Paid}
+For an indexed computation of time $t$, write $u$ for the
+sum of the indexed times of the queries actually made, $r$
+for the indexed time of all replaced operations including
+the queries, and $c$ for their instruction allowance. We
+charge $t-r+c$. In particular the replaced query time is
+subtracted exactly once. We record a reserve $\sigma$ by
+requiring
+\[
+        u\le r\le t,\qquad c+\sigma\le 30r .
+\]
+These inequalities add over successive operations and give
+$t-r+c+\sigma\le30t$ (\lean{Flat.CutPath.Paid.charge}).
+
+\begin{lemma}[Accounting along the path]
+\leanstatement{Flat.CutPath.query_paid,Flat.CutPath.paid,Flat.CutPath.side_paid}
+In the preceding accounting, charge a query only when the
+path actually invokes it. The inequalities hold with $\sigma=60n+60$ for every path,
+including \lean{Indexed.Data.side} with $\ell=2p$ and initially
+empty masks.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.CutPath.query_paid,Flat.CutPath.paid,Flat.CutPath.side_paid}
+For one query substitute the formulas of
+Sections~\ref{sec:flowfee} and~\ref{sec:farside}.
+Already on failure the difference between thirty times the
+indexed time and the allowance is
+\[
+ 20n+47m+84(2n+2)+47(4n+m)+470 .
+\]
+Success increases the difference, so the first query alone
+supplies the reserve.
+
+For each successful query at positive depth charge $6n+2$
+for clearing, $15m+2$ for the boundary scan and $9n+4$ for
+the pivot. This replaces the boundary and find times
+$2n+m+3$ and $2n+1$, whose sum multiplied by thirty covers
+the charge. If the search descends, the pivot program already
+performed the insertion. Remove the child's mask preparation
+time $2n+1$ without another instruction charge.
+Induction along the actual branch adds precisely these terms
+and the charges of its queries. The indexed sequencing and
+return costs remain in $t-r$.
+\end{proof}

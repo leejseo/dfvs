@@ -1,0 +1,59 @@
+\subsection{Queries made by a ticket}\label{sec:walkcalls}
+
+\leandef{Flat.WalkCalls.Request,Flat.WalkCalls.call,Flat.WalkCalls.Plan}
+Fix a profile with parameters $h,b$ and its prepared hierarchy.
+A cut request carries the four masks, a budget $k\le b$ and
+the index for \lean{Indexed.Data.chooseCut}. A selection request
+carries the arguments of \lean{Indexed.Data.traceChoice},
+including the index. Record the masks at the time of each call.
+A plan for an indexed computation lists its requests and bounds
+the sum of their indexed times by the time of the computation.
+
+\leandef{Flat.WalkCalls.bind,Flat.WalkCalls.bottom,Flat.WalkCalls.divide}
+An empty list costs zero. A single request pays its own cost.
+At a bind concatenate the first plan and the plan for the
+continuation at the first computation's value. The indexed time
+is the sum of the two times plus one. At level zero a valid
+position $j$ gives one cut with budget $z_j\le b$. An invalid
+position gives none. At a division starting at $a=1$ use the
+entire intersection. Otherwise record the selection with the
+computed width and budget.
+
+\leandef{Flat.WalkCalls.children,Flat.WalkCalls.traverse,Flat.WalkCalls.ticket}
+Induct on the number of remaining children. After finding the
+next start $j$, take the child's plan, then continue at $j-1$
+with the child's result. Induction on the level gives the
+traversal plan. A failed level or start check needs no request.
+At the top the deletion mask is empty and the active mask is
+the forbidden set. This construction also covers tickets that
+propose infeasible sets.
+
+\leandef{Flat.WalkRun.Ran,Flat.WalkRun.Trace,Flat.WalkRun.charge}
+For the request list $L$ of a ticket, let $T$ be the indexed
+run time and $t(u)$ the indexed time of request $u$. Write
+$c(u)$ for \lean{Flat.Pool.charge} or \lean{Flat.GatePool.charge},
+according to its kind. We charge
+\[
+        T-\sum_{u\in L}t(u)+\sum_{u\in L}c(u),
+\]
+where both sums count occurrences.
+
+\begin{proposition}[Successive queries in the same memory]
+\leanstatement{Flat.WalkRun.execute,Flat.WalkRun.charge_le}
+Assume $h,b\le q$, a valid graph of volume at most $q$ with
+distinct keys below $q$, and bounded memory containing its
+records at $8q$. The queries run successively, each with its
+result at base zero on return. The graph and the cells in
+$[14q,42q^2)$ survive the traversal. The charge is at most $30T$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.WalkRun.execute,Flat.WalkRun.charge_le}
+For a cut use $k\le b\le q$. For a selection apply the two
+bounds on the profile parameters. Both procedures return
+bounded memory with the required graph and saved cells.
+Induction on the list passes this memory to the next call.
+The indexed traversal still determines the order of the requests
+and provides the input masks. By the two query bounds,
+$c(u)\le30t(u)$, and the plan gives $\sum t(u)\le T$.
+Substitution proves the cost claim.
+\end{proof}

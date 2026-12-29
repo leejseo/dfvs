@@ -1,0 +1,78 @@
+\subsection{Building the network for a reachability query}\label{sec:walkbuild}
+
+\leandef{Flat.WalkBuild.vertex,Flat.WalkBuild.arc}
+For a seed set $S$ and a deletion set $X$, the network
+\lean{Indexed.Data.walkNet} retains the node and wire positions
+of Section~\ref{sec:netbuild}. The source has a unit wire to
+each surviving seed. An original arc has unit capacity precisely
+when both endpoints survive. All other capacities are zero.
+
+\begin{lemma}[Wire records for reachability]
+\leanstatement{Flat.WalkBuild.order,Flat.WalkBuild.write,Flat.WalkBuild.Written.bounded}
+Let a graph with $n$ vertices and $m$ arcs have volume at most $Q$
+and distinct keys $h(v)<Q$. Assume that the graph records start
+at $8Q$ and that $S,X$ occupy banks zero and $Q$. For $c\ge14Q$
+suppose the initial memory words and $c+12Q$ fit the word width.
+One fixed program writes the triples of the reachability network
+in indexed order, starting at $c$. It preserves every other word
+and returns the address $c+12n+3m$ in $33n+18m+3$ instructions.
+All registers and memory words stay bounded.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkBuild.order,Flat.WalkBuild.write,Flat.WalkBuild.Written.bounded}
+Write $s=2Q$ and $t=2Q+1$ for the terminal keys.
+At vertex $v$ the first wire triple is
+\[
+ \bigl(s,h(v),\max(S(v)-X(v),0)\bigr).
+\]
+Three copies of $(t,t,0)$ follow. Each arc $uv$ gives the triple
+\[
+ \bigl(h(u),h(v),1-(X(u)\lor X(v))\bigr).
+\]
+Here all mask values are bits. Substitution in
+\lean{Indexed.Data.walkWire} gives these two lists of records,
+which concatenate in the order of \lean{Flat.NetLayout.ordered}.
+
+The program uses thirteen registers and fifty-two instructions
+(\lean{Flat.WalkBuild.fixed}). In the first loop it reads the
+key from a diagonal pair, advances the input cursor by two and
+loads both mask bits. Truncated subtraction gives the first
+capacity. Each output word requires one store and one increment.
+Counting the cursor test and jump gives $33$ instructions for the
+four triples (\lean{Flat.WalkBuild.seed}, \lean{Flat.WalkBuild.inactive}).
+The second loop reads both endpoints and their deletion bits.
+Bitwise OR and subtraction from one give the capacity. With
+the three output words this takes $18$ instructions per arc
+(\lean{Flat.WalkBuild.edge}). The two final tests and halt cost
+three more instructions.
+
+Stores are above the unread records and both masks. Induction
+on the remaining records in each loop shows that the program
+appends the claimed triples without changing earlier output.
+The input cursor passes directly from the end of the diagonal
+pairs to the first arc. The output cursor never exceeds
+$c+12n+3m\le c+12Q$, which also bounds the other addresses.
+\end{proof}
+
+\begin{proposition}[Construction in the graph memory]
+\leanstatement{Flat.WalkBuild.execute,Flat.WalkBuild.cost_eq,Flat.WalkBuild.paid}
+For valid graph records with the preceding bounds, use the slot
+width and bounded initial memory. Given the two mask streams,
+the programs construct the node and wire arrays at $A=43Q^2$
+and $A+4Q$, preserving the graph and $[14Q,42Q^2)$. The charge
+$58n+18m+19$ is at most three times the indexed reachability time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.WalkBuild.execute,Flat.WalkBuild.cost_eq,Flat.WalkBuild.paid}
+The two calls to \lean{Flat.Publish.execute} write the input masks
+below $2Q$. Use \lean{Flat.NetNodes.execute} to produce the node
+diagonals at $A$. Their length $4n+4$ is at most $4Q$, so the
+wire program can start its output at $A+4Q$. All writes are
+below $2Q$ or at and above $A$. The address bound of
+\lean{Flat.NetMasks.room} covers the end of the wire array.
+Adding $2(6n+2)$ and $13n+12$ to the wire cost gives the total.
+The indexed time is $40n+7m+32$ by \lean{Flat.WalkBuild.reach_time},
+obtained by substituting the two list lengths $2n+2$ and $4n+m$
+in the zero-budget search and counting the list constructions,
+length computations, materialization and binds.
+\end{proof}

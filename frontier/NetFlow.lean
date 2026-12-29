@@ -89,7 +89,7 @@ private theorem preserve (hv : d.vol ≤ q) (g : Flow.Network (Node V) (Edge d.r
     rw [NetLayout.length,Indexed.Data.wires_length,wireBase] at hu
     exact fr u (by omega)
 
-theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p ≤ q)
+theorem executeWide (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p ≤ 2*q)
     (hm : Words (width q) M) (hg : GraphAt M a d (8*q)) (W S T U I D : Mask V) :
     ∃ N, Computed q M N a d W S T U p I D := by
   let g := d.net W S T U p I D
@@ -102,7 +102,7 @@ theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p 
   have stop : wireBase q+3*d.wires.val.length ≤ base q+16*q := by unfold wireBase; omega
   have fit : Fits (width q) (base q+40*q+(2*q+2)+12*d.wires.val.length+d.nodes.val.length) :=
     hi.of_le (by omega)
-  obtain ⟨X,x⟩ := NetBuild.execute hd hn hv hp hm hg W S T U I D
+  obtain ⟨X,x⟩ := NetBuild.executeWide hd hn hv hp hm hg W S T U I D
   obtain ⟨A,zero⟩ := FlowReverse.zero d.wires.val x.words
     (fb := base q+16*q) (hi.of_le (by omega))
   obtain ⟨_,_,an,aw⟩ := preserve (N := A) hv g x.graph x.nodes x.wires
@@ -157,5 +157,10 @@ theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p 
       rw [b.frame _ (by omega),r.frame _ (.inl (by omega))]
       exact f.marks u
     · exact ⟨Y,_,ok,r,rev,b⟩
+
+theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p ≤ q)
+    (hm : Words (width q) M) (hg : GraphAt M a d (8*q)) (W S T U I D : Mask V) :
+    ∃ N, Computed q M N a d W S T U p I D :=
+  executeWide hd hn hv (by omega) hm hg W S T U I D
 
 end DFVS.Flat.NetFlow

@@ -1,0 +1,56 @@
+\subsection{Keeping the restoration archive during a search}\label{sec:workmemory}
+
+\leandef{Flat.WorkMemory.pair,Flat.WorkMemory.upper}
+The restoration archive and the flow arrays can both start
+at $43q^2$. We keep the archive in a lower bank and give
+the disjoint search its own addresses. Put $w=2\lfloor\log_2 q\rfloor+8$
+and $s=2^w$. For memories $M,A$ define
+\[
+  \operatorname{pair}_w(M,A)(z)=
+  \begin{cases}
+    M(z)&z<s,\\
+    A(z-s)&s\le z.
+  \end{cases}
+\]
+The contents in both banks fit $w$ bits. A program addressing
+both uses $w+1$ bits. This description requires no initialization
+of the upper bank.
+
+\begin{lemma}[Two views of memory]
+\leanstatement{Flat.WorkMemory.split,Flat.WorkMemory.shifted,Flat.WorkMemory.replace}
+If $N$ agrees with $M$ below $s$, it is the pair of $M$ and
+the memory $z\mapsto N(s+z)$. A block at $s+i$ becomes a
+block at $i$ in that second memory. Replacing a mask at
+$i$ with $i+q<s$ in the pair replaces only the lower mask.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WorkMemory.split,Flat.WorkMemory.shifted,Flat.WorkMemory.replace}
+For $z\ge s$ use $s+(z-s)=z$. For a block, read its $j$th
+word at $(s+i)+j=s+(i+j)$. The mask replacement tests
+$i\le z<i+q$ before testing the key. Every address that
+passes lies below $s$, where both versions read the same word.
+\end{proof}
+
+\leandef{Flat.WorkTransfer.Source,Flat.WorkTransfer.Sent,Flat.WorkTransfer.cost}
+At this point the diagonal records are at $8q$. The arc array
+starts at $i\ge8q$ and ends at $i+2m<s$. In restoration the
+first word of the current slot gives that end. The guess $I$
+is at zero and the remaining forbidden set $R$ at $5q$.
+
+\begin{lemma}[Preparing the upper bank]
+\leanstatement{Flat.WorkTransfer.execute}
+For a valid graph of volume at most $q$ with distinct keys
+below $q$, the three scans leave the lower bank unchanged.
+In the upper bank the graph at $8q$ is the original graph with
+$I$ isolated. The forbidden set is at $14q$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WorkTransfer.execute}
+Copy the $2n$ diagonal words to $s+8q$. Filter the archived
+arcs into the succeeding positions and scatter the bits of $R$
+to $s+14q$ using the lower diagonal. The packed graph ends
+by $s+10q$. The only words written are inherited keys and bits,
+so the upper bank still holds $w$-bit words. Split the memory
+by the preceding lemma. The three separate scans cost at most
+$(12n+2)+(16m+2)+(9n+2)$ before linking.
+\end{proof}

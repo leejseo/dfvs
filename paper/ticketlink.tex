@@ -1,0 +1,51 @@
+\subsection{Passing the proposal memory between tickets}\label{sec:ticketlink}
+
+\leandef{Flat.TicketLink.Worker,Flat.TicketLink.Step}
+Use the pair of the proposal memory and the optional answer
+as the worker state in Section~\ref{sec:ticketloop}.
+When the answer is absent a transaction performs the
+attempt of \lean{Flat.TicketSearch.Attempt} and returns the
+new memory and the indexed visit result. Once the answer is
+present each transaction preserves both components.
+
+\begin{proposition}[Counter and verifier together]
+\leanstatement{Flat.TicketLink.extend,Flat.TicketLink.measured,Flat.TicketLink.total}
+Suppose the search on a valid graph $d$ with forbidden
+mask $W$ and budget $b$ has a verification trace from
+memory $M$ to memory $N$. Put $h$ equal to the indexed
+count of $W$. For any bounded initial counter memory at
+width $4(h+b+1)+2$, the scheduled execution starts at
+$(M,\mathrm{none})$ and ends with memory $N$ and the
+indexed disjoint search result. The total of the row
+supply charge, the counter charge and the bill for the
+visits is at most $33$ times the indexed disjoint search
+time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.TicketLink.extend,Flat.TicketLink.measured,Flat.TicketLink.total}
+Induct on the verification trace. Its empty case yields
+the empty chain. A skipped ticket appends no changes to
+the worker state. In the remaining case the attempt gives
+the first transaction, and the tail starts with exactly
+its returned memory and accumulator. Thus the transactions
+form a chain ending with the specified last memory and the
+fold result (\lean{Flat.TicketLink.chain}). The indexed
+disjoint search counts $W$ and runs the branch generator
+with the absent answer. Its value is this fold by
+Theorem~\ref{thm:ticketprogram}. Apply the scheduled
+execution to the chain. The counter area can also start
+at any address satisfying the two bounds of
+Section~\ref{sec:ticketloop} (\lean{Flat.TicketLink.executeFrom}).
+
+Let $T$ be the indexed disjoint search time and $B$ the
+sum of indexed visit times on this schedule. The time
+$T_f$ of its branch generator is at most $T$.
+Section~\ref{sec:ticketsupply} bounds the row supply charge
+by $T_f-B$, which fits in the retained term $T-B$.
+Section~\ref{sec:ticketdigits} bounds the counter charge
+by $32(T_f-B)$. The verifier's bill is at most $33B$
+by \lean{Flat.TicketSearch.bill_le}. Their sum is therefore
+at most $33T$, including the retained term in place of the
+row supply charge. This is the comparison with the charge
+of \lean{Flat.TicketSearch.charge_le}.
+\end{proof}

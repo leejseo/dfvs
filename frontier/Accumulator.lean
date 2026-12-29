@@ -5,8 +5,8 @@ import Guesses
 
 A three-register program decides whether to visit the guard. Register 1
 holds the persistent flag. At the unique call port the continuation of
-the guard supplies its success bit in register 2. The payload stays in
-the indexed interface. Counter traces and controller traces share their
+the guard supplies its success bit in register 2. The payload stays at
+the live keys of bank 5q. Counter traces and controller traces share their
 memory at every visit.
 -/
 namespace DFVS.Flat.Accumulator
@@ -85,7 +85,7 @@ theorem charge_le (hd : d.Valid) (W : Mask V) (j z : ℕ) :
   split
   · simp
   · let f := d.saveFirst oracleFree W j
-    have ha := (SubsetLoop.accumulate hd W f none).2
+    have ha := Guesses.enum_le hd f none (d.vs.filter W) Indexed.zero
     have hf := Guesses.bill_le hd W j none (d.seq W)
     have hp := SubsetLoop.body_pos f none (d.seq W)
     have hb := SubsetLoop.body_le hd f none (d.vs.filter W) Indexed.zero
@@ -104,19 +104,14 @@ inductive Visit (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V)
       (go : Runs (width q) program (start M 1) ⟨1,regs M 1 1⟩ 1)
       (halt : step (width q) program ⟨1,regs M 1 1⟩ = .halt 1) :
       Visit q key d W g j I M M a a 1 1 2 0
-  | test {M N : Mem} {a : Option (Mask V)} {t answer : ℕ} {x : GuessGuard.Bank}
+  | test {M N : Mem} {a : Option (Mask V)}
       (go : Runs (width q) program (start M 0) ⟨2,regs M 0 0⟩ 1)
-      (hd : d.Valid) (guard : GuessGuard.Prepared q M N key d W g j I)
-      (scan : GuessGuard.Run (width q) 0 (GuessGuard.entry M d q g j) 14 x (14*d.vs.length+1))
-      (mem : x.mem = N) (count : x.count = (Indexed.read I).card)
-      (run : Cslib.WordRAM.run (width q) GuessGuard.program (GuessGuard.ram d)
-        ⟨0,(GuessGuard.entry M d q g j).data⟩ = some (answer,t))
-      (ret : Option (Mask V)) (c : ℕ) (bit : ℕ)
-      (reply : let y := GuessGuard.resume d I (GuessGuard.stored N q key) j x.count answer
-               ret = y.val ∧ c = y.time ∧ bit = flag ret)
+      (guard : GuessWork.Tested q M N key d W g j I)
+      (ret : Option (Mask V)) (bit : ℕ)
+      (reply : ret = (d.saveFirst oracleFree W j none I).val ∧ bit = flag ret)
       (copy : Runs (width q) program ⟨2,regs N 0 bit⟩ ⟨3,regs N bit bit⟩ 1)
       (halt : step (width q) program ⟨3,regs N bit bit⟩ = .halt bit) :
-      Visit q key d W g j I M N a ret 0 bit 3 (t+c)
+      Visit q key d W g j I M N a ret 0 bit 3 (GuessWork.charge d W j I)
 
 
 private theorem liftCall (hc : Guesses.Call q key d W g j M N a I) :
@@ -128,12 +123,8 @@ private theorem liftCall (hc : Guesses.Call q key d W g j M N a I) :
     subst N
     exact ⟨2,0,.skip (skip _ _).1 (skip _ _).2⟩
   | none =>
-    change d.Valid ∧ GuessGuard.Prepared q M N key d W g j I at hc
-    obtain ⟨t,answer,x,run,go,hmem,c,_,_,eq,_,_⟩ := hc.2.tryGuess hc.1
-    let a := GuessGuard.resume d I (GuessGuard.stored N q key) j x.count answer
     let b := (d.tryGuess oracleFree W j I).val
-    exact ⟨3,t+a.time,.test (request _ _) hc.1 hc.2 go hmem c run
-      b a.time (flag b) ⟨eq,rfl,rfl⟩ (accept _ _ _).1 (accept _ _ _).2⟩
+    exact ⟨3,_,.test (request _ _) hc b (flag b) ⟨rfl,rfl⟩ (accept _ _ _).1 (accept _ _ _).2⟩
 
 theorem Visit.correct (r : Visit q key d W g j I M N a b h k t n) (ha : h = flag a) :
     Guesses.Call q key d W g j M N a I ∧ b = (d.saveFirst oracleFree W j a I).val ∧
@@ -143,22 +134,15 @@ theorem Visit.correct (r : Visit q key d W g j I M N a b h k t n) (ha : h = flag
     cases a with
     | none => contradiction
     | some x => exact ⟨rfl,rfl,rfl,le_rfl,by decide,Nat.zero_le _⟩
-  | test go hd guard scan mem count run ret c bit reply copy halt =>
+  | test go guard ret bit reply copy halt =>
     cases a with
     | some X => contradiction
-    | none =>
-      obtain ⟨s',v',x',run',_,_,count',_,_,eq,le,_⟩ := guard.tryGuess hd
-      have e := Option.some.inj (run'.symm.trans run)
-      obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
-      obtain ⟨val,time,flagEq⟩ := reply
-      rw [count'.trans count.symm] at eq le
-      rw [time]
-      exact ⟨⟨hd,guard⟩,val.trans eq.symm,flagEq,by decide,le_rfl,le⟩
+    | none => exact ⟨guard,reply.1,reply.2,by decide,le_rfl,le_rfl⟩
 
 
 /-- The accumulator value and its hardware flag are separate indices.
 The last three indices count counter steps, controller steps including
-each halt, and the work of guards with their indexed continuations. -/
+each halt, and the work of guards with the ticket searches. -/
 inductive Trace (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V) (g j : ℕ) :
     State 7 → State 7 → Option (Mask V) → Option (Mask V) → ℕ → ℕ →
     List (Mask V) → ℕ → ℕ → ℕ → Prop where
@@ -167,12 +151,12 @@ inductive Trace (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V) (g
       (reset : Next (width q) SubsetLoop.program (atPC 0 N (4*q) e i c r) (atPC 1 N (4*q) e e c r)) :
       Trace q key d W g j (atPC 0 M (4*q) e i c r) (atPC 1 N (4*q) e e c r)
         a b h k [I] 1 t n
-  | raise {M : Mem} {e i c r u h : ℕ} {a : Option (Mask V)}
+  | raise {M : Mem} {e i c r u h : ℕ} {a : Option (Mask V)} (index : u < q)
       (run : Runs (width q) SubsetLoop.program (atPC 1 M (4*q) e (i+1) c r)
         (atPC 0 (Function.update M u 1) (4*q) e i u 0) 7) :
       Trace q key d W g j (atPC 1 M (4*q) e (i+1) c r)
         (atPC 0 (Function.update M u 1) (4*q) e i u 0) a a h h [] 7 0 0
-  | lower {M : Mem} {e i c r u h : ℕ} {a : Option (Mask V)}
+  | lower {M : Mem} {e i c r u h : ℕ} {a : Option (Mask V)} (index : u < q)
       (run : Runs (width q) SubsetLoop.program (atPC 1 M (4*q) e (i+1) c r)
         (atPC 1 (Function.update M u 0) (4*q) e i u 1) 7) :
       Trace q key d W g j (atPC 1 M (4*q) e (i+1) c r)
@@ -192,7 +176,7 @@ theorem Trace.bypass (r : Trace q key d W g j s u a b h k xs l t n) (ha : h = 1)
     cases call with
     | skip => exact ⟨rfl,rfl,rfl,rfl,.single reset⟩
     | test => contradiction
-  | raise run | lower run => exact ⟨rfl,ha,rfl,rfl,run⟩
+  | raise _ run | lower _ run => exact ⟨rfl,ha,rfl,rfl,run⟩
   | seq _ _ left right =>
     obtain ⟨rfl,f,l,rfl,a⟩ := left ha
     obtain ⟨rfl,g,r,rfl,b⟩ := right f
@@ -214,8 +198,8 @@ theorem Trace.correct (r : Trace q key d W g j s u a b h k xs l t n) (ha : h = f
   | visit read call reset =>
     obtain ⟨hc,rfl,hf,lo,hi,fee⟩ := call.correct ha
     exact ⟨.visit read hc reset,hf,lo,hi,by simpa [Guesses.bill] using fee⟩
-  | raise run => exact ⟨.raise run,ha,le_rfl,le_rfl,le_rfl⟩
-  | lower run => exact ⟨.lower run,ha,le_rfl,le_rfl,le_rfl⟩
+  | raise hu run => exact ⟨.raise hu run,ha,le_rfl,le_rfl,le_rfl⟩
+  | lower hu run => exact ⟨.lower hu run,ha,le_rfl,le_rfl,le_rfl⟩
   | seq _ _ left right =>
     obtain ⟨rl,f,ll,ul,cl⟩ := left ha
     obtain ⟨rr,g,lr,ur,cr⟩ := right f
@@ -232,8 +216,8 @@ theorem liftTrace
   | visit read call reset =>
     obtain ⟨t,n,go⟩ := liftCall call
     exact ⟨t,n,.visit read go reset⟩
-  | raise run => exact ⟨0,0,.raise run⟩
-  | lower run => exact ⟨0,0,.lower run⟩
+  | raise hu run => exact ⟨0,0,.raise hu run⟩
+  | lower hu run => exact ⟨0,0,.lower hu run⟩
   | seq _ _ left right =>
     obtain ⟨_,_,l⟩ := left
     obtain ⟨_,_,r⟩ := right
@@ -285,8 +269,8 @@ theorem of_resume (h : Guesses.Resume q key d W g j z M N) :
 theorem Resume.guesses (h : Resume q key d W g j z M N) :
     Guesses.Resume q key d W g j z M N := resume_iff.mp h
 
-theorem execute (hd : d.Valid) (hv : d.vol ≤ q) (hn : Keys.Names key q)
-    (hm : Words (width q) M) (hg : Block.HoldsList (8*q) (Induce.vertices key d) M)
+theorem execute {i : ℕ} (hd : d.Valid) (hv : d.vol ≤ q) (hn : Keys.Names key q)
+    (hm : Words (width q) M) (hg : WorkTransfer.Source q i M key d)
     (hz : BankAt M key Indexed.zero 0) (hw : BankAt M key W g)
     (lo : q ≤ g) (hi : g+q ≤ 3*q) (hj : j ≤ q) (z : ℕ) :
     ∃ N, Resume q key d W g j z M N ∧ WritesIn M N (4*q) (6*q) ∧
@@ -345,12 +329,12 @@ theorem Visit.bounded (r : Visit q key d W g j I M N a b h k t n) (hm : Words (w
   | skip =>
     have hs := Accumulator.bounded hm le_rfl le_rfl
     exact ⟨hs,hs,hs,le_rfl⟩
-  | test _ _ guard _ _ _ _ ret _ bit reply copy _ =>
+  | test _ guard ret bit reply copy _ =>
     have hb : k ≤ 1 := by
-      rw [reply.2.2]
+      rw [reply.2]
       cases b <;> simp [flag]
     have hs := Accumulator.bounded hm (Nat.zero_le _) (Nat.zero_le _)
-    have ht := Accumulator.bounded guard.fits (Nat.zero_le _) hb
+    have ht := Accumulator.bounded guard.words (Nat.zero_le _) hb
     exact ⟨hs,ht,copy.bounded ht,hb⟩
 
 /-- Counter and controller data at the common boundary stay bounded. -/
@@ -361,7 +345,7 @@ theorem Trace.bounded (r : Trace q key d W g j s u a b h k xs l t n)
   | visit _ call reset =>
     obtain ⟨_,_,hb,hk⟩ := call.bounded hs.2
     exact ⟨reset.bounded ⟨hs.1,hb.2⟩,hb,hk⟩
-  | raise run | lower run =>
+  | raise _ run | lower _ run =>
     have hu := run.bounded hs
     exact ⟨hu,Accumulator.bounded hu.2 ha ha,ha⟩
   | seq _ _ left right =>

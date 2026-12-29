@@ -1,0 +1,51 @@
+\subsection{Testing a deletion mask for cycles}\label{sec:checkcycle}
+
+\leandef{Flat.CheckCycle.offset,Flat.CheckCycle.Tested}
+For a proposed deletion mask $X$, the last test of
+\lean{Indexed.Data.checkSet} asks whether the pivot of $d$ with
+mask $X$ is absent. We use the empty-mask pivot of
+Section~\ref{sec:pivot} on the graph obtained by isolating $X$.
+Both graphs have the same vertex records. Only the arc array,
+starting at $i=8Q+2n$ for $n$ vertices, needs to be replaced.
+
+\begin{proposition}[Cycle test with restoration]
+\leanstatement{Flat.CheckCycle.agrees,Flat.CheckCycle.execute,Flat.CheckCycle.cost_le}
+Let $d$ be a valid graph with $n$ vertices, $m$ arcs, volume
+at most $Q$ and distinct keys below $Q$. Start with bounded
+words at the slot width, the graph at $8Q$ and $X$ in a bank
+with base $g$ satisfying $g+Q\le8Q$. The calls return one
+exactly when $d$ has no cycle avoiding $X$. They restore the
+graph and preserve $[0,8Q)$ and $[14Q,42Q^2)$. The final memory
+is bounded at the same width. The charge is at most
+$109n+127m+23$ instructions.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.CheckCycle.agrees,Flat.CheckCycle.execute,Flat.CheckCycle.cost_le}
+Write $d'$ for the result of isolating $X$. An arc of $d'$
+is precisely an arc of $d$ whose endpoints both lie outside
+$X$ (\lean{Indexed.Data.isolate_rel}). Thus $d'$ is acyclic
+exactly when deleting $X$ breaks every cycle of $d$. Applying
+\lean{Indexed.Data.Valid.pivot} twice proves equality of the
+two absence bits. The test needs only this bit.
+
+Use Section~\ref{sec:guessisolate} to write the $m'$ surviving
+arcs at $10Q$. Copy the $m$ original arcs from $i$ to $12Q$,
+then copy the surviving arcs from $10Q$ to $i$.
+Since $m'\le m$ and $i+2m\le10Q$, each copy has disjoint
+source and destination. The vertex records followed by these
+$m'$ pairs represent $d'$ (\lean{Flat.CheckCycle.join}).
+The pivot computation on $d'$ writes only at or above $43Q^2$.
+The saved array therefore remains intact and can be copied
+back to $i$. These address ranges also give the two preserved
+intervals. Each copy preserves boundedness of memory words.
+
+\leandef{Flat.CheckCycle.word,Flat.CheckCycle.cost}
+The pivot word is zero for an absent pivot and otherwise
+one plus a vertex key, at most $Q$. Supply it to the two-step
+test of \lean{Flat.RegionTest.decode}. Its return value is the
+required absence bit. The isolation scan costs at most $16m+2$,
+the two copies of the original array cost $12m+2$ each, and
+the shorter copy costs $12m'+2$. The pivot charge is at most
+$109n+75m'+13$ by \lean{Flat.Pivot.charge_detail}. Adding the
+two final instructions and using $m'\le m$ gives the claim.
+\end{proof}

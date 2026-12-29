@@ -30,12 +30,12 @@ inductive Trace (q : ℕ) (key : V → ℕ) (f : A → Mask V → Code A)
       (reset : Next (width q) program (atPC 0 N (4*q) e j c d) (atPC 1 N (4*q) e e c d)) :
       Trace q key f act (atPC 0 M (4*q) e j c d) (atPC 1 N (4*q) e e c d)
         a (f a x).val [x] 1
-  | raise {M : Mem} {e j c d u : ℕ} {a : A}
+  | raise {M : Mem} {e j c d u : ℕ} {a : A} (index : u < q)
       (run : Runs (width q) program (atPC 1 M (4*q) e (j+1) c d)
         (atPC 0 (Function.update M u 1) (4*q) e j u 0) 7) :
       Trace q key f act (atPC 1 M (4*q) e (j+1) c d)
         (atPC 0 (Function.update M u 1) (4*q) e j u 0) a a [] 7
-  | lower {M : Mem} {e j c d u : ℕ} {a : A}
+  | lower {M : Mem} {e j c d u : ℕ} {a : A} (index : u < q)
       (run : Runs (width q) program (atPC 1 M (4*q) e (j+1) c d)
         (atPC 1 (Function.update M u 0) (4*q) e j u 1) 7) :
       Trace q key f act (atPC 1 M (4*q) e (j+1) c d)
@@ -59,7 +59,7 @@ theorem Trace.bounded {s t : State 7} {n : ℕ} (r : Trace q key f act s t a b x
     t.data.Bounded (width q) := by
   induction r with
   | visit _ h next => exact next.bounded ⟨hs.1,call _ _ _ _ h hs.2⟩
-  | raise run | lower run => exact run.bounded hs
+  | raise _ run | lower _ run => exact run.bounded hs
   | seq _ _ left right => exact right (left hs)
 
 variable [DecidableEq V]
@@ -147,8 +147,8 @@ theorem loop (Safe : Mem → Prop)
       rw [show N z = T z from Function.update_of_ne eq _ _,rt z h,
         show U z = P z from Function.update_of_ne eq _ _,lp z h]
     refine ⟨N,key v,1,?_,stable T _ 0 st hv (.inl rfl),restore⟩
-    have l := left.seq (.raise (SubsetLoop.up lo fj pj p₀))
-    have r := right.seq (.lower (SubsetLoop.down lo fj tj t₁))
+    have l := left.seq (.raise hv (SubsetLoop.up lo fj pj p₀))
+    have r := right.seq (.lower hv (SubsetLoop.down lo fj tj t₁))
     simpa only [List.append_nil,Indexed.Data.order,List.length_cons,time,y,mid,
       List.foldl_append] using l.seq r
 

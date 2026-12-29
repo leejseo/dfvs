@@ -1,0 +1,55 @@
+\subsection{Counting a proposed set and checking the forbidden vertices}\label{sec:checkmask}
+
+\leandef{Flat.CheckMask.program,Flat.CheckMask.entry}
+Let $X$ be the proposed deletion mask and $W$ the forbidden
+mask. The first two tests of \lean{Indexed.Data.checkSet}
+count the selected vertices and check $X\subseteq V\setminus W$.
+We compute both quantities in a single pass over the diagonal
+pairs. We read the pairs from right to left, in the order of
+the two indexed folds.
+
+\begin{proposition}[Simultaneous mask tests]
+\leanstatement{Flat.CheckMask.execute,Flat.CheckMask.Checked.accepts,Flat.CheckMask.memory}
+Let $d$ have $n$ vertices, volume at most $Q$, distinct keys
+$h(v)<Q$ and graph records starting at $8Q$. Suppose that
+the bits of $X$ and $W$ at $v$ are stored at $h(v)+A$ and
+$h(v)+B$, respectively. Let $k\le Q$ and suppose the initial
+memory and $A+Q,B+Q,8Q+2n$ fit the word width.
+The program halts in exactly $11n+3$ instructions, leaving
+memory unchanged throughout. Register 7 contains the indexed
+count and register 8 the indexed subset bit. The return word
+is one precisely when the count is at most $k$ and the subset
+bit is one. Otherwise it is zero.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.CheckMask.execute,Flat.CheckMask.Checked.accepts,Flat.CheckMask.memory}
+The program has fourteen instructions on eleven registers
+(\lean{Flat.CheckMask.fixed}). The unread interval initially
+runs from $8Q$ to $8Q+2n$, excluding the upper endpoint.
+The count starts at zero and the subset bit at one.
+Suppose the two registers hold $c,z$ after a suffix of the
+list has been read. Test the cursor and subtract two, then
+load the next key. Two address additions and two further
+loads give the bits $x=X(v)$ and $y=W(v)$.
+
+Add $x$ to $c$, take the bitwise conjunction of $x$ and $y$,
+and subtract this bit from $z$ with truncation at zero.
+A jump completes the eleven instructions of the iteration
+(\lean{Flat.CheckMask.visit}). The new flag is one exactly
+when $z=1$ and either $x=0$ or $y=0$. Hence the two new
+register values are the fold values for the suffix extended
+by $v$. Induction on the vertex list gives both indexed
+results, including the count when the subset test fails
+(\lean{Flat.CheckMask.scan}, \lean{Flat.CheckMask.clear_eq}).
+
+All loads are within the specified bounds, and the count
+never exceeds $n$. The remaining arithmetic on flags produces
+bits. The word bound holds at every reachable state
+(\lean{Flat.CheckMask.Checked.bounded}). No instruction writes
+to memory, so induction on the run gives the memory assertion.
+The final cursor test, the comparison of $k$ with the count,
+and the halt take three instructions. An excessive count
+selects the zero register, and otherwise the halt returns
+register 8. The total is at most three times the sum of the
+two indexed times, each $2n+1$ (\lean{Flat.CheckMask.time_le}).
+\end{proof}

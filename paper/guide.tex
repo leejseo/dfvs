@@ -192,9 +192,13 @@ At a join, Restoration supplies the complete sequence of
 memory states. Reinsert, Isolate and GuessInput prepare the
 calls. SubsetLoop and Interleave describe the counter and
 its visits. GuessGuard runs the test and Guesses connects
-the residual computation to Accumulator. Ascent and Budgets
-control the reverse traversal and the retries. Publish writes
-the returned masks in vertex order. The test files
+the residual computation to Accumulator. LinkTransfer passes
+the filtered graph to the disjoint search. TicketLoop visits
+the tickets. WalkRun handles their cut and selection requests.
+CheckSet verifies a proposal, and GuessWork returns the answer
+to the subset counter. Scatter copies the first success to the
+output bank. Ascent and Budgets control the reverse traversal
+and the retries. The test files
 run the programs on the CSLib interpreter. Their drivers
 supply register arguments at the same call boundaries as in
 the proofs.

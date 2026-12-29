@@ -5,49 +5,62 @@ Let $W$ be the enlarged mask and $j$ the current budget.
 If the insertion test succeeds, the mask is already the answer.
 Otherwise use the list at $4Q$ and the counter at zero.
 The accumulator is initially empty. At each visit with no saved
-answer we run the test of the preceding subsection. Once an
-answer is saved, all later visits keep it and leave memory alone.
+answer run the test in Section~\ref{sec:guesswork}. Once an
+answer is saved, later visits leave memory alone.
 
 \begin{proposition}[Guesses in the working memory]
-\leanstatement{Flat.Guesses.execute,Flat.Guesses.Call.test,Flat.Guesses.first_eq}
-With the input of Section~\ref{sec:guessinput} and $j\le Q$,
-the visits give the value of \lean{Indexed.Data.compressKnown}
-when compression is needed. Their final memory agrees with the
-initial one outside $[4Q,6Q)$. All words fit.
+\leanstatement{Flat.Guesses.execute,Flat.Guesses.Call.test,Flat.Guesses.Resume.output}
+With the inputs of Section~\ref{sec:guessinput}, the arc
+records of Section~\ref{sec:workmemory} and $j\le Q$, the
+visits give the value of \lean{Indexed.Data.compressKnown}
+whenever compression is needed. On success the answer is
+at $5Q$. The final lower memory agrees with the initial
+one outside $[4Q,6Q)$. All words fit.
 \end{proposition}
 \begin{proof}
-\leanproof{Flat.Guesses.execute,Flat.Guesses.Call.test,Flat.Guesses.first_eq}
+\leanproof{Flat.Guesses.execute,Flat.Guesses.Call.test,Flat.Guesses.Resume.output}
 The invariant of Section~\ref{sec:interleave} consists of the
-diagonal records, the enlarged mask and the word bound
-(\lean{Flat.Guesses.Safe}). A bit change below $Q$ preserves it.
-The test writes only in $[5Q,6Q)$, so it preserves the same
-invariant. Its return flag, count and residual bank determine
-the indexed continuation. The accumulator therefore makes
-the update \lean{Indexed.Data.saveFirst} at each visit.
-The fold over these visits is exactly indexed compression
-by \lean{Indexed.Data.Valid.subsets}. The accumulator and the
-remaining disjoint search still use indexed operations.
+diagonal records, the archived arcs and their end bound, the
+enlarged mask and the word bound (\lean{Flat.Guesses.Safe}).
+Changing a bit below $Q$ preserves these data. In the lower
+memory the call writes only in $[5Q,6Q)$. The guard's return
+flag, count and residual bank determine the continuation.
+By Section~\ref{sec:guesswork} each call implements the update
+\lean{Indexed.Data.saveFirst}. The fold over these visits is
+indexed compression (\lean{Flat.Guesses.first_eq}).
+
+Induct on the counter trace, requiring the answer at $5Q$
+whenever the incoming accumulator is full. A successful call
+establishes this condition. Every later visit skips the call,
+and every carry changes a cell below $Q$, preserving the saved
+mask. Concatenation passes the condition through the intermediate
+memory (\lean{Flat.Guesses.keeps}).
 \end{proof}
 
 \begin{lemma}[Cost of the visits]
-\leanstatement{Flat.SubsetLoop.accumulate,Flat.Guesses.bill_le,Flat.Guesses.charge_le}
-For a valid graph and any trial budget, the total charge for
-listing the keys, advancing the counter and testing the guesses
-is at most forty times the indexed continuation cost after the
-insertion test.
+\leanstatement{Flat.Guesses.enum_le,Flat.Guesses.bill_le,Flat.Guesses.charge_le}
+Listing the keys, advancing the counter and testing the guesses
+cost at most forty times the indexed continuation after the
+insertion test. This allowance also covers three controller
+instructions per visit.
 \end{lemma}
 \begin{proof}
-\leanproof{Flat.SubsetLoop.accumulate,Flat.Guesses.bill_le,Flat.Guesses.charge_le}
-Let $C$ be the indexed compression time, and let $B$ be the sum
-of the indexed update times at the successive accumulator values.
-Induction over the list, splitting the sum at the two runs of
-each tail, gives $2^s\le B\le C$. The lower bound counts one
-return per visit. For the upper bound we omit the cost of
-materializing intermediate masks and the cost of calls
-(\lean{Flat.SubsetLoop.body_pos}, \lean{Flat.SubsetLoop.body_le}).
-The counter and $B$ together cost at most $16C$.
-Each actual test and its remaining indexed work cost at most
-four times its update. A saved answer costs one to retain.
-The total is thus at most $20C+16C+3B\le40C$, including the
-listing. An immediate success costs just one return.
+\leanproof{Flat.Guesses.enum_le,Flat.Guesses.bill_le,Flat.Guesses.charge_le}
+Let $B$ be the sum of the indexed update times at the actual
+accumulator values, $E$ the indexed enumeration time excluding
+the initial listing, and $s$ the length of the list. Each
+tested call costs at most 33 times its update. A saved answer
+costs one to retain. If $K(s)$ is the counter cost, including
+its halt, we claim
+\[
+              K(s)+33B+3\cdot2^s\le40E .
+\]
+At $s=0$ there is one update, $E=B\ge1$ and $K(0)=3$.
+For a nonempty list apply the induction hypothesis twice on
+the tail, passing the first accumulator result to the second
+enumeration. Add the inequalities. The update sums concatenate
+and $K(s+1)=2K(s)+12$. The two additional indexed binds
+alone cover the extra twelve instructions. Finally the listing
+costs $8n+3s+3\le 6(2n+1)$, and the indexed listing takes
+$2n+1$. An immediate acceptance requires only one return.
 \end{proof}

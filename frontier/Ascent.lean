@@ -242,7 +242,7 @@ theorem port (a : Applied q key i h j M N d X v t) :
       N = Restoration.delivered q g B key d X v j ∧
       Restoration.Delivery q g B N key d X v j ∧
       (Reinsert.resume oracleFree d W j z).val = (insert d X v j).1 ∧
-      Reinsert.insertTime d X v + Accumulator.charge d W j z + Publish.cost d ≤ t := by
+      Reinsert.insertTime d X v + Accumulator.charge d W j z + Restoration.deliverTime d ≤ t := by
   intro g W z
   obtain ⟨T,prep,go,mem,_,wt,⟨B,ret,out,delivery⟩,agree,_,time⟩ := a.run
   rw [mem] at agree time

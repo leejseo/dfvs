@@ -354,9 +354,9 @@ theorem Written.bounded (h : Written w q c M N a d W S T U p I D) {s : State 17}
     (go : Runs w program (entry M q c p d) s t) : s.data.Bounded w :=
   go.bounded h.initial
 
-theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hm : Words w M)
+theorem executeWide (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hm : Words w M)
     (hg : GraphAt M a d (8*q)) (hw : BankAt M a W 0) (hs : BankAt M a S q)
-    (ht : BankAt M a T (2*q)) (hu : BankAt M a U (3*q)) (hp : p ≤ q)
+    (ht : BankAt M a T (2*q)) (hu : BankAt M a U (3*q)) (hp : p ≤ 2*q)
     (hi : BankAt M a I (4*q)) (hd' : BankAt M a D (5*q)) (lo : 14*q ≤ c)
     (hf : Fits w (c+12*q)) :
     ∃ N, Written w q c M N a d W S T U p I D := by
@@ -381,5 +381,13 @@ theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hm : Wo
   refine Block.HoldsList.frame hg (fun l _ h => frame l (.inl ?_))
   rw [Induce.length_pack] at h
   omega
+
+theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hm : Words w M)
+    (hg : GraphAt M a d (8*q)) (hw : BankAt M a W 0) (hs : BankAt M a S q)
+    (ht : BankAt M a T (2*q)) (hu : BankAt M a U (3*q)) (hp : p ≤ q)
+    (hi : BankAt M a I (4*q)) (hd' : BankAt M a D (5*q)) (lo : 14*q ≤ c)
+    (hf : Fits w (c+12*q)) :
+    ∃ N, Written w q c M N a d W S T U p I D :=
+  executeWide hd hn hv hm hg hw hs ht hu (by omega) hi hd' lo hf
 
 end DFVS.Flat.NetVertex

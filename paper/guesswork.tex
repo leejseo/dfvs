@@ -1,0 +1,61 @@
+\subsection{Returning the answer to the subset counter}\label{sec:guesswork}
+
+\leandef{Flat.GuessWork.Search,Flat.GuessWork.Counters,Flat.GuessWork.Return}
+The guard leaves $R=W\setminus I$ at $5q$. Once the search has
+finished we can reuse those cells. Its private counter rows and
+the graph memory can each start with arbitrary bounded contents.
+The counter and the search agree on the ticket, the incoming
+and outgoing answer and the two endpoint memories at each visit.
+
+\begin{proposition}[Memory after a guess]
+\leanstatement{Flat.GuessWork.execute,Flat.GuessWork.resume,Flat.GuessWork.merge}
+Use the archived graph of Section~\ref{sec:workmemory}, a valid
+input of volume at most $q$, distinct keys below $q$ and a
+trial budget $j\le q$. Suppose $W$ is at $g$ with
+$q\le g\le 2q$, and $I$ at zero. Starting with bounded words,
+the call returns bounded words and can change the lower memory
+only in $[5q,6q)$. On success this bank holds the mask returned
+by \lean{Indexed.Data.tryGuess}.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.GuessWork.execute,Flat.GuessWork.resume,Flat.GuessWork.merge}
+Run the guard. It leaves the guess and the archived graph intact.
+If the flag is zero, there is no payload. If it is one, write
+$I\cup I$ at $5q$. Otherwise the transfer program starts with
+$q,n,m,i,w$ in its five input registers
+(\lean{Flat.GuessWork.header}, \lean{Flat.GuessWork.bounded}).
+Its upper graph and forbidden set meet the hypotheses of
+Section~\ref{sec:ticketsearch}. Take budget $j-|I|$ and run
+the ticket program. The counter trace uses exactly the same
+worker transactions (\lean{Flat.TicketLink.extend}).
+
+On failure leave the lower memory as it stands. On success
+the upper bank has $Y$ at zero, so the combined memory has
+$Y$ at $2^w$. Use \lean{Flat.GuessUnion.execute_of_fits}
+with destination $5q$ and source $2^w$. The union scan
+preserves all other cells, including the holes between live
+keys. By \lean{Flat.GuessUnion.Written.memory} and
+\lean{Flat.WorkMemory.replace}, the new lower memory is the
+specified replacement by $I\cup Y$. These are precisely the
+three branches of the indexed continuation.
+\end{proof}
+
+\begin{lemma}[Charge for a guess]
+\leanstatement{Flat.GuessWork.charge_le}
+The scan, the linked transfer when used, the disjoint search
+and the union cost at most 33 times the indexed guess time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.GuessWork.charge_le}
+The guard costs at most $14n+5$. Allow one step after rejection
+or $10n+2$ for an immediate copy. In the remaining case, let $m'$
+be the number of surviving arcs and $D$ the indexed disjoint
+time. Add
+\[
+ (42n+24m+8m'+59)+33D+(10n+2)+2 .
+\]
+The union allowance covers failure too. Use $m'\le m$ and
+the indexed charges $8n+8$ before the continuation, $2m+3$
+for isolation, $D$ for the search and two binds. Multiplication
+by 33 suffices even before charging the indexed union.
+\end{proof}

@@ -1,0 +1,46 @@
+\subsection{Accepting a ticket's proposed set}\label{sec:checkset}
+
+\leandef{Flat.CheckSet.Tested,Flat.CheckSet.program,Flat.CheckSet.entry}
+The indexed verifier returns either the proposed mask $X$ or
+no mask. Since $X$ is already stored, the two cases can be
+distinguished by one bit. We use the count and disjointness
+test of Section~\ref{sec:checkmask} and the cycle test of
+Section~\ref{sec:checkcycle} on the same graph.
+
+\begin{proposition}[Verification of a proposed set]
+\leanstatement{Flat.CheckSet.agrees,Flat.CheckSet.execute,Flat.CheckSet.charge_le}
+Use the graph, key and memory hypotheses of
+Section~\ref{sec:checkcycle}. Suppose $k\le Q$, the bank
+of $X$ ends at or below $8Q$, and the exclusive end of the
+bank of $W$ fits the slot width. The calls return
+the presence bit of \lean{Indexed.Data.checkSet} on $(W,k,X)$.
+On acceptance the indexed result is $X$. The final memory
+has bounded words and retains the graph and the intervals
+$[0,8Q)$ and $[14Q,42Q^2)$. In particular this preserves $X$
+and also $W$ when stored at $14Q$. The charge is at most
+fifteen times the indexed verification time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.CheckSet.agrees,Flat.CheckSet.execute,Flat.CheckSet.charge_le}
+The first scan returns the bit for $\card X\le k$ and
+$X\cap W=\varnothing$, leaving memory unchanged. The second
+test thus starts with the same graph and mask and returns the
+bit for absence of a cycle avoiding $X$. It preserves the
+stated intervals and restores the graph. Both tests run even
+if the first bit is zero, as in the indexed verification.
+Load the two result bits into registers zero and one at entry
+to the final program. A bitwise conjunction followed by a halt
+returns one exactly when all three conditions hold
+(\lean{Flat.CheckSet.verdict}). This is precisely the case
+in which the indexed verifier returns $X$.
+
+\leandef{Flat.CheckSet.charge}
+The first scan costs $11n+3$ instructions. Adding the cycle
+test and the two final instructions gives at most
+$120n+127m+28$. For the indexed lower bound, counting and
+the subset test each take $2n+1$ transitions. The pivot still
+uses the full walk network, with dimensions independent of $X$.
+Including the continuation steps gives at least
+$50n+9m+44$ transitions (\lean{Flat.CheckSet.lower}).
+Multiplying this bound by fifteen covers the stated charge.
+\end{proof}

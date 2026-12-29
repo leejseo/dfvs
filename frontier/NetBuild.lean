@@ -56,7 +56,7 @@ structure Built (q : ℕ) (M N : Mem) (a : V → ℕ) (d : Indexed.Data V)
     NetVertex.Written (width q) q (wireBase q) Y Z a d W S T U p I D ∧
     NetArc.Written (width q) q (wireBase q+12*d.vs.length) Z N a d p
 
-theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p ≤ q)
+theorem executeWide (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p ≤ 2*q)
     (hm : Words (width q) M) (hg : GraphAt M a d (8*q)) (W S T U I D : Mask V) :
     ∃ N, Built q M N a d W S T U p I D := by
   have hq : 0 < q := lt_of_lt_of_le (Nat.succ_pos _) hv
@@ -69,7 +69,7 @@ theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p 
   obtain ⟨X,x⟩ := NetMasks.execute hd hn hv hm hg W S T U I D
   obtain ⟨Y,y⟩ := NetNodes.execute hd hn hv x.words x.graph low
     (high.of_le (by unfold wireBase; omega))
-  obtain ⟨Z,z⟩ := NetVertex.execute hd hn hv y.words y.graph
+  obtain ⟨Z,z⟩ := NetVertex.executeWide hd hn hv y.words y.graph
     (x.w.frame hn.lt (y.frame.keep (.inl (by omega))))
     (x.s.frame hn.lt (y.frame.keep (.inl (by omega))))
     (x.t.frame hn.lt (y.frame.keep (.inl (by omega))))
@@ -81,7 +81,7 @@ theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p 
     omega
   have gz : GraphAt Z a d (8*q) :=
     Block.HoldsList.frame y.graph (fun i _ h => z.frame i (.inl (by omega)))
-  obtain ⟨N,n⟩ := NetArc.execute hd hn hv hp z.words gz (by omega :
+  obtain ⟨N,n⟩ := NetArc.executeWide hd hn hv hp z.words gz (by omega :
     14*q ≤ wireBase q+12*d.vs.length) (high.of_le (by omega))
   refine ⟨N,n.words,n.graph,?_,?_,?_,X,Y,Z,x,y,z,n⟩
   · have h : 42*(q*q) ≤ Pivot.base q := by unfold Pivot.base; omega
@@ -100,6 +100,11 @@ theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p 
     intro i _ hi
     rw [NetVertex.length_records] at hi
     exact n.frame i (.inl hi)
+
+theorem execute (hd : d.Valid) (hn : Keys.Names a q) (hv : d.vol ≤ q) (hp : p ≤ q)
+    (hm : Words (width q) M) (hg : GraphAt M a d (8*q)) (W S T U I D : Mask V) :
+    ∃ N, Built q M N a d W S T U p I D :=
+  executeWide hd hn hv (by omega) hm hg W S T U I D
 
 variable [DecidableEq V]
 

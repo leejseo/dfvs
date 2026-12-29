@@ -1,0 +1,57 @@
+\subsection{Saving the arcs during a separator search}\label{sec:cutstage}
+
+\leandef{Flat.CutStage.Saved,Flat.CutStage.Stable}
+A separator search uses the graph obtained by isolating a set $C$
+of already deleted vertices. The graph keeps its vertex list.
+We save only the arcs. As before, assume a valid input $d$ with
+$n$ vertices, $m$ arcs, $n+m+1\le Q$, distinct keys below $Q$,
+bounded initial words and graph records starting at $8Q$. Write
+$A=43Q^2$. For the duration of the search we require preservation
+of $[10Q,A)$, which includes the saved arcs.
+
+\begin{lemma}[Installing and restoring the arc list]
+\leanstatement{Flat.CutStage.install,Flat.CutStage.restore,Flat.CutStage.paid}
+We can install the isolated graph at $8Q$ and restore the original
+graph after a calculation that preserves the diagonals, the saved
+arcs and the word bound. Both transfers preserve $[14Q,42Q^2)$.
+Restoration also preserves all banks below $8Q$. If $m'$ arcs
+survive isolation, the combined allowance for the two transfers
+is $6n+40m+12m'+10\le 30(2m+3)+6n$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.CutStage.install,Flat.CutStage.restore,Flat.CutStage.paid}
+Publish $C$ at base zero. The original arc list starts at
+$8Q+2n$ and ends by $10Q$. Copy its $2m$ words to $10Q$.
+Read the original list once more, copying a pair to a third
+array at $12Q$ exactly when both endpoint bits are zero
+(\lean{Flat.GuessIsolate.execute}). This preserves the order
+of the surviving arcs. Copy the resulting $2m'$ words to
+$8Q+2n$. Together with the unchanged diagonals they represent
+the indexed isolated graph. The three arc arrays occupy
+disjoint intervals below $14Q$ since $m'\le m\le Q$.
+After the calculation, copy the saved $2m$ words back to
+$8Q+2n$. The original arc list again follows the diagonals.
+
+Publication costs $6n+2$. The two transfers of the original
+list cost $12m+2$ each. Filtering costs at most $16m+2$,
+and the copy of the surviving list costs $12m'+2$.
+Summing and using $m'\le m$ gives the bound. The indexed
+isolation time is $2m+3$.
+\end{proof}
+
+\begin{lemma}[Memory retained by a side query]
+\leanstatement{Flat.CutStage.far_frame,Flat.CutStage.Saved.frame}
+A query of Section~\ref{sec:farside} preserves $[10Q,A)$
+and leaves the exclusion mask $D$ at base $5Q$. In particular
+the original arcs remain available after any sequence of such
+queries.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.CutStage.far_frame,Flat.CutStage.Saved.frame}
+The six input banks are written below $6Q$, with $D$ in the
+last bank. Network construction after publication, clearing
+the flow array and both searches write only at or above $A$.
+The final scan, when required, writes below $Q$. Thus $D$
+survives even when the query fails. The saved list lies in
+$[10Q,12Q)$ and $12Q\le A$, so it survives by transitivity.
+\end{proof}

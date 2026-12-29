@@ -1,0 +1,60 @@
+\subsection{Computing the maximum words}\label{sec:ticketsupply}
+
+\leandef{Flat.TicketSupply.Writer,Flat.TicketSupply.row,Flat.TicketSupply.supply}
+For a fixed profile the digit maxima are independent of
+the accumulator. We compute them once in an indexed pass
+over the same key lists as the ticket generator. Each routine
+accepts a list suffix and prepends its own contribution.
+The controller of Section~\ref{sec:mixed} receives the resulting
+words in order. Computing the words and storing them are
+charged separately.
+
+\begin{lemma}[Cost of supplying the rows]
+\leanstatement{Flat.TicketSupply.supply_val,Flat.TicketSupply.supply_time,Flat.TicketSupply.setup_paid}
+For every profile the indexed pass returns precisely the
+maxima of its ticket layout. Charge two units for the outer
+maxima, a parser call for every code, and the pass including
+profile preparation for every accepted code. Their total
+$A$ satisfies $A+B(s,\mathcal L)\le T_f$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.TicketSupply.supply_val,Flat.TicketSupply.supply_time,Flat.TicketSupply.setup_paid}
+We prove two assertions together. The pass prepends the
+correct maximum row to any suffix. Its time plus the cost
+of the visits is at most the indexed generator time.
+For a digit, compute the radix $n$, subtract one and prepend
+the result. This takes three transitions beyond the radix
+computation. The generator binds the radix and runs a
+countdown with $n$ binds and a final return, which supplies
+at least these three transitions since $n\ge1$
+(\lean{Flat.TicketSupply.Builds.radix}).
+
+\leandef{Flat.TicketSupply.Builds,Flat.TicketSupply.digit,Flat.TicketSupply.pair}
+For a product, run the pass for the second factor first
+and pass its result as the suffix for the first. This
+produces the concatenation in the desired order. In the
+generator the outer loop covers the first pass, together
+with all the calls to the inner loop. Each inner loop
+covers the second pass and its own visits. There is at
+least one outer value, so one such contribution suffices
+for the second pass. The step entering that inner loop
+covers the bind between the passes
+(\lean{Flat.TicketSupply.Builds.combine}).
+
+The empty table just returns its suffix. This costs one
+transition, covered by the step of the empty-table
+generator. Apply the product argument along the keys
+and add the same key-list computation to both times
+(\lean{Flat.TicketSupply.Builds.onTable}).
+The three ticket fields use these rules with the radix
+routines of Lemma~\ref{lem:ticketwork}. Starting with the
+empty suffix and including profile preparation on both
+sides proves the assertions for one profile.
+
+At a rejected code the only contribution to the pass is
+the parser call. At an accepted code add the preceding
+bound. Summing in countdown order gives the claim, since
+the two additional transitions per outer iteration cover
+the two units for the outer maxima and there is at least
+one outer iteration (\lean{Flat.TicketSupply.all_codes}).
+\end{proof}

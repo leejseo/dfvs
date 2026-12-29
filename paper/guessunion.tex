@@ -1,0 +1,67 @@
+\subsection{Writing the answer to a successful guess}\label{sec:guessunion}
+
+\leandef{Flat.GuessUnion.program,Flat.GuessUnion.entry}
+Suppose a guess $I$ passes the intersection test of
+Section~\ref{sec:guessguard}. An immediate success returns $I$.
+If a disjoint call returns a mask $Y$, the answer is $I\cup Y$.
+We use the same instruction sequence in both cases, taking $Y=I$
+on immediate success.
+
+\begin{lemma}[Union at the live keys]
+\leanstatement{Flat.GuessUnion.execute_of_fits,Flat.GuessUnion.immediate,Flat.GuessUnion.Written.memory}
+Let the valid graph have $n$ vertices, volume at most $q$ and
+distinct keys $a(v)<q$. Its diagonal records start at $8q$.
+The intersection bank starts at zero and the answer bank at $c$,
+where $q\le c$ and $c+q\le 8q$.
+Suppose the initial memory words fit the word width. For a disjoint
+answer, let $Y$ be stored at $b\ge 10q$ with $b+q$ fitting the
+width. For immediate success take $b=0$ and the slot width.
+For example, $c=3q$ gives the special case of
+\lean{Flat.GuessUnion.immediate}. The counter uses $c=5q$.
+In either case a fixed program writes the union at the live keys
+of the answer bank, preserves every other word and returns one
+after exactly $10n+2$ instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.GuessUnion.execute_of_fits,Flat.GuessUnion.immediate,Flat.GuessUnion.Written.memory}
+The program has eleven instructions and nine registers
+(\lean{Flat.GuessUnion.fixed}). The first three instructions test
+the cursor against $8q+2n$, load the first key of a diagonal record
+and advance by two. For a key $u$, a load at $u$, an addition and
+a load at $u+b$ supply the two bits. Bitwise OR computes their
+union. An addition, a store at $u+c$ and a jump complete the
+iteration (\lean{Flat.GuessUnion.record}). When $b=0$ the two
+loads read the same bit. All addresses and the cursor are bounded
+by $\max(10q,b+q)$. The run preserves the word bounds
+(\lean{Flat.GuessUnion.Written.bounded}).
+
+Each store misses both inputs and all unread records. Injectivity
+of the keys and the absence of repeated vertices ensure that no
+later store changes the new bit. Induction over the diagonal
+records gives the claimed memory, including the unused words in
+the answer bank (\lean{Flat.GuessUnion.scan}). The final cursor
+test and halt cost two instructions.
+\end{proof}
+
+\begin{proposition}[Cost of writing a successful answer]
+\leanstatement{Flat.GuessUnion.Written.combine,Flat.GuessUnion.cost_le,Flat.GuessUnion.success_le}
+For a disjoint answer the mask read from the answer bank agrees
+with the result of \lean{Flat.GuessGuard.combine}, and the scan
+costs at most five times its indexed charge. On either successful
+branch the scan and the full charge of Section~\ref{sec:guessguard}
+together cost at most three times the indexed cost of the guess.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.GuessUnion.Written.combine,Flat.GuessUnion.cost_le,Flat.GuessUnion.success_le}
+The indexed materialization preserves $I\cup Y$ on a valid graph,
+so decoding the words equal to one gives the same answer.
+Materialization, the bind and the return cost $2n+3$
+(\lean{Flat.GuessUnion.combine_time}), and $10n+2\le 5(2n+3)$.
+If $T$ denotes the indexed continuation cost, a nonzero guard
+flag gives indexed time $8n+8+T$ by
+\lean{Flat.GuessGuard.agreement}. Even retaining all of $T$,
+the two scans cost at most
+\[
+ (14n+5)+T+(10n+2)\le 3(8n+8+T).
+\]
+\end{proof}

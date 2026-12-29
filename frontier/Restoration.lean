@@ -1,5 +1,4 @@
 import Guesses
-import Publish
 import Isolate
 import Replies
 
@@ -9,7 +8,7 @@ import Replies
 Extract the live keys once and save all the graphs once. Every budget
 uses this read-only archive. The two result banks alternate on the
 way back. The subset loop restores its zero bank after the final carry.
-The publication loop writes the returned bits at the live keys. The control of the trial loop is charged separately.
+A successful compression copies the stored mask from bank 5q. The control of the trial loop is charged separately.
 -/
 namespace DFVS.Flat.Restoration
 open Cslib.WordRAM
@@ -32,9 +31,11 @@ def flag (d : Indexed.Data V) (X : Mask V) (v : V) (j : ℕ) :=
 def continuation (d : Indexed.Data V) (X : Mask V) (v : V) (j : ℕ) :=
   Reinsert.resume oracleFree d (Reinsert.enlarged d X v) j (flag d X v j)
 
+def deliverTime (d : Indexed.Data V) := 9*d.vs.length+2
+
 def insert (d : Indexed.Data V) (X : Mask V) (v : V) (j : ℕ) : Result V :=
   let a := continuation d X v j
-  (a.val, Reinsert.insertTime d X v + 40*a.time + Publish.cost d)
+  (a.val, Reinsert.insertTime d X v + 40*a.time + deliverTime d)
 
 theorem insert_eq (d : Indexed.Data V) (X : Mask V) (v : V) (j : ℕ) :
     (insert d X v j).1 = (d.restoreOne oracleFree j v X).val ∧
@@ -42,7 +43,7 @@ theorem insert_eq (d : Indexed.Data V) (X : Mask V) (v : V) (j : ℕ) :
   have hl : Reinsert.size d X v ≤ d.vs.length := by
     rw [Reinsert.size,Indexed.Data.val_card]
     exact List.length_filter_le _ _
-  simp only [insert,continuation,Reinsert.resume,flag,Publish.cost,Reinsert.insertTime,Reinsert.size,
+  simp only [insert,continuation,Reinsert.resume,flag,deliverTime,Reinsert.insertTime,Reinsert.size,
     Reinsert.enlarged,Indexed.Data.restoreOne,Code.time_bind,Code.val_bind,
     Indexed.Data.time_materialize,Indexed.Data.time_card] at *
   by_cases hh : (d.card (d.materialize (Indexed.cup (Indexed.single v) X)).val).val ≤ j <;>
@@ -302,6 +303,15 @@ structure Location (q : ℕ) (M : Mem) (key : V → ℕ) (i : ℕ)
   arcs : Block.HoldsList (base q+i*Isolate.stride q)
     (Isolate.slot key g (base q+i*Isolate.stride q)) M
 
+theorem Location.source (hl : Location q M key i d v) (hm : Words (width q) M) :
+    WorkTransfer.Source q (base q+i*Isolate.stride q+1) M key d := by
+  have hq : 0 < q := Nat.lt_of_lt_of_le (Nat.succ_pos _) hl.vol
+  have := large hq
+  obtain ⟨header,arcs⟩ := Block.holdsList_cons_iff.mp hl.arcs
+  refine ⟨hl.diagonal,arcs,by omega,?_⟩
+  rw [← header]
+  exact hm _
+
 def Located (q : ℕ) (M : Mem) (key : V → ℕ) (i : ℕ) (F : Frames V) : Prop :=
   ∀ j g v, F[j]? = some (g,v) → Location q M key (i+j) g v
 
@@ -484,14 +494,14 @@ def delivered (q g : ℕ) (T : Mem) (key : V → ℕ) (d : Indexed.Data V)
     | none => T
     | some Y => Slots.put T g q key d Y
 
-/-- Compression returns a bit stream only when it succeeds.
+/-- Compression copies its saved mask only when it succeeds.
 The insertion itself already wrote the answer in the small case. -/
 def Delivery (q g : ℕ) (T N : Mem) (key : V → ℕ) (d : Indexed.Data V)
     (X : Mask V) (v : V) (j : ℕ) : Prop :=
   if flag d X v j = 1 then N = T else
     match (insert d X v j).1 with
     | none => N = T
-    | some Y => Publish.Written q T N key d Y g
+    | some Y => Scatter.Copied (width q) T N key d Y q (8*q) (5*q) g
 
 structure Applied (q : ℕ) (key : V → ℕ) (i h j : ℕ) (M N : Mem)
     (d : Indexed.Data V) (X : Mask V) (v : V) (t : ℕ) : Prop where
@@ -510,7 +520,7 @@ structure Applied (q : ℕ) (key : V → ℕ) (i h j : ℕ) (M N : Mem)
     let a := Reinsert.resume oracleFree d (Reinsert.stored T key (other q h)) j (flag d X v j)
     a.val = (insert d X v j).1 ∧
     Guesses.charge d (Reinsert.stored T key (other q h)) j (flag d X v j) ≤ 40*a.time ∧
-    t = Reinsert.insertTime d X v + 40*a.time + Publish.cost d
+    t = Reinsert.insertTime d X v + 40*a.time + deliverTime d
 
 private theorem act (hl : Location q M key i d v) (hn : Keys.Names key q)
     (hh : h = 0 ∨ h = q ∨ h = 2*q) (hj : j ≤ q) (hm : Words (width q) M)
@@ -528,7 +538,7 @@ private theorem act (hl : Location q M key i d v) (hn : Keys.Names key q)
   have ht : WritesIn M T q (6*q) := fun z l => step.frame hn.lt z (by omega)
   have wt := step.fits hm ho
   have zt : BankAt T key Indexed.zero 0 := hz.frame hn.lt (ht.keep (.inl (by omega)))
-  obtain ⟨B,program,frb,wb,input⟩ := Guesses.execute hl.valid hl.vol hn wt (hl.frame ht).diagonal
+  obtain ⟨B,program,frb,wb,input⟩ := Guesses.execute hl.valid hl.vol hn wt ((hl.frame ht).source wt)
     zt step.output.read lo hi hj (flag d X v j)
   have hb := ht.trans (frb.widen (by omega) le_rfl)
   refine ⟨_,⟨hl,hx,hj,hm,T,step,?_,step.stored_eq,hl.frame ht,wt,⟨B,program,rfl,?_⟩,?_⟩,?_⟩
@@ -536,10 +546,30 @@ private theorem act (hl : Location q M key i d v) (hn : Keys.Names key q)
   · unfold Delivery delivered
     split
     · rfl
-    cases (insert d X v j).1 with
+    rename_i miss
+    cases found : (insert d X v j).1 with
     | none => rfl
     | some Y =>
-      exact Publish.execute wb hl.valid hn hl.vol (hl.frame hb).diagonal (by omega) Y
+      have out := program.output hn miss
+      have source := out Y (show (insert d X v j).1 = some Y from found)
+      obtain ⟨P,c⟩ := Scatter.copy (t := other q h) hl.valid hn.lt hn.inj
+        (.inr (by omega)) (.inr (by omega)) (hw.of_le (by omega))
+        (hw.of_le (by omega)) (hw.of_le (by omega)) (hl.frame hb).diagonal source
+      have eq : P = Slots.put B (other q h) q key d Y := by
+        have put := (Slots.put_spec wb ho hl.valid hn (other q h) Y).1
+        funext z
+        by_cases hit : ∃ u, z = key u+other q h
+        · obtain ⟨u,rfl⟩ := hit
+          exact (c.written u).trans (put u).symm
+        rw [c.untouched _ (fun u e => hit ⟨u,e⟩)]
+        symm
+        apply if_neg
+        rintro ⟨_,_,e⟩
+        obtain ⟨u,_,hu⟩ := List.any_eq_true.mp e
+        have := eq_of_beq hu
+        exact hit ⟨u,by omega⟩
+      dsimp only; rw [← eq]
+      exact c
   · rw [step.stored_eq]
     have h := Guesses.charge_le hl.valid (Reinsert.enlarged d X v) j (flag d X v j)
     exact ⟨rfl,h,rfl⟩

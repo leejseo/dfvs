@@ -1,0 +1,81 @@
+\subsection{Setting arguments and passing a return word}\label{sec:linkcall}
+
+\leandef{Flat.Link.Arg,Flat.Link.Arg.Safe,Flat.Link.Segment}
+A list of register assignments can prepare a worker or use its
+answer. Each assignment writes a constant, copies a register,
+applies a standard binary operation to two registers, or loads a
+word at the address held in a register. Sources may include the
+caller's own registers. Evaluation proceeds in list order, so each
+assignment reads the results of all earlier ones. The list is
+safe on given data at width $W$ if every constant and binary
+result fits at the time it is written.
+
+A segment specifies its length and the code to emit at each
+starting address. Its length is independent of the address. The
+relation \lean{Flat.Link.Segment.RunsTo} specifies input data,
+output data and duration. It requires the stated run at every
+placement in every program containing the segment, with the
+program counter ending just past the segment.
+
+\begin{lemma}[Assignment and composition]
+\leanstatement{Flat.Link.Arg.run,Flat.Link.Segment.RunsTo.seq,Flat.Link.Segment.RunsTo.close}
+A safe list of $a$ assignments executes in $a$ instructions.
+Memory and registers absent from the destination list are
+unchanged. Consecutive segments compose whenever the first
+output data equal the second input data, and their times add.
+Closing a segment by halting on a specified register costs one
+more instruction.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Link.Arg.run,Flat.Link.Segment.RunsTo.seq,Flat.Link.Segment.RunsTo.close}
+Encode an assignment by its corresponding standard operation.
+The two operations subject to a size check pass it by safety.
+The other two simply transfer an existing word. In every case
+the instruction advances the counter by one and changes only
+the destination register. Induction over the list now gives the
+run and preservation claims (\lean{Flat.Link.Arg.mem},
+\lean{Flat.Link.Arg.away}).
+
+Place segments of lengths $u,v$ at $p$ and $p+u$.
+The code of their concatenation agrees with both pieces at
+these addresses by \lean{Flat.Link.Segment.split}. The first
+run ends at $p+u$, so transitivity of the step relation gives
+the second endpoint at $p+u+v$ with the sum of the times.
+A final halt reads the chosen register at this endpoint.
+\end{proof}
+
+\begin{proposition}[A complete call]
+\leanstatement{Flat.Link.invoke,Flat.Link.native,Flat.Link.call_good}
+Suppose a worker of length $l$ executes $t$ instructions including
+its halt, with the hypotheses of Section~\ref{sec:link}. Suppose
+also that the result of a safe assignment list of length $a$
+represents the worker's entry data, including the memory offset.
+The call is a segment of length $a+2l+2$ and runs in
+$a+2t+2$ instructions. It places the answer in the chosen
+caller register. If the worker neither samples nor reads the
+word width, neither does the call.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Link.invoke,Flat.Link.native,Flat.Link.call_good}
+Place the assignments first, followed by a jump to the translated
+entry of the worker. The translated block begins immediately after
+the jump. The return address is the first position after the block,
+where a copy transfers the result from the scratch register to the
+chosen register. Thus the jump and the copy account for the two
+instructions beyond the assignments and the worker pairs.
+
+By \lean{Flat.Link.Linked.terminal} the data before the last copy
+represent the final worker state. The representation determines
+the worker registers and its memory interval, the answer determines
+the scratch word, and the frame determines all remaining words.
+This proves that the data at return are independent of the code
+placement. Performing the last copy yields the specified output
+even when its destination lies in the worker's register image.
+For equal widths and offset zero, \lean{Flat.Link.Return.native}
+identifies the entire resulting memory with the worker's final
+memory. Registers outside the worker image and the scratch register
+are preserved if they occur neither as assignment destinations nor
+as the result register. The syntactic claims follow from the
+assignment instructions, the translation of the worker and the
+two added instructions.
+\end{proof}

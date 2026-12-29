@@ -1,0 +1,87 @@
+\subsection{Reachability from the parent array}\label{sec:walkreach}
+
+\leandef{Flat.WalkReach.program,Flat.WalkReach.entry}
+Use the network of Section~\ref{sec:walkbuild} and start the flow
+search with all flows and the budget equal to zero. The parent
+array left by this search records which nodes it visited.
+The output mask for the graph needs just one bit for each original
+node. The seed bank can be reused for these bits.
+
+\begin{lemma}[Reading the parent words]
+\leanstatement{Flat.WalkReach.extract,Flat.WalkReach.Stored.bounded}
+Suppose the graph $d$ is valid, has $n$ vertices, volume at most
+$Q$, distinct keys $h(v)<Q$ and records at $8Q$. Suppose the
+initial memory and $b+Q$ fit the word width, where $b\ge14Q$.
+For each vertex $v$, let $R(v)$ mean that the word at $b+h(v)$
+is positive. A fixed program writes the bit of $R(v)$ at $h(v)$
+and returns zero after $8n+2$ instructions. The graph records
+and all words outside $[0,Q)$ are preserved, and all words stay
+bounded.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkReach.extract,Flat.WalkReach.Stored.bounded}
+The program has eleven instructions and eight registers
+(\lean{Flat.WalkReach.fixed}). It tests the input cursor against
+$8Q+2n$, loads the current key and advances by two. One addition
+and one load supply the corresponding parent word. The program
+tests this word against zero, stores zero or one at the key and
+jumps back. Either outcome takes eight instructions in total
+(\lean{Flat.WalkReach.record}).
+
+Every store lies below both the diagonal records and the parents.
+No later store at a different key can alter the answer for a
+vertex already visited. Induction over the records gives the mask
+at all live keys. All addresses and cursor values fit since
+$8Q+2n\le b$. The last test and halt take two more instructions.
+\end{proof}
+
+\begin{proposition}[Reachability in the graph memory]
+\leanstatement{Flat.WalkReach.execute,Flat.WalkReach.Computed.read,Flat.WalkReach.Computed.reach}
+Under the construction hypotheses of Section~\ref{sec:walkbuild},
+the output at bank zero equals the result of
+\lean{Indexed.Data.reach} on $S,X$. It represents exactly the
+vertices reachable from surviving seeds in $d-X$, including the
+seeds themselves. The calculation preserves the graph and the
+interval $[14Q,42Q^2)$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.WalkReach.execute,Flat.WalkReach.Computed.read,Flat.WalkReach.Computed.reach}
+Write $A=43Q^2$. Construct the reachability network. Clear the
+flow words at $A+16Q$ by \lean{Flat.FlowReverse.zero}. Use
+the forward layout of Section~\ref{sec:netflow}, with parents
+at $A+20Q$ and rows at $A+40Q$. There are $n'=2n+2$ nodes and
+$m'=4n+m$ wires. Since $n'\le2Q$ and $m'+1\le4Q$, the flow
+array including its padding word ends by $A+20Q$. The stack
+ends by $A+40Q+(2Q+2)+12m'+n'$, within the bound of
+\lean{Flat.NetMasks.room}.
+
+By \lean{RamFlow.reach_run}, the indexed zero-budget run halts
+with the search parents and the unchanged flow. Apply
+\lean{Flat.FlowCall.execute} to this run. The flow call and
+the preceding clearing operation preserve every word below
+$A+16Q$. They thus preserve the graph, the two input arrays
+of the flow call and the protected interval. At the original
+node of $v$, the word at $A+20Q+h(v)$ is positive exactly when
+the indexed parent is present. The preceding lemma converts
+these parent words to the mask on the original vertices.
+This is the materialization performed by the indexed reachability
+routine. Its graph interpretation follows from
+\lean{Indexed.Data.Valid.reach}.
+\end{proof}
+
+\begin{lemma}[Reachability charge]
+\leanstatement{Flat.WalkReach.charge_eq,Flat.WalkReach.charge_le}
+The instruction bound is $730n+121m+374$, at most nineteen times
+the indexed reachability time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkReach.charge_eq,Flat.WalkReach.charge_le}
+Network construction costs $58n+18m+19$, clearing costs
+$4m'+6$, and the final scan costs $8n+2$. By
+\lean{Flat.FlowCall.cost_eq} the forward call has bound
+\[
+ 6n'+39m'+30(4n'+2m'+3)+5.
+\]
+Substitute the two list lengths and sum. The comparison follows
+from the indexed time $40n+7m+32$ of \lean{Flat.WalkBuild.reach_time}.
+\end{proof}

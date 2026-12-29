@@ -6,7 +6,8 @@ slot, writing the answers of successful compressions and moving
 the final answer back to the caller. An insertion that exceeds
 its trial budget uses the enumeration of Section~\ref{sec:guesses}
 and the saved bit of Section~\ref{sec:accumulator}. The disjoint
-solver in the indexed continuation is \lean{Indexed.oracleFree}.
+search of Section~\ref{sec:guesswork} implements the calls of
+the reference routine \lean{Indexed.oracleFree} in the mixed model.
 
 Let $d$ have $n$ vertices and $m$ arcs, and take $Q\ge n+m+1$.
 Use distinct vertex keys in $[0,Q)$ and words of width
@@ -71,15 +72,15 @@ the enlarged mask fits the budget. If it fits, the output bank
 already contains the answer. Otherwise list the enlarged mask
 at $4Q$. The counter uses the bank at zero and restores it.
 Each test can write the residual mask at $5Q$. The accumulator
-retains the first successful indexed reply and suppresses later
+retains the first successful reply at $5Q$ and suppresses later
 tests. Its register trace has the same initial and final memories
 as the corresponding visits (\lean{Flat.Accumulator.resume_iff}).
 
 The delivery rule \lean{Flat.Restoration.Delivery} distinguishes
 three cases. Immediate acceptance and failed compression require
 no further writes. On successful compression, the scan of
-Section~\ref{sec:publish} receives the answer bits in the common
-vertex order and overwrites the enlarged mask in its bank at
+Section~\ref{sec:scatter} reads the answer bits at $5Q$ in
+the common vertex order and overwrites the enlarged mask in its bank at
 $Q$ or $2Q$. Its output memory is precisely the one specified
 by \lean{Flat.Restoration.delivered}. The insertion returns
 success in either case that produces a mask. On failure the
@@ -106,8 +107,8 @@ $43Q^2$, which proves the preservation assertion.
 We first compute a charge with the indexed control costs for the
 reverse traversal and the budget trials. For each insertion we
 count the scan including its halt, allow forty times the indexed
-continuation cost, and reserve $6n+2$ instructions for receiving
-a mask even if no delivery is needed (\lean{Flat.Publish.cost}).
+continuation cost, and reserve $9n+2$ instructions for copying
+a mask even if no delivery is needed (\lean{Flat.Restoration.deliverTime}).
 The continuation allowance includes the counter, the accumulator
 instructions, the tests and the remaining indexed work
 (\lean{Flat.Accumulator.Resume.measured}, \lean{Flat.Ascent.port}).
@@ -135,7 +136,7 @@ and $C_j$ the time of its indexed continuation. Both computations
 select the same continuation on the same mask. The indexed
 prefix costs $4n+4$. Since $c\le n$, the insertion charge satisfies
 \[
-  (12n+2c+4)+40C_j+(6n+2)\le 40(4n+4+C_j)
+  (12n+2c+4)+40C_j+(9n+2)\le 40(4n+4+C_j)
 \]
 by \lean{Flat.Restoration.insert_eq}. Both recurrences pay one
 for the empty return, two per frame for the continuations and

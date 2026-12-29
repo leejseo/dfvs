@@ -21,7 +21,7 @@ are relative to $A$.
 \]
 
 \begin{proposition}[The three tables of a network query]
-\leanstatement{Flat.NetFlow.execute,Flat.NetLayout.value}
+\leanstatement{Flat.NetFlow.executeWide,Flat.NetLayout.value}
 Under the hypotheses of Section~\ref{sec:netbuild}, the forward
 halt bit is one exactly when \lean{Indexed.Data.flowTables}
 returns a triple. If the bit is zero, the calls end with the
@@ -34,7 +34,7 @@ and preserve the graph records, the interval $[14Q,42Q^2)$,
 the node records and the original wire triples.
 \end{proposition}
 \begin{proof}
-\leanproof{Flat.NetFlow.execute,Flat.NetLayout.value,Flat.NetFlow.preserve}
+\leanproof{Flat.NetFlow.executeWide,Flat.NetLayout.value,Flat.NetFlow.preserve}
 Assemble the network. It has $n'=2n+2\le2Q$ nodes and
 $m'=4n+m$ wires, with $m'+1\le4Q$ since $n+m+1\le Q$.
 Thus the node array and the original triple array end by offsets

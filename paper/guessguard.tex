@@ -63,8 +63,9 @@ For flag zero the continuation returns failure, and for flag one
 it returns $I$. For flag two it isolates $I$ in $d$ and calls
 the indexed disjoint solver with the decoded mask $R$ and
 budget $j-|I|$. Failure propagates, and a solution $Y$ gives
-the materialized union $I\cup Y$. These operations remain in
-the indexed continuation (\lean{Flat.GuessGuard.resume}).
+the materialized union $I\cup Y$. This describes the reference
+continuation (\lean{Flat.GuessGuard.resume}). Section~\ref{sec:guesswork}
+accounts for its implementation.
 The scan supplies exactly its arguments by the preceding lemma.
 
 Write $T$ for the charge of the selected continuation, including

@@ -4,6 +4,7 @@ import Control
 import Guarantees
 import Ports
 import Raw
+import LinkWork
 import Lean
 
 /-! Check the local proofs and the dependency slice used to define the machine. -/
@@ -34,14 +35,22 @@ run_cmd liftCoreM do
            `MedianRead, `MedianFill, `MedianScan, `MedianPair, `NetMedian,
            `RootQuery, `QueryRounds,
            `Timeline, `Visit, `Archive,
-           `Schedule, `Account, `Joint, `Dedup, `Raw].contains mod then
+           `Schedule, `Account, `Joint, `Dedup, `Raw,
+           `CheckCycle, `CheckMask, `CheckSet, `CutPath, `CutPick,
+           `CutStage, `FarSide, `GateFilter, `GatePool, `GateWitness,
+           `GuessIsolate, `GuessUnion, `GuessWork, `LinkArgs, `LinkCall,
+           `LinkData, `LinkRun, `LinkStep, `LinkTransfer, `LinkWork,
+           `Mixed, `MixedCall, `MixedFeed, `Pool, `TicketCost,
+           `TicketCredit, `TicketDigits, `TicketLink, `TicketSupply, `TicketLoop, `TicketPort,
+           `TicketSearch, `WalkBuild, `WalkCalls, `WalkReach, `WalkRun,
+           `WorkMemory, `WorkTransfer].contains mod then
       modules := modules + 1
       for name in data.constNames do
         for ax in ← collectAxioms name do
           unless permitted.contains ax do
             throwError "Unexpected axiom {ax} in {name}"
         checked := checked + 1
-  unless modules == 106 do throwError "Unexpected module count {modules}"
+  unless modules == 144 do throwError "Unexpected module count {modules}"
   logInfo m!"Checked {checked} declarations in {modules} modules"
 
 #check DFVS.Flat.verify
@@ -99,6 +108,41 @@ run_cmd liftCoreM do
 #print axioms DFVS.Flat.SubsetLoop.accumulate
 #print axioms DFVS.Flat.Interleave.execute
 #print axioms DFVS.Flat.GuessGuard.prepare
+#print axioms DFVS.Flat.CheckCycle.execute
+#print axioms DFVS.Flat.CheckMask.execute
+#print axioms DFVS.Flat.CheckSet.execute
+#print axioms DFVS.Flat.CutStage.install
+#print axioms DFVS.Flat.CutPath.execute
+#print axioms DFVS.Flat.FarSide.execute
+#print axioms DFVS.Flat.GatePool.execute
+#print axioms DFVS.Flat.GatePool.charge_le
+#print axioms DFVS.Flat.GuessIsolate.execute
+#print axioms DFVS.Flat.GuessUnion.execute_of_fits
+#print axioms DFVS.Flat.GuessWork.execute
+#print axioms DFVS.Flat.GuessWork.charge_le
+#print axioms DFVS.Flat.Guesses.Resume.output
+#print axioms DFVS.Flat.Link.Linked.runs
+#print axioms DFVS.Flat.Link.Linked.safe
+#print axioms DFVS.Flat.Link.Arg.run
+#print axioms DFVS.Flat.Link.invoke
+#print axioms DFVS.Flat.LinkTransfer.execute
+#print axioms DFVS.Flat.LinkTransfer.fixed
+#print axioms DFVS.Flat.Mixed.execute
+#print axioms DFVS.Flat.MixedFeed.execute
+#print axioms DFVS.Flat.Pool.execute
+#print axioms DFVS.Flat.Pool.charge_le
+#print axioms DFVS.Flat.TicketCost.paid
+#print axioms DFVS.Flat.TicketCredit.paid
+#print axioms DFVS.Flat.TicketLoop.execute
+#print axioms DFVS.Flat.TicketLink.measured
+#print axioms DFVS.Flat.TicketLink.total
+#print axioms DFVS.Flat.TicketSearch.execute
+#print axioms DFVS.Flat.TicketSearch.charge_le
+#print axioms DFVS.Flat.WalkBuild.execute
+#print axioms DFVS.Flat.WalkReach.execute
+#print axioms DFVS.Flat.WalkRun.execute
+#print axioms DFVS.Flat.WalkRun.charge_le
+#print axioms DFVS.Flat.WorkTransfer.execute
 #print axioms DFVS.Flat.Guesses.execute
 #print axioms DFVS.Flat.Restoration.execute
 #print axioms DFVS.Flat.Restoration.Execution.measured

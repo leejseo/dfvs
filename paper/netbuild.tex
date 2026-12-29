@@ -30,9 +30,9 @@ separate positions.
 \end{proof}
 
 \begin{proposition}[Network inputs in the graph memory]
-\leanstatement{Flat.NetBuild.execute}
+\leanstatement{Flat.NetBuild.executeWide}
 Let $d$ be valid, with $n+m+1\le Q$, distinct vertex keys below
-$Q$ and records starting at $8Q$. Take $p\le Q$ and bounded
+$Q$ and records starting at $8Q$. Take $p\le 2Q$ and bounded
 initial memory at the width of Section~\ref{sec:netmasks}.
 Put $A=43Q^2$. Given the six mask streams, the scans construct
 the diagonal node records at $A$ and the wire triples at $A+4Q$.
@@ -40,7 +40,7 @@ They preserve the graph records and the entire interval
 $[14Q,42Q^2)$, and all final words fit.
 \end{proposition}
 \begin{proof}
-\leanproof{Flat.NetBuild.execute,Flat.NetBuild.order}
+\leanproof{Flat.NetBuild.executeWide,Flat.NetBuild.order}
 Receive the six masks below $6Q$. In the resulting memory run
 the node scan of Section~\ref{sec:netnodes}. Its $4n+4$ output
 words fit in $[A,A+4Q)$, leaving the six masks and the original

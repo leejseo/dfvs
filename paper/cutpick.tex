@@ -1,0 +1,52 @@
+\subsection{The first available boundary vertex}\label{sec:cutpick}
+
+\leandef{Flat.CutPick.program,Flat.CutPick.entry}
+Suppose a successful query has returned the side $X$ at base
+zero. Clear the bank at $A=43Q^2$ and scan the arcs into it
+with the boundary operation of \lean{Flat.Gates.boundary}.
+Write $K=\bd X$ for the resulting mask and let $D$ be the
+exclusion mask at $5Q$. For a path ticket $j$ the caller supplies
+the bit $j\bmod 2$.
+
+\begin{lemma}[Choosing the child]
+\leanstatement{Flat.CutPick.execute,Flat.CutPick.Picked.child,Flat.CutPick.Picked.halt}
+Under the graph and word assumptions of Section~\ref{sec:cutstage},
+a fixed program finds the first vertex $v$ of $K\setminus D$
+in vertex list order. It halts with zero and leaves memory
+unchanged if there is no such vertex. Otherwise it halts with
+one, leaves the key of $v$ in register~7 and makes the following
+change to the two banks at $0$ and $5Q$.
+\[
+ (X,D)\longmapsto
+ \begin{cases}
+ (X\cup\{v\},D)&j\bmod 2=0,\\
+ (X,D\cup\{v\})&j\bmod 2=1 .
+ \end{cases}
+\]
+It uses at most $9n+4$ instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.CutPick.execute,Flat.CutPick.Picked.child,Flat.CutPick.Picked.halt}
+There are sixteen instructions and eleven registers
+(\lean{Flat.CutPick.fixed}). Test the cursor, load the next
+key $u$, advance by two and use two address additions and
+two loads to obtain the bits at $u+A$ and $u+5Q$.
+Subtract the second bit from the first with truncation at
+zero. These eight instructions give one exactly at an eligible
+vertex (\lean{Flat.CutPick.visit}). A zero branches directly
+back to the cursor test. Thus each rejected vertex costs nine
+instructions. Exhaustion costs two more.
+
+At the first hit, branch on the supplied bit. For zero, store
+one at $u$. For one, add $5Q$ to $u$ in a scratch register
+and store one there. From the eligibility test through the
+halt this takes at most five instructions, including the
+test itself (\lean{Flat.CutPick.found}). Hence a successful
+scan examining $r$ vertices takes at most
+$9(r-1)+8+5=9r+4$ instructions.
+Induction on the diagonal pairs gives the first hit, which
+equals the indexed right fold \lean{Indexed.Data.find}.
+Injectivity of keys identifies the changed bit with insertion
+of $v$. All addresses are below $A+Q$, which fits the word
+width by \lean{Flat.NetMasks.room}.
+\end{proof}

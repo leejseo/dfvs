@@ -1,0 +1,106 @@
+\subsection{A descending mixed-radix counter}\label{sec:mixed}
+
+\leandef{Flat.Mixed.rows,Flat.Mixed.vectors,Flat.Mixed.ticks}
+Write $R=(m_1,\ldots,m_\ell)$ for the list of maximum digits,
+so the radix at position $j$ is $m_j+1$. Let $D(R)$ be the
+list of digit vectors in decreasing lexicographic order.
+In particular $D([])$ consists of the empty vector, and
+$D(m::R)$ concatenates the copies of $D(R)$ prefixed in
+turn by $m,m-1,\ldots,0$. Put
+\[
+ T([])=1,\qquad T(m::R)=(m+1)(T(R)+7)+1.
+\]
+The count $T$ ends just after the carry out of the first digit.
+
+\begin{proposition}[Enumeration and restoration]
+\leanstatement{Flat.Mixed.execute,Flat.Mixed.loop,Flat.Mixed.cost_le}
+Assume that words are bounded, that $1$ and $d+\ell$ fit,
+and that the maxima occupy $[i,i+\ell)$ with $i+\ell\le d$.
+Copy them to $[d,d+\ell)$. A fixed program now presents
+exactly $D(R)$ in this second row, restores the memory left by
+the copy and halts with one. Including the copy, the cost is
+\[
+   6\ell+2+T(R)+2 \le (14\ell+5)\card{D(R)}.
+\]
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Mixed.execute,Flat.Mixed.loop,Flat.Mixed.cost_le}
+The counter has thirteen instructions and seven registers
+(\lean{Flat.Mixed.fixed}). Registers zero and one are constants.
+The next three hold $d$, $e=d+\ell$ and $\delta=d-i$.
+The last two hold a cursor and a temporary word.
+At instruction zero the row is visible to the caller. Reset
+the cursor to $e$. A test at instruction one detects the
+left end $d$. Otherwise decrement the cursor and load the
+digit at the new position $j$. If positive, decrement and
+store the digit and jump back to instruction zero. From
+instruction one this takes seven instructions
+(\lean{Flat.Mixed.lower}). If zero, load the maximum from
+$j-\delta$, restore it to position $j$ and jump to instruction
+one. This takes eight instructions (\lean{Flat.Mixed.carry}).
+
+\leandef{Flat.Mixed.program,Flat.Mixed.Walk,Flat.Mixed.entry}
+Fix an arbitrary prefix and consider the suffix beginning
+at $j$. Starting with its maxima, the suffix visits its entire
+list and returns to instruction one with cursor $j$ and the
+original memory. For an empty suffix this takes just the
+reset instruction. For a suffix $m::R$, first allow the
+leading digit to start at any $t\le m$. By induction, the
+tail visits $D(R)$ and restores itself with cursor $j+1$.
+When $t=0$ the eight-instruction carry finishes this suffix.
+Otherwise the seven-instruction decrement leaves the leading
+digit at $t-1$, and we repeat. Induction on $t$ gives the
+desired rows and $(t+1)(T(R)+7)+1$ instructions. Taking
+$t=m$ proves the suffix assertion. Each write reinstates
+the original digit by the last carry, even for radix one.
+
+Each segment of the walk follows the instruction list
+(\lean{Flat.Mixed.Walk.runs}). The last test and halt take
+two further instructions. Cursor and address arithmetic stay
+within the given bounds, and the digit arithmetic only
+decrements positive stored values (\lean{Flat.Mixed.bounded}).
+Using $\card{D(m::R)}=(m+1)\card{D(R)}$ and nonemptiness,
+induction gives $T(R)\le(8\ell+1)\card{D(R)}$. The copy
+takes $6\ell+2$ instructions, which proves the estimate.
+\end{proof}
+
+\leandef{Flat.MixedFeed.program,Flat.MixedFeed.Trace,Flat.Mixed.Trace}
+We also allow one maximum at a time to enter the counter,
+and allow the caller to run another counter at each visit.
+The first row retains the maxima throughout. The nested call
+can use the words following the second row.
+
+\begin{lemma}[Loading and nested calls]
+\leanstatement{Flat.MixedFeed.load,Flat.Mixed.invoke,Flat.MixedFeed.execute}
+Assume that the maximum words are supplied in order and
+fit the word width. The two counter rows may start with
+arbitrary bounded contents. Fix a workspace $[e,H)$, with
+$H\ge e$. If each visit can use the current row and return
+bounded memory changing only its workspace, the calls can
+run in order in the same memory. The controller takes
+$4\ell+2$ additional instructions for loading. All writes
+lie in $[i,H)$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.MixedFeed.load,Flat.Mixed.invoke,Flat.MixedFeed.execute}
+The loader has five instructions. It compares its cursor
+with the limit $i+\ell$, receives a word in register three,
+stores it, increments the cursor and jumps back.
+Each word costs four instructions and the final test and halt
+cost two. Induction on the remaining list proves the resulting
+block and preservation outside it. The copy now initializes
+the second row.
+
+To insert calls into the walk, keep the memory below $e$
+equal to that of the walk without calls, allowing arbitrary
+bounded words from $e$ onwards. At a visit this gives the
+same digit row. Invoke the callee, keep its output memory
+and execute the reset. The decrement and carry instructions
+access only addresses below $e$, so the same transitions
+remain valid and maintain the equality. For two successive
+walks, split the visit list at the length of the first and
+use its final memory as the initial memory of the second
+(\lean{Flat.Mixed.replay}). This proves the assertion, with
+boundedness preserved across the calls by
+\lean{Flat.Mixed.Trace.bounded}.
+\end{proof}

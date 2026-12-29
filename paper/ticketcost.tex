@@ -1,0 +1,81 @@
+\subsection{The cost of the branch visits}\label{sec:ticketcost}
+
+\leandef{Flat.TicketCost.body,Flat.TicketCost.Pays}
+A visit can depend on the accumulator returned by earlier visits.
+For an indexed subroutine \(f\), let \(f_0(s,x)\) be its return value
+and \(f_1(s,x)\) its number of transitions. Write \(F(s,L)\) for the
+left fold of \(f_0\) over \(L\) starting at \(s\). Define
+\[
+  B(s,[]) = 0,\qquad
+  B(s,x::L) = f_1(s,x)+B(f_0(s,x),L).
+\]
+Thus \(B\) counts the transitions of the visits alone. We say that
+a generator covers \(L\) if, for every \(f\) and \(s\), it returns
+\(F(s,L)\) and takes at least \(B(s,L)\) transitions.
+
+\begin{lemma}[Nested visits]
+\leanstatement{Flat.TicketCost.Pays.map,Flat.TicketCost.Pays.pair,Flat.TicketCost.Pays.table}
+The digit generator covers its descending list of digits.
+Mapping the outputs, forming an ordered product and forming a
+table preserve coverage of the corresponding lists.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.TicketCost.Pays.map,Flat.TicketCost.Pays.pair,Flat.TicketCost.Pays.table}
+At digit \(j\) the countdown calls \(f\) and continues at the
+returned value. Its time includes both the call and the remaining
+countdown. Induction starting with the empty countdown proves
+coverage (\lean{Flat.TicketCost.Pays.digit}). Computing a radix
+or a key list first adds the cost of that computation and one
+call transition (\lean{Flat.TicketCost.Pays.load}).
+Mapping by \(m\) replaces \(f(s,x)\) by \(f(s,m(x))\) and adds
+one step per visit. The step preserves the returned accumulator.
+
+For concatenation, induction on \(L\) gives
+\[
+   B(s,L\mathbin{+\!+}R)=B(s,L)+B(F(s,L),R)
+\]
+(\lean{Flat.TicketCost.body_append}). In a product, the visit at
+\(x\) in the outer loop runs the inner loop over the row of pairs
+\((x,y)\). The mapped inner generator covers this row. In particular,
+it returns the accumulator needed at the start of the next row.
+The concatenation identity applied successively to the rows bounds
+the cost of the visits to all pairs by the sum of the inner loop
+times (\lean{Flat.TicketCost.body_flatMap}). The outer generator
+covers this sum, including the extra step to enter each row.
+
+For a table with no keys there is one visit, at the empty table.
+For a nonempty key list take the product of the first cell generator
+and the table generator on the remaining keys. Map each pair to
+the table obtained by inserting the first cell. The keys are
+distinct, so this is the prescribed table order. Induction proves
+the assertion (\lean{Flat.TicketCost.Pays.cells}).
+\end{proof}
+
+\begin{proposition}[Cost of the scheduled visits]\label{prop:ticketcost}
+\leanstatement{Flat.TicketCost.paid}
+For any \(h,b\), subroutine \(f\) and initial accumulator \(s\), the
+indexed branch generator of Theorem~\ref{thm:ticketprogram} takes
+at least \(B(s,\mathcal L)\) transitions, where \(\mathcal L\) is
+the branch schedule for \(h,b\).
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.TicketCost.paid,Flat.TicketCost.countdown_paid,Flat.TicketCost.batch_paid}
+For a fixed profile, the subset and separator indices form tables
+of digits. Each interval contributes the product of its trace digit
+and a table of offsets. Tabulating these products by interval start
+and then by level gives the plan. Applying the lemma to the product
+of the three fields gives coverage of the ticket list
+(\lean{Flat.TicketCost.Pays.loops}). The preparation of the profile
+adds time and leaves this order unchanged
+(\lean{Flat.TicketCost.Pays.tickets_paid}).
+
+A rejected outer code contributes the empty list and returns its
+incoming accumulator. An accepted code maps each ticket to the
+branch consisting of its profile and that ticket. In either case
+the batch returns the fold over its contribution and covers the
+cost of those visits. Induct on the outer countdown, splitting off
+the first batch and applying the concatenation identity with its
+returned accumulator. At \(2^{2h+b}\) iterations the concatenation
+is exactly \(\mathcal L\). The initial step only increases the
+transition count.
+\end{proof}

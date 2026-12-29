@@ -13,10 +13,10 @@ a loop arc contributes one wire, and the diagonal pair of its
 vertex contributes none to this part of the wire list.
 
 \begin{proposition}[Writing the arc records]
-\leanstatement{Flat.NetArc.execute,Flat.NetArc.Written.bounded,Flat.NetArc.cost_le}
+\leanstatement{Flat.NetArc.executeWide,Flat.NetArc.Written.bounded,Flat.NetArc.cost_le}
 Suppose a valid graph with $n$ vertices and $m$ arcs has volume
 $n+m+1\le Q$, distinct keys below $Q$ and graph records starting
-at $8Q$. Let $p\le Q$ and $c\ge14Q$, and suppose the initial
+at $8Q$. Let $p\le 2Q$ and $c\ge14Q$, and suppose the initial
 memory and $c+3m$ fit the word width.
 A fixed program writes the $m$ triples in arc order starting
 at $c$, preserves every word outside $[c,c+3m)$ and halts
@@ -24,7 +24,7 @@ with $c+3m$. All registers and memory words remain bounded.
 The run takes exactly $13m+3\le16(n+m+1)$ instructions.
 \end{proposition}
 \begin{proof}
-\leanproof{Flat.NetArc.execute,Flat.NetArc.Written.bounded,Flat.NetArc.cost_le}
+\leanproof{Flat.NetArc.executeWide,Flat.NetArc.Written.bounded,Flat.NetArc.cost_le}
 The program has fifteen instructions and eight registers
 (\lean{Flat.NetArc.fixed}). Register 0 holds one. Registers 1
 and 2 delimit the unread input, initially

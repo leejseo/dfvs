@@ -1,0 +1,45 @@
+\subsection{Returning the selected terminal mask}\label{sec:gatepool}
+
+\leandef{Flat.GatePool.output,Flat.GatePool.meter}
+Let $h,b\le Q$. A call specifies $W,C,S,T$, parameters
+$D,s$ and a ticket $j$. Here $D$ is the deletion budget for
+the block. The side queries use budget $p=D+s$, with fresh
+inclusion and exclusion masks at the start of each path.
+
+\begin{proposition}[The terminal choice at a given ticket]
+\leanstatement{Flat.GatePool.execute,Flat.GatePool.coverage,Flat.GatePool.charge_le}
+Under the graph and word assumptions of Section~\ref{sec:cutstage},
+the final mask at bank zero equals \lean{Indexed.Data.traceChoice}.
+The original graph and $[14Q,42Q^2)$ are preserved. The charge
+is at most thirty times the indexed time. If
+$\card T\le h$, $D+s\le h+b$ and $s>0$, each member of the
+candidate family occurs for a ticket
+\[
+       0\le j < \min\left\{8^{D+s},
+                     2^{D+s+1}\binom{2(D+s)}s\right\}.
+\]
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.GatePool.execute,Flat.GatePool.coverage,Flat.GatePool.charge_le}
+Count $T$ as in Section~\ref{sec:gatefilter}. If the size
+exceeds $h$ or $D+s>h+b$, the output stream consists of
+zeros and the call makes no queries. Otherwise $D+s\le2Q$,
+so every path satisfies the extended query bound. Install the
+graph with $C$ isolated once. Use this graph and source mask
+$S\setminus C$ for all the subset tests. They preserve the
+saved arcs, so restore the original graph after the last test.
+Publish the selected accumulator mask at zero. In both branches
+publication uses the original diagonal list, and
+\lean{Flat.GatePool.value} identifies the published stream
+with the indexed result.
+
+The reserve $12n+2$ from counting $T$ pays $6n+2$ for
+publication and the extra $6n$ in the transfer estimate of
+Section~\ref{sec:cutstage}. The tests have the charge bound
+of Section~\ref{sec:gatefilter}, and the remaining indexed
+operations retain their original charges. This proves the
+combined bound (\lean{Flat.GatePool.paid}).
+Finally \lean{Indexed.Data.Valid.trace_exists} supplies a
+ticket in the stated range for each candidate. Apply the
+memory assertion at that ticket.
+\end{proof}

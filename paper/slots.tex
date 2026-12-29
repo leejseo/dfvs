@@ -3,8 +3,9 @@
 
 At a fork we need the parent graph again after both children have
 returned. We also need the left answer after the right child has
-used the same working space. Here we keep all these arrays in one
-data memory. The controller has its own stack, as in
+used the same working space. One data memory holds all these arrays. During restoration
+we use a second address range for the disjoint search and a
+separate array for ticket digits. The controller has its own stack, as in
 Section~\ref{sec:recursion}. The two computations follow the same sequence of control events.
 We first use the padded input with distinct arcs from
 Section~\ref{sec:initcontrol}. Sections~\ref{sec:dedup} and
@@ -92,6 +93,34 @@ we write $q$ for $Q$ and $n,m$ for the current vertex and arc counts.
 \input{subsetloop}
 \input{interleave}
 \input{guessguard}
+\input{guessisolate}
+\input{guessunion}
+\input{checkmask}
+\input{checkcycle}
+\input{checkset}
+\input{farside}
+\input{walkbuild}
+\input{walkreach}
+\input{cutstage}
+\input{cutpick}
+\input{cutpath}
+\input{pool}
+\input{gatewitness}
+\input{gatefilter}
+\input{gatepool}
+\input{walkcalls}
+\input{ticketcost}
+\input{mixed}
+\input{ticketdigits}
+\input{ticketsupply}
+\input{ticketloop}
+\input{ticketsearch}
+\input{ticketlink}
+\input{workmemory}
+\input{link}
+\input{linkcall}
+\input{linktransfer}
+\input{guesswork}
 \input{guesses}
 \input{accumulator}
 \input{restoration}

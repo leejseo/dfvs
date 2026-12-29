@@ -1,0 +1,42 @@
+\subsection{Returning a separator to the sweep}\label{sec:pool}
+
+\leandef{Flat.Pool.Computed,Flat.Pool.meter}
+The cut ticket uses a path on the graph with $C$ isolated,
+with terminal mask $T=\varnothing$ and depth $2p$.
+The desired separator is the boundary of the last side
+in this graph. Failure is represented by the empty mask.
+
+\begin{proposition}[The separator at a given ticket]
+\leanstatement{Flat.Pool.execute,Flat.Pool.coverage,Flat.Pool.charge_le}
+Under the assumptions of Section~\ref{sec:cutstage}, take
+$p\le Q$. The output bank at zero gives exactly
+\lean{Indexed.Data.chooseCut} for the given ticket.
+The original graph and $[14Q,42Q^2)$ are preserved.
+If $S,U\subseteq W$, every important separator of size
+at most $p$ occurs for some $0\le j<4^p$. The mixed charge
+is at most thirty times the indexed time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Pool.execute,Flat.Pool.coverage,Flat.Pool.charge_le}
+Install the isolated graph and follow the path of
+Section~\ref{sec:cutpath}. If the path returns a side, use
+its bank at zero to compute the boundary at $A$.
+In case of failure clear a temporary bank at $A+6Q$.
+In either case scatter the resulting bits to bank zero
+(\lean{Flat.Pool.finish}). The saved arcs have survived
+each call, so restore them now. This copy preserves the
+answer, and \lean{Flat.Pool.Computed.read} identifies it
+with the indexed mask. For an important separator choose
+the index supplied by \lean{Indexed.Data.Valid.chooseCut_exists}
+and apply this result.
+
+For the charge use the reserve $60n+60$ from the path.
+The installation and restoration bound of
+Section~\ref{sec:cutstage} uses at most $6n$ of it.
+On success the final clearing, boundary scan and scatter
+cost $15n+15m'+6$ for $m'$ surviving arcs. This is at most
+thirty times the replaced indexed boundary time $2n+m'+3$.
+On failure the clearing and scatter cost $15n+4$, covered
+by the remaining reserve. The three inequalities for the
+entire call thus hold with reserve zero (\lean{Flat.Pool.paid}).
+\end{proof}

@@ -1,0 +1,51 @@
+\subsection{Isolating the vertices of a guess}\label{sec:guessisolate}
+
+\leandef{Flat.GuessIsolate.program,Flat.GuessIsolate.entry}
+Let $I$ be a guess given by a mask on the live vertices of $d$.
+The operation \lean{Indexed.Data.isolate} keeps the vertex
+list and removes every arc incident with $I$. We use the
+existing diagonal records and write only the new arc list.
+The mask and the old arc array may lie in either order below
+the destination.
+
+\begin{proposition}[Filtering a stored arc array]
+\leanstatement{Flat.GuessIsolate.execute,Flat.GuessIsolate.Built.halt,Flat.GuessIsolate.paid}
+Let $h$ give distinct vertex keys below $Q$. Suppose the $m$
+arc pairs start at $i$ and the bit for each vertex $v$ occupies
+$g+h(v)$. Choose $j\ge2$ with $i+2m\le j$ and $g+Q\le j$.
+Assume the initial memory and $j+2m$ fit the word width.
+If $m'$ arcs survive isolation, the program writes their pairs
+at $j$ in the original order and returns $j+2m'$. All other
+words remain unchanged. The run takes exactly $12m+4m'+2$
+instructions, at most eight times the indexed isolation cost.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.GuessIsolate.execute,Flat.GuessIsolate.Built.halt,Flat.GuessIsolate.paid}
+The eighteen instructions use ten registers
+(\lean{Flat.GuessIsolate.fixed}). The input cursor and limit
+start at $i$ and $i+2m$, the output cursor at $j$.
+After testing the input cursor, read the next two keys,
+incrementing the cursor after each load. Add the mask base
+to each key, load the corresponding bits and take their
+bitwise disjunction. These ten instructions give one exactly
+when at least one endpoint belongs to $I$
+(\lean{Flat.GuessIsolate.read}).
+
+A one takes two more instructions, a branch test and a jump
+back to the loop head. A zero branches to two stores, each
+followed by an increment of the output cursor, and then a
+jump back. This path takes six further instructions
+(\lean{Flat.GuessIsolate.reject}, \lean{Flat.GuessIsolate.accept}).
+The input and mask words remain intact because every store
+is at or above $j$. Induction on the unread list now gives the
+filtered sequence of pairs, with an output cursor advanced by
+two for every surviving arc (\lean{Flat.GuessIsolate.scan}).
+The filter is the one in \lean{Indexed.Data.val_isolate}.
+
+All cursors and computed addresses are bounded by $j+2m$,
+and all other data are copied words or bits
+(\lean{Flat.GuessIsolate.Built.bounded}). The last test and
+halt take two instructions. Thus the total is
+$12(m-m')+16m'+2\le16m+2$. The indexed call costs $2m+3$,
+which proves the comparison.
+\end{proof}

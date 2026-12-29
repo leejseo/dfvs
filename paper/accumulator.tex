@@ -1,9 +1,8 @@
 \subsection{A register for the first success}\label{sec:accumulator}
 
 We can make the decision to call the guess test with one persistent
-bit. The answer mask remains an indexed value. At a call to the
-test, its indexed continuation supplies the bit indicating whether
-it returned a mask. In particular, the status of the guard alone
+bit. The saved mask stays at $5Q$. The reply bit at the
+call boundary indicates whether the guess returned a mask. In particular, the status of the guard alone
 does not decide success when a disjoint search remains to be done.
 
 \leandef{Flat.Accumulator.program,Flat.Accumulator.Visit}
@@ -36,7 +35,8 @@ each end (\lean{Flat.Accumulator.Trace}). Suppose that the bit
 agrees with the presence of a payload on entry. For a one the
 two-instruction path preserves both the payload and the entire
 memory. For a zero the guard runs on the current mask. Its count
-register, halt word and residual bank determine the indexed reply.
+register, halt word and residual bank determine the call.
+Its answer is the one specified by the indexed update.
 The copy instruction makes the outgoing bit agree with this reply.
 Hence both paths implement the corresponding update of
 \lean{Indexed.Data.saveFirst} (\lean{Flat.Accumulator.Visit.correct}).
@@ -68,17 +68,11 @@ continuation cost after the insertion test.
 \end{lemma}
 \begin{proof}
 \leanproof{Flat.Accumulator.Resume.measured,Flat.Accumulator.charge_le}
-An immediate acceptance costs one return. Otherwise let $C$ be
-the indexed compression time, $B$ the indexed update sum and
-$s$ the size of the enlarged mask. Summing over the trace gives
-at most $3\cdot2^s$ controller instructions and at most the
-previous bill for the tests with their indexed continuations
-(\lean{Flat.Accumulator.Trace.correct}). The two final counter
-instructions are included in its cost. For the listing on $n$
-vertices use $8n+3s+3\le6(2n+1)\le6C$. The counter together
-with $B$ costs at most $16C$, the bill is at most $4B$, and
-$2^s\le B\le C$. Thus the full charge is at most
-\[
-                 6C+16C+3B+3\cdot 2^s\le 28C\le40C .
-\]
+An immediate acceptance costs one return. Otherwise, with $s$
+keys, summing over the trace gives at most $3\cdot2^s$
+controller instructions. The remaining calls cost at most
+the bill of Section~\ref{sec:guesses} by
+\lean{Flat.Accumulator.Trace.correct}. Apply the inequality
+of \lean{Flat.Guesses.enum_le}, which already reserves three
+instructions per visit, and add the listing charge.
 \end{proof}

@@ -1,0 +1,107 @@
+\subsection{Reading the farthest minimum side}\label{sec:farside}
+
+\leandef{Flat.FarSide.program,Flat.FarSide.entry}
+Use the layout of Section~\ref{sec:netflow}. Let $d$ be valid,
+with $n$ vertices, $m$ arcs, $n+m+1\le Q$ and distinct keys
+$h(v)<Q$. The graph records start at $8Q$, and all initial
+memory words fit the width $w=2\lfloor\log_2 Q\rfloor+8$.
+Put $A=43Q^2$ and $b=A+24Q$. On success the reverse search
+leaves at $b+h(v)$ the parent word of the original node of
+$v$. It is positive precisely when this node can reach the
+sink in the residual network.
+
+\begin{lemma}[Reading the reverse parents]
+\leanstatement{Flat.FarSide.write,Flat.FarSide.Written.result,Flat.FarSide.Written.bounded}
+For initial memory $P$, the scan halts in $8n+2$ instructions
+with return word one and memory $N$ satisfying
+\[
+  N(h(v))=\max\{1-P(b+h(v)),0\}
+  \qquad(v\in V).
+\]
+Every reachable state has bounded words. The scan writes only
+in $[0,Q)$. Applied to the output of a successful reverse
+search, it produces the mask of original nodes from which the
+sink is unreachable.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.FarSide.write,Flat.FarSide.Written.result,Flat.FarSide.Written.bounded}
+The fixed program has nine instructions and seven registers
+(\lean{Flat.FarSide.fixed}). The registers initially contain
+$1,2,8Q,8Q+2n,b,0,0$ in that order.
+Test the cursor against the end of the diagonal records.
+If they differ, load the first key $j$ of the next pair,
+form $b+j$ and load its contents. Subtract this word from
+one with truncation at zero. This gives a bit even when the
+parent word is a pointer larger than one. Store the bit at
+$j$, add two to the cursor and jump to the test. These are
+the eight instructions of \lean{Flat.FarSide.visit}.
+
+The store lies below $Q$, so it preserves the unread pairs
+and all parent words. Distinctness of the keys and the absence
+of repetitions in the vertex list ensure that the remaining
+iterations preserve this bit. Induction on the list proves the
+formula for every key (\lean{Flat.FarSide.scan}). The final
+test and halt cost two instructions. Both $8Q+2n$ and $b+Q$
+fit by \lean{Flat.NetMasks.room}, giving the entry bound and
+exact address arithmetic. Word boundedness propagates along
+every prefix of the run. For a successful search the positivity
+test on the parent word is the reverse reachability bit, which
+proves the last assertion.
+\end{proof}
+
+\leandef{Flat.FarSide.decode,Flat.FarSide.Computed}
+Use masks $W,S,T,U,I,D$ as in the network construction and
+take $p\le 2Q$. A side $X$ must contain $S\cup I$, be disjoint
+from $D$, have $\bd X\cap W=\varnothing$ and send no arc
+into $U$. Its price is $\card{\bd X}+\card{T\cap X}$.
+
+\begin{proposition}[The general side query]
+\leanstatement{Flat.FarSide.executeWide,Flat.FarSide.Computed.far}
+The network calls followed on success by the scan give the
+value of \lean{Indexed.Data.query}. A zero forward halt bit
+denotes failure, which occurs precisely when no admissible
+side has price at most $p$. Otherwise the bits at $h(v)$
+represent the union of all minimum-price admissible sides.
+Both outcomes preserve the graph records and $[14Q,42Q^2)$
+and leave bounded memory.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.FarSide.executeWide,Flat.FarSide.Computed.far}
+The indexed query takes the optional triple of flow tables
+and, when present, materializes the complement of its third
+table on original nodes. Since the vertex list enumerates
+every vertex, materialization preserves the mask pointwise
+(\lean{Flat.FarSide.value}).
+
+By Section~\ref{sec:netflow} the forward halt bit records
+whether the triple is present. With bit zero the trace ends
+after network construction and the forward call
+(\lean{Flat.FarSide.Computed.failure}). Decoding returns
+failure without consulting the output bank. With bit one the
+trace continues with the reverse call on the returned flow
+and the scan on the very memory left by that call
+(\lean{Flat.FarSide.Computed.success}). The lemma identifies
+the stored mask with the indexed one. The last scan writes
+below $Q$, so the preservation assertions for the network
+calls extend to the final memory. Applying
+\lean{Indexed.Data.Valid.query_val} identifies the decoded
+set with \lean{Cut.farQuery}, giving the stated minimum side.
+\end{proof}
+
+\begin{corollary}[Charge for the side query]
+\leanstatement{Flat.FarSide.time_eq,Flat.FarSide.charge_le_thirty,Flat.FarSide.charge_le}
+Let $J$ be the indexed time of the query. Count the network
+construction, the searches and, on success, the scan of the
+reverse parents. The resulting allowance is at most $30J$,
+and hence also at most $32J$.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.FarSide.time_eq,Flat.FarSide.charge_le_thirty,Flat.FarSide.charge_le}
+Write $I_0,I_1$ and $C_0,C_1$ for the times and allowances
+of Section~\ref{sec:flowfee}. On failure the indexed bind
+and return give $J=I_0+2$, and the allowance is $C_0$.
+On success materialization and its bind add another $2n+2$,
+giving $J=I_1+2n+4$. The allowance is $C_1+8n+2$.
+Now use $C_i\le30I_i$ from \lean{Flat.FlowFee.charge_le_thirty}
+and $8n+2\le30(2n+4)$.
+\end{proof}

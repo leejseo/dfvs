@@ -1,0 +1,62 @@
+\subsection{Checking proposals in the order of the ticket program}\label{sec:ticketsearch}
+
+\leandef{Flat.TicketSearch.Ready,Flat.TicketSearch.Attempt,Flat.TicketSearch.Trace}
+The graph starts at $8q$ and $W$ at $14q$ in the search memory.
+A visit with a saved answer leaves this memory unchanged. On a
+visit without an answer, run the queries of the ticket, write
+its proposed set $X$ at base zero and test it there.
+The verifier needs only the presence bit on return, since
+the successful proposal is already in the answer bank.
+
+\begin{theorem}[The saved proposal]
+\leanstatement{Flat.TicketSearch.attempt,Flat.TicketSearch.loop,Flat.TicketSearch.execute}
+Let the valid graph have volume at most $q$ and distinct keys
+below $q$. Suppose the word bound holds and $b\le q$.
+At the end of the schedule, the graph and $W$ are available
+for reuse. If \lean{Indexed.Data.disjoint} returns a mask,
+the cells at base zero contain that mask at all live keys.
+No following ticket changes those cells.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.TicketSearch.attempt,Flat.TicketSearch.loop,Flat.TicketSearch.execute}
+The number of forbidden vertices is at most $n\le q$.
+The query runs preserve $W$ since $15q\le42q^2$. The traversal
+supplies its proposal in vertex order. The writing scan changes
+only the first bank. The count and conflict test can read $W$
+at $14q$ since $15q$ fits, and the cycle test preserves both
+banks. Thus a successful verification leaves the answer in
+place. Induct over the remaining list with the current optional
+answer. On failure no mask is required. On success all later
+calls are skipped. The indexed ticket program has exactly this
+fold as its value.
+\end{proof}
+
+\leandef{Flat.TicketSearch.fee,Flat.TicketSearch.bill,Flat.TicketSearch.charge}
+Let $F(a,r)$ denote the charge for ticket $r$ with incoming
+answer $a$. The bill adds $F(a,r)$ to the bill for the tail
+at the answer returned by this visit. For the empty list it
+is zero. In particular, all tickets following a success are
+charged for a return even though the memory stays unchanged.
+
+\begin{lemma}[Cost of the disjoint search]
+\leanstatement{Flat.TicketSearch.fee_le,Flat.TicketSearch.bill_le,Flat.TicketSearch.charge_le}
+For each ticket, $F(a,r)$ is at most 33 times its indexed
+visit time. The mixed charge for the entire disjoint search,
+including enumeration, is at most 33 times its indexed time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.TicketSearch.fee_le,Flat.TicketSearch.bill_le,Flat.TicketSearch.charge_le}
+For a tested ticket retain the indexed cost of preparing the
+profile and the two binds. Charge its traversal as in
+Section~\ref{sec:walkcalls}. The $6n+2$ instructions for writing
+the proposal fit within one indexed verification time by
+\lean{Flat.CheckSet.lower}. The verification itself costs at
+most fifteen such times. A skipped ticket costs one.
+Thus the sum of the charges is at most $33B$, where $B$ is the
+sum of the actual indexed visit times. If $T$ is the indexed
+time of the generator including its calls, retain $T-B$ for
+the indexed work outside the visits. The extra counter
+instructions cost at most $32(T-B)$ by
+\lean{Flat.TicketCredit.overhead_le}. The initial count of
+$W$ and its bind retain their original charges.
+\end{proof}
