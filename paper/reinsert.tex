@@ -1,0 +1,115 @@
+\subsection{The vertex scans in restoration}\label{sec:reinsert}
+
+\leandef{Flat.Reinsert.program,Flat.Reinsert.listEntry,Flat.Reinsert.insertEntry}
+The join gives a mask $W$ on the parent graph. The indexed routine
+\lean{Indexed.Data.restore} first lists the vertices marked by $W$.
+For each trial budget it isolates these vertices in list order and
+restores them in reverse order. At each restoration it adjoins one
+vertex to the current solution and decides whether to compress it.
+One program implements both the initial listing and this last
+decision. It has 24 instructions and 13 registers
+(\lean{Flat.Reinsert.fixed}).
+
+Let the $n$ diagonal vertex records start at address $i$.
+Write $a(u)$ for the inherited key of $u$, with distinct keys
+in $[0,R)$. A mask at base $h$ stores its bit for $u$ at $h+a(u)$
+below $i$. In both modes, registers 2 and 3 start at $i$ and
+$i+2n$, and register 4 holds $h$. Each iteration tests the cursor,
+loads the first key of the next pair, increments the cursor twice,
+adds the mask base to the key and loads the bit. These six
+instructions are common to both modes (\lean{Flat.Reinsert.fetch}).
+
+\begin{lemma}[Restoration list]
+\leanstatement{Flat.Reinsert.extract,Flat.Reinsert.Extracted.halt}
+Let $L$ be the subsequence of the vertex records selected by $W$,
+viewed as a list of vertices. Start register 5 at $p\ge i+2n$
+with $p+n$ fitting in a word, and set register 12 to zero.
+The program writes the keys of $L$ in order at $p$, preserves
+every word outside $[p,p+|L|)$, and returns $p+|L|$ after exactly
+$8n+3|L|+3$ instructions. To retain a following arc array, take
+$p$ beyond that array as well.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Reinsert.extract,Flat.Reinsert.Extracted.halt}
+After the common six instructions the program tests the mode and
+the mask bit. A zero bit sends control back to the loop head.
+For a one it stores the key, increments register 5 and jumps back.
+The three extra instructions append precisely one key. Since
+the output starts beyond all vertex records, the store preserves
+the unread records and the input bits. Induction on the remaining
+records gives the claimed sequence and preserves all earlier
+output words. The last cursor test, mode test and halt account
+for three more instructions.
+\end{proof}
+
+\begin{lemma}[One insertion]
+\leanstatement{Flat.Reinsert.setup,Flat.Reinsert.Prepared.halt}
+Let the indexed parent graph be valid, so the vertex list
+enumerates the parent vertices without repetition.
+Take an input mask $X$ at $h$ and an output bank at $g$ with
+$g+R\le i$. The two banks of length $R$ are disjoint.
+Set register 5 to $g$, registers 6 and 7 to the budget $j$ and
+the key of the returning vertex $v$, register 8 to zero and
+register 12 to one. Suppose $i+2n$ fits in a word.
+The program writes $Y=X\cup\{v\}$ at the parent keys in the
+output bank, leaves every other cell unchanged and puts
+$c=|Y|$ in register 8. It returns one if $c\le j$ and zero
+otherwise, after exactly $12n+2c+4$ instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Reinsert.setup,Flat.Reinsert.Prepared.halt}
+After the common instructions the mode test leads to a comparison
+with $a(v)$. Equality sets the loaded bit to one. Inequality
+jumps past this assignment. Both paths take three instructions
+including the mode test. Injectivity of the key map gives the
+bit of $Y$ at the current vertex, even when $v$ already belongs
+to $X$. Computing the output address, storing the bit and
+testing it take three more instructions. A one costs two
+additional instructions to increment the count and jump back.
+
+The output addresses are disjoint from the input mask and the
+records. Distinct vertices have distinct output addresses, so
+induction on the remaining records proves the output assertion
+and adds exactly the number of remaining ones to the counter.
+No instruction writes at a missing key. The final cursor test,
+mode test, comparison of $j$ with the count and halt cost four
+instructions.
+\end{proof}
+
+\begin{proposition}[Agreement with indexed restoration]
+\leanstatement{Flat.Reinsert.Extracted.restore,Flat.Reinsert.Prepared.restoreOne}
+The two scans give the arguments and branch decisions of the
+indexed algorithm. The list scan costs at most six times the
+indexed listing charge. The insertion scan costs at most four
+times the indexed charge preceding the selected branch.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Reinsert.Extracted.restore,Flat.Reinsert.Prepared.restoreOne}
+The indexed list is the stable filter of the parent vertices, so
+the first scan supplies exactly its keys. The remaining call is
+\lean{Indexed.Data.tryBudgets} on that list. The indexed listing
+costs $2n+1$, and $8n+3|L|+3\le 6(2n+1)$.
+
+For insertion, reading the output at the inherited keys recovers
+the materialized mask of \lean{Indexed.Data.restoreOne}
+(\lean{Flat.Reinsert.Prepared.stored_eq}). The indexed cardinality
+is the number of selected records. Thus on return bit one the
+indexed continuation returns $Y$, and on zero it calls
+\lean{Indexed.Data.compressKnown} with $Y$ and $j$
+(\lean{Flat.Reinsert.resume}). This equality holds for every
+choice of the disjoint solver. The two indexed traversals each
+cost $2n+1$ and each has one continuation step. Hence the charge
+before the selected branch is $4n+4$, and
+$12n+2c+4\le 4(4n+4)$. These comparisons leave the indexed
+costs of budget trials and compression in their respective
+continuations.
+
+In either mode, if the initial memory, the constant one and
+the supplied register arguments fit the word width, then all
+registers and memory cells stay bounded. The list cursor never
+exceeds $p+n$, the record cursor never exceeds $i+2n$, and the
+counter never exceeds $n$. The other additions form addresses
+below $i$. The bounds therefore hold through the last
+instruction (\lean{Flat.Reinsert.list_bounded},
+\lean{Flat.Reinsert.insert_bounded}).
+\end{proof}

@@ -1,0 +1,152 @@
+\subsection{Saving and resuming the parent}\label{sec:schedule}
+
+\leandef{Flat.Slots.Moves,Flat.Slots.Path,Flat.Slots.Reply}
+A data path relates initial and final memories. It records the
+control events in order and has an upper bound on its charge.
+Copying blocks or masks contributes instructions but no events.
+The controller carries the success bit. The reply condition on
+data memory specifies the mask at the live keys on success.
+It leaves the bank unrestricted on failure.
+
+\begin{lemma}[Moving one saved region]
+\leanstatement{Flat.Slots.Snapshot.transfer,Flat.Slots.spill}
+Suppose the source and destination regions are disjoint and both
+right endpoints fit. For $v$ current vertices and $L$ consecutive
+graph words, moving the three masks and these words costs
+$27v+6L+8$ instructions. It preserves everything outside the
+destination and the five middle banks of the destination.
+Saving one reply separately costs at most $9v+2$ instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Slots.Snapshot.transfer,Flat.Slots.spill}
+Scan the source vertex pairs for each of the three masks.
+The source survives each scan, and the three destinations are
+disjoint. Copy the graph words in one block. The four programs
+cost $3(9v+2)+(6L+2)$ including halts. A successful reply needs
+one mask scan. A failed reply needs none.
+\end{proof}
+
+\begin{lemma}[Two children]
+\leanstatement{Flat.Slots.archive,Flat.Slots.siblings,Flat.Slots.finish}
+Write $D=v+e+1$ for the volume of the current graph. Suppose
+each child can run while preserving all earlier regions,
+including the one reserved for this parent. After the split,
+forming and saving the records costs at most $103D$.
+Loading the children, moving their replies and restoring
+the parent costs at most $120D$, apart from the two child
+computations. The join costs at most $42$ times its indexed time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Slots.archive,Flat.Slots.siblings,Flat.Slots.finish}
+The two restrictions cost at most $32D$. The resulting three
+graphs take at most $6D$ words. Saving them with the three masks
+at $j$ adds at most $27v+36D+8$, giving the first bound.
+
+Load the left records at $8Q$ and run the child. Save its reply
+at $j+3Q$. This leaves both child graphs intact, so we can load
+the right records and run the right child in the same active
+space. Send its answer to $4Q$. Now use the saved left records
+to copy the left answer to $3Q$. Restore the parent masks and
+parent graph. Neither answer is touched by this last operation.
+Both children preserve the earlier regions, and the only write
+to the current saved region during the calls is the left reply
+(\lean{Flat.Slots.visit}). Each child load copies at most $2D$
+words and each reply scan visits at most $v$ vertices. Thus
+\[
+  2(12D+2)+3(9v+2)+(27v+12D+8)\le120D.
+\]
+
+If either child fails the merge takes at most three instructions.
+Otherwise it deposits the union at $7Q$, where restoration
+starts. For indexed restoration time $R$, the two costs together
+are at most $24v+4+42R$. The indexed join costs $6v+6+R$
+(\lean{Flat.Merge.join_eq}). The preservation interval from
+Section~\ref{sec:restoration} contains all live parent regions.
+\end{proof}
+
+\subsection{The complete sequence of calls}
+
+\begin{theorem}[Data path for a task]\label{thm:path}
+\leanstatement{Flat.Slots.schedule,Flat.Slots.fork}
+Let a valid task have volume and budget at most $Q$, distinct
+keys below $Q$, fuel $f$ and indexed search time $T$.
+Suppose its graph is at $8Q$ and the first free region starts at
+$j\ge14Q$. Assume that $j+14Qf$ fits and is at most $42Q^2$.
+From bounded memory there is a data path with the task's events
+and charge at most $64T$. It preserves $[14Q,j)$ and returns
+the task's answer at $7Q$ in bounded memory.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.Slots.schedule,Flat.Slots.fork}
+Induct on fuel. Zero fuel returns failure. For positive fuel
+and no vertices the successful empty answer has no keys to
+check. Otherwise initialize the split. The pivot and, if needed,
+the split rounds use the indexed computation. The masks it
+produces change only live keys of the first three banks
+(\lean{Flat.Slots.launch}). The split costs at most seven times
+its indexed time. A failed split ends the path.
+
+For a fork the children inherit keys and have no larger volume
+or budget. The first free address advances by $14Q$ and fuel
+drops by one. The upper address is therefore unchanged. Apply
+the induction hypothesis to each child and the preceding lemma
+to the two calls. The resulting events are the fork, the left
+events, the move to the right child, the right events and the
+join. Each indexed restriction costs at least $2D$
+(\lean{Flat.Slots.cheap}). The two together therefore pay for
+all the extra transfers since $103D+120D\le64(4D)$.
+The factors for the split, join and children are all at most
+$64$. Adding the bounds proves the assertion.
+\end{proof}
+
+\begin{theorem}[Input, events and decoded answer]\label{thm:joint}
+\leanstatement{Flat.Slots.joint,Flat.Slots.readback,Flat.Slots.deadline}
+Let the input list on $n$ vertices have $m$ distinct arcs,
+possibly including loops, and let $k$ be any budget.
+Put $Q=n+m+1$. On the same encoded input, the controller
+and the data path admit runs with the same list of events.
+If the controller halts with one, read the vertices $u$ for
+which the final data word at $7Q+u$ is one. They form a minimum
+feedback vertex set of size at most $k$. A zero return means
+that no such set exists. The answer agrees with the indexed
+search even in the choice among ties. The data address space
+has at most $256Q^2$ words. The mixed charge is bounded by
+\[
+                 2^{k\logstar k+270(k+1)}Q .
+\]
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.Slots.joint,Flat.Slots.readback,Flat.Slots.deadline}
+Use $b=\min(k,n)$. The initial fuel is $Q+b\le2Q$ and the first
+free address is $14Q$. The upper address is at most
+$14Q+28Q^2\le42Q^2$. It fits because $Q<2^{\lfloor\log_2 Q\rfloor+1}$.
+Also $2^w\le256Q^2$ (\lean{Flat.Slots.room},
+\lean{Flat.Slots.high}, \lean{Flat.Slots.capacity}).
+Pack the root and apply Theorem~\ref{thm:path}, appending the
+halt event. The controller of Section~\ref{sec:initcontrol}
+uses these same events. Its final bit says whether the indexed
+answer is present. When present, the data path supplies that
+very mask. Reading each bit proves the identification, so
+\lean{Flat.InitControl.spec} gives minimality and the failure claim.
+
+For root search time $T$, count $64Q$ for packing, at most
+twelve for initialization, the controller instructions including
+the halt, and $64T$ for the data path. The controller instructions
+alone cost at most $16T+2$ (\lean{Flat.Control.accounting}).
+Its former charges for external calls are replaced by the data
+path. Thus the sum is at most $80(2Q+2+T)$, eighty times the
+indexed work (\lean{Flat.Slots.total_le}). Apply its bound at
+$b$, use monotonicity of $\logstar$ and absorb $80\le2^7$.
+\end{proof}
+
+The event lists and final answers agree. The theorem does
+not implement the individual exchanges between the two memories.
+The caller supplies the entry registers of each data program.
+For the indexed split rounds and the compressed answer,
+\lean{Flat.Slots.plans} and \lean{Flat.Restoration.delivered}
+place the returned bits at the live keys. These writes are an
+output convention, with no separate transfer charge. The pivot, split rounds, trial control, accumulator
+and the remaining work after a successful guess test use
+indexed operations. The bound counts these operations at their
+indexed cost. In particular, it does not bound a single list
+of standard instructions for the parameterized algorithm.

@@ -82,16 +82,15 @@ We also give an executable program for vertex deletion. Starting with
 an unsorted list of $\ell$ arcs, including repetitions, the program
 first halts within $2^{k\logstar k+264(k+1)}(n+\ell+1)$ transitions
 of the indexed machine in Sections~\ref{sec:indexed}--\ref{sec:words}.
-A second implementation returns a certificate for a successful run.
-A fixed Word-RAM program checks it in at most $7n+10\ell+8$
-instructions (Section~\ref{sec:flat}). Section~\ref{sec:recursion}
-gives the recursive control in first-order form.
-Section~\ref{sec:search} gives a separate 51-instruction word-RAM
-solver and bounds its time by counting subsets.
+Section~\ref{sec:flat} checks a certificate in at most $7n+10\ell+8$
+word-RAM instructions. Sections~\ref{sec:recursion} and
+\ref{sec:slots} track control and data in the recursion.
+Section~\ref{sec:search} gives a 51-instruction search with a
+binomial time bound.
 
 \begingroup
 \small
-\setlength{\parskip}{0.3pt}
+\setlength{\parskip}{0pt}\linespread{0.955}\selectfont
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{2.3em}}
 \makeatother
@@ -100,9 +99,9 @@ solver and bounds its time by counting subsets.
 \endgroup
 \vfill
 \noindent{\small\color{slate}%
-Click a file name or line range in the right margin to open the Lean
+Margin links open each Lean
 \textbf{Statement}, \textbf{Proof} or \textbf{Definition} on GitHub.
-Inline names omit the namespace \texttt{DFVS}.
+Names omit \texttt{DFVS}.
 Section~\ref{sec:guide} gives the theorem numbers in our preprint.}
 \newgeometry{left=18mm,right=43mm,marginparsep=4mm,marginparwidth=34.5mm,top=26mm,bottom=27mm,headheight=23pt}
 
@@ -218,7 +217,9 @@ serial counter by shorter words. In Section~\ref{sec:flat} we give
 fixed word-RAM instructions for certificate verification and for
 storing a word per live frame. Section~\ref{sec:recursion} implements
 the recursive control, graph restrictions and lifting of answers.
-Its bound includes indexed charges for splitting and restoration.
+Section~\ref{sec:slots} accounts for data movement and implements
+the scans and subset counter in restoration. The bound includes
+the remaining indexed operations.
 The program of Section~\ref{sec:search} uses only standard word-RAM
 instructions. It branches on individual vertices and has a different
 time bound.
@@ -267,6 +268,7 @@ decomposition provides the initial set $W$ at each call.
 \input{keys}
 \input{merge}
 \input{ports}
+\input{slots}
 \input{search}
 \input{guide}
 

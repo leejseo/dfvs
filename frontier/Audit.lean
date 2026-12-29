@@ -3,6 +3,7 @@ import Stack
 import Control
 import Guarantees
 import Ports
+import Raw
 import Lean
 
 /-! Check the local proofs and the dependency slice used to define the machine. -/
@@ -16,14 +17,18 @@ run_cmd liftCoreM do
   for mod in header.moduleNames, data in header.moduleData do
     if [`Cslib, `CslibFrontier].any (·.isPrefixOf mod) ||
         [`Frontier, `Stack, `Control, `Induce, `InitControl, `Keys, `Merge, `Store, `Ports,
-           `Search, `Boot, `Trial, `Branch, `DFS, `Solve, `Guarantees].contains mod then
+           `Search, `Boot, `Trial, `Branch, `DFS, `Solve, `Guarantees,
+           `Copy, `Scatter, `SplitStart, `Reinsert, `Isolate, `Slots,
+           `Transfer, `Replies, `PackRoot, `GuessInput, `SubsetLoop, `Interleave,
+           `GuessGuard, `Guesses, `Restoration, `Timeline, `Visit, `Archive,
+           `Schedule, `Account, `Joint, `Dedup, `Raw].contains mod then
       modules := modules + 1
       for name in data.constNames do
         for ax in ← collectAxioms name do
           unless permitted.contains ax do
             throwError "Unexpected axiom {ax} in {name}"
         checked := checked + 1
-  unless modules == 28 do throwError "Unexpected module count {modules}"
+  unless modules == 51 do throwError "Unexpected module count {modules}"
   logInfo m!"Checked {checked} declarations in {modules} modules"
 
 #check DFVS.Flat.verify
@@ -67,3 +72,31 @@ run_cmd liftCoreM do
 #print axioms DFVS.Flat.Store.realizes
 #print axioms DFVS.Flat.Ports.all_entries
 #print axioms DFVS.Flat.Ports.clipped
+
+#check DFVS.Flat.Slots.joint
+#print axioms DFVS.Flat.Copy.copy
+#print axioms DFVS.Flat.Scatter.copy
+#print axioms DFVS.Flat.SplitStart.setup_at
+#print axioms DFVS.Flat.Reinsert.setup
+#print axioms DFVS.Flat.Isolate.execute_restore
+#print axioms DFVS.Flat.Slots.Snapshot.transfer
+#print axioms DFVS.Flat.PackRoot.build
+#print axioms DFVS.Flat.GuessInput.from_diagonal
+#print axioms DFVS.Flat.SubsetLoop.enumerate
+#print axioms DFVS.Flat.SubsetLoop.accumulate
+#print axioms DFVS.Flat.Interleave.execute
+#print axioms DFVS.Flat.GuessGuard.prepare
+#print axioms DFVS.Flat.Guesses.execute
+#print axioms DFVS.Flat.Restoration.execute
+#print axioms DFVS.Flat.Restoration.Execution.measured
+#print axioms DFVS.Flat.Slots.siblings
+#print axioms DFVS.Flat.Slots.finish
+#print axioms DFVS.Flat.Slots.schedule
+#print axioms DFVS.Flat.Slots.readback
+#print axioms DFVS.Flat.Slots.joint
+#print axioms DFVS.Flat.GuessGuard.Prepared.tryGuess
+#print axioms DFVS.Flat.Guesses.Call.test
+#print axioms DFVS.Flat.Dedup.execute
+#print axioms DFVS.Flat.Raw.controller
+#check DFVS.Flat.Raw.solver
+#print axioms DFVS.Flat.Raw.solver

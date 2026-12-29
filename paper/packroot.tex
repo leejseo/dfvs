@@ -1,0 +1,57 @@
+\subsection{Packing the root graph from the input}\label{sec:packroot}
+
+\leandef{Flat.PackRoot.program,Flat.PackRoot.Built}
+Let $q=n+m+1$ and $b=\min(k,n)$. In the input layout of
+Section~\ref{sec:initcontrol}, the $2m$ endpoint words start
+at $D=6(q+b)$. The active graph must start at $8q$, with
+$n$ diagonal pairs followed by the arcs. Its arc block thus
+starts at $A=8q+2n$. The intervals $[D,D+2m)$ and $[A,A+2m)$
+may overlap. Before writing any graph records, we copy the
+endpoints to a temporary block starting at $14q$.
+
+\begin{proposition}[Root packing]\label{prop:packroot}
+\leanstatement{Flat.PackRoot.build,Flat.PackRoot.Built.halt,Flat.PackRoot.cost_le}
+At width $2\lfloor\log_2 q\rfloor+8$, a fixed program starting
+with zero registers and the given input writes the pairs
+$(0,0),\ldots,(n-1,n-1)$ at $8q$ and the original arc pairs
+in order at $A$. It changes no cell outside the graph and the
+temporary block. It halts with output $A$ after exactly
+$7n+24m+41\le 64q$ instructions. The packing assertion allows
+loops and repeated arcs.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.PackRoot.build,Flat.PackRoot.Built.halt,Flat.PackRoot.cost_le}
+The program has 57 instructions and six registers
+(\lean{Flat.PackRoot.fixed}). The first sixteen instructions read
+the header at addresses 1, 2 and 3 and compute $D,D+2m,14q$ in
+registers 2, 3 and 4. The input words at $D$ are the endpoint
+list in the representation of the graph records
+(\lean{Flat.PackRoot.endpoints_at}, \lean{Flat.PackRoot.arcs_eq}).
+Both $D+2m$ and $A+2m$ are at most $14q$. Hence both copies
+satisfy the disjointness condition of Lemma~\ref{lem:copy}.
+
+The first copy loop starts at position 16. Its exit leaves
+$14q+2m$ in register 4. Thirteen instructions save this endpoint
+and use the unchanged header to prepare $14q,14q+2m,A$ in the
+three cursor registers. The second copy loop starts at position
+35. In both loops the branch and jump targets are translated by
+the starting position. Each step of the original loop therefore
+has the same effect on registers and memory. Control at the
+standalone halt now passes directly to the next phase, so each
+copy takes $12m+1$ instructions.
+
+Eight more instructions prepare $0,n,8q$ in registers 2, 3 and 4.
+Each iteration of the last loop compares the current key with $n$,
+stores the key twice, advancing the address after each store,
+increments the key and jumps back. Induction on the remaining
+vertices gives the diagonal pairs in increasing order. These
+stores end just before $A$ and preserve the arc records. The
+last test and halt bring the cost of the loop to $7n+2$. Adding
+the three setup costs and the two copies gives the stated count.
+
+The input fits the specified width, as does $16q$, which bounds
+every cursor including the temporary endpoint $14q+2m$
+(\lean{Flat.PackRoot.input_fits}, \lean{Flat.PackRoot.room}).
+Every register and memory cell consequently remains bounded
+throughout the run (\lean{Flat.PackRoot.bounded}).
+\end{proof}

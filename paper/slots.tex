@@ -1,0 +1,55 @@
+\clearpage
+\section{Data storage throughout the recursion}\label{sec:slots}
+
+At a fork we need the parent graph again after both children have
+returned. We also need the left answer after the right child has
+used the same working space. Here we keep all these arrays in one
+data memory. The controller has its own stack, as in
+Section~\ref{sec:recursion}. The two computations follow the same sequence of control events.
+We first use the padded input with distinct arcs from
+Section~\ref{sec:initcontrol}. Sections~\ref{sec:dedup} and
+\ref{sec:raw} handle an unsorted list with repetitions.
+
+\leandef{Flat.Slots.width,Flat.Slots.stride,Flat.Slots.Snapshot}
+Let $Q$ be one plus the sum of the root vertex and arc counts.
+We use $w=2\lfloor\log_2 Q\rfloor+8$ bits per data word.
+The active region is $[0,14Q)$. A suspended parent has a region
+of the same size starting at $j$. In the table the addresses are
+relative to the start of a region. Each mask bank has room for
+$Q$ keys. Only the current vertex keys matter.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Interval & Active during a fork & Saved during the calls\\
+\midrule
+$[0,3Q)$ & Two sides and separator & The same three masks\\
+$[3Q,5Q)$ & Left and right answers & Left answer at $3Q$\\
+$[5Q,8Q)$ & Work space and result at $7Q$ & Unused\\
+$[8Q,14Q)$ & Parent and two restrictions & The same three graphs\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Each graph consists of vertex pairs followed by arc pairs.
+A child inherits the key of each of its vertices. Both restrictions
+fit next to the parent since each graph has at most $2Q$ words
+(\lean{Flat.Slots.length_le}). During restoration we can reuse the
+eight active banks. In the descriptions of the individual programs
+we write $q$ for $Q$ and $n,m$ for the current vertex and arc counts.
+
+\input{copy}
+\input{scatter}
+\input{packroot}
+\input{splitstart}
+\input{reinsert}
+\input{isolate}
+\input{guessinput}
+\input{subsetloop}
+\input{interleave}
+\input{guessguard}
+\input{guesses}
+\input{restoration}
+\input{schedule}
+\input{dedup}
+\input{raw}

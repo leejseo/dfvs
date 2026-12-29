@@ -246,7 +246,7 @@ private theorem select {d : Data 12} (h : program[2]? = some (.branch (.lt 0 4) 
     Runs w program ⟨2,d⟩ t (n+1) :=
   g.head _ _ _ _ (step_branch (s := ⟨2,d⟩) h)
 
-private theorem setup_runs (xs : List ℕ) (fit : Fits w (16*(n+m+1))) (hb : b ≤ n) :
+theorem setup_runs (xs : List ℕ) (fit : Fits w (16*(n+m+1))) (hb : b ≤ n) :
     let M := (Data.init (r := 12) (n :: m :: b :: xs)).mem
     Runs w program (State.init (n :: m :: b :: xs))
       ⟨12,(regs M 0 b (n+m+b+1) (decide (n = 0)).toNat).data⟩ (count n) := by

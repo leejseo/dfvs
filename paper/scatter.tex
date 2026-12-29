@@ -1,0 +1,51 @@
+\subsection{Copying a mask at the current vertex keys}\label{sec:scatter}
+
+The parent and a child may store their masks at different addresses.
+They agree on the key of each vertex in the child. We can therefore
+transfer a mask by visiting the child's vertex records, even if most
+keys of the root graph are absent.
+
+\leandef{Flat.Scatter.entry,Flat.Scatter.program}
+Let $a(v)\in[0,R)$ be the distinct keys of the $n$ current vertices.
+In one memory $M$, the diagonal records occupy $[i,i+2n)$, with
+two copies of the key in each record. A mask $A$ is stored at base
+$s$, so $M[s+a(v)]$ is its bit at $v$. We want the same mask at
+base $t$. Assume that $[t,t+R)$ is disjoint from both $[s,s+R)$
+and $[i,i+2n)$. Either input may precede or follow the destination.
+
+\begin{lemma}[Sparse mask transfer]
+\leanstatement{Flat.Scatter.copy,Flat.Scatter.fixed,Flat.Scatter.bounded}
+Suppose that the current vertex list contains each vertex once and
+that $1,i+2n,s+R,t+R$ and all initial memory words fit the word
+width. A fixed program of ten instructions on eight registers
+halts with one in exactly $9n+2$ instructions. In the resulting
+memory $N$ we have
+\[
+                  N[t+a(v)]=M[s+a(v)] \qquad\text{for every }v.
+\]
+All other cells, including unused positions of the destination,
+retain their contents. Every intermediate state respects the word
+bound.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Scatter.copy,Flat.Scatter.fixed,Flat.Scatter.bounded}
+The caller supplies one, the cursor $i$, the limit $i+2n$ and
+the bases $s,t$. The other three registers are temporary. Each
+iteration compares the cursor with the limit and loads the first
+word of the next pair. It adds $s$ to this key, loads the bit,
+adds $t$ to the same key, and stores the bit. Two increments and
+a jump return to the test (\lean{Flat.Scatter.record}). These nine
+instructions write only the required destination cell. Both sums
+are in range because the key is less than $R$.
+
+The store preserves the source and all unread records by
+disjointness. No later record has the same key, so the remaining
+iterations preserve this store. Induction on the record list gives
+the cell equalities and preservation of every other address
+(\lean{Flat.Scatter.scan}). The last comparison and the halt cost
+two instructions even for the empty list. This gives the uniform
+bound $9n+2\le16n+4$, independently of $R$. The machine preserves
+boundedness at every successful step. For a later call, boundedness
+of $N$ also follows directly from the cell equalities, since every
+new word is a bit (\lean{Flat.Scatter.Copied.fits}).
+\end{proof}

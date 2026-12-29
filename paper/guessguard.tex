@@ -1,0 +1,78 @@
+\subsection{Testing an intersection guess}\label{sec:guessguard}
+
+\leandef{Flat.GuessGuard.program,Flat.GuessGuard.entry}
+For a proposed intersection $I$ with the known set $W$, the
+compression routine tests $I\subseteq W$ and $|I|\le j$.
+A single scan also produces the mask $R=W\setminus I$ used in
+the disjoint problem. The program has 20 instructions and 15
+registers (\lean{Flat.GuessGuard.fixed}).
+
+Let $d$ be a valid indexed graph with $n$ vertices and volume at
+most $q$. Each vertex $v$ has a distinct key $a(v)<q$. The diagonal
+records start at $8q$, and the bits of $I$ and $W$ have bases
+$0$ and $g$, respectively, where $q\le g\le 2q$. The output bank
+has base $5q$. We assume $j\le q$ and that all initial memory
+words fit the slot width $2\lfloor\log_2 q\rfloor+8$.
+
+\begin{lemma}[Intersection scan]
+\leanstatement{Flat.GuessGuard.prepare,Flat.GuessGuard.Prepared.halt}
+The program writes the bit of $R$ at each address $5q+a(v)$
+and preserves every other cell. Registers 8, 9 and 10 hold
+$|I|$, $|R|$ and $|I\setminus W|$ after the scan. The program
+halts within $14n+5$ instructions. It returns zero if either
+test fails, one if both pass and $R=\varnothing$, and two
+otherwise.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.GuessGuard.prepare,Flat.GuessGuard.Prepared.halt}
+Registers 3 and 4 start at $8q$ and $8q+2n$. For each record
+the program tests the cursor, reads the first key and advances
+by two words. It loads the bits $x=I(v)$ and $y=W(v)$ and adds
+$x$ to register 8. Truncated subtraction gives the two bits
+$\max(x-y,0)$ and $\max(y-x,0)$. The program adds the first
+to register 10 and the second to register 9, writes the second
+at $5q+a(v)$ and jumps back. Each iteration costs 14 instructions.
+
+The store preserves both input banks and the unread records.
+By injectivity, later stores preserve the bits already written.
+Induction on the remaining records therefore proves the memory
+claim and the three counts. Even unused cells in the output bank
+retain their old values. The counters never exceed $n$ and all
+addresses and the cursor are at most $8q+2n$. The slot width
+suffices throughout (\lean{Flat.GuessGuard.bounded}).
+
+The last cursor test costs one instruction. The program first
+tests register 10 for a positive value, then compares register 8
+with $j$, then tests register 9 for zero. It halts after one, two
+or three of these tests. Since $I\setminus W$ is empty exactly
+when $I\subseteq W$, the result has the stated meaning
+(\lean{Flat.GuessGuard.classify}).
+\end{proof}
+
+\begin{proposition}[Cost of one guess]
+\leanstatement{Flat.GuessGuard.Prepared.tryGuess,Flat.GuessGuard.charge_le}
+Using the returned flag, register 8 and the output bank to
+continue the computation gives the value of
+\lean{Indexed.Data.tryGuess} with \lean{Indexed.oracleFree}.
+The scan bound plus the indexed charge of this continuation
+is at most four times the original indexed charge.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.GuessGuard.Prepared.tryGuess,Flat.GuessGuard.charge_le}
+For flag zero the continuation returns failure, and for flag one
+it returns $I$. For flag two it isolates $I$ in $d$ and calls
+the indexed disjoint solver with the decoded mask $R$ and
+budget $j-|I|$. Failure propagates, and a solution $Y$ gives
+the materialized union $I\cup Y$. These operations remain in
+the indexed continuation (\lean{Flat.GuessGuard.resume}).
+The scan supplies exactly its arguments by the preceding lemma.
+
+Write $T$ for the charge of the selected continuation, including
+the return on either immediate branch. In the indexed routine
+the subset test and the count of $I$ each cost $2n+1$, with
+one more step each to pass the result on. When the tests pass,
+materializing and counting $R$ have the same two costs. Thus
+the original charge is $4n+4+T$ for flag zero and $8n+8+T$
+otherwise (\lean{Flat.GuessGuard.agreement}). In both cases
+$14n+5+T\le 4(4n+4+T)$ proves the bound.
+\end{proof}

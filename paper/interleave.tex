@@ -1,0 +1,77 @@
+\subsection{Calls between successive guesses}\label{sec:interleave}
+
+\leandef{Flat.Interleave.Trace,Flat.Interleave.Complete}
+The computation for a guess can leave data for the next guess.
+We reserve $[5q,6q)$ for such writes. Let $a$ be the current
+accumulator and $x$ the current mask in the bank at zero. At
+instruction zero the counter passes control to a routine for
+$f(a,x)$. A relation $C(M,N,a,x)$ describes its possible changes
+from memory $M$ to memory $N$. The routine returns with the seven
+counter registers unchanged. The counter then executes its reset
+instruction on $N$. The trace updates the logical accumulator by $f(a,x)$.
+The relation $C$ specifies only memory effects. For the actual
+test we prove agreement with $f$ in Section~\ref{sec:guesses}.
+
+The trace records each such call and the intervening counter
+instructions. Its instruction count excludes the work inside
+calls. The accumulator and the list of masks in the trace
+describe the run mathematically. They require no extra counter
+registers.
+
+\begin{lemma}[Enumeration with persistent scratch data]
+\leanstatement{Flat.Interleave.execute,Flat.Interleave.Complete.finish}
+Let $q>0$ and let the vertex keys be distinct and less than $q$.
+Suppose that the keys of a list $L$ of $s\le q$ distinct vertices
+are stored in order at $4q$, the bank at zero is clear at all
+live keys, and $4q+s$ fits in a word. Assume a memory invariant
+$P$ holds initially and is preserved by writing either bit at
+any address below $q$. For every accumulator and current mask
+in a memory $M$ satisfying $P$, suppose there is an execution
+$C(M,N,a,x)$ that preserves $P$ and changes only cells in
+$[5q,6q)$.
+
+Then there is a complete trace that visits the subsets of $L$
+in indexed order, starting with the empty set. It applies $f$
+to the successive accumulators and masks in this order. The
+final memory satisfies $P$ and agrees with the initial memory
+outside $[5q,6q)$. The counter takes $15\cdot 2^s-12$
+instructions including its final halt.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Interleave.execute,Flat.Interleave.Complete.finish}
+Consider a suffix of the keys starting at address $j$ and ending
+just before $e=4q+s$. At entry to instruction zero, allow any
+previous cursor and any mask $x$ that is clear on the suffix.
+We prove that the counter visits the extensions of $x$ by
+subsets of the suffix, then reaches instruction one with cursor
+$j$. All cells outside the scratch interval return to their
+entry values.
+
+For the empty suffix, $j=e$. Make one call on $x$ and reset the
+cursor to $e$. This is one counter instruction. Otherwise let
+$v$ be the first vertex of the suffix and $u$ its key. Apply
+induction at $j+1$, leaving the bit at $u$ clear. The resulting
+memory still holds $u$ at $j$ and all the subsequent keys,
+since the key list ends at or before $5q$. The seven instructions
+of \lean{Flat.SubsetLoop.up} set the bit at $u$ and return to
+instruction zero. This change preserves $P$ and leaves every
+remaining bit clear by distinctness.
+
+Apply the induction hypothesis again, now with $v$ included,
+using the accumulator and scratch contents left by the first
+traversal. The bit at $u$ returns to one. The seven instructions
+of \lean{Flat.SubsetLoop.down} clear it and leave the cursor at
+$j$. The two traversals restore all other cells outside the
+scratch interval. Their lists of masks concatenate in the order
+of \lean{Indexed.Data.order}. Folding over the concatenation gives
+exactly the two successive accumulator updates.
+
+For a suffix of length $t$ the counter cost therefore satisfies
+$T(0)=1$ and $T(t+1)=2T(t)+14$. At the end of the full traversal
+$j=4q$, so the cursor test branches to the halt. These last two
+instructions give $T(s)+2=15\cdot 2^s-12$
+(\lean{Flat.SubsetLoop.cost_eq}). If each call also returns
+bounded memory on bounded input, unchanged counter registers
+and the instruction semantics preserve word bounds across
+the trace (\lean{Flat.Interleave.Trace.bounded}).
+\end{proof}

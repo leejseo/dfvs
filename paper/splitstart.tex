@@ -1,0 +1,101 @@
+\subsection{Initializing a split}\label{sec:splitstart}
+
+Let the current graph have $n$ vertices and $m$ arcs, and let $k$
+be its budget. As in Section~\ref{sec:keys}, distinct vertices have
+distinct keys below $R$. The graph records start at $8R$.
+The first $n$ records are diagonal pairs $(u,u)$ of vertex keys.
+We reserve banks at $0,R,2R$ for $A,B,S$, respectively. Initially
+all three may contain arbitrary words. The setup visits the live
+keys in list order, so its cost depends on $n$ even if the key
+range is much larger.
+
+\leandef{Flat.SplitStart.program,Flat.SplitStart.reply}
+Use a list of 25 instructions on thirteen registers. A first pass
+writes a zero mask at base zero. At position 5 we supply two
+registers from the indexed pivot routine on this mask. The first
+is the bit indicating that a pivot was found. The second holds the
+pivot key if present, and zero otherwise. Key zero itself is a valid
+pivot. This exchange leaves the other registers and memory unchanged.
+
+\begin{lemma}[Split setup on the word RAM]\label{lem:splitstart}
+\leanstatement{Flat.SplitStart.setup_at,Flat.SplitStart.Produces.bounded}
+Suppose $n+m+1,R,k\le Q$ and $w\ge\lfloor\log_2 Q\rfloor+5$.
+For any valid graph in the record layout above, the runs before
+and after the exchange give the following results and instruction
+counts, including the halt.
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Case & Instructions & Result\\
+\midrule
+No pivot & $13n+6$ & Word $1$, all three masks empty\\
+Pivot and $k=0$ & $5n+4$ & Word $0$, failure\\
+Pivot $v$ and $k>0$ & $13n+12$ &
+Word $k+1$, $S=\{v\}$ and $B=V\setminus\{v\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all three cases the mask at zero stays empty and every cell at
+or above $3R$ retains its initial value. Word-bounded memory remains
+word-bounded.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.SplitStart.setup_at,Flat.SplitStart.Produces.bounded,Flat.SplitStart.scan}
+Set the cursor to $8R$ and its stopping point to $8R+2n$.
+Positions 0--4 test the cursor, load the first key from a diagonal
+pair, write zero at that key, advance by two and jump back. With
+the last test this takes $5n+1$ instructions. When the pivot bit is
+one, position 6 tests the budget. If it is zero the program halts
+at 23 after just three more instructions.
+
+Otherwise position 7 rewinds the cursor. Positions 8--15 write
+the pivot bit at $u+R$ and zero at $u+2R$ for each live key $u$.
+The loop takes $8n+1$ instructions including its final test.
+For each pass, induct on the list of diagonal pairs.
+An iteration writes only at the indicated addresses, all below
+$3R$, so it preserves the records for the tail. The remaining
+vertices have different keys, and the banks do not overlap.
+Thus the tail preserves the bits just written. Completeness of
+the vertex list gives the required values at every live key.
+
+With no pivot the program skips the budget test and goes from
+position 16 to the halt at 24. Consequently the two passes have
+cleared all three banks at live keys. With a pivot and positive
+budget the test at 16 falls through. Positions 17--22 clear the
+pivot in $B$, set it in $S$, add one to $k$ and halt with this
+sum. These two writes give precisely the masks for the first round
+(\lean{Flat.SplitStart.patch_parent}). Adding the tests, rewind
+and exits to the loop counts gives the table.
+
+The cursor is at most $8R+2n$, the bank addresses are below $3R$,
+and the counter is at most $Q+1$. All of these fit at the stated
+width. The entry registers and the pivot reply fit as well
+(\lean{Flat.SplitStart.entry_bounded}, \lean{Flat.SplitStart.reply_bounded}).
+Each run therefore preserves the word bounds.
+\end{proof}
+
+\begin{proposition}[Agreement and charge]
+\leanstatement{Flat.SplitStart.agreement,Flat.SplitStart.charge_le}
+In the third case, run the indexed rounds with the masks and count
+of Lemma~\ref{lem:splitstart}. In the first case take the empty plan
+at budget $k$. The resulting plan or failure agrees with the indexed
+split. The instruction count plus the indexed time for finding the
+pivot and running the rounds when called is at most seven times
+the original indexed split time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.SplitStart.agreement,Flat.SplitStart.charge_le,Flat.SplitStart.indexed_time}
+Materializing a mask on a valid graph preserves all its bits.
+The first pass thus gives the same argument to the pivot routine.
+The cases in the table match the indexed branches, including
+the priority of the empty plan over the zero-budget test. In the
+third case the indexed rounds have the same pivot, masks, budget
+and initial count $k+1$, so they give the same final plan.
+
+Let $P$ denote the indexed time for the pivot and any rounds.
+Each indexed mask initialization costs $2n+1$ transitions.
+Adding calls and returns gives an original split time of $P+2n+4$
+in the first two cases and $P+6n+9$ in the third.
+Add $P$ to each instruction count in the table and compare
+with these expressions. In every case the ratio is at most seven.
+\end{proof}

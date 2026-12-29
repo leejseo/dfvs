@@ -1,0 +1,54 @@
+\subsection{Preparing the keys for compression guesses}\label{sec:guessinput}
+
+\leandef{Flat.GuessInput.Ready}
+An insertion that exceeds the trial budget passes its enlarged
+mask $W$ to \lean{Indexed.Data.compressKnown}. The indexed subset
+iterator starts with the empty set and considers vertices of $W$
+in the order in which they occur in the graph. We prepare the same
+initial state in the working memory. The empty mask occupies the
+bank at zero. The list of keys starts at $4q$, so the list can be
+read independently of both the enlarged mask and the graph.
+
+\begin{lemma}[Listing below the vertex records]
+\leanstatement{Flat.GuessInput.setup,Flat.GuessInput.from_diagonal}
+Let the current graph be valid and have volume at most $q$.
+Let its $n$ diagonal vertex records start at $8q$ and use
+distinct keys in $[0,q)$. Suppose the bank at zero is clear at
+all live keys, and the bank at $g$ holds $W$, where
+$q\le g$ and $g+q\le 3q$. Set $L$ to the subsequence of vertices
+selected by $W$ and $s=|L|$. With bounded initial memory at width
+$2\lfloor\log_2 q\rfloor+8$, the listing program writes the $s$
+distinct keys of $L$ in order at $4q$, leaves all other cells
+unchanged and returns $4q+s$. Every word fits throughout the run.
+The charge is exactly $8n+3s+3$ instructions, at most twenty
+times the indexed compression cost for any trial budget.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.GuessInput.setup,Flat.GuessInput.from_diagonal}
+Use the listing mode of Section~\ref{sec:reinsert}. Here the
+destination precedes the vertex records. The proof of
+\lean{Flat.GuessInput.extract_separated} covers both orders.
+For the present order, let $p$ and $i$ be the current output and
+input cursors, respectively, and let $t$ be the number of records
+still to read. The invariant is
+\[
+               g+a(u)<p\quad\text{for every live key }a(u),
+               \qquad p+t\le i .
+\]
+Initially $p=4q$, $i=8q$ and $t=n\le q$. Each iteration advances
+$i$ by two, decreases $t$ by one and advances $p$ by at most one.
+For a selected vertex the store at $p$ therefore preserves every
+mask entry and every unread record. No later store changes the
+key just emitted. Induction gives the stable subsequence and
+leaves all cells outside $[4q,4q+s)$ unchanged. Filtering preserves
+distinctness of the vertices, and injectivity preserves it under
+the key map.
+
+The input cursor never exceeds $8q+2n$, and the output cursor
+never exceeds $5q$. Both bounds fit at the stated width by
+\lean{Flat.Slots.room}. The instruction count is unchanged by the
+placement of the output. Since $s\le n$, it is at most
+$6(2n+1)$. The indexed compression begins with a call to
+\lean{Indexed.Data.list} costing $2n+1$ steps, which already gives
+the claimed comparison.
+\end{proof}

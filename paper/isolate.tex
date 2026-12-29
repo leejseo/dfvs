@@ -1,0 +1,138 @@
+\subsection{Saving the graphs used by restoration}\label{sec:isolate}
+
+In a call to \lean{Indexed.Data.restore}, let $L=(v_0,\ldots,v_{r-1})$
+be the list obtained by filtering the vertex list of $d$ with $W$.
+Before the first insertion, \lean{Indexed.Data.restoreList} isolates
+the vertices of $L$ in order. Write $d_0=d$ and let $d_{j+1}$ be
+$d_j$ with all arcs incident with $v_j$ removed. Each $d_j$ has
+the original vertex list. Write $m_j$ for its number of arcs.
+The insertion of $v_j$ on the way back uses $d_j$. The entire
+sequence of graphs is independent of the trial budget.
+
+\paragraph{Storage.}
+\leandef{Flat.Isolate.slot,Flat.Isolate.graphAt,Flat.Isolate.Saved}
+Let $a$ be the injective key map. The keys $a(v_j)$ occupy the
+$r$ words starting at $p$. The diagonal vertex records and this
+list both lie below address $b$. Reserve $r+1$ slots of stride
+$C\ge 2m_0+1$, with slot $j$ starting at $b_j=b+jC$. Its first
+word is the address $b_j+1+2m_j$ just past its last arc. The
+following $2m_j$ words are the pairs of endpoint keys in list
+order. At entry the caller supplies the keys, slot zero and the
+registers of \lean{Flat.Isolate.entry}. No initialization of
+later slots is required.
+
+\begin{lemma}[A single descent]
+\leanstatement{Flat.Isolate.execute,Flat.Isolate.Descent.recover,Flat.Isolate.fixed}
+If $b+(r+1)C$ and the input words fit, a fixed program of 22
+instructions on eleven registers produces every slot in one run.
+It returns $b_r$ and takes at most
+\[
+                 2+\sum_{j=0}^{r-1}(12m_j+10)
+\]
+instructions, including the halt. The key list, diagonal records
+and initial slot are preserved. At each $j<r$ the final memory
+contains both $a(v_j)$ and the representation of $d_j$ needed on
+return.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Isolate.execute,Flat.Isolate.Descent.recover,Flat.Isolate.fixed}
+A register holds the current base $b_j$. The machine first compares
+the key cursor with the end of $L$. If another key remains, it
+loads the key, advances the cursor, sets the arc cursor to $b_j+1$,
+reads the arc limit, adds $C$ to the base and sets the output
+cursor to $b_{j+1}+1$. These seven instructions leave the first
+word of the output slot available for its header.
+
+For each pair the machine compares the arc cursor with its limit,
+reads both endpoint keys and advances twice. If the first endpoint
+equals the chosen key, it returns to the loop test after six
+instructions. A match at the second endpoint takes seven.
+Otherwise the machine copies both words to the output cursor,
+advances it twice and returns to the loop test after twelve
+instructions. Injectivity makes the two tests equivalent to the
+predicate of \lean{Indexed.Data.isolate} with the singleton mask.
+Induction over the unread pairs proves that the output contains
+exactly the surviving arcs in their original order
+(\lean{Flat.Isolate.scan}). The current slot has at most $m_0$
+arcs, and the next one has at most as many. The two arrays
+therefore remain disjoint, even at the minimum stride.
+
+The final arc test, a store of the output limit at $b_{j+1}$ and
+a jump complete this iteration. Together with the seven initial
+instructions these give the additive ten
+(\lean{Flat.Isolate.isolate}). Induction on $L$ now shows that
+each new slot preserves all the preceding ones and all addresses
+outside the reserved output slots. At the empty suffix the last
+key test and the halt take two instructions. The vertex array
+is shared since isolation changes only the arcs
+(\lean{Flat.Isolate.graphAt_vertices}). At position $j$ the
+entry used in the reverse traversal is $(d_j,v_j)$
+(\lean{Flat.Isolate.frames_get}), which is available from slot
+$j$, the shared array and word $p+j$.
+\end{proof}
+
+\begin{lemma}[Space and interpreter fuel]
+\leanstatement{Flat.Isolate.room_list,Flat.Isolate.bounded,Flat.Isolate.Descent.run_length}
+Let $Q$ bound the volume of $d$ and let $b\le48Q^2$. With
+$C=2Q+1$, the address bound holds for
+$w=2\lfloor\log_2 Q\rfloor+8$ bits. Starting with bounded memory,
+all reachable states use words of this width. The interpreter
+can use $r(12m_0+10)+2$ instructions of fuel.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Isolate.room_list,Flat.Isolate.bounded,Flat.Isolate.Descent.run_length}
+We have $Q\ge1$, $m_0\le Q$ and $r\le Q$ since the list is a
+filter of the parent vertices. Hence
+\[
+ b+(r+1)C\le 48Q^2+2Q\cdot 3Q=54Q^2<2^w .
+\]
+This bounds the initial registers. The successful execution and
+the word RAM's preservation property give the word bound at all
+later steps. Since each filtering step can only decrease the
+number of arcs, replacing every $m_j$ by $m_0$ in the preceding
+lemma gives the fuel bound (\lean{Flat.Isolate.cost_length}).
+\end{proof}
+
+\paragraph{Reuse over all trial budgets.}
+\leandef{Flat.Isolate.unwind,Flat.Isolate.trials,Flat.Isolate.restoreCharge}
+We retain the indexed costs of computing $L$ and processing the
+saved graphs in reverse. The latter computation starts with the
+empty solution. At frame $(d_j,v_j)$ it propagates a failure or,
+on success, calls \lean{Indexed.Data.restoreOne} on the returned
+mask with graph $d_j$, vertex $v_j$ and the trial budget. This
+part of the argument uses the indexed operations on the graphs
+represented by the slots. The fixed instruction list implements
+the descent.
+
+\begin{proposition}[Replacement cost for restoration]
+\leanstatement{Flat.Isolate.execute_restore,Flat.Isolate.restoreCharge_le}
+One descent followed by the reverse computations for the budgets
+tried by restoration gives the same answer as
+\lean{Indexed.Data.restore}. The sum of the instruction count for
+the descent and the retained indexed charges is at most eight
+times the indexed cost of restoration.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Isolate.execute_restore,Flat.Isolate.restoreCharge_le}
+Let $I$ be the sum of the indexed isolation charges along $L$.
+Each isolation costs $2m_j+3$, so the instruction bound for the
+descent is at most $6I+2$ (\lean{Flat.Isolate.cost_le}).
+Write $U_k$ for the indexed reverse cost at budget $k$, including
+the base return and both continuation steps per frame. By induction
+on $L$, the indexed list computation returns the same answer as
+the reverse computation and has cost $I+U_k$
+(\lean{Flat.Isolate.restore_eq}). Indeed it first isolates the
+next vertex, then processes the suffix, and finally chooses
+exactly the failure or insertion branch described above. Since
+$U_k\ge1$, the replacement costs at most $6I+2+U_k\le8(I+U_k)$.
+
+Induct on the highest trial budget. Budget zero pays for the
+descent. After a successful trial both procedures return its
+answer immediately. After a failed trial the next reverse
+computation starts again with the empty solution and reads the
+same saved sequence. Its indexed charge is already covered by
+that of the corresponding new list computation, with no new
+descent needed (\lean{Flat.Isolate.trials_eq}). Finally the two
+procedures have the same list generation cost and the same charge
+for continuing from that list. This proves the stated comparison.
+\end{proof}

@@ -1,0 +1,56 @@
+\subsection{Removing repeated arcs on the word RAM}\label{sec:dedup}
+
+\leandef{Flat.Dedup.input,Flat.Dedup.program}
+For this input format the header at addresses $1,2,3$ contains
+$n,m,\min(k,n)$, where $m$ counts all arc occurrences. The
+$2m$ endpoint words follow immediately at address 4. Let
+$q=n+m+1$, $E=4+2m$ and $B=16q$. Reserve the interval starting
+at $E$ for the output and use the word at $B+un+v$ as the mark
+of the ordered pair $(u,v)$. The mark table occupies $n^2$
+addresses. It uses the zero values beyond the input supplied by
+the standard initial state of the word RAM.
+
+\begin{proposition}[One pass over the arc occurrences]
+\leanstatement{Flat.Dedup.execute,Flat.Dedup.Prepared.halt,Flat.Dedup.Prepared.cost_le}
+At width $2\lfloor\log_2 q\rfloor+8$, the program writes a list
+of $\ell\le m$ distinct arcs at $E$ with the same arc relation
+as the input. It preserves the original header and endpoint
+words and returns $\ell$ after $10m+7\ell+14\le64q$ instructions.
+Loops are allowed.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Dedup.execute,Flat.Dedup.Prepared.halt,Flat.Dedup.Prepared.cost_le}
+The program has 30 instructions and 13 registers
+(\lean{Flat.Dedup.fixed}). Twelve instructions read $n$ and $m$,
+compute $B$ and $E$, and set the input and output cursors to
+$4$ and $E$. The output count starts at zero. The list read
+by the input cursor consists exactly of the given endpoint pairs
+(\lean{Flat.Dedup.input_block}).
+
+At the loop head the marked pairs are precisely those already
+seen. Initially this holds because every mark address lies beyond
+the input (\lean{Flat.Dedup.clear}). The test of the input cursor,
+two loads and increments, address calculation, mark load and
+branch take ten instructions. A mark of one returns control to
+the loop head. Otherwise seven further instructions mark the pair,
+append its two endpoints, increment the count and return to the
+loop head. Different pairs have different mark addresses because
+the second endpoint lies in $[0,n)$
+(\lean{Flat.Dedup.addr_inj}). Thus setting one mark preserves
+the invariant for all other pairs. The output cursor never
+exceeds $E+2m\le B$, so the endpoint stores preserve the unread input,
+all earlier output pairs and every mark.
+
+Inductively the remaining scan emits exactly the pairs in the
+remaining input that have not yet been marked, once each.
+In particular a newly emitted pair cannot occur in the rest
+of the output. The last cursor test and halt add two instructions,
+giving the stated count.
+
+Every mark address is less than $B+n^2$, which fits by
+\lean{Flat.Dedup.room}. The input words and length also fit.
+The run starts with zero registers, and each step preserves the
+word bound (\lean{Flat.Dedup.bounded}). The program accesses the
+table only at the pairs it reads, so the cost has no term for
+scanning the unused table cells.
+\end{proof}

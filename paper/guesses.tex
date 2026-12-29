@@ -1,0 +1,53 @@
+\subsection{The first successful guess}\label{sec:guesses}
+
+\leandef{Flat.Guesses.Call,Flat.Guesses.Resume}
+Let $W$ be the enlarged mask and $j$ the current budget.
+If the insertion test succeeds, the mask is already the answer.
+Otherwise use the list at $4Q$ and the counter at zero.
+The accumulator is initially empty. At each visit with no saved
+answer we run the test of the preceding subsection. Once an
+answer is saved, all later visits keep it and leave memory alone.
+
+\begin{proposition}[Guesses in the working memory]
+\leanstatement{Flat.Guesses.execute,Flat.Guesses.Call.test,Flat.Guesses.first_eq}
+With the input of Section~\ref{sec:guessinput} and $j\le Q$,
+the visits give the value of \lean{Indexed.Data.compressKnown}
+when compression is needed. Their final memory agrees with the
+initial one outside $[4Q,6Q)$. All words fit.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Guesses.execute,Flat.Guesses.Call.test,Flat.Guesses.first_eq}
+The invariant of Section~\ref{sec:interleave} consists of the
+diagonal records, the enlarged mask and the word bound
+(\lean{Flat.Guesses.Safe}). A bit change below $Q$ preserves it.
+The test writes only in $[5Q,6Q)$, so it preserves the same
+invariant. Its return flag, count and residual bank determine
+the indexed continuation. The accumulator therefore makes
+the update \lean{Indexed.Data.saveFirst} at each visit.
+The fold over these visits is exactly indexed compression
+by \lean{Indexed.Data.Valid.subsets}. The accumulator and the
+remaining disjoint search still use indexed operations.
+\end{proof}
+
+\begin{lemma}[Cost of the visits]
+\leanstatement{Flat.SubsetLoop.accumulate,Flat.Guesses.bill_le,Flat.Guesses.charge_le}
+For a valid graph and any trial budget, the total charge for
+listing the keys, advancing the counter and testing the guesses
+is at most forty times the indexed continuation cost after the
+insertion test.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.SubsetLoop.accumulate,Flat.Guesses.bill_le,Flat.Guesses.charge_le}
+Let $C$ be the indexed compression time, and let $B$ be the sum
+of the indexed update times at the successive accumulator values.
+Induction over the list, splitting the sum at the two runs of
+each tail, gives $2^s\le B\le C$. The lower bound counts one
+return per visit. For the upper bound we omit the cost of
+materializing intermediate masks and the cost of calls
+(\lean{Flat.SubsetLoop.body_pos}, \lean{Flat.SubsetLoop.body_le}).
+The counter and $B$ together cost at most $16C$.
+Each actual test and its remaining indexed work cost at most
+four times its update. A saved answer costs one to retain.
+The total is thus at most $20C+16C+3B\le40C$, including the
+listing. An immediate success costs just one return.
+\end{proof}

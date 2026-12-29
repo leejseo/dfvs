@@ -4,6 +4,7 @@ import Frontier
 import Stack
 import Control
 import Ports
+import Raw
 import Guarantees
 
 /-! Location data for the manuscript. Use the elaborated environment for the
@@ -30,7 +31,11 @@ run_cmd liftCoreM do
   let env ← getEnv
   for mod in env.header.moduleNames, data in env.header.moduleData do
     let extra := [`Frontier, `Stack, `Control, `Induce, `InitControl, `Keys, `Merge, `Store, `Ports,
-           `Search, `Boot, `Trial, `Branch, `DFS, `Solve, `Guarantees].contains mod
+           `Search, `Boot, `Trial, `Branch, `DFS, `Solve, `Guarantees,
+           `Copy, `Scatter, `SplitStart, `Reinsert, `Isolate, `Slots,
+           `Transfer, `Replies, `PackRoot, `GuessInput, `SubsetLoop, `Interleave,
+           `GuessGuard, `Guesses, `Restoration, `Timeline, `Visit, `Archive,
+           `Schedule, `Account, `Joint, `Dedup, `Raw].contains mod
     if (`DFVS).isPrefixOf mod || extra then
       let path := (if extra then "frontier/" else "") ++ mod.toString.replace "." "/" ++ ".lean"
       let lines := ((← IO.FS.readFile path).splitOn "\n").toArray

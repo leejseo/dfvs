@@ -1,0 +1,73 @@
+\subsection{From the unsorted list to the final mask}\label{sec:raw}
+
+In this input format we keep the original scale $Q=n+m+1$
+even after removing repetitions. Only the controller uses
+the smaller count $\ell$ to size its stack.
+
+\begin{lemma}[Starting the two computations]
+\leanstatement{Flat.Raw.build,Flat.Raw.controller,Flat.Raw.path}
+Let $A$ be the memory returned by the scan and let $x$ be the
+list of distinct arcs written there. In the same data memory
+we can prepare the root graph in $12\ell+7n+4$ instructions.
+The controller needs just the three words $A[1],\ell,A[3]$.
+The data path for $x$ runs at width $2\lfloor\log_2 Q\rfloor+8$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Raw.build,Flat.Raw.controller,Flat.Raw.path}
+The arc block ends at $4+2m+2\ell\le4Q$. Copy its $2\ell$
+words to $8Q+2n$ in $12\ell+2$ instructions. Enter the last
+loop of the root program at position 49. With $n$ as limit
+and $8Q$ as initial cursor it writes the $n$ diagonal pairs
+and halts at a cost of $7n+2$. No arc is overwritten.
+
+The scan preserves the first and third header words and
+returns $\ell$. The initialization of the controller on
+$[n,\ell,\min(k,n)]$ uses just those words
+(\lean{Flat.InitControl.setup_runs}). Thus it starts the task
+for $x$ with the same registers as for the longer input in
+Section~\ref{sec:initcontrol}. On the data side, both the
+volume and the budget are at most $Q$ and the fuel is at most
+$2Q$. Apply Theorem~\ref{thm:path} with the original $Q$.
+\end{proof}
+
+\begin{theorem}[Arbitrary arc lists]\label{thm:raw}
+\leanstatement{Flat.Raw.solver,Flat.Raw.minimum,Flat.Raw.deadline}
+For every list of $m$ arcs on $n$ vertices and every budget
+$k$, the controller and data path just described have the same
+events. The final flag and the data at $7Q$ give a minimum
+feedback vertex set of size at most $k$ or report that none
+exists. At most $256Q^2$ data addresses are available.
+With the calling convention of Theorem~\ref{thm:joint},
+the mixed charge is at most $2^{k\logstar k+270(k+1)}Q$.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.Raw.solver,Flat.Raw.minimum,Flat.Raw.deadline}
+Apply the scan and the preceding lemma. The controller and
+the data path use the task for the same list $x$, so we
+read its result as in Theorem~\ref{thm:joint}. For each ordered
+pair, membership in $x$ is equivalent to membership in the
+original list. The two feedback vertex set problems therefore
+have the same feasible sets at every budget.
+
+The scan and the two subsequent loops together cost
+\[
+   10m+7\ell+14+12\ell+2+7n+2\le64Q .
+\]
+In the allowance of Theorem~\ref{thm:joint} for $x$, replace
+$64(n+\ell+1)$ by $64Q$. The increase is $64(m-\ell)$,
+which is at most $2^{k\logstar k+270(k+1)}(m-\ell)$.
+The word bound follows from the unchanged width.
+\end{proof}
+
+\paragraph{A loop given twelve times.}
+Take one vertex, twelve copies of $(0,0)$ and budget two.
+The input header is $[1,12,1]$ and $Q=14$. The scan marks
+address $224$ on its first visit to the loop. The other eleven
+visits find the mark already set. It returns one after $141$
+instructions, leaving the single pair at addresses $28,29$.
+The copy puts it at $114,115$ and the diagonal loop writes
+the vertex pair at $112,113$. The pairs are identical, but
+their positions distinguish the vertex record from the arc.
+The controller starts with $[1,1,1]$. Since the only solution
+deletes vertex zero, the final flag and the word at address
+$7Q=98$ are both one.

@@ -1,0 +1,152 @@
+\subsection{Restoration in the memory of the join}\label{sec:restoration}
+
+We use a single memory for the list scan, the descent and all
+the return scans. We include the cost of preparing the first arc
+slot and of moving the final answer back to the caller. An insertion
+that exceeds its trial budget uses the enumeration and tests of
+Section~\ref{sec:guesses} with \lean{Indexed.oracleFree} as
+the indexed disjoint solver.
+
+Let $d$ have $n$ vertices and $m$ arcs, and take $Q\ge n+m+1$.
+Use distinct vertex keys in $[0,Q)$ and words of width
+$w=2\lfloor\log_2 Q\rfloor+8$. The parent records begin at $8Q$.
+The merged mask $W$ occupies the live keys of the bank starting
+at $7Q$. As in Section~\ref{sec:isolate}, let $L$ be the filtered
+vertex list, $r=|L|$, and $d_i$ the graph after the first $i$
+isolations. Write $m_i$ for its number of arcs, so $m_0=m$.
+
+\begin{proposition}[Restoration after a successful merge]
+\leanstatement{Flat.Restoration.execute,Flat.Restoration.Execution.measured}
+Suppose $d$ is valid, the initial memory consists of $w$-bit words
+and $k\le Q$. From the indicated records and mask there is a
+sequence of calls giving the value of
+\lean{Indexed.Data.restore} on $d,W,k$ with the above disjoint
+solver. On success the answer occupies the live keys at base $7Q$.
+On failure there is no answer to read. The final memory consists
+of $w$-bit words and agrees with the initial memory throughout
+$[14Q,42Q^2)$. The calls use one extraction of $L$ and one descent
+for all the trial budgets.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Restoration.execute,Flat.Restoration.Execution.measured}
+The three banks previously used for the split are free after the
+merge. In the first, prepare the empty mask for the trials.
+Starting at the diagonal records, test the cursor, load the key,
+store zero at that address, advance by two and jump back. Every
+live key is visited. The last test and halt give $5n+2$
+instructions (\lean{Flat.Restoration.Cleared.halt}). The scan
+leaves the graph and $W$ unchanged.
+
+Extract the keys of $L$ at $10Q$. The parent records end at
+$8Q+2(n+m)\le10Q$, and the extracted keys end by $11Q$.
+For the slots of Section~\ref{sec:isolate} take
+\[
+                 b=43Q^2,\qquad C=2Q+1 .
+\]
+If $r>0$, copy the $2m$ endpoint words from $8Q+2n$ to $b+1$ in
+$12m+2$ instructions. The copy returns $b+1+2m$. A store and
+a halt put this limit at $b$. The descent now has its first slot
+and writes all subsequent ones. If $r=0$, omit the copy and
+header. The descent tests the empty key interval and halts in
+two instructions without reading any slot
+(\lean{Flat.Restoration.Archive.runs}).
+
+For $0\le i<r$ the triple needed on return consists of the key
+at $10Q+i$, the common vertex records at $8Q$ and the arc slot
+at $b+iC$ (\lean{Flat.Restoration.Location}). Every $d_i$ is
+valid and has volume at most $Q$, since isolation keeps the
+vertex list and filters the arcs. The upper limit $b+(r+1)C$
+fits by the space bound of Section~\ref{sec:isolate}. The new
+clear and header programs preserve the word bound on their
+runs (\lean{Flat.Restoration.clear_bounded},
+\lean{Flat.Restoration.header_bounded}).
+
+Fix a trial budget $j$. Starting with the empty mask at base
+zero, visit the frames in reverse order. Given a successful
+answer at base $h$, use output base $2Q$ if $h=Q$ and $Q$
+otherwise. This separates the input and output banks even
+on the first insertion. The scan of Section~\ref{sec:reinsert}
+uses the key at $10Q+i$ and yields the bit deciding whether
+the enlarged mask fits the budget. If it fits, keep that mask.
+Otherwise list the enlarged mask at $4Q$. The counter
+uses the bank at zero and restores it. Each test can write
+the residual mask at $5Q$. A successful compression replaces
+the enlarged mask in its bank at $Q$ or $2Q$, as specified by
+\lean{Flat.Slots.put}.
+Failure propagates through the remaining frames without further
+scans (\lean{Flat.Restoration.Applied}, \lean{Flat.Restoration.Ascent}).
+
+The counter temporarily writes below $Q$. The net changes
+between insertions are confined to $[Q,6Q)$.
+Thus each frame still has its triple when it is needed, and
+the empty mask is available for another trial. Induction over
+the frames gives the correct answer in the indicated bank on
+success. Induction over the budget now gives a sequence starting
+at zero, using the preceding final memory on every retry and
+retaining the first success (\lean{Flat.Restoration.Attempts}).
+For a successful result, the scatter program copies its live
+bits to base $7Q$ in $9n+2$ instructions. This includes the
+case $r=0$, with source bank zero. Failure requires no copy.
+All writes in these calls lie below $14Q$ or at and above
+$43Q^2$, which proves the preservation assertion.
+\end{proof}
+
+% Restoration charge comparison. The insertion, trial and final
+% factors are all given in the following paragraph and proposition.
+\paragraph{Counting the calls.}
+\leandef{Flat.Restoration.charge,Flat.Restoration.trials}
+We count the instructions of each word program including its
+halt. After an insertion we allow forty times the indexed
+continuation cost. This covers the enumeration, the tests and
+the indexed work that remains. A returned mask is represented
+by its live bits in the output bank. The choice of subroutine
+and the passing of its entry registers belong to the calling
+convention. The trial loop and the continuations of the list
+recursion retain their indexed control charges.
+
+\begin{proposition}[Total restoration charge]
+\leanstatement{Flat.Restoration.result_eq,Flat.Restoration.charge_le}
+The resulting computation has the indexed restoration value.
+Its charge is at most $42$ times the indexed restoration time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Restoration.result_eq,Flat.Restoration.charge_le}
+Write $I=\sum_{i<r}(2m_i+3)$ for the indexed isolation cost and
+$A$ for the sum of the preparation cost of slot zero and the
+descent bound. The preparation costs zero if $r=0$ and otherwise
+$12m+4\le6I$. The descent costs at most $6I+2$. Hence
+$A\le12I+2$ (\lean{Flat.Restoration.archive_le}).
+
+Let $U_j$ denote the indexed return cost for budget $j$ in
+Section~\ref{sec:isolate}, and $U'_j$ its value with the new
+insertion charges. For an enlarged mask of size $c$, the
+insertion program costs $12n+2c+4\le4(4n+4)$ since $c\le n$.
+The indexed prefix costs $4n+4$. Both computations select the
+same continuation on the same mask
+(\lean{Flat.Restoration.insert_eq}). Both pay one for the
+empty return, two per frame for the continuations and one for
+a propagated failure. Induction on the frames therefore gives
+the same value and $U'_j\le40U_j$. Since $U_j\ge1$,
+\[
+                A+U'_j\le12I+2+40U_j\le42(I+U_j).
+\]
+Here $I+U_j$ is the indexed cost of one list computation.
+
+Let $P$ be the indexed time of trying budgets through $k$ and
+$P'$ the charge for the reverse traversals and trial control.
+At budget zero the last inequality gives $A+P'\le42P$.
+After failure, both computations pay one for continuing, and
+only the next reverse traversal is added to $P'$. After success
+both pay two to retain the answer. This proves the same bound
+and equality of values by induction on $k$
+(\lean{Flat.Restoration.trials_eq}). Including the clearing,
+listing, final transfer allowance and one list continuation,
+the full charge is at most
+\[
+ \begin{aligned}
+  &(5n+2)+(8n+3r+3)+A+P'+(9n+2)+1\\
+  &\hspace{2em}\le 25n+8+42P\le42\bigl((2n+1)+P+1\bigr).
+ \end{aligned}
+\]
+The last parenthesis is precisely the indexed restoration time.
+\end{proof}

@@ -1,5 +1,5 @@
 Build completed successfully (1194 jobs).
-Checked 2742 declarations in 28 modules
+Checked 4764 declarations in 51 modules
 DFVS.Flat.verify {n w : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) (z : Vector ℕ n)
   (hf : Cslib.WordRAM.InputFits w (DFVS.Flat.encode es k z)) :
   DFVS.Flat.Checks w 0 (Cslib.WordRAM.Data.init (DFVS.Flat.encode es k z))
@@ -87,10 +87,133 @@ DFVS.Flat.Search.solve_spec {n : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) :
 'DFVS.Flat.Store.realizes' depends on axioms: [propext, Quot.sound]
 'DFVS.Flat.Ports.all_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Ports.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
-Word-RAM interpreter passed 3136 two-vertex inputs, solver certificates, five exact verifier counts and stack tests.
-Fixed search passed 64 two-vertex cases, empty and loop inputs, and 12 larger cases.
+DFVS.Flat.Slots.joint {n : ℕ} {es : List (Fin n × Fin n)} (he : es.Nodup) (k : ℕ) :
+  have t := DFVS.Flat.InitControl.task he k;
+  have q := n + es.length + 1;
+  have w := DFVS.Flat.InitControl.width n es.length;
+  ∃ M N y flag,
+    DFVS.Flat.PackRoot.Built es k M ∧
+      DFVS.Flat.Slots.Path q M N (DFVS.Indexed.RecControl.events t) (64 * t.search.time) ∧
+        DFVS.Flat.Slots.Words (DFVS.Flat.Slots.width q) N ∧
+          DFVS.Flat.Slots.Reply N Fin.val t.search.val (7 * q) ∧
+            DFVS.Flat.Control.Journey w (DFVS.Indexed.RecControl.start t) (DFVS.Flat.InitControl.bank he k)
+                (DFVS.Indexed.RecControl.events t) (DFVS.Flat.Control.instructions t - 1) (DFVS.Flat.Control.external t)
+                (DFVS.Indexed.RecControl.Machine.done t.search.val) y ∧
+              DFVS.Flat.InitControl.Path w (Cslib.WordRAM.State.init (DFVS.Flat.InitControl.input es k))
+                  { pc := 58, data := y.data } (DFVS.Flat.InitControl.count n + (DFVS.Flat.Control.instructions t - 1))
+                  (DFVS.Flat.Control.external t) ∧
+                Cslib.WordRAM.step w DFVS.Flat.InitControl.program { pc := 58, data := y.data } =
+                    Cslib.WordRAM.Outcome.halt flag ∧
+                  DFVS.Flat.Slots.answer n es.length N flag = t.search.val ∧
+                    DFVS.Compression.Minimum (DFVS.Flat.InitControl.graph es).rel k
+                        { out := Option.map DFVS.Indexed.read (DFVS.Flat.Slots.answer n es.length N flag),
+                          work := DFVS.Flat.Slots.total he k } ∧
+                      DFVS.Flat.PackRoot.cost n es.length + DFVS.Flat.InitControl.count n +
+                              DFVS.Flat.Control.instructions t +
+                            64 * t.search.time ≤
+                          DFVS.Flat.Slots.total he k ∧
+                        DFVS.Flat.Slots.total he k ≤ 2 ^ (k * DFVS.logStar k + 270 * (k + 1)) * q ∧
+                          2 ^ DFVS.Flat.Slots.width q ≤ 256 * (q * q)
+'DFVS.Flat.Copy.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Scatter.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.SplitStart.setup_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Reinsert.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Isolate.execute_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Slots.Snapshot.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.PackRoot.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.GuessInput.from_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.SubsetLoop.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.SubsetLoop.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Interleave.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.GuessGuard.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Guesses.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Restoration.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Restoration.Execution.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Slots.siblings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Slots.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Slots.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Slots.readback' depends on axioms: [Quot.sound]
+'DFVS.Flat.Slots.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.GuessGuard.Prepared.tryGuess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Guesses.Call.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Dedup.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Raw.controller' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFVS.Flat.Raw.solver {n : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) :
+  have m := es.length;
+  have q := n + m + 1;
+  ∃ xs A M N y flag,
+    ∃ (hx : xs.Nodup),
+      have t := DFVS.Flat.InitControl.task hx k;
+      have w := DFVS.Flat.InitControl.width n xs.length;
+      DFVS.Flat.Dedup.Prepared es k xs A ∧
+        Cslib.WordRAM.run (DFVS.Flat.Slots.width q) DFVS.Flat.Dedup.program (DFVS.Flat.Dedup.cost m xs.length)
+              (Cslib.WordRAM.State.init (DFVS.Flat.Dedup.input es k)) =
+            some (xs.length, DFVS.Flat.Dedup.cost m xs.length) ∧
+          (∀ (e : Fin n × Fin n), e ∈ xs ↔ e ∈ es) ∧
+            DFVS.Flat.Raw.Built q m xs A M ∧
+              DFVS.Flat.Slots.GraphAt M Fin.val (DFVS.Flat.InitControl.graph xs) (8 * q) ∧
+                DFVS.Flat.Slots.Path q M N (DFVS.Indexed.RecControl.events t) (64 * t.search.time) ∧
+                  DFVS.Flat.Slots.Words (DFVS.Flat.Slots.width q) N ∧
+                    DFVS.Flat.Control.Journey w (DFVS.Indexed.RecControl.start t) (DFVS.Flat.Raw.bank hx k)
+                        (DFVS.Indexed.RecControl.events t) (DFVS.Flat.Control.instructions t - 1)
+                        (DFVS.Flat.Control.external t) (DFVS.Indexed.RecControl.Machine.done t.search.val) y ∧
+                      DFVS.Flat.InitControl.Path w (Cslib.WordRAM.State.init [A 1, xs.length, A 3])
+                          { pc := 58, data := y.data }
+                          (DFVS.Flat.InitControl.count n + (DFVS.Flat.Control.instructions t - 1))
+                          (DFVS.Flat.Control.external t) ∧
+                        Cslib.WordRAM.step w DFVS.Flat.InitControl.program { pc := 58, data := y.data } =
+                            Cslib.WordRAM.Outcome.halt flag ∧
+                          DFVS.Flat.Slots.answer n m N flag = t.search.val ∧
+                            DFVS.Compression.Minimum (DFVS.Indexed.relation n es) k
+                                { out := Option.map DFVS.Indexed.read (DFVS.Flat.Slots.answer n m N flag),
+                                  work := DFVS.Flat.Raw.total m hx k } ∧
+                              DFVS.Flat.Dedup.cost m xs.length + (12 * xs.length + 2) + (7 * n + 2) +
+                                        DFVS.Flat.InitControl.count n +
+                                      DFVS.Flat.Control.instructions t +
+                                    64 * t.search.time ≤
+                                  DFVS.Flat.Raw.total m hx k ∧
+                                DFVS.Flat.Raw.total m hx k ≤ 2 ^ (k * DFVS.logStar k + 270 * (k + 1)) * q ∧
+                                  2 ^ DFVS.Flat.Slots.width q ≤ 256 * (q * q)
+'DFVS.Flat.Raw.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
 Word-RAM control passed three terminal cases, a nested fork script and 65 pairs of child restrictions.
+Word-RAM copy passed 872 disjoint four-bit placements and the cursor boundary test.
+Word-RAM deduplication, graph packing and controller setup passed 260 input runs.
+Word-RAM guess guard passed 769 runs and 657 indexed comparisons.
+Isolation passed 24 orders and five boundary cases, with exact times and all 256 cells checked.
 Merge passed all four flag cases on sparse keys, including dirty cells, frame and exact times.
+Word-RAM root packing passed 80 complete input runs.
+Word-RAM restoration passed 17 list scans and 192 insertion tests.
+Restoration passed 8 merges and descents, 7 archive copies, 5 retries, 20 insertions, 13 compressions, 30 guesses and 22 guard runs.
+6 final scatters, 2 failures, 4160 RAM instructions. Each case preserved all 2576 protected words.
+Scatter passed all 48 sparse mask and block orders, the empty copy, and a width boundary.
+Fixed search passed 64 two-vertex cases, empty and loop inputs, and 12 larger cases.
+Slot transfers passed nested siblings, a protected outer archive, both failure paths and empty children with scripted indexed replies.
+Split setup passed on six graphs with indexed pivot replies, sparse keys and exact times.
+Subset loop passed 265 inputs, 3045 ordered masks and 42495 instructions, with all memory restored.
+Word-RAM interpreter passed 3136 two-vertex inputs, solver certificates, five exact verifier counts and stack tests.
+replaying Raw
+replaying Dedup
+replaying Joint
+replaying Account
+replaying Schedule
+replaying Archive
+replaying Visit
+replaying Timeline
+replaying Restoration
+replaying Guesses
+replaying GuessGuard
+replaying Interleave
+replaying SubsetLoop
+replaying GuessInput
+replaying PackRoot
+replaying Replies
+replaying Transfer
+replaying Slots
+replaying Isolate
+replaying Reinsert
+replaying SplitStart
+replaying Scatter
+replaying Copy
 replaying Ports
 replaying Store
 replaying Merge
@@ -120,3 +243,9 @@ replaying Cslib.Computability.Circuit.Signature
 replaying Cslib.Foundations.Relation.RelatesInSteps
 replaying Cslib.Init
 CSLib, CSLib Frontier and DFVS Word-RAM proofs passed kernel replay
+
+$ ./frontier/env.sh --offline lean --run frontier/RawTests.lean
+Recursive controller and data memory agreed with indexed search on 56 raw inputs.
+
+$ ./frontier/env.sh --offline lean --run frontier/SearchTests.lean --three
+All 2048 graph-budget pairs passed.

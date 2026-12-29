@@ -1,0 +1,43 @@
+\subsection{Enumerating guesses in place}\label{sec:subsetloop}
+
+\leandef{Flat.SubsetLoop.program,Flat.SubsetLoop.Walk}
+Let $L$ be a list of $s$ distinct vertices. Store their keys at
+$[i,i+s)$, with distinct keys for all vertices below $i$. The
+mask occupies the keys themselves. The counter uses seven
+registers for zero, one, $i$, $i+s$, a cursor, a key and a bit.
+We observe the current mask at each visit to instruction zero.
+
+\begin{lemma}[Order and exact count]
+\leanstatement{Flat.SubsetLoop.enumerate,Flat.SubsetLoop.cost_eq,Flat.SubsetLoop.bounded}
+Suppose the mask is initially empty and $1,i+s$ and all memory
+words fit the word width. The eleven instructions enumerate the
+masks in the order of \lean{Indexed.Data.order} on $L$ starting
+from the empty mask. The program halts with one after exactly
+$15\cdot 2^s-12$ instructions. All words fit throughout. The final
+memory equals the initial memory.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.SubsetLoop.enumerate,Flat.SubsetLoop.cost_eq,Flat.SubsetLoop.bounded}
+Instruction zero resets the cursor to the end. A carry moves
+left by one key. On a zero bit it writes one and returns to
+instruction zero. On a one bit it writes zero and continues
+the carry. Each change takes seven instructions
+(\lean{Flat.SubsetLoop.up}, \lean{Flat.SubsetLoop.down}).
+
+Consider a suffix starting at $j$. From instruction zero we run
+until the carry reaches $j$ at instruction one. The suffix bits
+start at zero. The other bits can have any values. For an empty
+suffix there is one visit and one reset. Otherwise let $u$ be
+the first vertex. Run the tail, raise the bit of $u$, run the
+tail again and lower that bit. The tail omits $u$, so its two
+runs each restore their starting memory. No carry writes into
+the key list. This proves the required order and restores every
+cell (\lean{Flat.SubsetLoop.loop}, \lean{Flat.SubsetLoop.Walk.runs}).
+
+The cost to this point satisfies $T(0)=1$ and
+$T(s+1)=2T(s)+14$, whence $T(s)+14=15\cdot2^s$.
+At $j=i$ the final test and halt cost two more instructions.
+The cursor stays in $[i,i+s]$, and boundedness follows from the
+initial register values and preservation by successful steps.
+The exponentially large count never occupies a register.
+\end{proof}

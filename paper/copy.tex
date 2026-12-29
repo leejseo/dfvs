@@ -1,0 +1,48 @@
+\subsection{Copying a block in one memory}\label{sec:copy}
+
+\leandef{Flat.Copy.program,Flat.Copy.entry}
+We use the same routine to send a block to higher addresses and
+to copy it back to lower addresses. Let $i$ and $j$ be the source
+and destination addresses and $L$ the number of words. Registers
+0 and 1 hold zero and one. Registers 2, 3 and 4 start at
+$i,i+L,j$, respectively. Register 5 holds one temporary word.
+
+\begin{lemma}[Block copy]\label{lem:copy}
+\leanstatement{Flat.Copy.copy,Flat.Copy.Copied.halt,Flat.Copy.bounded}
+Suppose $i+L\le j$ or $j+L\le i$, and both $i+L$ and $j+L$ fit
+in a word. The program halts after exactly $6L+2$ instructions
+and returns $j+L$. If $M$ and $N$ are the initial and final
+memories, then
+\[
+       N(j+r)=M(i+r)\quad(0\le r<L),\qquad
+       N(z)=M(z)\quad(z\notin[j,j+L)).
+\]
+In particular the source remains intact. If the initial memory
+and the constant one fit the word width, all registers and
+memory cells fit throughout the run.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Copy.copy,Flat.Copy.Copied.halt,Flat.Copy.bounded}
+The program has seven instructions (\lean{Flat.Copy.fixed}).
+At the loop head it compares the read cursor with $i+L$. Equality
+leads directly to the halt. Otherwise it loads the word at the
+read cursor, stores it at the write cursor, increments both
+cursors and jumps back. These six instructions copy the first
+remaining word. Neither increment can exceed its final cursor
+(\lean{Flat.Copy.iteration}).
+
+Induct on the remaining list of source words. For the empty list
+the test and halt cost two instructions and make no writes.
+For a nonempty list, the first store preserves the entire unread
+source because the intervals are disjoint. Removing the first
+word from each interval leaves disjoint intervals with the same
+endpoints on the right. The induction hypothesis copies the tail
+and preserves every cell outside its destination, including the
+first word just written. Appending these adjacent blocks proves
+the two memory identities and adds six to the instruction count.
+
+The entry registers fit by the cursor assumptions. The word RAM
+preserves boundedness at each successful step. Equivalently, for
+the final memory alone, every word is either unchanged or equal
+to an original source word (\lean{Flat.Copy.Copied.fits}).
+\end{proof}
