@@ -36,7 +36,7 @@ def Project (q : ℕ) (P N : Mem) (key : V → ℕ) (d : Indexed.Data V)
     (S B : Mask V) : Option (Mask V) → Prop
   | none => N = P
   | some a => ∃ H R,
-    RegionStage.Stage q key d P H (Pivot.base q) (CutPath.boundaryCost d) (d.boundary a).val ∧
+    ExactBoundary.Done q key d P H a ∧
     GateResident.Reach q H R key d S (d.boundary a).val ∧
     GateLive.Checked q R N key d B (GateWitness.projected d S a)
 

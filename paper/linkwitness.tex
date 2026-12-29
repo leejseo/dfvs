@@ -1,0 +1,118 @@
+\subsection{A linked witness and terminal selector}\label{sec:linkwitness}
+
+\begin{proposition}[A witness call]
+\leanstatement{Flat.LinkWitness.drive,Flat.LinkWitness.execute}
+Take the resident inputs of Section~\ref{sec:gateresident} on
+the active graph, the candidate at $6Q$ and the path registers
+of Section~\ref{sec:linkpath}. The fixed 66-register witness
+program returns the indexed witness bit and leaves the same
+memory as the stored call. With $F$ denoting that call's
+allowance \lean{Flat.GateMachine.fee}, it takes at most
+$20F+3$ instructions, including the final halt.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.LinkWitness.drive,Flat.LinkWitness.execute}
+After the path returns, compare register 63 with the controller
+zero. In the failure case set the answer to zero. In the success
+case take the returned side $Y$ at zero and form its boundary
+at $A$. The projection worker clears its budget and branch-bit
+registers. It first transfers $L\setminus C$ from $Q$ to zero,
+then the boundary from $A$ to $Q$
+(\lean{Flat.LinkProject.reach_run}, \lean{Flat.LinkProject.simulate}).
+
+Build the two node copies and the reachability wires from the
+diagonals and arc pairs. The writers return the ends of the
+node and wire lists. Subtract the start of the triples and
+divide by three to obtain the wire count used by the flow
+clear. The forward flow program at budget zero leaves the
+parent bank at $A+20Q$. A diagonal pass writes a bit at zero
+exactly for each nonzero parent. This gives the same reached
+set and the same memory as the stored reachability computation.
+The linked pass, including the two transfers, takes at most
+$155+2(R+6n)$ instructions, where $R=730n+121m+374$
+is the reachability allowance before replacing publications
+by transfers
+(\lean{Flat.LinkProject.check_run}, \lean{Flat.LinkProject.execute}).
+
+Copy the reached bank from zero to $5Q$ and the candidate from
+$6Q$ to $A$. The same pivot routine with branch bit zero now
+looks for a candidate vertex outside the reached set. Subtract
+its hit bit from one. With $J$ the containment allowance,
+this last part takes at most $55+2J$ instructions. Adding two
+register clears and the boundary segment gives at most
+\[
+ 246+2P,\qquad P=(6n+15m+4)+R+J+6n.
+\]
+The two extra copies in reachability account for the $6n$
+term. Since $R\ge374$, the doubled projection and its call
+overhead cost at most $20P+2$. In the failure case use $P=0$
+and two instructions. The path allowance plus $P$ is at most
+$F$ by \lean{Flat.CutControl.witness_fee}. The last halt reads
+register 61.
+\end{proof}
+
+\begin{theorem}[Selection with all witnesses linked]
+\leanstatement{Flat.LinkSelect.linked,Flat.LinkSelect.solve}
+Suppose the graph and the four resident masks are installed
+as in Section~\ref{sec:gateresident}. Let $s\le p\le2Q$ and
+let $j$ be the rank requested by the caller. Use any width
+\[
+ w\ \ge\ \max\{w_0+2,\,2p+1,\,1+\lfloor\log_2(j+1)\rfloor\}.
+\]
+The fixed 92-register program \lean{Flat.LinkSelect.full}
+returns the selected mask in the bank at zero. It leaves
+the graph and the protected memory as in the stored selection
+and halts with one. If $\tau$ is the indexed time for
+\lean{Indexed.Data.select} with the terminal test, the run
+including its halt takes at most $1290\tau$ instructions.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.LinkSelect.linked,Flat.LinkSelect.solve}
+In the standalone input, registers 76 through 78 hold
+$s,p,j$. Registers 87 through 91 hold $Q,n,m,w_0,2\cdot 2^{w_0}$.
+The remaining registers can start at zero. The width bound
+covers the largest constant, the radix $4^p$ and the initial
+rank $j+1$ (\lean{Flat.LinkSelect.bounded}).
+The more general linking assertion allows arbitrary bounded
+scratch registers
+(\lean{Flat.LinkExtract.prepare_run}, \lean{Flat.LinkSelect.setup}).
+
+Copy the terminal bank at $23Q$ to zero, list its keys starting
+at $12Q$, clear a bank at $A+6Q$ and copy that bank to the
+candidate and saved-answer positions. Keep the actual list
+endpoint in register 47 across the clear and both copies.
+It reaches register 71 when the preparation returns. The 21
+assignments setting up the selector preserve this endpoint.
+If $H_0$ denotes the original preparation charge, the segment
+with transfers, extraction and clearing costs $74+2H_0$.
+Calling this segment and setting the registers costs
+$192+4H_0$
+(\lean{Flat.LinkSelect.call_run}, \lean{Flat.LinkSelect.replay}).
+
+Place the selector registers at $68,\ldots,84$. At its
+unique call address, load the graph parameters, the budget
+and the actual current ticket from the upper registers. In
+particular the witness starts at depth $2p$ and takes its
+ticket from register 80. The witness program below this
+register bank returns to instruction 12 with its bit in
+register 79. All other selector registers survive.
+For a charge $F\ge9$ the call with its sixteen assignments
+and return jump takes at most
+$16+2(20F+3)+2+1\le43F$ instructions.
+Ordinary selector instructions cost two each. Induction
+on the selector trace therefore gives at most 43 times
+the controller charge through the final transfer of control.
+The memory equality holds also on iterations which overwrite
+a previously saved subset
+(\lean{Flat.LinkSelect.run}).
+
+The final scatter moves the answer from $7Q$ to zero in
+$57+36n$ instructions including its wrapper. Adding preparation,
+the linked controller and the final halt gives at most 43 times
+\lean{Flat.GateMachine.cost}. Indeed the original preparation
+allowance is at least 11 and the final transfer allowance is
+$9n+2$. The factor 30 in \lean{Flat.GateMachine.cost_le}
+now gives $43\cdot30=1290$. This theorem starts with the active
+graph and source banks in place. Isolating the graph and
+restoring its arc list are separate operations.
+\end{proof}

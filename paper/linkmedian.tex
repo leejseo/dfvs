@@ -1,0 +1,79 @@
+\subsection{Linking the residual passes and the median}\label{sec:linkmedian}
+
+On a successful search we still have the original wires at $b+4q$,
+the flow words at $b+16q$ and the parent arrays at $b+20q,b+24q$.
+Let $n$ and $\ell$ denote the numbers of live vertices and arcs.
+The network has $N=2n+2$ nodes and $L=4n+\ell$ wires.
+In particular $N+2L+1\le 10q$.
+
+\begin{lemma}[Physical residual ranks]
+\leanstatement{Flat.LinkResidual.execute,Flat.LinkRanks.measured}
+Starting with the two search results, the linked residual computation
+produces the component ranks of the indexed network, encoded by adding
+one. It uses at most $127+2(121N+149L+15)$ steps.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.LinkResidual.execute,Flat.LinkRanks.measured}
+Copy the node diagonal to $b+28q$. The end pointer returned by the
+copy is the destination for the residual edges. For each original wire
+emit the forward edge if its flow is below its capacity, and the
+reverse edge if its flow is positive. The emitter's returned pointer
+is the exact end of this array. Subtracting the two node cursors gives
+the number of diagonal words. The row constructor therefore knows
+both record intervals without a separate count of the residual edges.
+
+Use $b+48q$ as the row base and $10q$ as the volume bound. Only
+after constructing the rows do we replace the edge limit by the
+start of the edge records plus $4L$. The resulting clock allows two
+edges per wire. Both component passes read the actual rows. Clear the
+tags, run the reverse pass, clear the tags again and run the forward
+pass. The first output cursor survives the second clear, and the
+finishing list contains exactly $N$ nodes. The ranks now start
+at $b+48q+6(10q)$. No parent word was overwritten.
+
+The original copy, emission, row and component bounds sum to
+$121N+149L+15$ by \lean{Flat.Residual.cost_eq}. The linked code doubles
+the instruction allowance and adds $11+15+9+18+3+71=127$ instructions
+for calls, arguments and the change of clock.
+\end{proof}
+
+\begin{theorem}[The two output masks from the initial state]
+\leanstatement{Flat.LinkMedian.execute,Flat.LinkRoundMedian.execute,Flat.LinkRoundMedian.repeat_query}
+The extended prefix has 2698 instructions. On the continuing branch
+of Section~\ref{sec:linkround} it reaches the next instruction within
+$\bigl(70000(k+1)+384\bigr)q$ steps from the initial state.
+Register 25 indicates success. On success the banks at zero and $q$
+contain the exact ordered pair returned by the indexed root query.
+The pivot, block and separator remain at $3q,6q,7q$. With the next
+block and separator placed at $q,2q$ and a zero bank at zero,
+a subsequent query costs at most 100 times its indexed time.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.LinkMedian.execute,Flat.LinkRoundMedian.execute,Flat.LinkRoundMedian.repeat_query}
+A branch on the flow bit skips the median on failure. On success,
+compute the ranks as above. For each live key load the two parent
+words and the encoded rank of the original node. Store the event time
+at $2q$ plus the key. A nonzero source parent gives time zero.
+Otherwise a nonzero reverse parent gives $N+1$, and in the remaining
+case the encoded rank is the time.
+
+The node diagonal can now be overwritten by $N+1$ histogram bins.
+Clear the bins and visit every graph record, adding one to the bin of
+the larger endpoint time if that time is at most $N$. This also counts
+each vertex through its diagonal record. The scan returns the first
+index at which twice the cumulative count exceeds $n+\ell$, or $N+1$
+if there is no crossing. This return register supplies the threshold
+for the strict and nonstrict comparisons that write the two output
+masks. The sentinel is correct since all times are at most $N+1$.
+
+The successful branch, excluding the initial two-instruction test,
+uses at most $201+2C$ instructions by \lean{Flat.LinkMedian.simulate},
+where $C$ is the charge of \lean{Flat.NetMedian.charge}.
+The residual part of the overhead is 127 and the five remaining calls
+and the success assignment contribute $23+9+14+13+14+1$.
+The bound of \lean{Flat.NetMedian.charge_sharp} and the exact indexed
+query time absorb this branch into 40 times the indexed query time.
+The preceding searches cost at most 60 times that time. For the
+initial query we add the new bound to the time in
+Section~\ref{sec:linkround}. Subsequent queries reuse the pivot bank.
+\end{proof}

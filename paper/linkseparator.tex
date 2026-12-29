@@ -1,0 +1,113 @@
+\subsection{A fixed program for the full split}\label{sec:linkseparator}
+
+We now replace the halt after the first query by a loop over
+successive blocks. The loop starts just after a query, including
+when that query has failed. Register 47 counts the remaining rounds
+including the current one. Register 42 tells the final branch
+whether to jump back.
+
+\begin{lemma}[One loop for all rounds]
+\leanstatement{Flat.LinkAdvance.execute,Flat.LinkPlace.execute}
+Let the counter read $t+1$ with $t\le k$ and let the current
+query on pivot $v$, separator $S$ and block $B$ have indexed
+time $T$. Denote the indexed time of the $t+1$ rounds on this
+state by $D$. The loop returns the same division as the indexed
+rounds. Its time $u$ satisfies
+\[
+                     u+100T\le 200D.
+\]
+It leaves the child masks at zero and $q$, the separator at $2q$
+and the child budget in register 40.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.LinkAdvance.execute,Flat.LinkPlace.execute}
+A transfer from a high bank scans the live diagonal. To produce a
+zero bank we first clear the live keys at $H_{23}$ and transfer the
+result. Three transfers, including these clears when needed, take
+at most $78n+100$ steps. The result banks are disjoint and all
+transfers preserve the pivot at $3q$.
+
+If the query failed, copy the saved block and separator into their
+return banks, clear the second child mask and subtract one from
+the budget. Otherwise execute the region segment. A nonzero side
+word selects a main region. Save the child budget before reusing the
+low registers. Branch on the retention bit to transfer either the
+corresponding remainder or an empty mask. The resulting three masks
+agree with the chosen plan by \lean{Flat.LinkExit.selected}.
+
+A zero side word decrements the counter. When it reaches zero, return
+the updated separator and middle block with empty second child and
+budget $k-1$. Otherwise put zero, the middle block and the updated
+separator at zero, $q$ and $2q$. Invoke the next query with the same
+pivot and set the continuation bit. The backward branch of
+\lean{Flat.LinkIf.again} returns to the same instruction with this
+new state. All other cases set the bit to zero and fall through.
+The live graph and the interval $[12q,b)$ survive every case.
+
+For the time estimate, a failed query needs at most $66n+82$
+further steps. If the region computation has indexed time $U$,
+the cases that return cost at most $32U+78n+116$ steps after
+the query. The continuing case satisfies the same bound with
+$100T'$ added, where $T'$ is the next query time. These estimates
+include the final branch. Since $T\ge6n+7$, the inequality follows
+by induction on $t$. In the continuing case the term $100T'$ on
+the left of the induction hypothesis pays for the new query before
+the jump.
+\end{proof}
+
+\begin{theorem}[A reusable split segment]
+\leanstatement{Flat.LinkSeparator.execute,Flat.LinkRawSplit.sizes}
+On any valid current graph of volume at most $q$, with distinct
+keys below $q$ and budget $k\le q$, a fixed 7807-instruction
+segment carries out \lean{Indexed.Data.split} in at most 240 times
+its indexed time. The caller supplies the graph records at $8q$
+and their initial register parameters. The segment exits at a
+common continuation with its success bit in register 41. On
+success its masks satisfy \lean{Flat.Store.Parent}. It preserves
+the memory intervals $[12q,b)$ and $[b+180q,\infty)$.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.LinkSeparator.execute,Flat.LinkRawSplit.sizes}
+The split starts with the initial component test. Save the graph
+parameters and the status word. A status of zero returns failure.
+A status of one returns the three empty masks and the unchanged
+budget. Otherwise the status is $k+1$ and becomes the loop counter.
+The first query costs at most $100T$, already included in the loop
+lemma. All three branches write the success bit and reach the same
+instruction. The prefix through the pivot costs at most $36$ times
+the indexed split time plus 140. Setup, tests and return add at
+most 23 outside the $200D$ allowance. The exact decomposition of
+\lean{Flat.SplitStart.indexed_time} and the pivot lower bound of
+\lean{Flat.PivotScan.lower_detail} absorb these terms into the stated
+factor. Every protected interval follows from the corresponding
+bounds for the two searches, the region test and the transfers.
+\end{proof}
+
+\begin{theorem}[Raw input through a complete split]
+\leanstatement{Flat.LinkRawSplit.execute,Flat.LinkRawSplit.closed,Flat.LinkRawSplit.fixed}
+There is a standard program of 8162 instructions, with 48 registers
+and width $W$, whose first 8161 instructions prepare the raw graph
+and perform a complete split on nonempty input. For an empty graph
+it returns one directly. With $k'=\min(k,n)$, the time including
+the final halt is at most
+\[
+                   \bigl(280000(k'+1)^2+600\bigr)q.
+\]
+On nonempty input the halt reports whether the split supplied a
+division. A successful split on a cyclic graph still requires
+recursive processing of the returned division.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.LinkRawSplit.execute,Flat.LinkRawSplit.closed,Flat.LinkRawSplit.fixed}
+Concatenate the dispatch segment of Section~\ref{sec:linkinput}
+and the split segment just proved, then halt on register 41. The
+dispatch proof supplies every argument register and the graph records.
+The absence of width reads permits the split trace to run at width
+$W$. All words remain bounded throughout. In particular no word at
+or above $2^w$ changes during the split. The simple graph has at most
+the original number of arcs. Its rounds take at most
+$1400(k'+1)^2q+1$ indexed steps by \lean{Flat.LinkRawSplit.rounds_bound}.
+Multiply by 200 and add the bounds for the raw input, the initial
+pivot, the dispatch tests and the halt as in
+\lean{Flat.LinkRawSplit.charge}.
+\end{proof}

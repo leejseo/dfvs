@@ -73,6 +73,9 @@ keys, summing over the trace gives at most $3\cdot2^s$
 controller instructions. The remaining calls cost at most
 the bill of Section~\ref{sec:guesses} by
 \lean{Flat.Accumulator.Trace.correct}. Apply the inequality
-of \lean{Flat.Guesses.enum_le}, which already reserves three
-instructions per visit, and add the listing charge.
+of \lean{Flat.Guesses.enum_le}. For the linked loop below we
+reserve $2L(s)+4\cdot2^s$ steps plus the bill, twice the
+listing time, and another 38 steps. The last two terms total
+$2(8n+3s+3)+38\le 40(2n+2)$, paid by the indexed listing
+and the bind. This allowance also covers the separate controller.
 \end{proof}

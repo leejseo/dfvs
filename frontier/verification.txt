@@ -1,5 +1,5 @@
 Build completed successfully (1194 jobs).
-Checked 15270 declarations in 212 modules
+Checked 18622 declarations in 308 modules
 DFVS.Flat.verify {n w : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) (z : Vector ℕ n)
   (hf : Cslib.WordRAM.InputFits w (DFVS.Flat.encode es k z)) :
   DFVS.Flat.Checks w 0 (Cslib.WordRAM.Data.init (DFVS.Flat.encode es k z))
@@ -180,6 +180,18 @@ DFVS.Flat.Slots.joint {n : ℕ} {es : List (Fin n × Fin n)} (he : es.Nodup) (k 
 'DFVS.Flat.WalkState.start' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.WalkState.update' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.WalkState.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.LinkSelect.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.LinkSelect.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.LinkRawSplit.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.LinkSeparator.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.LinkTrial.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.LinkTrial.Stage.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.LinkCarry.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.LinkCarry.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketMachine.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketMachine.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketMachine.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.RowBatch.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Guesses.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Restoration.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Restoration.Execution.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -401,6 +413,7 @@ replaying Gates
 replaying RegionStage
 replaying CutStage
 replaying CutPick
+replaying ExactBoundary
 replaying CutPath
 replaying Pool
 replaying WalkBuild
@@ -458,7 +471,47 @@ replaying ProfileLayout
 replaying OuterInit
 replaying RadixBatch
 replaying RadixCharge
+replaying RowControl
+replaying RowInstr
+replaying RowPath
+replaying RowMask
+replaying RowInterval
+replaying RowPlan
+replaying RowOrder
+replaying RowLive
+replaying RowCharge
+replaying RowBatch
+replaying RowTotal
+replaying Relocate
+replaying LoadRegs
+replaying ComposeRAM
+replaying FuseStep
+replaying FuseRows
+replaying FuseCharge
+replaying ProfileStart
+replaying ProfileMachine
+replaying ProfileCopy
+replaying TicketCore
+replaying TicketLift
+replaying TicketEnter
+replaying TicketWorker
+replaying TicketWalk
+replaying TicketController
+replaying TicketBoot
+replaying TicketMachine
+replaying TicketTotal
 replaying GuessWork
+replaying LinkChoice
+replaying LinkTrial
+replaying LinkCheck
+replaying LinkSend
+replaying LinkMerge
+replaying LinkFinish
+replaying LinkDoor
+replaying LinkRoute
+replaying LinkPause
+replaying LinkService
+replaying LinkExecute
 replaying Guesses
 replaying PivotReply
 replaying SplitPivot
@@ -517,4 +570,59 @@ replaying LinkGuard
 replaying LinkTables
 replaying LinkQuery
 replaying LinkRound
+replaying GateGuard
+replaying TicketStatic
+replaying LinkRanks
+replaying LinkSubgraph
+replaying LinkResidual
+replaying LinkEvents
+replaying LinkMedian
+replaying LinkGate
+replaying LinkRegions
+replaying LinkFilter
+replaying LinkAcyclic
+replaying LinkDivision
+replaying LinkIf
+replaying LinkPlace
+replaying LinkExit
+replaying LinkSideExit
+replaying LinkRoundMedian
+replaying LinkAdvance
+replaying LinkRounds
+replaying LinkSeparator
+replaying LinkRawSplit
+replaying LinkPorts
+replaying LinkDriver
+replaying LinkPathNet
+replaying LinkPathSweep
+replaying LinkPathMasks
+replaying LinkPathQuery
+replaying LinkPathInspect
+replaying LinkPathEntry
+replaying LinkPathFee
+replaying LinkPathDrive
+replaying LinkPathRun
+replaying LinkProjectCopy
+replaying LinkProjectFlow
+replaying LinkProjectBuild
+replaying LinkProjectReach
+replaying LinkProject
+replaying LinkWitness
+replaying LinkSelectCall
+replaying LinkSelect
+replaying LinkExtract
+replaying LinkTerminals
+replaying LinkReserve
+replaying LinkSelector
+replaying LinkAnswer
+replaying LinkCarry
+replaying LinkVisits
+replaying LinkCycle
+replaying LinkRaise
+replaying LinkReset
+replaying LinkVisit
+replaying LinkIterate
+replaying LinkKeys
+replaying LinkInitial
+replaying LinkEnumeration
 CSLib, CSLib Frontier and DFVS Word-RAM proofs passed kernel replay

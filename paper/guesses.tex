@@ -50,17 +50,18 @@ Let $B$ be the sum of the indexed update times at the actual
 accumulator values, $E$ the indexed enumeration time excluding
 the initial listing, and $s$ the length of the list. Each
 tested call costs at most 33 times its update. A saved answer
-costs one to retain. If $K(s)$ is the counter cost, including
-its halt, we claim
+costs one to retain. Write $L(s)=15\cdot 2^s-14$ for the
+counter time up to the last two instructions. We claim
 \[
-              K(s)+33B+3\cdot2^s\le40E .
+              2L(s)+33B+4\cdot2^s\le40E .
 \]
-At $s=0$ there is one update, $E=B\ge1$ and $K(0)=3$.
+At $s=0$ there is one update, $E=B\ge1$ and $L(0)=1$.
 For a nonempty list apply the induction hypothesis twice on
 the tail, passing the first accumulator result to the second
 enumeration. Add the inequalities. The update sums concatenate
-and $K(s+1)=2K(s)+12$. The two additional indexed binds
-alone cover the extra twelve instructions. Finally the listing
+and $L(s+1)=2L(s)+14$. The two additional indexed binds
+alone cover the extra 28 instructions. Since $L(s)\ge1$,
+the same estimate covers $L(s)+2$ and three steps per visit. Finally the listing
 costs $8n+3s+3\le 6(2n+1)$, and the indexed listing takes
 $2n+1$. An immediate acceptance requires only one return.
 \end{proof}

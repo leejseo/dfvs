@@ -1,0 +1,65 @@
+\subsection{Linking instruction lists}\label{sec:relocate}
+
+\leandef{Flat.Relocate.Emb,Flat.Relocate.instr,Flat.Relocate.At}
+We next remove the scalar ports of Section~\ref{sec:rowbatch}.
+For this purpose consider a block of code placed at address
+$b$ in a larger program. A register embedding consists of a
+map $\rho$ on register indices and an operation $J$ that
+extends a register file. It satisfies
+\[
+ J(x)_{\rho(i)}=x_i,\qquad
+ J(x)[\rho(i)\gets a]=J(x[i\gets a]).
+\]
+In particular one can append or prepend any fixed bank
+of other registers. Relocate an instruction by applying
+$\rho$ to its registers and adding $b$ to each branch
+target. We allow a separate replacement for each halt.
+
+\begin{lemma}[Relocating a run]
+\leanstatement{Flat.Relocate.lift_run,Flat.Relocate.eval,Flat.Relocate.lift_next}
+Suppose the relocated instructions of a program occur
+consecutively starting at $b$. A run up to but excluding
+a halt lifts to a run of the same length, with the program
+counter shifted by $b$, register file extended by $J$ and
+memory unchanged by the change of representation.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Relocate.lift_run,Flat.Relocate.eval,Flat.Relocate.lift_next}
+Each register operand has the same value after embedding.
+In particular the address in a load or store is unchanged.
+For an arithmetic instruction the basis operation receives
+the same vector of arguments at the same word width.
+The overflow test therefore has the same result, and a
+successful assignment commutes with extension by the second
+identity. Branches test the same condition. Both a jump
+target and the address following an instruction acquire the
+same shift. This proves the one-step claim. Induct on the
+number of steps, observing that a halt cannot occur as a
+step of the run.
+\end{proof}
+
+\leandef{Flat.Relocate.Arg,Flat.Relocate.setup,Flat.Relocate.chain}
+An argument specifies a literal or a register in the first bank. The assignment list contains one argument per register of the second bank. Because every source register belongs to the first bank, the order of these writes cannot change a later argument.
+
+\begin{lemma}[Initializing a second bank]
+\leanstatement{Flat.Relocate.setup_run,Flat.Relocate.chain_run,Flat.Relocate.chain_stop}
+Let a selected halt of the first program lead to the second,
+with each of its $m$ registers initialized by a constant or
+a copy from the first bank. Assume the prescribed initial
+words fit. If the two executions share the memory at this
+junction, their linked instruction count is the sum of
+the two counts plus $m$, including the final halt.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Relocate.setup_run,Flat.Relocate.chain_run,Flat.Relocate.chain_stop}
+The selected halt becomes a jump to $m$ assignments in
+register order. After $i$ assignments the first $i$
+registers of the second bank have their prescribed values
+and its remaining registers have their old values. The
+first bank stays fixed, so all subsequent copies still read
+the correct words. Place the second program immediately
+after these assignments. Apply the preceding lemma once
+with each bank active. The jump costs the same as the
+replaced halt, and the second halt returns the same word.
+The other exits of the first program still halt directly.
+\end{proof}

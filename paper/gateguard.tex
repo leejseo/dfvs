@@ -1,0 +1,51 @@
+\subsection{One scan for the terminal guard}\label{sec:gateguard}
+
+\leandef{Flat.GateGuard.program,Flat.GateGuard.Decided}
+The first operation on a terminal request in
+Section~\ref{sec:gateresident} can combine the copy to zero,
+the count and both comparisons. In this subsection $D$ is
+the block budget. The new program has 16 instructions on
+13 registers. It uses neither an input stream nor an external
+call.
+
+\begin{proposition}[Testing the request]
+\leanstatement{Flat.GateGuard.guard,Flat.GateGuard.Decided.halt,Flat.GateGuard.charge_le}
+Take the stored terminal request with $h,b\le Q$. Suppose
+$w\ge 2\lfloor\log_2 Q\rfloor+8$ and $D,s<2^w$. In at most
+$8n+8$ instructions the program halts with the bit for
+\[
+  \card T\le h\quad\text{and}\quad D+s\le h+b.
+\]
+Register 10 contains $\card T$, and on success register 12
+contains $D+s$. The memory agrees everywhere with the
+previous input to the chosen branch. Adding three to the
+charge of Section~\ref{sec:gatepool} suffices and retains
+the factor thirty.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.GateGuard.guard,Flat.GateGuard.Decided.halt,Flat.GateGuard.charge_le}
+Read the first key of each diagonal pair, add $23Q$, load
+the corresponding bit and store it at the key itself. Add
+the bit to the count before advancing the diagonal cursor.
+For an unread suffix the count plus the number of remaining
+pairs is at most $n$. After the loop the count is the
+length of the vertex list filtered by $T$. The only stores
+are at the keys, and their values agree with the copy in
+Section~\ref{sec:gateresident}. The destination is below
+the diagonals and the source, so induction on the suffix
+proves both claims (\lean{Flat.GateGuard.scan}).
+
+Reject a count above $h$. Otherwise compute $h+b$, which
+fits since $h+b\le 2Q$. Reject $D>h+b$, then subtract $D$
+and reject $s>h+b-D$. Only on passing both tests does the
+program add $D$ and $s$. Thus no overflowing sum is needed
+on rejection (\lean{Flat.GateGuard.finish}). The loop takes
+eight instructions per vertex plus the final test, followed
+by at most six instructions and the halt. The old copy and
+count cost $20n+5$, so the increase is at most three.
+The count allowance still covers this increase and the
+other transfers charged against it. Indeed, on success
+the count and those transfers require at most
+$20n+5+3+9n\le30(2n+1)$. On rejection the bound including
+clearing and scattering is $35n+12\le30(2n+1)$.
+\end{proof}

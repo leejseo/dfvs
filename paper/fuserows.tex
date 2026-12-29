@@ -1,0 +1,55 @@
+\subsection{One instruction list for the maximum row}\label{sec:fuserows}
+
+\leandef{Flat.FuseStep.program,Flat.FuseStep.call,Flat.FuseStep.label}
+Allocate 19 registers for the row controller and 13 for
+the scalar routine. Replace the five port instructions by
+jumps to five copies of the scalar routine with their own
+argument assignments and return addresses. The copies
+start at positions $68,115,162,209,256$. This yields one
+fixed list of $303$ instructions
+(\lean{Flat.FuseStep.length}).
+
+\begin{proposition}[Removing the scalar ports]
+\leanstatement{Flat.FuseStep.execute,Flat.FuseStep.Filled.halt,Flat.FuseStep.cost_le}
+With the input of Section~\ref{sec:rowbatch} a single
+ordinary run writes the same row, with the same frame,
+and halts with the first unused output address. The
+initial values of the 13 scalar registers may be arbitrary
+words. The cost including hierarchy selection remains at
+most fourteen times the indexed cost of supplying the row.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.FuseStep.execute,Flat.FuseStep.Filled.halt,Flat.FuseStep.cost_le}
+Lift every segment avoiding the five ports, keeping the
+scalar bank fixed. At a port use the following jumps and
+arguments. Every copy takes its destination from the
+current output cursor.
+\[
+\begin{array}{rcl}
+18&\longrightarrow&\text{subset, previous and current counts}\\
+25&\longrightarrow&\text{cut, loaded deletion size}\\
+60&\longrightarrow&\text{trace, budget and width}\\
+62&\longrightarrow&\text{subset, zero and zero}\\
+64&\longrightarrow&\text{slot, current upper level}
+\end{array}
+\]
+Thirteen assignments initialize all scalar registers
+(\lean{Flat.FuseStep.arguments}). Execute the relocated
+32-instruction routine up to its halt. Replace the halt by
+a jump to the cursor increment, followed by a jump back
+to the controller. The controller registers are unchanged
+during the arithmetic and the store occurs at the original
+cursor. The returned memory is therefore exactly the one
+needed for the next segment. The two extra jumps and the
+assignments cost 15 additional instructions per request.
+
+Retain $T,U,K,A$ from Section~\ref{sec:rowbatch}. The
+indexed digit writer costs at least four steps per new
+cell, counting a positive radix computation, two binds
+or steps, and return. This bound adds over products and
+tables, including writers called with a nonempty suffix
+(\lean{Flat.FuseStep.row_wide}). Thus $4K\le U$. In the
+previous estimate we can replace $4K+A$ by $19K+A$,
+still at most $14U$ since $A\le8U$. The preparation
+bound $14T$ is unchanged.
+\end{proof}

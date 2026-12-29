@@ -1,0 +1,55 @@
+\subsection{One loop for all intersections}\label{sec:linkcarry}
+
+\leandef{Flat.LinkCarry.enumerate,Flat.LinkCarry.Live}
+Use registers 21 through 27 of Section~\ref{sec:linktrial}
+as inputs. The lower memory contains the archived graph, the
+enlarged mask at $g$ and zeros at the live keys below $q$.
+The upper memory may contain any $w$-bit words. The loop
+is entered only when the insertion test calls for compression.
+Write $s$ for the number of enlarged-mask keys.
+
+\begin{proposition}[Linked enumeration]
+\leanstatement{Flat.LinkCarry.execute,Flat.LinkCarry.size,Flat.LinkCarry.iterate}
+The program uses 505 instructions in addition to its single
+disjoint search block, which starts at offset 430. The final
+lower memory is the memory of Section~\ref{sec:accumulator}.
+Register 47 reports success. The upper memory again consists
+of $w$-bit words. The charge including the calls is at most
+forty times the indexed continuation time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.LinkCarry.execute,Flat.LinkCarry.size,Flat.LinkCarry.iterate}
+Six assignments finish the header. Call the listing scan with
+destination $4q$, keep the returned endpoint $4q+s$ in register
+37, and initialize the loop with eleven assignments
+(\lean{Flat.LinkCarry.beginLoop}). These three pieces occupy
+$6+65+11=82$ positions. Place the seven counter registers at
+38 through 44. Use positions 45 and 46 in the register file
+for relocation and set register 47 to zero.
+
+Replace instruction zero of the counter by a jump out of
+its eleven instructions. A carry of seven steps never uses
+the old instruction zero, even if it ends there
+(\lean{Flat.LinkCarry.carries}). Linking gives 22 positions
+and each carry now takes fourteen steps. At a presentation
+the jump reaches the test of register 47. If it is one, skip
+the trial and the copy of its result. Otherwise enter the
+trial and copy register 31 into 47 on return. Reset the cursor
+and jump to the carry. The trial thus begins at offset
+$82+22+1=105$. Its disjoint call lies another 325 positions
+ahead. Three instructions follow the trial.
+
+Induct on the trace of Section~\ref{sec:accumulator}. The
+header and archived graph survive both kinds of carry. At
+a presentation the trial preserves the counter registers.
+The upper memory returned by the trial meets the precondition
+for the next one (\lean{Flat.LinkCarry.visit}). The listing
+and initialization cost $2(8n+3s+3)+34$. If $L$ is the
+counter time before its last two instructions, the loop
+through the final carry costs at most $2L+4\cdot 2^s$
+plus the bill of tested calls. Indeed, the original reset
+already contributes two steps to the doubled counter time.
+The final branch and return take four steps
+(\lean{Flat.LinkCarry.finish}). This gives exactly the
+allowance proved in Section~\ref{sec:accumulator}.
+\end{proof}

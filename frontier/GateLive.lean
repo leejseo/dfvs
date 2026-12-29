@@ -149,7 +149,7 @@ structure Computed (q : ℕ) (M N : Mem) (key : V → ℕ) (d : Indexed.Data V)
     match (d.side W S T zero p j).val with
     | none => N = P
     | some a => ∃ H L,
-      RegionStage.Stage q key d P H (base q) (boundaryCost d) (d.boundary a).val ∧
+      ExactBoundary.Done q key d P H a ∧
       WalkReach.Computed q H L key d S (d.boundary a).val ∧
       Checked q L N key d B (projected d S a)
 
@@ -162,9 +162,7 @@ theorem execute (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hp : 
   | none => exact ⟨P,f.words,f.graph,fp,hb,value hd W S T p B j,P,f,by rw [hz]⟩
   | some a =>
     have low := Pivot.low (lt_of_lt_of_le (Nat.succ_pos _) hv : 0 < q)
-    obtain ⟨H,h⟩ := RegionStage.applyGate (c := base q) hd hn hv f.words f.graph .boundary
-      (f.result a hz) (f.result a hz) (by omega) (by omega) le_rfl
-      (by unfold RegionStage.base; omega) (Gates.boundary hd a)
+    obtain ⟨H,h⟩ := ExactBoundary.execute hd hn hv f.words f.graph (f.result a hz)
     obtain ⟨L,l⟩ := WalkReach.execute hd hn hv h.words h.graph S (d.boundary a).val
     have st : Safe q P H := h.frame.keep (.inl le_rfl)
     have z := (fp.trans st).trans (walkStable l)

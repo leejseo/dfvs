@@ -194,12 +194,14 @@ calls. SubsetLoop and Interleave describe the counter and
 its visits. GuessGuard runs the test and Guesses connects
 the residual computation to Accumulator. LinkTransfer passes
 the filtered graph to the disjoint search. ProfileParse and
-ProfileLayout read the profile and compute the offset. RadixBatch
-fills the rows and calls the worker on each ticket. ThinNest selects
+ProfileLayout read the profile and compute the offset. ProfileMachine
+builds the maximum row. TicketMachine enumerates the tickets.
+LinkCarry calls LinkTrial until it has an answer and then
+finishes the counter without further calls. ThinNest selects
 the nested subsets. ShadeColor saves the colors used by WalkBlock.
 WalkRun threads the deletion and active banks through the children.
-LinkRound starts from the raw input and links the code through the
-first flow computation.
+LinkRawSplit starts from raw input and completes the split.
+LinkSelect links the witness calculations and the terminal selector.
 CheckSet verifies a proposal, and GuessWork returns the answer
 to the subset counter. Scatter copies the first success to the
 output bank. Ascent and Budgets control the reverse traversal

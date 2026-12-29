@@ -28,7 +28,7 @@ Its upper graph and forbidden set meet the hypotheses of
 Section~\ref{sec:ticketsearch}. Take budget $j-|I|$ and run
 the parser, hierarchy, radix and countdown routines. The
 counter trace uses exactly the same
-worker transactions (\lean{Flat.RadixBatch.search}).
+worker transactions (\lean{Flat.TicketMachine.search}).
 
 On failure leave the lower memory as it stands. On success
 the upper bank has $Y$ at zero, so the combined memory has
@@ -48,15 +48,18 @@ and the union cost at most 33 times the indexed guess time.
 \end{lemma}
 \begin{proof}
 \leanproof{Flat.GuessWork.charge_le}
-The guard costs at most $14n+5$. Allow one step after rejection
-or $10n+2$ for an immediate copy. In the remaining case, let $m'$
-be the number of surviving arcs and $D$ the indexed disjoint
-time. Add
+Let $G=14n+5$, $U=10n+2$ and $T=42n+24m+8m'+59$,
+where $m'$ counts the surviving arcs. The guard, union and
+transfer use at most $G,U,T$ instructions before linking.
+The linker doubles their lengths in time. The three allowances,
+including setup, branches and return, are
 \[
- (42n+24m+8m'+59)+33D+(10n+2)+2 .
+ 2G+19,\qquad 2(G+U)+33,\qquad
+ 2(G+T+U)+67+S ,
 \]
-The union allowance covers failure too. Use $m'\le m$ and
-the indexed charges $8n+8$ before the continuation, $2m+3$
-for isolation, $D$ for the search and two binds. Multiplication
-by 33 suffices even before charging the indexed union.
+where $S$ is the ticket charge of Section~\ref{sec:ticketmachine}.
+It is at most 33 times the indexed disjoint time. Use $m'\le m$,
+the indexed charge $8n+8$ before the continuation, and, in
+the last case, $2m+3$ for isolation and two binds. These
+bounds suffice even if we omit the indexed union charge.
 \end{proof}

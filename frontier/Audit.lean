@@ -7,6 +7,12 @@ import Raw
 import LinkWork
 import LinkRound
 import CutBridge
+import GateGuard
+import TicketStatic
+import RowTotal
+import LinkRawSplit
+import LinkAnswer
+import LinkEnumeration
 import Lean
 
 /-! Check the local proofs and the dependency slice used to define the machine. -/
@@ -59,14 +65,34 @@ run_cmd liftCoreM do
            `LinkPass, `LinkPivot, `LinkZero, `LinkReply, `LinkSplit,
            `LinkFront, `LinkBanks, `LinkMasks, `LinkWires, `LinkNet,
            `LinkFlow, `LinkForward, `LinkOut, `LinkBack, `LinkGuard,
-           `LinkTables, `LinkQuery, `LinkRound].contains mod then
+           `LinkTables, `LinkQuery, `LinkRound,
+           `ExactBoundary, `RowControl, `RowInstr, `RowPath, `RowMask,
+           `RowInterval, `RowPlan, `RowOrder, `RowLive, `RowCharge,
+           `RowBatch, `RowTotal, `Relocate, `LoadRegs, `ComposeRAM,
+           `FuseStep, `FuseRows, `FuseCharge, `ProfileStart, `ProfileMachine,
+           `ProfileCopy, `TicketCore, `TicketLift, `TicketEnter, `TicketWorker,
+           `TicketWalk, `TicketController, `TicketBoot, `TicketMachine, `TicketTotal,
+           `LinkChoice, `LinkTrial, `LinkCheck, `LinkSend, `LinkMerge,
+           `LinkFinish, `LinkDoor, `LinkRoute, `LinkPause, `LinkService,
+           `LinkExecute, `GateGuard, `TicketStatic, `LinkRanks, `LinkSubgraph,
+           `LinkResidual, `LinkEvents, `LinkMedian, `LinkGate, `LinkRegions,
+           `LinkFilter, `LinkAcyclic, `LinkDivision, `LinkIf, `LinkPlace,
+           `LinkExit, `LinkSideExit, `LinkRoundMedian, `LinkAdvance, `LinkRounds,
+           `LinkSeparator, `LinkRawSplit, `LinkPorts, `LinkDriver, `LinkPathNet,
+           `LinkPathSweep, `LinkPathMasks, `LinkPathQuery, `LinkPathInspect, `LinkPathEntry,
+           `LinkPathFee, `LinkPathDrive, `LinkPathRun, `LinkProjectCopy, `LinkProjectFlow,
+           `LinkProjectBuild, `LinkProjectReach, `LinkProject, `LinkWitness, `LinkSelectCall,
+           `LinkSelect, `LinkExtract, `LinkTerminals, `LinkReserve, `LinkSelector,
+           `LinkAnswer, `LinkCarry, `LinkVisits, `LinkCycle, `LinkRaise,
+           `LinkReset, `LinkVisit, `LinkIterate, `LinkKeys, `LinkInitial,
+           `LinkEnumeration].contains mod then
       modules := modules + 1
       for name in data.constNames do
         for ax in ← collectAxioms name do
           unless permitted.contains ax do
             throwError "Unexpected axiom {ax} in {name}"
         checked := checked + 1
-  unless modules == 212 do throwError "Unexpected module count {modules}"
+  unless modules == 308 do throwError "Unexpected module count {modules}"
   logInfo m!"Checked {checked} declarations in {modules} modules"
 
 #check DFVS.Flat.verify
@@ -178,6 +204,18 @@ run_cmd liftCoreM do
 #print axioms DFVS.Flat.WalkState.start
 #print axioms DFVS.Flat.WalkState.update
 #print axioms DFVS.Flat.WalkState.finish
+#print axioms DFVS.Flat.LinkSelect.solve
+#print axioms DFVS.Flat.LinkSelect.linked
+#print axioms DFVS.Flat.LinkRawSplit.execute
+#print axioms DFVS.Flat.LinkSeparator.execute
+#print axioms DFVS.Flat.LinkTrial.stage
+#print axioms DFVS.Flat.LinkTrial.Stage.run
+#print axioms DFVS.Flat.LinkCarry.execute
+#print axioms DFVS.Flat.LinkCarry.iterate
+#print axioms DFVS.Flat.TicketMachine.search
+#print axioms DFVS.Flat.TicketMachine.execute
+#print axioms DFVS.Flat.TicketMachine.charge_le
+#print axioms DFVS.Flat.RowBatch.charge_le
 #print axioms DFVS.Flat.Guesses.execute
 #print axioms DFVS.Flat.Restoration.execute
 #print axioms DFVS.Flat.Restoration.Execution.measured

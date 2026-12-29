@@ -34,7 +34,7 @@ structure Finish (q : ℕ) (M N : Induce.Mem) (key : V → ℕ) (d : Indexed.Dat
   result : BankAt N key (answer d o) 0
   trace : ∃ P, (match o with
     | none => SccReset.Cleared (width q) q (base q) M P key d
-    | some a => RegionStage.Stage q key d M P (base q) (boundaryCost d) (d.boundary a).val) ∧
+    | some a => ExactBoundary.Done q key d M P a) ∧
     Scatter.Copied (width q) P N key d (answer d o) q (8*q) (before q o) 0
 
 theorem finish (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q)
@@ -48,7 +48,7 @@ theorem finish (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q)
         BankAt P key (answer d o) (before q o) ∧
         (match o with
         | none => SccReset.Cleared (width q) q (base q) M P key d
-        | some a => RegionStage.Stage q key d M P (base q) (boundaryCost d) (d.boundary a).val) := by
+        | some a => ExactBoundary.Done q key d M P a) := by
     cases o with
     | none =>
       obtain ⟨P,x⟩ := SccReset.execute hd hn hv hm hw low hg
@@ -59,9 +59,7 @@ theorem finish (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q)
       rw [before,Nat.add_comm]
       exact x.zero v
     | some a =>
-      obtain ⟨P,x⟩ := RegionStage.applyGate (c := base q) hd hn hv hm hg .boundary
-        (ha a rfl) (ha a rfl) (by omega) (by omega) le_rfl
-        (by unfold RegionStage.base; omega) (Gates.boundary hd a)
+      obtain ⟨P,x⟩ := ExactBoundary.execute hd hn hv hm hg (ha a rfl)
       exact ⟨P,x.words,x.graph,x.frame.keep (.inl le_rfl),x.output,x⟩
   have bounds : q ≤ before q o ∧ before q o+q ≤ base q+7*q := by
     cases o <;> rw [before] <;> omega

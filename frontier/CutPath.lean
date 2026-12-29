@@ -1,4 +1,5 @@
 import CutPick
+import ExactBoundary
 
 /-!
 # The query path on an isolated graph
@@ -44,7 +45,7 @@ structure Inspected (q : ℕ) (M N : Mem) (key : V → ℕ) (d : Indexed.Data V)
   leaf : selected d A D = none → BankAt N key A 0
   child : ∀ v, selected d A D = some v →
     BankAt N key (includeSide A j v) 0 ∧ BankAt N key (exclude D j v) (5*q)
-  trace : ∃ P, RegionStage.Stage q key d M P (base q) (boundaryCost d) (d.boundary A).val ∧
+  trace : ∃ P, ExactBoundary.Done q key d M P A ∧
     CutPick.Picked q P N key d (d.boundary A).val D j
 
 theorem inspect (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q)
@@ -52,8 +53,7 @@ theorem inspect (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q)
     (ha : BankAt M key A 0) (hb : BankAt M key D (5*q)) (j : ℕ) :
     ∃ N, Inspected q M N key d A D j := by
   have low := Pivot.low (lt_of_lt_of_le (Nat.succ_pos _) hv : 0 < q)
-  obtain ⟨P,f⟩ := RegionStage.applyGate (c := base q) hd hn hv hm hg .boundary ha ha
-    (by omega) (by omega) le_rfl (by unfold RegionStage.base; omega) (Gates.boundary hd A)
+  obtain ⟨P,f⟩ := ExactBoundary.execute hd hn hv hm hg ha
   have a := f.carry hn ha (by omega)
   have b := f.carry hn hb (by omega)
   obtain ⟨N,g⟩ := CutPick.execute hn hv f.words f.graph f.output b j

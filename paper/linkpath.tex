@@ -1,0 +1,118 @@
+\subsection{Linking all three calls of the path controller}\label{sec:linkpath}
+
+Write $w_0=2\lfloor\log_2 Q\rfloor+8$ and $A=43Q^2$.
+The active graph has $n$ diagonal pairs and $m$ arcs.
+The path controller uses one of two initial queries, according to
+the request. Later queries use the same program in either case.
+
+\begin{lemma}[Query and inspection segments]
+\leanstatement{Flat.LinkPath.query_run,Flat.LinkPath.inspect_run}
+Suppose $n+m+1\le Q$, the budget $p$ is at most $2Q$, and the
+memory satisfies the $w_0$ bound. Each stored query of
+Section~\ref{sec:maskload} and each inspection of a successful
+internal query has a fixed 48-register segment. On the prescribed
+register inputs it leaves exactly the recorded memory and the
+success or hit bit in register 25. If $f$ is the instruction
+allowance of the corresponding call in Section~\ref{sec:cutcontrol},
+its segment length in execution, say $t$, satisfies $24+2t\le20f$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.LinkPath.query_run,Flat.LinkPath.inspect_run}
+Supply the graph pointers, the budget, the two root constants
+$w_0$ and $2\cdot 2^{w_0}$ and, for inspection, the current branch
+bit in the registers of \lean{Flat.LinkBanks.Loc}. We first verify
+the instruction runs at $w_0$. The root constants are carried
+unchanged. The larger width for a bounded register file will
+be used below
+(\lean{Flat.LinkPath.prepare}, \lean{Flat.LinkPath.solve}).
+
+For the cut request copy the masks at $14Q,22Q,21Q$ to
+$0,Q,3Q$ and clear $2Q,4Q,5Q$. For a terminal request copy
+$14Q,23Q$ to $0,2Q$, compute $L\setminus C$ at $Q$ and clear
+$3Q,4Q,5Q$. For a child, copy the previous side to $4Q$
+before restoring $W$ at zero. Every copy or difference reads
+the diagonal pairs and uses the exact memory left by the
+preceding call.
+
+Build the node and wire lists, clear the flow and run the
+forward search. The vertex writer only needs room for $p+1$,
+which fits also at $p=2Q$ (\lean{Flat.LinkPath.vertexWide}).
+On failure skip both the reverse search and the readout.
+On success run the reverse search and write the side by testing
+the reverse parent words for zero. The end pointers passed between
+these calls give the same list lengths as in the stored query
+(\lean{Flat.ExactBoundary.execute}, \lean{Flat.LinkPath.boundary_run}).
+
+Inspection first clears the output bank at $A$ by the diagonal
+pairs and reads the arc records to write the boundary there.
+We retain these two particular runs in the boundary certificate.
+Thus the placement of the input at zero and of the output at $A$
+is available also when the enclosing query was constructed earlier.
+Scan the diagonal pairs for a boundary vertex outside the exclusions
+at $5Q$. The hit branch uses the supplied bit to update the side or
+the exclusions before returning
+(\lean{Flat.LinkPath.query_paid}, \lean{Flat.LinkPath.inspect_paid}).
+
+For the time calculation let $c=18n+17$ and $e=30n+22$.
+The three preparations cost $3c+3e$, $2c+4e$ and $2c$.
+The node and wire writer takes $128n+26m+75$ instructions.
+Let $F$ be the separate charges for flow clearing and the
+forward call together, and $R$ the sum of the reversal and
+reverse call charges. The remaining work costs at most
+\[
+ 77+2F+2+\begin{cases}
+   72+2R+12+2(8n+2)&\text{on success},\\
+   0&\text{on failure}.
+ \end{cases}
+\]
+The query flag agrees with the flow-table success bit.
+Substitution into the query charge, removing the six original
+publications, gives the claimed inequality in both cases.
+Here the forward call alone includes thirty instructions per
+reserved transition, with at least three transitions.
+For inspection $t\le49+2f$, where
+$f=6n+15m+4+9n+4\ge8$.
+\end{proof}
+
+\begin{proposition}[One program for a ticket]
+\leanstatement{Flat.LinkPath.drive,Flat.LinkPath.execute}
+For either initial query convention there is a fixed
+66-register standard program for a path. Take a stored path
+with ticket $j$, budget $p\le2Q$, and instruction allowance $H$
+including path control as in Section~\ref{sec:cutcontrol}.
+Supply the initial path registers, zero relocation base and the
+two root constants. Use a bounded register file at width $w$
+large enough for the path and constants, for example
+$w\ge w_0+2$ and $j<2^w$. The program leaves the same memory
+and halts with the bit indicating existence of a side in at
+most $20H+1$ instructions.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.LinkPath.drive,Flat.LinkPath.execute}
+Place the twelve controller registers at $50,\ldots,61$,
+with base and temporary registers 62 and 63. Registers 64 and
+65 hold the two root constants. Expand each controller instruction
+into two. For each of the next three source addresses reserve
+a two-instruction slot. Its first instruction jumps to the
+corresponding segment. End that segment with a jump to the
+expanded address of instruction 1 for a query or 5 for an
+inspection. A halt of the controller transfers its result to
+register 63 and jumps past all three segments
+(\lean{Flat.LinkPorts.place}, \lean{Flat.LinkPath.replay}).
+
+Induct on the stored controller trace. For a run of ordinary
+instructions the linked simulation reproduces all registers
+and the complete memory, and the controller itself makes
+no stores. For a call, eighteen assignments set up the worker,
+including the two lengths, the arc cursor and the addresses
+$A,A+4Q$. Use the preceding lemma and widen the execution to
+$w$. The return bit replaces register 61, leaving the remaining
+controller registers and both constants unchanged.
+ The two
+dispatch jumps, assignments, call entry and return copy,
+and the doubled segment including its local halt take
+$24+2t$ instructions in all. In the composition case the
+next call inherits the memory bound at $w_0$ from the preceding
+worker and the register bound at $w$ from the linked execution.
+Summing gives the factor 20. One final halt reads register 63.
+\end{proof}

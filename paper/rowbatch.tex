@@ -1,0 +1,99 @@
+\subsection{Filling the maximum row during the search}\label{sec:rowbatch}
+
+\leandef{Flat.RowControl.Trace,Flat.RowControl.Built,Flat.RowControl.charge}
+A concrete trace of the row controller keeps the memory,
+registers and instruction position on both sides of
+each segment. At a port the trace includes the run of
+the scalar routine on that memory and the controller's
+cursor increment on the resulting memory. This is a
+composition of two instruction lists with a specified
+calling convention.
+
+\begin{proposition}[One row in the counter memory]
+\leanstatement{Flat.RowControl.fill,Flat.RowControl.execute,Flat.RowControl.charge_le}
+Let the width and deletion bases be $u\le v$ and let
+the output start at $j$. Assume the parsed arrays are
+present, memory is bounded, the word width is at least
+$4(h+b+1)$, and $v+H$ fits. Suppose the requested row
+ends at or before $u$, with its end taken exclusive.
+The trace writes exactly the indexed maximum row,
+changes no other memory and halts with the first unused
+output address. The charges for selecting the hierarchy,
+running the controller and processing all requests sum
+to at most fourteen times the indexed cost of supplying
+the row.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.RowControl.fill,Flat.RowControl.execute,Flat.RowControl.charge_le}
+Induct on the path of Section~\ref{sec:rowcontrol}.
+An ordinary segment runs at the current cursor and leaves
+memory unchanged. At an event the port identifies the
+request in registers. All requests are valid by the
+equality of the two lists and \lean{Flat.RadixList.valid}.
+Use \lean{Flat.RadixStep.execute} to write its maximum at
+the cursor, then advance the cursor by one
+(\lean{Flat.RowControl.dispatch}). This address fits
+since it is at most $u$. For a concatenation, the first
+part leaves both input arrays unchanged, so the second
+part can read them on the new memory. The two written
+blocks are consecutive. This proves the memory assertion
+and the cursor value. The same trace can be used with
+any prescribed memory satisfying the block and frame
+conditions, by pointwise uniqueness
+(\lean{Flat.RowControl.unique}).
+
+Write $T$ for indexed preparation time, $U$ for indexed
+row time after preparation, $K$ for the number of all
+requests and $A$ for the sum of their scalar instruction
+bounds. The last score alone gives
+$T\ge\ell(4H+12)+3$
+(\lean{Flat.RowControl.prepare_lower}). Hierarchy
+selection costs at most $5T$. Add the controller bound
+of Section~\ref{sec:rowcontrol}. Using $m\le\ell$,
+$H\le\ell H+1$ and $P\le K$ bounds this sum by
+$14T+4K$ (\lean{Flat.RowControl.control_le}). Here
+$H\le1$ when $\ell=0$. Each scalar allowance is at least
+seven, so $7K\le A$. The row estimate of
+\lean{Flat.RadixList.specification} gives $A\le8U$.
+Consequently $4K+A\le14U$, which proves the bound.
+\end{proof}
+
+\leandef{Flat.RowBatch.Batch,Flat.RowBatch.Computed,Flat.RowBatch.charge}
+For an outer code, a batch consists of the parser run and, on acceptance, the construction and enumeration of one row. Concatenate these batches in the order of the outer countdown. The worker state at the end of each batch becomes the input to the next.
+
+\begin{proposition}[Search with the row controller]
+\leanstatement{Flat.RowBatch.execute,Flat.RowBatch.search,Flat.RowBatch.charge_le}
+Under the counter hypotheses of Section~\ref{sec:parsedloop},
+every accepted outer code admits the preceding trace followed
+by the copy and the inner countdown. The resulting traversal
+has the same worker transitions and final answer. For a valid
+graph its charge is at most $33$ times the indexed disjoint
+search time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.RowBatch.execute,Flat.RowBatch.search,Flat.RowBatch.charge_le}
+Use the arrays left by the parser and the values from
+Section~\ref{sec:profilescore}. The row length bound puts
+the end of the output below the arrays. Apply the preceding
+proposition with the exact memory expected by the copy.
+The subsequent instructions and all worker calls are
+therefore unchanged. A rejected code needs only its original
+test. Replace the visits one by one in the outer countdown
+(\lean{Flat.RowBatch.upgrade}).
+
+For an accepted profile, let $t$ be its indexed ticket time
+and $B$ the total indexed time of its callbacks. By
+\lean{Flat.TicketSupply.supply_time}, the indexed row
+supply costs at most $t-B$. The controller, hierarchy
+selection and scalar calls cost at most $14(t-B)$.
+The copy and countdown cost at most $18(t-B)+7$.
+Their sum is at most $32(t-B)+7$
+(\lean{Flat.RowBatch.inner}). The parser and the two
+instructions testing its result fit the remaining
+allowance of the indexed batch, including the additive
+seven (\lean{Flat.RowBatch.batch_charge}). Summation
+over the outer countdown now gives the same factor $32$
+on the indexed time outside callbacks as in
+Section~\ref{sec:radixbatch}. Including the worker bill,
+initial count and call yields the stated factor $33$.
+\end{proof}

@@ -58,7 +58,7 @@ structure Witness (q : ℕ) (M N : Mem) (key : V → ℕ) (d : Indexed.Data V)
       match (d.side W S T zero p j).val with
       | none => N = P
       | some a => ∃ H R,
-        RegionStage.Stage q key d P H (base q) (CutPath.boundaryCost d) (d.boundary a).val ∧
+        ExactBoundary.Done q key d P H a ∧
         Reach q H R key d S (d.boundary a).val ∧
         GateLive.Checked q R N key d B (GateWitness.projected d S a)
 

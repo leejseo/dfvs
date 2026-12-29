@@ -1,0 +1,144 @@
+\subsection{Generating requests from the two profile arrays}\label{sec:rowcontrol}
+
+\leandef{Flat.RowControl.program,Flat.RowControl.signal,Flat.RowControl.Bank}
+The row controller has 68 instructions on 19 registers
+(\lean{Flat.RowControl.fixed}). Its inputs are the width and
+deletion bases, the parser height $H$, the total width $h$,
+the two cached parameters $\ell,r$ of
+Section~\ref{sec:profilescore} and the output cursor. A port
+at one of five positions calls the scalar routine of
+Section~\ref{sec:radixstep}. Each of these positions then
+increments the cursor. In particular, the scalar arguments
+are determined by the controller registers at that point.
+
+\leandef{Flat.RowControl.Quiet,Flat.RowControl.Path,Flat.RowControl.requests}
+We first record which requests occur. A path consists of
+instruction sequences avoiding all five ports, single port
+events, and concatenations. Each sequence between events
+must work at every output cursor and on every memory with
+the prescribed profile arrays. A path carries the sequence
+of requests as a mathematical label, together with a bound
+on the number of controller instructions.
+The label will be eliminated when we run the scalar routine.
+
+\begin{lemma}[Subset and cut requests]
+\leanstatement{Flat.RowControl.front,Flat.RowControl.mask,Flat.RowControl.cutPrefix}
+Put $m=\max(0,\ell-1)$ and let $c_i$ be the anchor width
+at level $i$ and offset $r$. The first two loops issue the
+subset requests $(c_i,c_{i+1})$ for $0\le i<m$, then the
+cut requests $z_j$ for $1\le j\le H$, in increasing order
+within each loop. They take at most $m(12+9H)+6H+6$
+controller instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RowControl.front,Flat.RowControl.mask,Flat.RowControl.cutPrefix}
+Initially the previous count is $h=c_0$, the index is zero
+and the tower value is one. If the index has reached $m$,
+leave the loop. Otherwise increment it, shift one by the old
+tower value, square the result and take the residue of $r$.
+Scan the widths as in Section~\ref{sec:profilescore}.
+After $j$ tests the accumulator is the anchor width
+restricted to the first $j$ layers. Each test, including
+the possible load and addition, takes at most nine
+instructions. At position 18 issue the old and new counts,
+save the new one and repeat. Including the tests and
+the port instruction, each pass uses twelve instructions
+outside the scan. This proves the claim on subset requests
+by induction on the index.
+
+On leaving the loop, reset the layer cursor to zero.
+At cursor $j<H$, load the deletion word at offset $j$,
+issue it at position 25 and advance. Each iteration costs
+six instructions. The two changes of loop take three
+instructions apiece and leave the level index and tower
+value at zero and one.
+\end{proof}
+
+\leandef{Flat.RowControl.Level,Flat.RowControl.stage,Flat.RowControl.block}
+At level $i<\ell$ retain both $D_i$ and $D_{i+1}$, with
+the residues of $r$ modulo these two periods. The layer
+cursor $j$ counts processed layers. An interval beginning
+at $a$ thus starts with $j=a-1$. Denote its last index by
+$c$ and set
+\[
+ d=\sum_{k=a}^c z_k,\qquad
+ s=\sum_{\substack{a\le k\le c\\ k\equiv r\bmod D_i}} w_k.
+\]
+The block of requests for this interval consists of one
+trace request, or the trivial subset request $(0,0)$ when
+$a=1$, followed by $s$ slot requests at level $i+1$.
+
+\begin{lemma}[One interval]
+\leanstatement{Flat.RowControl.interval,Flat.RowControl.splitBlock,Flat.RowControl.slots}
+The controller processes an interval in at most
+$20(c+1-a)+4(1+s)$ instructions. It emits its block and
+returns to the interval test with $j=c$ and the periods
+and residues unchanged.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RowControl.interval,Flat.RowControl.splitBlock,Flat.RowControl.slots}
+Keep $a-1$ in a register and clear two sums. On each
+iteration load the deletion word at offset $j$ and add it.
+Increase $j$, test its residue modulo $D_i$, and on a
+match add the width at offset $j-1$. These instructions
+maintain the two sums through $j$. Their partial values
+are bounded by $b$ and $h$ respectively.
+
+Stop the interval at $j=H$. Otherwise, if $i+1=\ell$
+continue it. At all other levels stop precisely when
+$j+1$ has the residue of $r$ modulo $D_{i+1}$. Indeed,
+when $a\le j\le c<H$, the first later start is $c+1$.
+More generally for $j<H$ in this interval, $j+1$ is a
+start exactly when $j=c$, by the definition of the next
+start and \lean{stop_lt}. Since $j+1>1$, the residue
+test with the level condition is exactly this predicate.
+The layer computation takes at most ten instructions and
+the boundary test at most six.
+
+At the end test the saved $a-1$. The port at 62 handles
+zero and the port at 60 takes the two sums otherwise.
+Then, until $s$ reaches zero, issue a slot at 64 and
+decrement $s$. This costs at most three instructions for
+the first request and $4s+1$ for the slots. Adding four
+for interval initialization and using $c+1-a\ge1$ gives
+the asserted bound.
+\end{proof}
+
+\begin{proposition}[All row positions in order]
+\leanstatement{Flat.RowControl.route,Flat.RowControl.order,Flat.RowControl.planPrefix}
+Let $P$ be the number of requests in the interval blocks
+over all levels. The controller emits exactly the sequence
+of \lean{Flat.RadixList.build}, with instruction bound
+including the final halt
+\[
+ m(12+9H)+6H+6+\ell(9+20H)+4P+2.
+\]
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.RowControl.route,Flat.RowControl.order,Flat.RowControl.planPrefix}
+Fix a level. Maintain the increasing list of starts
+strictly beyond the current $j$ as a proof invariant.
+Either $j=H$ or $j+1$ is the first remaining start.
+Processing its block advances to $c$. The remaining
+starts are exactly those beyond $c$, and the same
+alternative holds there. Thus the preceding lemma applies
+successively, with the lengths of the intervals adding to
+$H$. Preparing the two periods and testing for the end
+of the level take nine more instructions in total.
+Induct over the levels and add the first two loops, the
+last level test and the halt.
+
+To identify the list, expand an indexed table as the
+concatenation in its key order, allowing an arbitrary
+suffix (\lean{Flat.RowControl.table_order}). Projecting
+the sorted subtype keys gives the sorted underlying
+set, since the projection preserves strict order and
+membership. For zero-based and one-based ranges these
+are the two consecutive orders used by the first loops.
+For the interval table these are exactly the starts
+in increasing order. Each slot table contributes $s$
+identical requests by its key count
+(\lean{Flat.RowControl.block_order},
+\lean{Flat.RowControl.row_order}). This proves equality
+of the full sequences.
+\end{proof}

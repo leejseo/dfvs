@@ -30,6 +30,7 @@ variable [DecidableEq V] [Fintype V]
 
 structure Run (q : ℕ) (M N : Mem) (key : V → ℕ) (d : Indexed.Data V)
     (W C L T : Mask V) (p s j : ℕ) : Prop where
+  words : Slots.Words (width q) N
   initial : ((entry M j).data (config q d T p s)).Bounded (bits q p j)
   result : BankAt N key (d.select T (d.test W (diff L C) T p s) j).val (7*q)
   trace : let a := config q d T p s
@@ -62,7 +63,7 @@ theorem select (k : Setup q M key d) (i : Inputs q M key W C L T)
   have a := i.frame k.hn (narrow k.hq x.frame.keep)
   obtain ⟨z,t,g,last,halt,le⟩ := y.trace
   obtain ⟨e,_⟩ := replay k.hn k.hq (le_max_left _ _) a y.initial g
-  exact ⟨X,Y,prepare k i.t x,⟨y.initial,y.result,z,t,e,last,halt,le⟩,r⟩
+  exact ⟨X,Y,prepare k i.t x,⟨y.words,y.initial,y.result,z,t,e,last,halt,le⟩,r⟩
 
 structure Computed (q : ℕ) (M N : Mem) (key : V → ℕ) (d : Indexed.Data V)
     (W C L T : Mask V) (h b D s j : ℕ) : Prop where

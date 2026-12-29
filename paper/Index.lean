@@ -8,6 +8,12 @@ import Raw
 import LinkWork
 import LinkRound
 import CutBridge
+import GateGuard
+import TicketStatic
+import RowTotal
+import LinkRawSplit
+import LinkAnswer
+import LinkEnumeration
 import Guarantees
 
 /-! Location data for the manuscript. Use the elaborated environment for the
@@ -73,7 +79,27 @@ run_cmd liftCoreM do
            `LinkPass, `LinkPivot, `LinkZero, `LinkReply, `LinkSplit,
            `LinkFront, `LinkBanks, `LinkMasks, `LinkWires, `LinkNet,
            `LinkFlow, `LinkForward, `LinkOut, `LinkBack, `LinkGuard,
-           `LinkTables, `LinkQuery, `LinkRound].contains mod
+           `LinkTables, `LinkQuery, `LinkRound,
+           `ExactBoundary, `RowControl, `RowInstr, `RowPath, `RowMask,
+           `RowInterval, `RowPlan, `RowOrder, `RowLive, `RowCharge,
+           `RowBatch, `RowTotal, `Relocate, `LoadRegs, `ComposeRAM,
+           `FuseStep, `FuseRows, `FuseCharge, `ProfileStart, `ProfileMachine,
+           `ProfileCopy, `TicketCore, `TicketLift, `TicketEnter, `TicketWorker,
+           `TicketWalk, `TicketController, `TicketBoot, `TicketMachine, `TicketTotal,
+           `LinkChoice, `LinkTrial, `LinkCheck, `LinkSend, `LinkMerge,
+           `LinkFinish, `LinkDoor, `LinkRoute, `LinkPause, `LinkService,
+           `LinkExecute, `GateGuard, `TicketStatic, `LinkRanks, `LinkSubgraph,
+           `LinkResidual, `LinkEvents, `LinkMedian, `LinkGate, `LinkRegions,
+           `LinkFilter, `LinkAcyclic, `LinkDivision, `LinkIf, `LinkPlace,
+           `LinkExit, `LinkSideExit, `LinkRoundMedian, `LinkAdvance, `LinkRounds,
+           `LinkSeparator, `LinkRawSplit, `LinkPorts, `LinkDriver, `LinkPathNet,
+           `LinkPathSweep, `LinkPathMasks, `LinkPathQuery, `LinkPathInspect, `LinkPathEntry,
+           `LinkPathFee, `LinkPathDrive, `LinkPathRun, `LinkProjectCopy, `LinkProjectFlow,
+           `LinkProjectBuild, `LinkProjectReach, `LinkProject, `LinkWitness, `LinkSelectCall,
+           `LinkSelect, `LinkExtract, `LinkTerminals, `LinkReserve, `LinkSelector,
+           `LinkAnswer, `LinkCarry, `LinkVisits, `LinkCycle, `LinkRaise,
+           `LinkReset, `LinkVisit, `LinkIterate, `LinkKeys, `LinkInitial,
+           `LinkEnumeration].contains mod
     if (`DFVS).isPrefixOf mod || extra then
       let path := (if extra then "frontier/" else "") ++ mod.toString.replace "." "/" ++ ".lean"
       let lines := ((← IO.FS.readFile path).splitOn "\n").toArray

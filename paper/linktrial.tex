@@ -1,0 +1,57 @@
+\subsection{The call inside a guess}\label{sec:linktrial}
+
+\leandef{Flat.LinkTrial.Header,Flat.LinkTrial.trial,Flat.LinkTrial.Request}
+Write $w$ for the width of one bank of memory. Use $w+1$
+bits for the pair. Registers 21 through 30 contain
+\[
+ q,\ n,\ m,\ i,\ w,\ g,\ j,\ 5q,\ 8q,\ 8q+2n .
+\]
+Here $i$ points to the first archived arc, $g$ to the enlarged
+mask and $j$ is the current budget. The trial preserves these
+registers and registers 38 through 47. Register 31 carries
+the return bit.
+
+\begin{proposition}[A single call site]
+\leanstatement{Flat.LinkTrial.execute,Flat.LinkTrial.stage,Flat.LinkTrial.target_eq,Flat.LinkTrial.size}
+In the setting of Section~\ref{sec:guesswork}, place a block
+of $a$ instructions for disjoint search inside the trial.
+The trial has $397+a$ instructions. It either finishes without
+entering this block or reaches it at offset 325, with the
+filtered graph and forbidden set in the upper memory. Given
+the corresponding reply it finishes with the prescribed memory
+and bit. The bound of Section~\ref{sec:guesswork} includes the
+instructions on both sides of the call.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.LinkTrial.execute,Flat.LinkTrial.stage,Flat.LinkTrial.target_eq,Flat.LinkTrial.size}
+Use the guard and its two counts (\lean{Flat.LinkTrial.runCheck}).
+For status zero the branch goes directly to the end. For
+status one the union routine reads both masks at zero
+(\lean{Flat.LinkTrial.immediate}). On the remaining path the
+guard takes 58 positions and two branches lead to a block of
+265 positions. Save the budget less the first count in
+register 32 and the second count in 33. The transfer routine
+returns the end of the filtered graph in register 31.
+Subtract $2^w$ and $8q+2n$, then divide by two to obtain
+the new arc count (\lean{Flat.LinkTrial.depart}).
+
+At this point the two traces in \lean{Flat.LinkTrial.Service}
+specify the same sequence of search visits and the same final
+upper memory. The return leaves the lower memory intact,
+puts the success bit in register 31 and retains $2^w,0$ in
+registers 34 and 35. A zero skips the union. A one runs it
+with the upper answer as its second input
+(\lean{Flat.LinkTrial.arrive}). Two jumps leave the enclosing
+branches. Thus the 36 positions for the return test and union,
+these jumps and the 34 positions of the immediate case account
+for the remaining 72 instructions.
+\end{proof}
+
+\leandef{Flat.LinkTrial.Visits,Flat.LinkTrial.Responds}
+An execution of this fragment alternates ordinary runs with
+a specified transition across the disjoint search block.
+The latter carries both traces and their charge. This distinction
+matters for the time claim. The charge counts all the instructions
+of this caller. A separate transition still supplies the ticket
+computation at the indicated position
+(\lean{Flat.LinkTrial.Stage.run}, \lean{Flat.LinkTrial.measured}).

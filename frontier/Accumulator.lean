@@ -77,7 +77,8 @@ variable [DecidableEq V] [Fintype V]
 /-- Each presentation is allowed three controller instructions.
 An already accepted insertion needs no subset enumeration. -/
 def charge (d : Indexed.Data V) (W : Mask V) (j z : ℕ) :=
-  Guesses.charge d W j z + if z = 1 then 0 else 3*(d.seq W).length
+  Guesses.charge d W j z + if z = 1 then 0 else
+    Reinsert.listTime d W + SubsetLoop.time (d.vs.filter W).length + 4*(d.seq W).length + 36
 
 theorem charge_le (hd : d.Valid) (W : Mask V) (j z : ℕ) :
     charge d W j z ≤ 40*(Reinsert.resume oracleFree d W j z).time := by
@@ -91,7 +92,7 @@ theorem charge_le (hd : d.Valid) (W : Mask V) (j z : ℕ) :
     have hb := SubsetLoop.body_le hd f none (d.vs.filter W) Indexed.zero
     have hl := List.length_filter_le W d.vs
     simp only [f,Indexed.Data.compressKnown,Indexed.Data.seq,Indexed.Data.subsets,
-      Reinsert.listTime,Indexed.Code.time_bind,Indexed.Data.val_list,Indexed.Data.time_list] at ha hf hp hb ⊢
+      SubsetLoop.cost,Reinsert.listTime,Indexed.Code.time_bind,Indexed.Data.val_list,Indexed.Data.time_list] at ha hf hp hb ⊢
     omega
 
 /-- A visit's branch depends on the word register, with no inspection
@@ -106,7 +107,7 @@ inductive Visit (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V)
       Visit q key d W g j I M M a a 1 1 2 0
   | test {M N : Mem} {a : Option (Mask V)}
       (go : Runs (width q) program (start M 0) ⟨2,regs M 0 0⟩ 1)
-      (guard : GuessWork.Tested q M N key d W g j I)
+      (guard : LinkTrial.Checked q M N key d W g j I)
       (ret : Option (Mask V)) (bit : ℕ)
       (reply : ret = (d.saveFirst oracleFree W j none I).val ∧ bit = flag ret)
       (copy : Runs (width q) program ⟨2,regs N 0 bit⟩ ⟨3,regs N bit bit⟩ 1)

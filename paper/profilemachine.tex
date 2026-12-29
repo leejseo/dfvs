@@ -1,0 +1,67 @@
+\subsection{From two field words to the initialized counter}\label{sec:profilemachine}
+
+\leandef{Flat.ProfileMachine.program,Flat.ProfileMachine.scoreArgs,Flat.ProfileMachine.rowArgs}
+The parser, hierarchy computation and maximum-row writer
+can now be linked using Section~\ref{sec:relocate}.
+Keep four additional registers for the total width, the two
+array bases and the output base. This program has 68
+registers and 415 instructions. The inputs are the two
+field words in memory, their address, the parameters $h,b$
+and the indicated workspace addresses.
+
+\begin{lemma}[Returning the maximum-row endpoint]
+\leanstatement{Flat.ProfileMachine.execute,Flat.ProfileMachine.fail,Flat.ProfileMachine.accept}
+Suppose the two input words begin at $i$, the output
+begins at $j$, and the two profile bases are $u,v$. Set
+$C=16(h+1)^3$. Assume
+\[
+ i+2\le j,\qquad j+C\le u,\qquad u+h\le v.
+\]
+Assume bounded memory, at least $4(h+b+1)$ bits per word
+and that $v+h+b+1$ fits. An invalid code returns zero.
+A valid code returns $j+K$ after writing the $K$ maximum
+words. Changes are confined to $[j,v+h+b)$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.ProfileMachine.execute,Flat.ProfileMachine.fail,Flat.ProfileMachine.accept}
+The parser has two halt registers. Keep the zero exit and
+redirect the one exit to 16 assignments for hierarchy
+selection. The parser's count is the height $H$ of the
+accepted profile, and the saved base gives the location
+of its widths. The resulting score loop leaves the number
+of levels and the first minimizing offset in registers.
+Redirect its exit to 32 assignments for the row program.
+These set the level count and offset from the live
+registers, recover the two array bases and initial cursor,
+and set the previous count to $h$. Thus the linked count
+on acceptance is the sum of the three execution counts
+plus 48. On rejection only the parser runs. The row
+length bound $K\le C$ and the two frame properties give
+the memory assertion. The returned address is positive
+even when $K=0$.
+\end{proof}
+
+\leandef{Flat.ProfileCopy.program,Flat.ProfileCopy.start,Flat.ProfileCopy.cost}
+Counting down requires two rows. One holds the digit maxima for use on a carry. The other holds the current ticket and initially agrees with the first. The copy takes its length from the endpoint returned by the profile calculation.
+
+\begin{proposition}[Initializing both rows]
+\leanstatement{Flat.ProfileCopy.execute,Flat.ProfileCopy.Prepared.halt,Flat.ProfileCopy.accept}
+Suppose additionally that the mutable digits start at $d$
+with $j+C\le d$ and $d+C\le u$. One fixed program of 428
+instructions on 76 registers returns zero on rejection.
+On acceptance it puts the same maximum words at both $j$
+and $d$ and returns $d+K$. The same memory frame holds.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.ProfileCopy.execute,Flat.ProfileCopy.Prepared.halt,Flat.ProfileCopy.accept}
+Preserve $j,d$ in two more registers. The two exits in
+the preceding lemma are at registers 0 and 54. Only
+the latter leads to the six assignments of the copy
+routine. They read the preserved addresses and the source
+limit $j+K$ returned by the row program. Thus the copy
+needs no additional length input. Its source and target
+are disjoint, and its last address is bounded by $u$.
+It returns $d+K$ after $6K+2$ instructions. Including
+the assignments adds $6K+8$ to the preceding cost on
+acceptance. The zero exit bypasses this entire block.
+\end{proof}

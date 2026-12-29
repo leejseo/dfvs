@@ -1,0 +1,97 @@
+\subsection{Testing all four regions in the linked program}\label{sec:linkregions}
+
+Suppose a successful query left its masks $R,Y$ at addresses zero and
+$q$, with the block $B$ and separator $S$ still at $6q,7q$.
+For this subsection write $H_i=b+iq$ for the base of high bank $i$.
+The interval $[H_0,H_{13})$ will be used repeatedly by the component
+algorithm.
+
+\begin{lemma}[Computing the region masks]
+\leanstatement{Flat.LinkGate.execute,Flat.LinkRegions.execute,Flat.LinkRegions.time_le}
+Let $K=\bd R\cup\bd Y$ and $C=B\setminus K$. In
+$360n+60\ell+420$ steps the machine writes ten masks, in order, to
+the banks beginning at $H_{13},\ldots,H_{22}$. They are
+\[
+\begin{gathered}
+ \bd R,\quad \bd Y,\quad K,\quad S\cup K,\quad C,\\
+ C\cap R,\quad C\setminus Y,\quad C\setminus R,\quad
+ C\cap Y,\quad C\cap(Y\setminus R).
+\end{gathered}
+\]
+Here $n$ and $\ell$ count the vertices and arcs of the current graph.
+This cost is at most 32 times the indexed preparation time.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.LinkGate.execute,Flat.LinkRegions.execute,Flat.LinkRegions.time_le}
+The argument instructions compute the three addresses of a gate
+in registers 14 through 16. The first two gates clear their output
+cells on the live diagonal, then scan the arcs, accumulating the bit
+of a target precisely when its source is inside the mask and its
+target is outside. The remaining gates use the same clearing loop
+followed by a diagonal scan. Subtraction on bits is truncated at zero,
+so it implements set difference. The two bitwise instructions for
+intersection and union give the other masks. All input banks lie
+below the destination, and a gate writes only within its own bank.
+Thus every subsequent load reads the stated input. The final
+difference is $(C\cap Y)\setminus R$.
+
+A gate acting on $a$ pairs takes $34+2(6n+2+15a+2)$ linked steps.
+There are two gates with $a=\ell$ and eight with $a=n$. The claimed
+comparison follows by inserting $2n+\ell+3$ for each indexed boundary
+time in \lean{Flat.Regions.prepareTime}.
+\end{proof}
+
+\begin{lemma}[Acyclicity with the parent graph still in place]
+\leanstatement{Flat.LinkFilter.execute,Flat.LinkSubgraph.execute,Flat.LinkAcyclic.execute}
+Given a region mask in a high bank, the linked test returns the
+indexed acyclicity bit in at most 24 times the corresponding indexed
+time. The parent graph stays at $8q$. Banks $H_{13}$ and above and
+previously returned test bits in the other designated registers
+are preserved.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.LinkFilter.execute,Flat.LinkSubgraph.execute,Flat.LinkAcyclic.execute}
+Copy the selected bits to $5q$ on the live keys. Scan the graph and
+write the induced records at $10q$, retaining their order and keys.
+The restriction code leaves the diagonal end in its local register
+7 and returns the end of the arcs. Subtracting the destination base
+from the first cursor gives twice the child vertex count. The new
+records fit below $12q$ since the filter only removes records.
+
+Use the two actual cursors to construct the rows and perform the two
+component passes on this graph. The first pass again supplies the
+root list for the second. The interval $[10q,12q)$ is disjoint from
+the row storage, so the final scan can still read the child arcs.
+It returns a nonzero pivot word exactly when an internal arc exists.
+The two-instruction decoder tests this word for zero. By
+\lean{Flat.RegionTest.agrees} the resulting bit agrees with the
+indexed test on the original graph with the complementary mask
+deleted.
+
+The initial copy costs $18n+18$ and restriction and setup cost at
+most $23+32(n+\ell+1)$. The pivot on the child costs at most
+$102+2(109n+75\ell+13)$, using monotonicity of both record counts.
+The linked decoder costs ten steps. Their sum is at most
+$24(48n+9\ell+43)$, which suffices by \lean{Flat.RegionTest.lower}.
+\end{proof}
+
+\begin{theorem}[Physical division selector]
+\leanstatement{Flat.LinkDivision.decide_run,Flat.LinkDivision.execute}
+The 2718-instruction region segment realizes the indexed region
+decision in at most 32 times its indexed time.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.LinkDivision.decide_run,Flat.LinkDivision.execute}
+Test the four masks at $H_{18}$ through $H_{21}$, writing their
+acyclicity bits to registers 36 through 39. The selector copies
+these four bits and the budget from their live registers. It prefers
+the first cyclic outer region, keeps its remainder only when that
+remainder is cyclic, and reduces the budget by one exactly in that
+case. If both outer regions are acyclic the side code is zero.
+Registers 25, 7 and 8 now hold the side code, budget and retention
+bit. Decoding these words together with the saved masks gives the
+indexed triple by \lean{Flat.Regions.agreement}. The selector costs
+at most 24 steps including its argument code. The preceding two
+lemmas and the nine additional units in \lean{Flat.Regions.time_eq}
+give the stated comparison.
+\end{proof}

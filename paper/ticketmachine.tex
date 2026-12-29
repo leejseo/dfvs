@@ -1,0 +1,154 @@
+\subsection{Both countdowns in one program}\label{sec:ticketmachine}
+
+\leandef{Flat.TicketMachine.program,Flat.TicketMachine.start,Flat.TicketMachine.worker}
+The two countdowns and the profile program can share one
+instruction list. Its 97 registers consist of seven outer
+counter registers, seven saved parameters, the 76 registers
+of Section~\ref{sec:profilemachine} and seven inner counter
+registers. The only variable inputs in registers are $h,b$.
+The following positions are numbered from zero.
+\[
+\begin{array}{rl}
+0\text{--}15&\text{compute addresses and initialize}\\
+16\text{--}28&\text{outer counter}\\
+29\text{--}30&\text{reset outer cursor and resume}\\
+31\text{--}106&\text{profile arguments}\\
+107\text{--}534&\text{profile program and copy}\\
+535\text{--}541&\text{inner counter arguments}\\
+542\text{--}554&\text{inner counter}
+\end{array}
+\]
+The worker sees the ticket just before position 542
+executes the inner cursor reset. The return value one
+at the end of the outer loop signals completion of the
+enumeration. The worker keeps the search result separately.
+
+\begin{lemma}[Counter initialization]
+\leanstatement{Flat.TicketBoot.run,Flat.TicketBoot.installed_eq,Flat.TicketMachine.launch}
+At width $w\ge 4(h+b+1)+2$, the first 16 instructions
+establish the outer counter entry and all saved addresses
+from arbitrary bounded memory. They write the two maxima and a copy of each, preserving memory outside $[0,4)$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.TicketBoot.run,Flat.TicketBoot.installed_eq,Flat.TicketMachine.launch}
+Set $C=16(h+1)^3$, $d=4+C$ and $u=d+C$.
+The first seven instructions form $h+1$, its square
+and cube, $C,d,u,u+h$. The last of these addresses
+and the intermediate products fit by the workspace
+bound \lean{Flat.ParsedLoop.room}. The remaining nine
+instructions shift one left by $h$ and by $h+b$,
+subtract one from each result and store the pair twice,
+at addresses $0,1$ and $2,3$. The four locations hold
+exactly the old initialization and copy results. Outside
+them both constructions preserve memory. The registers
+now contain the outer counter parameters, including
+digit interval $[2,4)$, and the saved tuple
+$(h,b,4,d,u,u+h,C)$.
+\end{proof}
+
+\leandef{Flat.TicketMachine.Walk,Flat.TicketMachine.quiet}
+To distinguish worker visits from ordinary transitions,
+replace the instruction at 542 by a halt in an auxiliary
+program. A walk concatenates runs of this auxiliary
+program and single steps at 542 of the original program.
+Each such step carries a worker transition on a separate
+state, with the two encoded fields in memory starting
+at 2 and the encoded ticket starting at $d$.
+
+\begin{proposition}[Exact visits]
+\leanstatement{Flat.TicketMachine.execute,Flat.TicketMachine.Computed.halt,Flat.TicketMachine.fixed}
+For any chain of worker transitions in the order
+\lean{RamTicket.schedule}, the 555-instruction program
+has a walk with precisely these transitions. The words at 2 and 3 encode the outer fields and the inner row gives the current ticket. The enumerator halts
+with one and changes memory only in $[0,u+2h+b)$.
+It uses no random instructions and does not read the
+word width.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.TicketMachine.execute,Flat.TicketMachine.Computed.halt,Flat.TicketMachine.fixed}
+First consider a carry segment in either copy of the
+13-instruction counter. In local numbering put
+$\rho(0)=0$, $\rho(i)=8-i$ for $1\le i\le7$ and
+$\rho(i)=8$ otherwise. Each step decreases $\rho$
+by at most one. A segment starting at 1 needs at least
+seven steps to reach 0. Thus a seven-step decrement
+never executes position 0. An eight-step rollover
+could execute it only at its last step, which would
+reset the cursor to the upper endpoint. The rollover
+ends strictly below that endpoint. Hence both segments
+lift unchanged under relocation even when the visit
+instruction has been replaced
+(\lean{Flat.TicketCore.transport}).
+
+At an outer visit, jump to the 76 profile assignments.
+These use the digit address and the saved parameters.
+Redirect the rejection exit to 29. Redirect the valid
+exit to 535, where the newly returned digit limit
+$d+K$ and the saved $d,C$ initialize the inner loop.
+Each inner update preserves both outer words.
+The inner trace therefore gives exactly the tickets
+for this profile in order, with both encodings present
+at each reset (\lean{Flat.TicketCore.inner_walk}).
+At exhaustion jump to 29. Both exits reset the outer
+cursor and continue the carry at 17.
+
+Concatenation over the outer trace gives the ordered
+concatenation of the ticket lists, with the empty
+list for a rejected pair. Relocate this walk after
+initialization and split the given worker chain at
+each concatenation. The auxiliary program cannot take
+a step at 542 and agrees elsewhere
+(\lean{Flat.TicketMachine.closed}). Every unlabelled
+step is therefore an ordinary step away from that
+position. Erasing the worker labels gives an ordinary
+run through the final halt. The frame follows from
+the two counter intervals and the profile frame.
+The instruction predicates are checked on the fixed
+list.
+\end{proof}
+
+\begin{proposition}[Time of the linked enumeration]
+\leanstatement{Flat.TicketMachine.paid,Flat.TicketMachine.search,Flat.TicketMachine.charge_le}
+Write $T$ for the indexed ticket program time and
+$B$ for the sum of the times of its callbacks on
+their actual successive states. The controller,
+including its halt, uses at most $32(T-B)$ steps.
+With the worker transitions of the disjoint search,
+the total charge including the cardinality computation
+is at most 33 times the indexed disjoint search time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.TicketMachine.paid,Flat.TicketMachine.search,Flat.TicketMachine.charge_le}
+Count the outer counter as before. Relative to its
+one-step reset, an outer visit costs an additional
+$78$ steps plus the cost of the profile and copy program.
+The 78 comprise the 76 assignments and the two return
+instructions, since the jump replaces the reset.
+On acceptance add seven assignments, the inner
+counter ticks and two exit instructions
+(\lean{Flat.TicketCore.fee}).
+
+For the inner enumeration combine the factor 14 of
+Section~\ref{sec:fuserows} with the prefix bound
+\lean{Flat.TicketCredit.cost_le} and the indexed
+supply and enumeration bounds. Counting each callback
+32 times, the score, row, copy and inner countdown
+cost at most 32 times the indexed ticket cost plus
+seven. The fixed overhead on acceptance is at most
+$78+48+6+7=139$. The indexed parser costs at least
+six and the instruction parser costs at most five
+times as much. Thus the remaining factor 27 covers
+139 and the additional seven. Rejection needs only
+the parser and 78.
+
+Induction on the outer countdown adds the estimates
+at the actual successor accumulators and leaves 43
+units per pair for the outer loop. The two-digit
+estimate \lean{Flat.TicketCredit.outer_le} covers
+this counter and its 16 initialization instructions.
+Finally, pair the visits with the disjoint search
+trace and apply \lean{Flat.TicketSearch.bill_le}
+to the worker costs. The separate worker trace
+ends with the indexed answer and its final graph
+memory.
+\end{proof}

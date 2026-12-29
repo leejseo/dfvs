@@ -1,6 +1,6 @@
 import GuessInput
 import Interleave
-import GuessWork
+import LinkExecute
 
 /-! # Intersection guesses during restoration
 
@@ -53,19 +53,19 @@ theorem first_eq (hd : d.Valid) (W : Mask V) (j : ℕ) :
 omit [Fintype V] in
 theorem enum_le {A : Type} (hd : d.Valid) (f : A → Mask V → Indexed.Code A) (a : A)
     (L : List V) (x : Mask V) :
-    SubsetLoop.cost L.length + 33*SubsetLoop.body f a (Indexed.Data.order L x) +
-      3*(Indexed.Data.order L x).length ≤ 40*(d.enumSub f L x a).time := by
+    2*SubsetLoop.time L.length + 33*SubsetLoop.body f a (Indexed.Data.order L x) +
+      4*(Indexed.Data.order L x).length ≤ 40*(d.enumSub f L x a).time := by
   induction L generalizing x a with
   | nil =>
     have := SubsetLoop.body_pos f a [x]
-    simp only [Indexed.Data.order,SubsetLoop.body,SubsetLoop.cost,SubsetLoop.time,
+    simp only [Indexed.Data.order,SubsetLoop.body,SubsetLoop.time,
       Indexed.Data.enumSub,List.length_nil,List.length_cons] at *
     omega
   | cons v vs ih =>
     have := ih a x
     have := ih ((Indexed.Data.order vs x).foldl (fun z y => (f z y).val) a)
       (Indexed.cup (Indexed.single v) x)
-    simp only [Indexed.Data.order,List.length_cons,List.length_append,SubsetLoop.cost,
+    simp only [Indexed.Data.order,List.length_cons,List.length_append,
       SubsetLoop.time,SubsetLoop.body_append,Indexed.Data.enumSub,Indexed.Code.time_bind,
       hd.materialize,hd.enumSub] at *
     omega
@@ -80,14 +80,14 @@ theorem charge_le (hd : d.Valid) (W : Mask V) (j z : ℕ) :
     have hf := bill_le hd W j none (d.seq W)
     have hb := SubsetLoop.body_le hd (d.saveFirst oracleFree W j) none (d.vs.filter W) Indexed.zero
     simp only [Indexed.Data.compressKnown,Indexed.Data.seq,Indexed.Data.subsets,
-      Indexed.Code.time_bind,Indexed.Data.val_list,Indexed.Data.time_list,Reinsert.listTime] at ha hf ⊢
+      Indexed.Code.time_bind,Indexed.Data.val_list,Indexed.Data.time_list,SubsetLoop.cost,Reinsert.listTime] at ha hf ⊢
     omega
 
 /-- The accumulator at 5q suppresses all further tests after the first success. -/
 def Call (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V) (g j : ℕ)
     (M N : Mem) (a : Option (Mask V)) (x : Mask V) : Prop :=
   match a with
-  | none => GuessWork.Tested q M N key d W g j x
+  | none => LinkTrial.Checked q M N key d W g j x
   | some _ => N = M
 
 /-- The next accumulator value comes from the physical return flag,
@@ -102,7 +102,7 @@ theorem Call.test {I : Mask V} (hc : Call q key d W g j M N none I) :
       (d.saveFirst oracleFree W j none I).val =
         (GuessGuard.resume d I (GuessGuard.stored T q key) j count answer).val ∧
       t + GuessWork.after d W j I ≤ fee d W j none I := by
-  change GuessWork.Tested q M N key d W g j I at hc
+  change LinkTrial.Checked q M N key d W g j I at hc
   obtain ⟨T,i,p,_,a⟩ := hc.trace
   obtain ⟨t,ht,h⟩ := p.halt
   refine ⟨T,i,t,_,_,h,rfl,a,hc.result,?_,Nat.add_le_add_right ht _⟩
@@ -116,7 +116,7 @@ theorem keeps {a b : Option (Mask V)} {s u : State 7} {xs : List (Mask V)} {l : 
   induction r with
   | @visit M N e i c x a y read call reset =>
     cases y with
-    | none => exact (show GuessWork.Tested q M N key d W g j a from call).result
+    | none => exact (show LinkTrial.Checked q M N key d W g j a from call).result
     | some X =>
       change N = M at call
       subst N
@@ -183,7 +183,7 @@ theorem execute {i : ℕ} (hd : d.Valid) (hv : d.vol ≤ q) (hn : Keys.Names key
     | some _ => exact ⟨P,rfl,sp,fun _ _ => rfl⟩
     | none =>
       obtain ⟨i,hg⟩ := sp.source
-      obtain ⟨R,c⟩ := GuessWork.execute hd hn hv sp.words hg hx sp.bank lo hi hj
+      obtain ⟨R,c⟩ := LinkTrial.execute hd hn hv sp.words hg hx sp.bank lo hi hj
       exact ⟨R,c,sp.frame hn hi c.frame c.words,c.frame⟩
   obtain ⟨N,go,sn,fr⟩ := Interleave.execute (f := d.saveFirst oracleFree W j)
     (Safe q key d W g) (fun _ _ _ v => v.change hn lo ho) call a.nodup hn hq hl a.fits
