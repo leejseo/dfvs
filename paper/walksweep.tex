@@ -1,0 +1,72 @@
+\subsection{Running a ticket from its first interval to its last}\label{sec:walksweep}
+
+\leandef{Flat.WalkISA.OuterLoop.body,Flat.WalkISA.OuterLoop.loop,Flat.WalkISA.OuterLoop.traverse}
+The loop exits when the right endpoint in register 289 is
+zero. Register 64 supplies the comparison zero. At each visit
+first recover the level and interval start. If the level in
+288 is zero, execute the leaf segment. For a positive level
+execute the internal segment. Both return to the same test.
+
+\begin{lemma}[The traversal loop]
+\leanstatement{Flat.WalkISA.OuterLoop.start,Flat.WalkISA.OuterLoop.visit,Flat.WalkISA.OuterLoop.sweep}
+For a list of graph operations of charge $J$, including the
+initialization and final transfer, the traversal takes at
+most $3300(J+F+1)$ steps. It returns the specified graph
+memory and preserves registers 0 through 167.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.OuterLoop.start,Flat.WalkISA.OuterLoop.visit,Flat.WalkISA.OuterLoop.sweep}
+First consider a fragment of the traversal with interval
+weight $m$ and operation charge $n'$. We prove that it
+takes at most $3300(m+n')$ steps from one loop test to the
+next, excluding the last test. Induct on the interval order
+of Section~\ref{sec:walkorder}.
+
+For the empty fragment the graph memory is unchanged.
+For a visit at level $i$ the endpoint is positive because
+it is at least the interval start. Level recovery uses at most
+$220(i+1)(h+1)$ steps. At level zero the interval ends where
+it starts. The leaf and internal lemmas each give at most
+$3000((i+1)(h+1)+n')$ steps for their respective branches.
+The weight $(i+1)(h+1)$ is at least one, so the difference
+pays for the loop test, branch and jumps. For concatenation,
+split the derivation at the boundary of the two lists and
+add the bounds.
+
+At the first visit load the top level and $H$ from the
+profile. At height zero set the search flag. These five
+instructions give the starting cursor in either case
+(\lean{Flat.WalkISA.OuterLoop.init}). The weight of the
+whole interval order is at most $F$. Its last cursor has
+endpoint zero, so one more test suffices. The two endpoint
+operations, each costing at most 112 plus twice its charge
+(\lean{Flat.WalkISA.OuterLoop.endpoint}), complete the bound.
+\end{proof}
+
+\begin{proposition}[The complete proposal segment]
+\leanstatement{Flat.WalkISA.vote_run,Flat.WalkISA.Sweep.implements,Flat.EndPoint.worker}
+The 296-register segment for one proposal returns the bit
+required by the enumerator in register 64. Its memory is
+exactly the memory of the corresponding test, and it leaves
+every other register below 168 unchanged. Its cost is at
+most $667112F$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.WalkISA.vote_run,Flat.WalkISA.Sweep.implements,Flat.EndPoint.worker}
+From the saved header read the two graph lengths, budget,
+forbidden count and graph address. The test begins with
+no saved answer, so register 64 is zero. The traversal
+lemma applies to the list supplied by the proposal test.
+Clear the four argument registers and call the verification
+segment. Copy its result in local register 106 to 64.
+This last part uses at most $112+2(200V_X)$ steps and returns
+exactly the prescribed memory, including the digit area.
+
+By Section~\ref{sec:walkcert}, $J+200V_X\le200F$.
+Since $F\ge1$, we have $J+F+1\le202F$ and
+$112+2(200V_X)\le512F$. Thus the combined factor is
+$3300\cdot202+512=667112$ (\lean{Flat.WalkISA.charge}).
+The two branches within the traversal are instantiated by
+\lean{Flat.WalkISA.LeafLoop.execute} and
+\lean{Flat.WalkISA.NodeLoop.execute}.
+\end{proof}

@@ -1,0 +1,88 @@
+\subsection{A single segment for testing a proposal}\label{sec:walkisacheck}
+
+\leandef{Flat.WalkCheck.block,Flat.WalkCheck.cycles}
+At the end of the graph operations the proposed set $X$ is
+at zero, $W$ is at $14q$, and register 100 holds $b$.
+We can now reuse the four argument registers. The test uses
+one segment on the same 108 registers. It always runs the
+mask test and the cycle test, then combines their results.
+
+\begin{lemma}[Testing cycles in the occupied graph array]
+\leanstatement{Flat.WalkCheck.archive_run,Flat.WalkCheck.cycle_run}
+Suppose the graph header is present, the graph $d$ is valid
+of volume at most $q$, and the entry state is bounded at a
+width at least $w_0$. Given a cycle test trace
+\lean{Flat.CheckCycle.Tested} from $M$ to $N$ with $X$ at zero,
+the cycle segment ends with memory $N$, preserves register
+100 and returns the encoded pivot in register 104.
+This word is zero precisely when $d-X$ is acyclic.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkCheck.archive_run,Flat.WalkCheck.cycle_run}
+Let $d'$ retain every vertex of $d$ and only the arcs disjoint
+from $X$. Put $m'=|E(d')|$ and $a=8q+2n$. The filter reads
+$[a,a+2m)$ and writes the retained endpoint pairs starting at
+$10q$. Its return value in register 24 of the 48-register
+worker is $10q+2m'$. Copy this value to register 47, save the
+original pairs at $12q$, then install the retained pairs at
+$a$. The vertex diagonal is unchanged. The three regions are
+disjoint since $n+m+1\le q$ and $m'\le m$.
+During installation the worker subtracts $10q$ from the saved
+end pointer and divides by two. It returns $m'$ through
+register 47 to register 105 of the caller.
+
+The pivot call uses this new count and the original diagonal.
+Eight assignments put the pivot parameters in their working
+registers. The linked pivot returns zero or one plus a vertex
+key in register 9, which is copied to 104. The original count
+is still in register 96. With this count, copy exactly $2m$
+words from $12q$ back to $a$. The test trace supplies the
+intermediate memories of the filter, the three copies and
+the pivot. The call proofs preserve the words needed to
+pass from one to the next, in particular the contents of
+100 throughout and of 104 during restoration. The final memory
+is therefore the specified $N$. The zero test is correct by
+\lean{Flat.CheckCycle.agrees}, since retaining isolated vertices
+does not create a cycle.
+\end{proof}
+
+\begin{proposition}[Proposal test]
+\leanstatement{Flat.WalkCheck.execute,Flat.WalkCheck.bill}
+With the same graph and width hypotheses, suppose
+\lean{Flat.CheckSet.Tested} specifies the test of $X$ against
+$W$ with budget $b$ from $M$ to $N$. The segment ends with
+memory $N$. Register 106 equals one precisely when
+$|X|\le b$, $X\cap W=\varnothing$ and $d-X$ is acyclic,
+and equals zero otherwise. The number of instructions plus
+one is at most $200$ times \lean{Flat.CheckSet.charge}.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.WalkCheck.execute,Flat.WalkCheck.bill}
+The mask scan leaves memory and the graph header unchanged.
+Its bit replaces $b$ in register 100. After the cycle segment,
+set register 106 to zero and copy register 100 into it only
+if 104 is zero. Either path takes three instructions, including
+the assignment of zero (\lean{Flat.WalkCheck.vote_run}).
+By \lean{Flat.CheckSet.agrees} this is exactly the success
+bit of the indexed test.
+
+For the instruction bound put $C(r)=12r+2$,
+$I=12m+4m'+2$ and $P=\operatorname{charge}_{\rm pivot}(d')$.
+In the 48-register worker the filter, saved end pointer,
+copy to the archive and installation cost altogether
+\[
+ A=14+2I+1+(13+2C(m))+(16+2C(m')).
+\]
+The pivot costs at most $8+2P+105$ there, and restoration
+costs $14+2C(m)$. Each of these three calls costs
+$24+2t$ for a worker time $t$. Thus the instruction count
+including the extra unit is at most
+\[
+\begin{aligned}
+ &17+2(11n+3)+(24+2A)\\
+ &\quad{}+(24+2(8+2P+105))+(24+2(14+2C(m)))+3+1 .
+\end{aligned}
+\]
+Using $I\le 16m+2$ gives the claimed bound by substitution
+in the test charge.
+\end{proof}

@@ -1,0 +1,71 @@
+\subsection{Copying the split labels into the color table}\label{sec:walkpaint}
+
+\leandef{Flat.Link.Segment.repeatUntil,Flat.Link.Segment.Rounds}
+Two loops in the traversal have a test at the head and a
+jump back at the end. We use the same instruction pattern
+for both. A round is a failed exit test followed by the body
+and the jump back. A sequence of rounds ends immediately
+before the next test.
+
+\begin{lemma}[Counting rounds]
+\leanstatement{Flat.Link.Segment.Rounds.join,Flat.Link.Segment.Rounds.done}
+A sequence of $s$ rounds followed by a successful exit test
+takes $2s+1$ instructions in addition to the body executions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Link.Segment.Rounds.join,Flat.Link.Segment.Rounds.done}
+When the test holds, one branch reaches the position just
+past the loop (\lean{Flat.Link.Segment.RunsTo.stop}).
+Otherwise it falls through to the body. The following jump
+returns to the test with precisely the final data of that
+body (\lean{Flat.Link.Segment.RunsTo.again}). Append any
+execution starting there. Induction over concatenation adds
+the costs, with no steps for the empty sequence.
+\end{proof}
+
+\leandef{Flat.WalkISA.PaintLoop.Labels,Flat.WalkISA.PaintLoop.fetch}
+Consider a split at level $i+1$ with first position $a$.
+Let $s$ be its size field. Register 293 points to the rank
+of the split in the ticket. Register 294 holds $s$.
+The next $s$ words after the rank contain the labels
+$f(0),\ldots,f(s-1)$.
+The label scan uses register 292 for the current index and
+295 for one.
+
+\begin{lemma}[Writing all labels]
+\leanstatement{Flat.WalkISA.PaintLoop.labels,Flat.WalkISA.PaintLoop.rounds,Flat.WalkISA.PaintLoop.execute}
+Let $J$ be the sum of the operation charges for writing
+the labels and constructing the next table.
+The scan and table construction use at most
+$1500((i+2)(h+1)+J)$ instructions. They preserve the ticket
+and the registers below 168. The next visit is at level $i$
+with the same right endpoint.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.PaintLoop.labels,Flat.WalkISA.PaintLoop.rounds,Flat.WalkISA.PaintLoop.execute}
+Remove the rank from the list given by
+\lean{Flat.TicketQuery.Resident.split}. The computed width
+of the split is $s$, so the cast of the index in
+\lean{Flat.WalkCalls.Node.label} does not change its value.
+The digit bound also covers the label range.
+After each graph operation the digit addresses still contain
+the same words (\lean{Flat.WalkISA.PaintLoop.Labels.move}).
+
+For $j<s$, seven assignments load the label at the rank
+address plus $1+j$, pass $j$ and its label as the first two
+arguments, clear the remaining arguments and increment the
+index (\lean{Flat.WalkISA.PaintLoop.read}). For operation
+charge $t_j$ the call costs at most $108+2t_j$ instructions.
+With the two loop instructions this gives $117+2t_j$ for
+one round. Induct on the length of the written prefix.
+Split off its last operation and apply the round to the
+memory left by the shorter prefix.
+
+At $j=s$ the exit test succeeds, also when $s=0$.
+Pass $i,s,0,a$ to the color operation
+(\lean{Flat.WalkISA.PaintLoop.send}). Its cost is at most
+112 plus twice its charge. Include the two initial assignments
+and the last test. Since $s\le h$, the claimed bound follows.
+Registers 288 through 291 retain the next level, endpoint,
+direct-visit flag and first position.
+\end{proof}

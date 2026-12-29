@@ -1,6 +1,6 @@
 # Directed feedback sets in Lean 4
 
-[Manuscript (PDF)](output/pdf/DFVS.pdf) · [Indexed solver](DFVS/RamPacked.lean) · [Recursive memory proof](frontier/Raw.lean) · [Word-RAM search](frontier/Solve.lean) · [Verifier](frontier/Frontier.lean) · [Lean statements](DFVS/Main.lean) · [Declaration index](paper/DECLARATIONS.md) · [Verification record](verification.txt)
+[Manuscript (PDF)](output/pdf/DFVS.pdf) · [Fixed Word-RAM theorem](frontier/EndPoint.lean) · [Indexed solver](DFVS/RamPacked.lean) · [Recursive memory proof](frontier/Raw.lean) · [Binomial search](frontier/Solve.lean) · [Verifier](frontier/Frontier.lean) · [Lean statements](DFVS/Main.lean) · [Declaration index](paper/DECLARATIONS.md) · [Word-RAM verification](frontier/verification.txt) · [Library verification](verification.txt)
 
 We used OpenAI's GPT-Astra 6.3 to formalize our preprint [*A Nearly Single-Exponential Algorithm for Directed Feedback Vertex Set*](https://hexagonmath.org/2612.01896) in Lean 4. We also formalized the reduction to directed feedback arc set. The [manuscript](output/pdf/DFVS.pdf) follows the Lean proofs. In its right margin, click a file name or line range under **Statement**, **Proof** or **Definition** to open that part of the Lean source on GitHub.
 
@@ -8,7 +8,29 @@ We used OpenAI's GPT-Astra 6.3 to formalize our preprint [*A Nearly Single-Expon
 
 Daniel Lokshtanov, M. S. Ramanujan and Saket Saurabh independently obtained a $2^{O(k(1+\log^{\ast} k))}(n+m)$-time algorithm for Directed Feedback Vertex Set in [*When Recursion is Better than Permutation: Breaking the Factorial Barrier for Directed Feedback Vertex Set*](https://arxiv.org/abs/2612.23251) (arXiv:2612.23251).
 
-## Executable solver for vertex deletion
+## A fixed Word-RAM program for vertex deletion
+
+[EndPoint.dfvs](frontier/EndPoint.lean#L35-L41) bounds the first halting time and proves correctness of one deterministic program in CSLib Frontier's standard Word-RAM model. The program has [100,531 instructions](frontier/EndWidth.lean#L37-L51) and 345 registers. It uses a single memory, reads no word-width parameter and makes no external calls. The Lean theorem takes only the graph size, the arc list and the budget.
+
+Let $m$ count all occurrences in the input list, $q=n+m+1$, and $L(k)$ denote the iterated binary logarithm. For word width $w$, the time $t$ through the first halt satisfies
+
+$$
+\begin{aligned}
+ w &= \max\{2\lfloor\log_2 q\rfloor+12,\ 8\min(k,n)+13\},\\
+ t &\le 2^{kL(k)+303(k+1)}q.
+\end{aligned}
+$$
+
+For $n+m>0$, [EndPoint.nonempty](frontier/EndWidth.lean) gives $t\le 2^{kL(k)+304(k+1)}(n+m)$. A larger width preserves the same execution. The width can grow linearly in the parameter. We count unit-cost Word-RAM instructions, including the final halt. The bound excludes placing the input in the initial state and reading the result after the halt. It gives no runtime guarantee for Lean's evaluator.
+
+The [input and output specification](frontier/EndSpec.lean#L170-L185) uses vertices numbered from zero. The initial list is $n,m,\min(k,n)$ followed by both endpoints of each arc in order. The machine stores its length at address zero and the list starting at one. Loops, repeated arcs, isolated vertices and the empty graph are allowed.
+
+* At the halt at instruction 8910, register 337 is zero exactly when every feedback vertex set has more than $k$ vertices.
+* Otherwise register 337 is one. The $n$ cells starting at $7q$ are bits. Vertex $v$ belongs to the answer exactly when cell $7q+v$ contains one. The answer has minimum size among all feedback vertex sets.
+
+The [assembly proof](frontier/EndAssembly.lean) connects [recursive control](frontier/RecSolve.lean), [vertex restoration](frontier/BackSolve.lean), [ticket enumeration](frontier/TicketBack.lean) and [the traversal of each ticket](frontier/WalkSweep.lean). The [graph operations](frontier/WalkISAJobs.lean) include the flow searches, residual graph computations and separator choices. The [proposal test](frontier/WalkWorker.lean) uses the graph memory left by the traversal. Theorem 23.263 on [page 226](output/pdf/DFVS.pdf#page=226) gives the full result. The arc-deletion bound uses the graph-scan model.
+
+## Indexed solver for vertex deletion
 
 [`DFVS.Indexed.WordRAM.solve`](DFVS/RamDriver.lean#L82-L93) takes a vertex count, an unsorted list of ordered pairs and a budget. It returns an optional mask and the number of transitions up to the first halt. The mask marks a **minimum** feedback vertex set. The result is `none` exactly when no such set has size at most the budget. Loops, repeated pairs, isolated vertices and the empty graph are allowed.
 
@@ -69,7 +91,7 @@ For an arbitrary budget, [`Packed.capped`](DFVS/RamPacked.lean#L187-L205) replac
 
 ## Fixed Word-RAM programs
 
-Sections 21–24 use [CSLib Frontier's Word-RAM model](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/Defs.lean) and its [verified contiguous arrays](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/ListArray.lean). We use the standard instruction set. Sections 22 and 23 include the cost of indexed subroutines.
+Sections 21–24 use [CSLib Frontier's Word-RAM model](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/Defs.lean) and its [verified contiguous arrays](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/ListArray.lean). We use the standard instruction set. Section 22 and the first part of Section 23 use intermediate charges for indexed subroutines. The last theorem of Section 23 counts every executed instruction.
 
 ### Certificate and stack operations
 
@@ -121,7 +143,7 @@ The Section 22 bound assumes these layouts at each call. Section 23 also counts 
 | [Check a proposal](frontier/CheckSet.lean) and [return the first success](frontier/GuessWork.lean) | Count and test disjointness, isolate the proposed set, test for a cycle and restore the arcs. A successful guess leaves the answer at $5Q$. The remaining visits preserve it. |
 | [Try budgets](frontier/Budgets.lean) and [visit the saved graphs](frontier/Ascent.lean) | Each failed traversal ends at the first failed insertion. A retry begins in that same memory. [Copying a successful answer](frontier/Scatter.lean) takes $9v+2$ instructions. The restoration charge is at most 48 times the indexed restoration time. |
 
-The recursive data memory uses $w=2\lfloor\log_2 Q\rfloor+8$ bits per word and has at most $256Q^2$ addresses. The [two-bank layout](frontier/WorkMemory.lean) addresses the restoration and search memories with $w+1$ bits. The separate counter memory uses $4(h+p+1)+2$ bits for $h$ forbidden vertices and local budget $p$. The [recursive bound](frontier/Schedule.lean) pays for transfers at each node using the cost of the two indexed restrictions. Including input preparation and controller instructions, the **mixed charge** is at most
+The lower graph memory uses $w=2\lfloor\log_2 Q\rfloor+8$ bits per word and has at most $256Q^2$ addresses. The [two-bank layout](frontier/WorkMemory.lean) addresses the restoration and search memories with $w+1$ bits. The separate counter memory uses $4(h+p+1)+2$ bits for $h$ forbidden vertices and local budget $p$. The [recursive bound](frontier/Schedule.lean) pays for transfers at each node using the cost of the two indexed restrictions. Including input preparation and controller instructions, the **mixed charge** is at most
 
 $$2^{kL(k)+270(k+1)}Q.$$
 
@@ -133,9 +155,9 @@ The [raw split program](frontier/LinkRawSplit.lean) has 8,162 instructions and 4
 
 The [compression loop](frontier/LinkEnumeration.lean) lists the keys, enumerates all intersections and preserves the first answer. It uses 505 instructions plus a single site for disjoint search. Its [trial code](frontier/LinkService.lean) passes the actual residual graph and budget to that site and handles the reply.
 
-The full bound above is for a mixed computation. The recursive controller, the restoration calls and the traversal inside each ticket still have separate execution traces. A time bound for one fixed instruction sequence covering the full parameterized search remains open here.
+The mixed charge gives an intermediate bound. The [assembly](frontier/RecAttach.lean) includes register transfers, jumps and the cost of locating each ticket digit. The [final theorem](frontier/EndPoint.lean) counts the resulting standard instructions.
 
-### A complete search using standard instructions
+### Binomial search using standard instructions
 
 Section 24 gives a separate program. [Its 51 instructions](frontier/Search.lean) use 13 registers. The only input is a graph with a budget, encoded as for the verifier with the label table initially blank. The program tries increasing budgets. At each vertex it tries keeping the vertex first, then deleting it if possible. For a fixed deletion set it [raises labels](frontier/Trial.lean) on arcs that violate the rank condition. A zero label records a deletion throughout the scan, so [the return code](frontier/Branch.lean) can recover the branch from the table itself.
 
@@ -233,7 +255,7 @@ import DFVS
 
 ### Reproduce the Word-RAM proofs
 
-Run `./frontier/check.sh` from the project root. It builds the local programs, checks axiom dependencies, runs the CSLib interpreter and replays all 296 [local modules](frontier/modules.txt) and their twelve upstream modules in the Lean kernel. See [the separate verification record](frontier/verification.txt). The [tests](frontier/Tests.lean) cover 3,136 combinations of two-vertex graphs, budgets and certificate vectors, the solver's outputs, five exact verifier runtimes and the stack pointer boundary.
+Run `./frontier/check.sh` from the project root. It builds the local programs, checks axiom dependencies, runs the CSLib interpreter and replays all 444 [local modules](frontier/modules.txt) and their twelve upstream modules in the Lean kernel. See [the separate verification record](frontier/verification.txt). The [tests](frontier/Tests.lean) cover 3,136 combinations of two-vertex graphs, budgets and certificate vectors, the solver's outputs, five exact verifier runtimes and the stack pointer boundary.
 
 [SearchTests.lean](frontier/SearchTests.lean) checks 83 inputs against an independent search that enumerates subsets and repeatedly removes sinks. It includes graphs with repeated arcs, the empty graph and budgets up to $10^{30}$. [ControlTests.lean](frontier/ControlTests.lean) exercises nested returns and 65 pairs of child restrictions. [MergeTests.lean](frontier/MergeTests.lean) checks all four combinations of child success bits, including the instruction count and preserved cells.
 
@@ -244,13 +266,19 @@ Run `./frontier/check.sh` from the project root. It builds the local programs, c
 To inspect the statements in Lean, run `./frontier/env.sh lean --stdin` with this input.
 
 ```lean
-import Raw
+import EndWidth
+#check DFVS.Flat.EndPoint.dfvs
+#print DFVS.Flat.EndSpec.Exact
+#print axioms DFVS.Flat.EndPoint.dfvs
+#check DFVS.Flat.EndPoint.fixed
+#check DFVS.Flat.EndPoint.size
+#check DFVS.Flat.EndPoint.nonempty
 #check DFVS.Flat.Slots.joint
 #check DFVS.Flat.Raw.solver
 #print axioms DFVS.Flat.Raw.solver
 ```
 
-To compare the fixed program against all 512 directed graphs on three vertices at budgets zero through three, run the longer test separately.
+To compare the 51-instruction binomial program against all 512 directed graphs on three vertices at budgets zero through three, run the longer test separately.
 
 ```sh
 ./frontier/env.sh lean --run frontier/SearchTests.lean --three
@@ -275,7 +303,7 @@ import Frontier
 #check DFVS.Flat.solver
 ```
 
-To run the fixed search itself, use the same command with the following input. The second number counts instructions through the halt. Fuel and the counter belong to the Lean interpreter.
+To run the 51-instruction search, use the same command with the following input. The second number counts instructions through the halt. Fuel and the counter belong to the Lean interpreter.
 
 ```lean
 import Guarantees

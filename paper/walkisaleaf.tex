@@ -1,0 +1,58 @@
+\subsection{Reading an interval and processing a leaf}\label{sec:walkisaleaf}
+
+Both internal visits and leaves begin by loading the active vertex
+block. Registers 288 and 291 now contain its level $i$ and start
+$a$. The graph subroutine takes its four arguments from registers
+269 through 272, in order of depth, size, rank, and final argument.
+
+\begin{lemma}[Reading a block]
+\leanstatement{Flat.WalkISA.ReadLoop.exec,Flat.WalkISA.ReadLoop.execute}
+For a read operation of charge $n$, the linked read program takes
+at most $114+2n$ instructions. It realizes the specified graph
+memory change, preserves the resident ticket and keeps all
+registers below 168 and from 278 onwards.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.ReadLoop.exec,Flat.WalkISA.ReadLoop.execute}
+Compare the stored root level in 110 with the current level in
+288. In the root case, pass four zeroes and copy the forbidden
+set to the active block. Otherwise pass $(i,0,0,a)$ and read
+the block described by the labels at level $i$. The nonzero
+arguments are at most $h$, so they fit the graph worker's words.
+Each arm uses four assignments followed by the graph dispatch,
+which takes at most $108+2n$ steps. The branch and its possible
+forward jump add at most two. The assignments preserve the indicated
+registers, and dispatch preserves them and the digit memory.
+\end{proof}
+
+\begin{proposition}[Leaf visit]
+\leanstatement{Flat.WalkISA.LeafLoop.pointer,Flat.WalkISA.LeafLoop.setup,Flat.WalkISA.LeafLoop.execute}
+Let the current level be zero and $1\le a\le H$. For total
+charge $n$ of the read and cut operations at the leaf, the leaf
+program takes at most $3000(h+1+n)$ instructions. It returns the
+specified graph state, keeps the ticket and all registers below
+168, and sets the cursor to search at $a-1$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.WalkISA.LeafLoop.pointer,Flat.WalkISA.LeafLoop.setup,Flat.WalkISA.LeafLoop.execute}
+Split the operation list into its read and cut, of charges $n_1$
+and $n_2$. Use the read lemma with $i=0$. This includes the
+one-layer case in which the leaf itself is the root. Register
+289 still holds $a$. Copy it into 261 and use the ticket address
+routine to find the cut digit. If $P$ is the digit pointer and
+$\ell$ the root level, the returned address is
+$P+(\ell-1)+(a-1)$, with subtraction in $\N$. The first offset
+skips the mask digits.
+
+Load the cut rank into 271. Set 290 to one and subtract it from
+289, obtaining both the next cursor position and the row index.
+Add this index to the deletion row base, the sum of registers 166
+and 81, and load $z_a$ into 272. This passes
+$(0,0,\text{rank},z_a)$ to the cut routine. The resident row
+bound covers both address additions. Since $z_a\le b$ and the
+digit is below $4^{z_a}$, the arguments fit the graph worker.
+The dispatch preserves the updated cursor. Adding the read bound,
+$1+100(h+1)$ for the pointer, eight assignments and loads, and
+$108+2n_2$ for the dispatch gives the stated bound since
+$n=n_1+n_2$.
+\end{proof}

@@ -47,11 +47,13 @@ these jumps and the 34 positions of the immediate case account
 for the remaining 72 instructions.
 \end{proof}
 
-\leandef{Flat.LinkTrial.Visits,Flat.LinkTrial.Responds}
+\leandef{Flat.LinkTrial.Visits,Flat.LinkTrial.reply}
 An execution of this fragment alternates ordinary runs with
 a specified transition across the disjoint search block.
 The latter carries both traces and their charge. This distinction
 matters for the time claim. The charge counts all the instructions
-of this caller. A separate transition still supplies the ticket
-computation at the indicated position
+of this caller. The call requires $h+b\le K$ for $h$ forbidden vertices
+and budget $b$. It replaces register 31 and the upper graph
+memory, preserving every other register. Section~\ref{sec:ticketback}
+implements this transition. Here it carries the ticket charge
 (\lean{Flat.LinkTrial.Stage.run}, \lean{Flat.LinkTrial.measured}).

@@ -1,0 +1,95 @@
+\subsection{Installing the restoration and ticket segments}\label{sec:recattach}
+
+We now instantiate the worker interface of
+Section~\ref{sec:recwide}. Let $A$ be a restoration segment with
+64 registers and a designated ticket site. Let $G$ be a proposal
+segment for the 296-register machine of Section~\ref{sec:ticketback}.
+Write $|A|$ and $|G|$ for their instruction counts. We use two
+hypotheses on these segments.
+
+\begin{itemize}
+\item \lean{Flat.Back.Solves} requires $A$ to realize the given
+restoration execution at its designated site, allowing a transfer to
+the ticket enumerator there. Its charge is at most 64 times the
+budget-controller charge. Its register 47 returns the success bit.
+\item \lean{Flat.TicketBack.Implements} requires $G$ to implement the
+proposal transition for every pair of local parameters $h,j$ with
+$h+j\le K$. It must act on the supplied registers and memory, retain
+the required words, and use at most $c$ times the proposal fee. We
+allow $c$ to depend on $K$.
+\end{itemize}
+
+\begin{lemma}[Passing the subproblem to restoration]
+\leanstatement{Flat.RecAttach.start,Flat.RecAttach.enter,Flat.RecAttach.finish}
+On entry to a restoration call of local budget $k'\le b$, the
+caller supplies every register needed by $A$ in 72 instructions.
+One instruction suffices to transfer the answer back. The resulting
+controller state has the restored graph memory and the specified
+return bit. All its other registers are unchanged.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RecAttach.start,Flat.RecAttach.enter,Flat.RecAttach.finish}
+Clear registers 0 through 63, since earlier calls may have left
+values too large for the logical restoration machine. Five copies
+place the arc count, $q$, $k'$, the vertex count, and $w$ in
+registers 46, 48, 49, 50 and 52. Before the last copy, add
+register 344 to itself into register 51, put one in 52 and add
+it to 51. Thus 51 holds $K=2b+1$ even at a node whose local
+budget is smaller. The counts and $K$ are at most $2q+1$, and
+$w$ fits in $w$ bits. The low memory and graph workspace both
+contain $w$-bit words. This proves the required $(w+1)$-bit bound
+on the initial state of $A$.
+
+Use $2k'+1\le K$ to apply the restoration hypothesis, then link the
+ticket controller as in Section~\ref{sec:ticketback}. For a
+budget-controller charge $a\ge1$, the resulting trace costs at most
+\[
+                   32\cdot64a+2\le2050a.
+\]
+The final state contains the restored low memory, a $w$-bit graph
+workspace and a $t$-bit digit workspace. The 296-register machine
+uses only the first 296 physical registers. Renaming its instruction
+addresses preserves the number of steps and all 49 remaining
+registers by \lean{Flat.RecAttach.body_run}. Copying register 47
+to physical register 337 therefore changes just the required
+controller bit.
+\end{proof}
+
+\begin{theorem}[Assembly bound]\label{thm:recattach}
+\leanstatement{Flat.RecAttach.callback,Flat.RecAttach.size,Flat.RecAttach.solver}
+Under the two segment hypotheses, the assembled program of
+$10489+2|A|+|G|$ instructions starts on the original input and
+returns a minimum feedback vertex set of size at most $k$, or
+reports that no such set exists. Its running time, including the
+halt, is bounded by
+\[
+          \bigl(2123(c+128)+2\bigr)
+          2^{k\logstar k+272(k+1)}q .
+\]
+If $G$ is deterministic and independent of the word width, so is
+the resulting program.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.RecAttach.callback,Flat.RecAttach.size,Flat.RecAttach.solver}
+After each proposal the program clears the 128 temporary registers
+of $G$. The proposal fee is positive, so this changes the time
+factor to $c+128$. Apply \lean{Flat.TicketBack.Journey.runs}
+to the trace in the lemma. The ordinary instructions preserve the
+physical word bound and each proposal returns a state satisfying it
+again. Including setup and return, the actual call costs at most
+\[
+              73+(c+128)2050a\le2123(c+128)a .
+\]
+This proves the worker hypothesis of Section~\ref{sec:recwide}
+and gives the displayed running time. In the instruction count,
+the linked restoration segment contributes $2|A|+1376+|G|+128$.
+Adding 73 and the 8912 instructions of the surrounding program
+gives the claimed length. The fixed-program assertion follows by
+composition in \lean{Flat.RecAttach.fixed}.
+
+In particular, if $c\le 2^{\ell(k+1)}$, then
+$2123(c+128)+2\le 2^{19+\ell(k+1)}$.
+The total time is then at most
+$2^{k\logstar k+(291+\ell)(k+1)}q$ by
+\lean{Flat.RecAttach.exponential}.
+\end{proof}

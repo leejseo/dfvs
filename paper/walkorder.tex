@@ -1,0 +1,136 @@
+\subsection{Recovering the recursive order of a ticket}\label{sec:walkorder}
+
+The graph operations of a ticket must occur in the same order as
+the requests in its recursive plan. We describe that order using
+a cursor. Its state after a split identifies the rightmost child.
+Its state after a leaf identifies the next right endpoint but need
+not specify a level.
+
+Fix a valid input graph with $n$ vertices, a forbidden set $W$ of
+size $h$, and a ticket of budget $b$. Write $H$ for the number of
+layers, $\ell$ for the root level and $e_i(a)$ for the right
+endpoint of the level-$i$ interval starting at $a$. The profile
+determines all these intervals. A visit means the operations at
+one interval, before any of its children are processed.
+
+\leandef{Flat.WalkISA.Cursor,Flat.WalkISA.Entry}
+A visit to $[a,c]$ at level $i$ admits a \emph{direct} entry
+$(i,c)$. It also admits a \emph{search} entry with just $c$ if
+$i<\ell$ and some level-$(i+1)$ interval $[s,e]$ satisfies
+$s\le c<e$. This strict inequality matters when several intervals
+end at $c$. It singles out the highest one with this right
+endpoint.
+
+\leandef{Flat.WalkISA.Motion,Flat.WalkISA.Path,Flat.WalkISA.weight}
+A split at level $i+1$ reads the block, selects the vertices
+and assigns their child labels. It leaves a direct entry $(i,c)$.
+A leaf at $a$ reads the block, performs its cut and leaves a
+search entry at $a-1$. Visits concatenate when their cursor states
+agree, and an empty sequence leaves the cursor unchanged.
+We give a level-$i$ visit weight $(i+1)(h+1)$ and sum weights
+over the visits. A complete path starts at $(\ell,H)$ for
+$H>0$ and ends with a search entry at zero. For $H=0$ the path
+starts there as well.
+
+\begin{lemma}[Request order]
+\leanstatement{Flat.WalkISA.atLeaf,Flat.WalkISA.atNode,Flat.WalkISA.atChild}
+For a valid leaf the recursive plan has one cut request. At an
+internal interval $[a,e]$ it has the split request followed by
+the child requests in decreasing order of right endpoint. Each
+child receives the state produced by the preceding child, with
+the first child receiving the state at the split.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.atLeaf,Flat.WalkISA.atNode,Flat.WalkISA.atChild}
+Expand the recursive plan. At level zero the range test for $a$
+succeeds. The cut uses the current block, the deletion allowance
+$z_a$ and the ticket's cut digit at $a$. At level $i+1$ the
+test that $a$ starts an interval succeeds. The fields of
+\lean{Flat.WalkISA.row} give the split request, and its result
+supplies the table of blocks to the child traversal.
+
+This traversal begins with endpoint $e$ and $e+1-a$ available
+iterations. At endpoint $c\ge a$ with at least one iteration
+left, it locates the level-$i$ interval containing $c$. If the
+start is $j$, the next endpoint is $j-1$. Expanding the bind
+concatenates that child's requests with the requests from the
+new state and endpoint. When $c<a$, the remaining list is
+empty by \lean{Flat.WalkISA.noChild}. The next proof verifies
+that each such child ends precisely at $c$.
+\end{proof}
+
+\begin{lemma}[Weight of an internal visit]
+\leanstatement{Flat.WalkISA.subset,Flat.WalkISA.weight_node}
+The price of a split at level $i+1$ is at least $(i+2)(h+1)$.
+This bound holds for every input mask and every state of the
+traversal.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.subset,Flat.WalkISA.weight_node}
+At depth $j\le\ell-1$ the nested subset has at most $h$
+vertices and its computation has charge at least $j(h+1)$.
+For $j=0$ the subset is $W$. In the induction step the size
+test succeeds by the preceding bound. The selection returns a
+subset, so the size bound holds again. Its charge includes the
+term $3n$ and the recurrence adds at least two further units.
+Since $h\le n$, the increment is at least $h+1$.
+Taking $j=i$ accounts for $i(h+1)$. The split overhead alone
+includes $12n+2$, enough for the remaining $2(h+1)$.
+\end{proof}
+
+\begin{theorem}[One sequence for the plan and the cursor]
+\leanstatement{Flat.WalkISA.descend,Flat.WalkISA.ordered,Flat.WalkISA.planned_route}
+For each ticket there is a single sequence of graph operations
+that realizes its recursive requests, produces its indexed final
+state and follows a complete cursor path. The sum of the visit
+weights is at most the fee for testing the ticket.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.WalkISA.descend,Flat.WalkISA.ordered,Flat.WalkISA.planned_route}
+We prove a stronger assertion for an interval $[a,e]$ entered
+by either admissible cursor. For every initial graph state and
+every source table of blocks, the subtree finishes at a search
+entry at $a-1$. Its weight is at most the sum of the corresponding
+request prices. At a leaf $e=a$. The read and cut give the
+required final state and cursor. The cut price includes $12n+2$,
+which covers $h+1$.
+
+For a split at level $i+1$, use the preceding lemma for the
+initial visit. Enter the child traversal at $(i,e)$ with the
+table returned by the split. To justify the concatenation,
+induct on the remaining number $m$ of child iterations.
+At endpoint $c$ maintain the following conditions.
+\begin{itemize}
+\item $a\le c+1\le a+m$.
+\item The cursor is direct at $(i,c)$ with $c=e$, or is a search
+entry at $c<e$.
+\item Every level-$i$ interval starting in $[a,c]$ ends at most
+at $c$.
+\end{itemize}
+Initially the third condition follows by nesting. If $m=0$
+or $c<a$, the conditions imply $c=a-1$ and the search entry
+already gives the required exit.
+
+Otherwise let $j$ be the start of the child containing $c$.
+The parent start $a$ is also a level-$i$ start. If $j<a$, the
+interval at $j$ ends before $a$, contradicting containment
+of $c$. Thus $a\le j\le c$ and the third condition gives
+$e_i(j)=c$. In the search case the parent $[a,e]$ witnesses
+admissibility, and the direct case needs no further test.
+Apply the subtree assertion at level $i$ to this child.
+
+The resulting search cursor at $j-1$ satisfies the first two
+conditions with $m-1$ iterations left. Each earlier child ends
+before $j$, proving the third. Continue with the child's final
+state. Concatenation gives both the graph operation sequence and
+the cursor transitions, and the price bounds add. This finishes
+the induction.
+
+For $H>0$, apply the subtree assertion to $[1,H]$ at level
+$\ell$, starting with the constant table $W$, empty deletion
+set and active set $W$. For $H=0$ the root level is zero and
+the range test at 1 fails, giving the empty sequence by
+\lean{Flat.WalkISA.noLeaf}. In both cases the sum of the request
+prices is bounded by the traversal charge, which is included
+in the ticket fee.
+\end{proof}

@@ -37,11 +37,11 @@ theorem beginLoop (h : Input y d q i g j) (mem : y.mem = pair (width q) M A)
   exact (a.seq c).seq p
 
 /-- All visits of a compression share a single ticket entry at offset 430. -/
-theorem execute (f : At Q pc ((enumerate worker).code pc)) (h : Input y d q i g j)
+theorem execute {K : ℕ} (limit : (d.card W).val+j ≤ K) (f : At Q pc ((enumerate worker).code pc)) (h : Input y d q i g j)
     (mem : y.mem = pair (width q) M A) (hv : d.vol ≤ q) (ha : Words (width q) A)
     (hg : WorkTransfer.Source q i M key d) (hz : b ≠ 1)
     (c : Accumulator.Resume q key d W g j b M N) :
-    ∃ z B n, Visits key q Q (site (pc+initial.size)) worker ⟨pc,y⟩
+    ∃ z B n, Visits key q Q (site (pc+initial.size)) worker K ⟨pc,y⟩
       ⟨pc+(enumerate worker).size,z⟩ n ∧
       z.mem = pair (width q) N B ∧ Words (width q) B ∧ Header z d q i g j ∧
       z.regs 47 = Accumulator.flag (Reinsert.resume oracleFree d W j b).val ∧
@@ -52,12 +52,12 @@ theorem execute (f : At Q pc ((enumerate worker).code pc)) (h : Input y d q i g 
   obtain ⟨a,s⟩ := Segment.split f
   have lk := block s
   obtain ⟨_,_,_,n,tr,_,_⟩ := complete.trace
-  obtain ⟨z,B,t,loop,st,le⟩ := iterate lk live tr
+  obtain ⟨z,B,t,loop,st,le⟩ := iterate limit lk live tr
   obtain ⟨u,exit,mu,bit,k⟩ := finish lk st
   have fee := (tr.correct rfl).2.2.2.2
   rw [eq] at bit
   refine ⟨u,B,2*Reinsert.listTime d W+34+(t+4),?_,mu,st.words,k,bit,?_⟩
-  · change Visits _ _ _ _ _ _ ⟨pc+(initial.size+(visits worker).size),_⟩ _
+  · change Visits _ _ _ _ _ _ _ ⟨pc+(initial.size+(visits worker).size),_⟩ _
     rw [← Nat.add_assoc]
     exact .seq (.code (start a)) (.seq loop (.code exit))
   · rw [Accumulator.charge,Guesses.charge,if_neg hz,if_neg hz,SubsetLoop.cost]

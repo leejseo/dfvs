@@ -1,0 +1,105 @@
+\subsection{Reading the output at the first halt}\label{sec:endspec}
+
+\leandef{Flat.EndSpec.input,Flat.EndSpec.marked,Flat.EndSpec.Raw}
+Let $E$ be the input list of $m$ ordered pairs on
+$\{0,\ldots,n-1\}$, and put $q=n+m+1$.
+The relation $G$ contains $(a,b)$ precisely when
+$(a,b)$ occurs in $E$. The input words are
+$n,m,\min(k,n)$ followed by the two endpoints of
+each arc in list order. In particular, loops and
+repeated arcs occupy their own pairs of words.
+Induction on $E$ identifies this sequence with
+the input of the duplicate-removal routine
+(\lean{Flat.EndSpec.input_eq}). The initial memory
+has the list length $3+2m$ at address zero and
+the input words starting at address one.
+No deletion set can contain more than $n$ vertices,
+so the clamped budget gives the same feasibility
+test as $k$.
+
+The next lemma gives the output convention in \lean{Flat.EndSpec.Result}.
+\begin{lemma}[Decoding the solver guarantee]
+\leanstatement{Flat.EndSpec.output,Flat.EndSpec.minimum_iff,Flat.EndSpec.readout}
+Suppose the program has the run, interpreter result
+and minimum guarantee of \lean{Flat.EndSpec.Raw}.
+Let $M$ be the final memory, let $f$ be the value
+in register 337, and put
+\[
+ X=\{v\in\{0,\ldots,n-1\}: M(7q+v)=1\}.
+\]
+The first halt returns $f$. It equals one if and only
+if $G$ has a feedback vertex set of size at most $k$.
+In this case $X$ is a feedback vertex set of minimum
+cardinality and $\card{X}\le k$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.EndSpec.output,Flat.EndSpec.minimum_iff,Flat.EndSpec.readout}
+Register 41 of the controller is placed at $296+41=337$.
+For $f=1$, the answer decoder tests equality to one
+at $v+7q$ and the conversion to a finite set retains
+precisely the vertices passing the test. Thus the
+decoded set is $X$. The success clause supplies
+feasibility and the size bound, and the minimum clause
+compares $\card{X}$ to every feasible deletion set,
+regardless of its size. For $f\ne1$ the decoder reports
+failure, which excludes every solution of size at most
+$k$. Conversely, these two cases imply all clauses of
+the decoded minimum guarantee.
+
+Suppose the interpreter reports $u+1$ instructions.
+Its execution consists of $u$ transitions and one
+halt. Two runs from the same state with equally many
+transitions have the same final state by induction,
+since a machine step has a unique outcome
+(\lean{Flat.EndSpec.same}). The last instruction
+therefore halts at the very state specified by the
+run. Induction from the first transition also shows
+that every fuel allowance at most $u$ gives no result.
+\end{proof}
+
+A successful read of the marked set only tests equality
+with one. The assertion \lean{Flat.EndSpec.Binary} also
+requires every unmarked cell to be zero on success.
+\begin{proposition}[Binary output of the recursive program]
+\leanstatement{Flat.EndSpec.returned,Flat.EndSpec.binary,Flat.EndSpec.exact_bits}
+For the packed recursive program with the verified
+restoration worker, the final instruction at position
+8910 returns either zero or one. Zero is equivalent
+to every feedback vertex set of $G$ having size greater
+than $k$. On return of one the $n$ words in $[7q,7q+n)$
+are all zero or one and encode the minimum set $X$
+above. Both the input and the exclusive end of the
+output bank fit at the program's word width.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.EndSpec.returned,Flat.EndSpec.binary,Flat.EndSpec.exact_bits}
+The logical decoder distinguishes one from all other
+words. To determine the actual words we use the
+stronger invariant at the return of the root task.
+The packed initialization supplies a graph with
+distinct arcs, the same arc relation and at most $m$
+arcs. Keep the original $q$ throughout. The root search
+gives the controller's return invariant, and substitution
+of the worker gives the image of this controller state
+in the packed run
+(\lean{Flat.RecRAM.root_search}, \lean{Flat.RecRAM.substitute}).
+
+The controller's flag is the Boolean indicator that
+its answer contains a set. Its register image hence
+contains zero or one. In the latter case the return
+invariant identifies the word at $v+7q$ with the
+natural number encoding of the answer bit for $v$.
+The root uses the original vertex indices, and the
+memory image preserves each of these addresses in
+the low region. Indeed $7q+n\le16q+n^2$, so the
+address bound follows from \lean{Flat.Dedup.room}.
+The input bound follows from \lean{Flat.Dedup.input_fits}
+by increasing the word width.
+
+This reconstruction and the run in the preceding
+lemma start at the same state and both halt.
+Determinism gives equal instruction counts and
+then identical final states. Consequently their
+memory and register conclusions hold simultaneously.
+The output bank is required only in the success case.
+\end{proof}

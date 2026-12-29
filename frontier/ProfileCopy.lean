@@ -41,12 +41,14 @@ structure Prepared (w i j d u v : ℕ) (M N : Mem) (x : Outer h b) : Prop where
   initial : (start M h b i j d u v).data.Bounded w
   trace : ∃ s t, Runs w program (start M h b i j d u v) s t ∧ s.data.mem = N ∧
     step w program s = .halt (ProfileMachine.output d (parser x).val) ∧
-    program[s.pc]? = some (.halt (if (parser x).val.isSome then 74 else 0)) ∧ t+1 ≤ cost x
+    program[s.pc]? = some (.halt (if (parser x).val.isSome then 74 else 0)) ∧ t+1 ≤ cost x ∧
+    ∀ p, (parser x).val = some p →
+      s.data.regs 13 = p.H ∧ s.data.regs 27 = levels p.H ∧ s.data.regs 25 = p.r
 
 theorem Prepared.halt (tr : Prepared w i j d u v M N x) :
     ∃ t ≤ cost x, run w program (cost x) (start M h b i j d u v) =
       some (ProfileMachine.output d (parser x).val,t) := by
-  obtain ⟨_,s,go,_,endrun,_,le⟩ := tr.trace
+  obtain ⟨_,s,go,_,endrun,_,le,_⟩ := tr.trace
   exact ⟨s+1,le,run_mono (Executes.of_runs go (Executes.halt endrun)).run_eq le⟩
 
 theorem bounded (tr : ProfileMachine.Computed w i j u v M N x)
@@ -61,7 +63,7 @@ theorem bounded (tr : ProfileMachine.Computed w i j u v M N x)
 theorem skip (tr : ProfileMachine.Computed w i j u v M N x)
     (hj : Fits w j) (hd : Fits w d) (bad : (parser x).val = none) :
     Prepared w i j d u v M N x := by
-  obtain ⟨s,t,go,mem,done,pc,le⟩ := tr.trace
+  obtain ⟨s,t,go,mem,done,pc,le,_⟩ := tr.trace
   rw [bad] at done pc
   have hpc : ProfileMachine.program[s.pc]? = some (.halt 0) := pc
   have stop : main[(add s ![j,d]).pc]? = some (.halt 0) :=
@@ -72,7 +74,7 @@ theorem skip (tr : ProfileMachine.Computed w i j u v M N x)
   have left := chain_prefix Copy.program use args (widen_run go ![j,d]) (fun _ : Fin 6 => 0)
   have endpc : program[(add (add s ![j,d]) (fun _ : Fin 6 => 0)).pc]? = some (.halt 0) :=
     chain_dest Copy.program use args stop _
-  refine ⟨tr.words,bounded tr hj hd,_,_,left,mem,?_,by rw [bad]; exact endpc,by rw [cost,bad]; exact le⟩
+  refine ⟨tr.words,bounded tr hj hd,_,_,left,mem,?_,by rw [bad]; exact endpc,by rw [cost,bad]; exact le,by simp [bad]⟩
   rw [bad,step_halt endpc]
   exact congrArg Outcome.halt e
 
@@ -82,7 +84,7 @@ theorem accept (tr : ProfileMachine.Computed w i j u v M P x)
     (fj : Fits w (j+(TicketSupply.supply p).val.length))
     (fd : Fits w (d+(TicketSupply.supply p).val.length))
     (fo : Fits w 1) : Prepared w i j d u v M N x := by
-  obtain ⟨s,t,go,mem,done,pc,le⟩ := tr.trace
+  obtain ⟨s,t,go,mem,done,pc,le,live⟩ := tr.trace
   rw [hit] at done pc
   let n := (TicketSupply.supply p).val.length
   have hpc : ProfileMachine.program[s.pc]? = some (.halt 54) := pc
@@ -113,7 +115,7 @@ theorem accept (tr : ProfileMachine.Computed w i j u v M P x)
     (fd.of_le (Nat.le_add_right _ _)),?_⟩
   rw [cost,hit]
   have endpc := chain_halt (Q := Copy.program) (j := 4) (d := y) use args (add s ![j,d]) main rfl
-  refine ⟨_,t+1+6+(6*n+1),walk,rfl,stop',endpc,?_⟩
+  refine ⟨_,t+1+6+(6*n+1),walk,rfl,stop',endpc,?_,fun p' e => live p' (hit.trans e)⟩
   change t+1+6+(6*n+1)+1 ≤ ProfileMachine.cost x + (6+(6*n+2))
   omega
 

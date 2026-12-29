@@ -1,6 +1,6 @@
 # Declaration index
 
-Lean reports **25,773 declarations** in the project, including the Word-RAM modules and elaborator-generated names. This index covers all **11,530** with source locations. The manuscript cites **2539 distinct declarations** directly. The remaining rows include local lemmas, auxiliary definitions and generated eliminators.
+Lean reports **30,077 declarations** in the project, including the Word-RAM modules and elaborator-generated names. This index covers all **13,421** with source locations. The manuscript cites **2869 distinct declarations** directly. The remaining rows include local lemmas, auxiliary definitions and generated eliminators.
 
 Each name links to its full declaration. For theorems, the statement and proof links select the corresponding lines separately. The right column links to margin tabs and inline mentions in the manuscript. For supporting declarations the section heading gives the surrounding argument. Names omit the common `DFVS.` prefix. The audit also checks declarations without source locations.
 
@@ -29,7 +29,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Important`](../DFVS/Basic.lean#L60-L63) | [layers L140](layers.tex#L140) |
 | [`front_anti`](../DFVS/Basic.lean#L65-L69) · [statement](../DFVS/Basic.lean#L65-L66) · [proof](../DFVS/Basic.lean#L67-L69) | §2 |
 | [`maximal_region`](../DFVS/Basic.lean#L72-L93) · [statement](../DFVS/Basic.lean#L72-L76) · [proof](../DFVS/Basic.lean#L77-L93) | [layers L147](layers.tex#L147) |
-| [`dominates`](../DFVS/Basic.lean#L95-L97) · [statement](../DFVS/Basic.lean#L95-L96) · [proof](../DFVS/Basic.lean#L97) | [cuts L210](cuts.tex#L210), [guide L24](guide.tex#L24), [layers L143](layers.tex#L143), [layers L147](layers.tex#L147) |
+| [`dominates`](../DFVS/Basic.lean#L95-L97) · [statement](../DFVS/Basic.lean#L95-L96) · [proof](../DFVS/Basic.lean#L97) | [cuts L210](cuts.tex#L210), [guide L26](guide.tex#L26), [layers L143](layers.tex#L143), [layers L147](layers.tex#L147) |
 
 ### [Depth](../DFVS/Depth.lean)
 
@@ -52,7 +52,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`IsDepth.prev`](../DFVS/Depth.lean#L43) | §2 |
 | [`IsDepth.le`](../DFVS/Depth.lean#L45-L53) · [statement](../DFVS/Depth.lean#L45-L46) · [proof](../DFVS/Depth.lean#L47-L53) | [layers L76](layers.tex#L76) |
 | [`IsDepth.unique`](../DFVS/Depth.lean#L55-L57) · [statement](../DFVS/Depth.lean#L55-L56) · [proof](../DFVS/Depth.lean#L57) | [layers L76](layers.tex#L76) |
-| [`IsDepth.ancestor`](../DFVS/Depth.lean#L59-L70) · [statement](../DFVS/Depth.lean#L59-L61) · [proof](../DFVS/Depth.lean#L62-L70) | [guide L26](guide.tex#L26), [layers L115](layers.tex#L115) |
+| [`IsDepth.ancestor`](../DFVS/Depth.lean#L59-L70) · [statement](../DFVS/Depth.lean#L59-L61) · [proof](../DFVS/Depth.lean#L62-L70) | [guide L28](guide.tex#L28), [layers L115](layers.tex#L115) |
 | [`IsDepth.height`](../DFVS/Depth.lean#L72-L88) · [statement](../DFVS/Depth.lean#L72-L74) · [proof](../DFVS/Depth.lean#L75-L88) | [layers L120](layers.tex#L120) |
 | [`Extremal.mk`](../DFVS/Depth.lean#L91) | §2 |
 | [`Extremal`](../DFVS/Depth.lean#L91-L94) | [layers L97](layers.tex#L97) |
@@ -63,7 +63,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Extremal.minimal`](../DFVS/Depth.lean#L93) | §2 |
 | [`ranking_exists`](../DFVS/Depth.lean#L97-L110) (private) · [statement](../DFVS/Depth.lean#L97-L98) · [proof](../DFVS/Depth.lean#L99-L110) | §2 |
 | [`extremal_exists`](../DFVS/Depth.lean#L112-L124) · [statement](../DFVS/Depth.lean#L112-L113) · [proof](../DFVS/Depth.lean#L114-L124) | [layers L79](layers.tex#L79), [layers L84](layers.tex#L84) |
-| [`Extremal.rigid`](../DFVS/Depth.lean#L128-L156) · [statement](../DFVS/Depth.lean#L128-L129) · [proof](../DFVS/Depth.lean#L130-L156) | [guide L26](guide.tex#L26), [layers L79](layers.tex#L79), [layers L84](layers.tex#L84) |
+| [`Extremal.rigid`](../DFVS/Depth.lean#L128-L156) · [statement](../DFVS/Depth.lean#L128-L129) · [proof](../DFVS/Depth.lean#L130-L156) | [guide L28](guide.tex#L28), [layers L79](layers.tex#L79), [layers L84](layers.tex#L84) |
 
 ### [Exchange](../DFVS/Exchange.lean)
 
@@ -78,7 +78,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`boundary_walk`](../DFVS/Exchange.lean#L68-L82) (private) · [statement](../DFVS/Exchange.lean#L68-L69) · [proof](../DFVS/Exchange.lean#L70-L82) | §2 |
 | [`boundary_sep`](../DFVS/Exchange.lean#L84-L98) (private) · [statement](../DFVS/Exchange.lean#L84-L85) · [proof](../DFVS/Exchange.lean#L86-L98) | [layers L189](layers.tex#L189) |
 | [`restored_mem`](../DFVS/Exchange.lean#L100-L117) (private) · [statement](../DFVS/Exchange.lean#L100-L102) · [proof](../DFVS/Exchange.lean#L103-L117) | [layers L199](layers.tex#L199) |
-| [`push_layer`](../DFVS/Exchange.lean#L121-L161) · [statement](../DFVS/Exchange.lean#L121-L124) · [proof](../DFVS/Exchange.lean#L125-L161) | [guide L28](guide.tex#L28), [layers L171](layers.tex#L171), [layers L178](layers.tex#L178) |
+| [`push_layer`](../DFVS/Exchange.lean#L121-L161) · [statement](../DFVS/Exchange.lean#L121-L124) · [proof](../DFVS/Exchange.lean#L125-L161) | [guide L30](guide.tex#L30), [layers L171](layers.tex#L171), [layers L178](layers.tex#L178) |
 
 ### [Layers](../DFVS/Layers.lean)
 
@@ -106,11 +106,11 @@ Regenerate this file with `./paper/build.sh`.
 | [`Sweep.depth`](../DFVS/Layers.lean#L30) | §2 |
 | [`Sweep.step`](../DFVS/Layers.lean#L31) | §2 |
 | [`finish_sweep`](../DFVS/Layers.lean#L36-L79) (private) · [statement](../DFVS/Layers.lean#L36-L42) · [proof](../DFVS/Layers.lean#L43-L79) | [layers L233](layers.tex#L233) |
-| [`sweep_exists`](../DFVS/Layers.lean#L83-L90) · [statement](../DFVS/Layers.lean#L83-L84) · [proof](../DFVS/Layers.lean#L85-L90) | [algorithm L228](algorithm.tex#L228), [guide L28](guide.tex#L28), [indexedsweep L269](indexedsweep.tex#L269), [layers L222](layers.tex#L222), [layers L233](layers.tex#L233) |
+| [`sweep_exists`](../DFVS/Layers.lean#L83-L90) · [statement](../DFVS/Layers.lean#L83-L84) · [proof](../DFVS/Layers.lean#L85-L90) | [algorithm L228](algorithm.tex#L228), [guide L30](guide.tex#L30), [indexedsweep L269](indexedsweep.tex#L269), [layers L222](layers.tex#L222), [layers L233](layers.tex#L233) |
 | [`Sweep.deleted`](../DFVS/Layers.lean#L96-L98) · [statement](../DFVS/Layers.lean#L96-L97) · [proof](../DFVS/Layers.lean#L98) | [layers L262](layers.tex#L262) |
 | [`Sweep.deleted_card`](../DFVS/Layers.lean#L100-L102) · [statement](../DFVS/Layers.lean#L100-L101) · [proof](../DFVS/Layers.lean#L102) | [layers L262](layers.tex#L262) |
 | [`Sweep.no_arc`](../DFVS/Layers.lean#L104-L111) · [statement](../DFVS/Layers.lean#L104-L105) · [proof](../DFVS/Layers.lean#L106-L111) | [layers L249](layers.tex#L249) |
-| [`Sweep.recover`](../DFVS/Layers.lean#L115-L138) · [statement](../DFVS/Layers.lean#L115-L117) · [proof](../DFVS/Layers.lean#L118-L138) | [guide L30](guide.tex#L30), [layers L265](layers.tex#L265), [layers L274](layers.tex#L274) |
+| [`Sweep.recover`](../DFVS/Layers.lean#L115-L138) · [statement](../DFVS/Layers.lean#L115-L117) · [proof](../DFVS/Layers.lean#L118-L138) | [guide L32](guide.tex#L32), [layers L265](layers.tex#L265), [layers L274](layers.tex#L274) |
 
 ## [3. Enumerating cuts and counting terminal traces](cuts.tex)
 
@@ -201,10 +201,10 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.pool_sep`](../DFVS/Enumerate.lean#L229-L231) · [statement](../DFVS/Enumerate.lean#L229) · [proof](../DFVS/Enumerate.lean#L230-L231) | §3 |
 | [`Cut.important_tie`](../DFVS/Enumerate.lean#L235-L248) (private) · [statement](../DFVS/Enumerate.lean#L235-L238) · [proof](../DFVS/Enumerate.lean#L239-L248) | §3 |
 | [`Cut.smallFilter`](../DFVS/Enumerate.lean#L252-L256) | §3 |
-| [`Cut.smallFilter_spec`](../DFVS/Enumerate.lean#L258-L278) · [statement](../DFVS/Enumerate.lean#L258-L259) · [proof](../DFVS/Enumerate.lean#L260-L278) | [algorithm L41](algorithm.tex#L41), [guide L24](guide.tex#L24) |
+| [`Cut.smallFilter_spec`](../DFVS/Enumerate.lean#L258-L278) · [statement](../DFVS/Enumerate.lean#L258-L259) · [proof](../DFVS/Enumerate.lean#L260-L278) | [algorithm L41](algorithm.tex#L41), [guide L26](guide.tex#L26) |
 | [`separators`](../DFVS/Enumerate.lean#L285-L289) | §3 |
 | [`mem_separators`](../DFVS/Enumerate.lean#L291-L297) · [statement](../DFVS/Enumerate.lean#L291-L292) · [proof](../DFVS/Enumerate.lean#L293-L297) | §3 |
-| [`important_count`](../DFVS/Enumerate.lean#L300-L306) · [statement](../DFVS/Enumerate.lean#L300-L302) · [proof](../DFVS/Enumerate.lean#L303-L306) | [cuts L178](cuts.tex#L178), [cuts L186](cuts.tex#L186), [guide L24](guide.tex#L24) |
+| [`important_count`](../DFVS/Enumerate.lean#L300-L306) · [statement](../DFVS/Enumerate.lean#L300-L302) · [proof](../DFVS/Enumerate.lean#L303-L306) | [cuts L178](cuts.tex#L178), [cuts L186](cuts.tex#L186), [guide L26](guide.tex#L26) |
 | [`card_separators`](../DFVS/Enumerate.lean#L308-L311) · [statement](../DFVS/Enumerate.lean#L308-L309) · [proof](../DFVS/Enumerate.lean#L310-L311) | §3 |
 
 ### [Candidate](../DFVS/Candidate.lean)
@@ -221,10 +221,10 @@ Regenerate this file with `./paper/build.sh`.
 | [`candidate`](../DFVS/Candidate.lean#L86-L90) | [indexedsweep L98](indexedsweep.tex#L98) |
 | [`candidate_iff`](../DFVS/Candidate.lean#L92-L95) · [statement](../DFVS/Candidate.lean#L92-L94) · [proof](../DFVS/Candidate.lean#L95) | §3 |
 | [`candidate_spec`](../DFVS/Candidate.lean#L97-L102) · [statement](../DFVS/Candidate.lean#L97) · [proof](../DFVS/Candidate.lean#L98-L102) | §3 |
-| [`mem_candidate`](../DFVS/Candidate.lean#L105-L119) · [statement](../DFVS/Candidate.lean#L105-L107) · [proof](../DFVS/Candidate.lean#L108-L119) | [cuts L271](cuts.tex#L271), [cuts L277](cuts.tex#L277), [guide L32](guide.tex#L32) |
-| [`card_candidate`](../DFVS/Candidate.lean#L122-L140) · [statement](../DFVS/Candidate.lean#L122) · [proof](../DFVS/Candidate.lean#L123-L140) | [cuts L271](cuts.tex#L271), [cuts L277](cuts.tex#L277), [guide L32](guide.tex#L32) |
-| [`card_candidate_sharp`](../DFVS/Candidate.lean#L143-L153) · [statement](../DFVS/Candidate.lean#L143-L144) · [proof](../DFVS/Candidate.lean#L145-L153) | [cuts L440](cuts.tex#L440), [guide L40](guide.tex#L40) |
-| [`card_candidate_singleton`](../DFVS/Candidate.lean#L156-L171) · [statement](../DFVS/Candidate.lean#L156-L157) · [proof](../DFVS/Candidate.lean#L158-L171) | [cuts L445](cuts.tex#L445), [cuts L451](cuts.tex#L451), [cuts L491](cuts.tex#L491), [guide L42](guide.tex#L42) |
+| [`mem_candidate`](../DFVS/Candidate.lean#L105-L119) · [statement](../DFVS/Candidate.lean#L105-L107) · [proof](../DFVS/Candidate.lean#L108-L119) | [cuts L271](cuts.tex#L271), [cuts L277](cuts.tex#L277), [guide L34](guide.tex#L34) |
+| [`card_candidate`](../DFVS/Candidate.lean#L122-L140) · [statement](../DFVS/Candidate.lean#L122) · [proof](../DFVS/Candidate.lean#L123-L140) | [cuts L271](cuts.tex#L271), [cuts L277](cuts.tex#L277), [guide L34](guide.tex#L34) |
+| [`card_candidate_sharp`](../DFVS/Candidate.lean#L143-L153) · [statement](../DFVS/Candidate.lean#L143-L144) · [proof](../DFVS/Candidate.lean#L145-L153) | [cuts L440](cuts.tex#L440), [guide L42](guide.tex#L42) |
+| [`card_candidate_singleton`](../DFVS/Candidate.lean#L156-L171) · [statement](../DFVS/Candidate.lean#L156-L157) · [proof](../DFVS/Candidate.lean#L158-L171) | [cuts L445](cuts.tex#L445), [cuts L451](cuts.tex#L451), [cuts L491](cuts.tex#L491), [guide L44](guide.tex#L44) |
 
 ### [DFVS.Pool](../DFVS/Pool.lean)
 
@@ -259,7 +259,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.region_eq`](../DFVS/Pool.lean#L167-L179) (private) · [statement](../DFVS/Pool.lean#L167-L168) · [proof](../DFVS/Pool.lean#L169-L179) | §3 |
 | [`Cut.unique_dominator`](../DFVS/Pool.lean#L181-L189) (private) · [statement](../DFVS/Pool.lean#L181-L183) · [proof](../DFVS/Pool.lean#L184-L189) | §3 |
 | [`fastCandidate`](../DFVS/Pool.lean#L195-L199) | [algorithm L63](algorithm.tex#L63) |
-| [`fastCandidate_eq`](../DFVS/Pool.lean#L201-L203) · [statement](../DFVS/Pool.lean#L201-L202) · [proof](../DFVS/Pool.lean#L203) | [algorithm L63](algorithm.tex#L63), [cuts L268](cuts.tex#L268), [guide L32](guide.tex#L32) |
+| [`fastCandidate_eq`](../DFVS/Pool.lean#L201-L203) · [statement](../DFVS/Pool.lean#L201-L202) · [proof](../DFVS/Pool.lean#L203) | [algorithm L63](algorithm.tex#L63), [cuts L268](cuts.tex#L268), [guide L34](guide.tex#L34) |
 | [`separators_eq_filter`](../DFVS/Pool.lean#L206-L227) · [statement](../DFVS/Pool.lean#L206-L209) · [proof](../DFVS/Pool.lean#L210-L227) | [cuts L178](cuts.tex#L178), [cuts L186](cuts.tex#L186) |
 
 ### [Cut](../DFVS/Cut.lean)
@@ -296,7 +296,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.mass_branch`](../DFVS/Cut.lean#L188-L202) (private) · [statement](../DFVS/Cut.lean#L188-L194) · [proof](../DFVS/Cut.lean#L195-L202) | [cuts L409](cuts.tex#L409) |
 | [`Cut.terminal`](../DFVS/Cut.lean#L204-L231) (private) · [statement](../DFVS/Cut.lean#L204-L207) · [proof](../DFVS/Cut.lean#L208-L231) | §3 |
 | [`Cut.mass_bound`](../DFVS/Cut.lean#L235-L266) (private) · [statement](../DFVS/Cut.lean#L235-L238) · [proof](../DFVS/Cut.lean#L239-L266) | [cuts L310](cuts.tex#L310) |
-| [`Cut.trace_bound`](../DFVS/Cut.lean#L271-L305) · [statement](../DFVS/Cut.lean#L271-L275) · [proof](../DFVS/Cut.lean#L276-L305) | [cuts L295](cuts.tex#L295), [cuts L310](cuts.tex#L310), [guide L40](guide.tex#L40) |
+| [`Cut.trace_bound`](../DFVS/Cut.lean#L271-L305) · [statement](../DFVS/Cut.lean#L271-L275) · [proof](../DFVS/Cut.lean#L276-L305) | [cuts L295](cuts.tex#L295), [cuts L310](cuts.tex#L310), [guide L42](guide.tex#L42) |
 | [`Cut.singleMass`](../DFVS/Cut.lean#L315-L316) (private) | §3 |
 | [`Cut.single_branch`](../DFVS/Cut.lean#L318-L342) (private) · [statement](../DFVS/Cut.lean#L318-L324) · [proof](../DFVS/Cut.lean#L325-L342) | §3 |
 | [`Cut.single_mark`](../DFVS/Cut.lean#L344-L351) (private) · [statement](../DFVS/Cut.lean#L344-L346) · [proof](../DFVS/Cut.lean#L347-L351) | §3 |
@@ -342,7 +342,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Tree.isolate`](../DFVS/Tree.lean#L140-L156) · [statement](../DFVS/Tree.lean#L140-L141) · [proof](../DFVS/Tree.lean#L142-L156) | [cuts L509](cuts.tex#L509) |
 | [`singleton_lower`](../DFVS/Tree.lean#L162-L181) · [statement](../DFVS/Tree.lean#L162-L165) · [proof](../DFVS/Tree.lean#L166-L181) | §3 |
 | [`candidate_singleton_attained`](../DFVS/Tree.lean#L184-L199) · [statement](../DFVS/Tree.lean#L184-L186) · [proof](../DFVS/Tree.lean#L187-L199) | [cuts L514](cuts.tex#L514) |
-| [`candidate_singleton_max`](../DFVS/Tree.lean#L202-L210) · [statement](../DFVS/Tree.lean#L202-L205) · [proof](../DFVS/Tree.lean#L206-L210) | [cuts L445](cuts.tex#L445), [cuts L451](cuts.tex#L451), [guide L42](guide.tex#L42) |
+| [`candidate_singleton_max`](../DFVS/Tree.lean#L202-L210) · [statement](../DFVS/Tree.lean#L202-L205) · [proof](../DFVS/Tree.lean#L206-L210) | [cuts L445](cuts.tex#L445), [cuts L451](cuts.tex#L451), [guide L44](guide.tex#L44) |
 
 ## [4. Realizing a cut query by integral flow](flow.tex)
 
@@ -544,7 +544,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Cut.Net.pathSearches_bound`](../DFVS/Network.lean#L308-L312) · [statement](../DFVS/Network.lean#L308-L309) · [proof](../DFVS/Network.lean#L310-L312) | [flow L219](flow.tex#L219), [flow L228](flow.tex#L228) |
 | [`Cut.Net.countedQuery`](../DFVS/Network.lean#L322-L326) (private) | [flow L229](flow.tex#L229) |
 | [`Cut.Net.countedQuery_eq`](../DFVS/Network.lean#L328-L333) (private) · [statement](../DFVS/Network.lean#L328-L331) · [proof](../DFVS/Network.lean#L332-L333) | §4 |
-| [`Cut.Net.countedSearch`](../DFVS/Network.lean#L337-L354) | [flow L246](flow.tex#L246), [guide L119](guide.tex#L119) |
+| [`Cut.Net.countedSearch`](../DFVS/Network.lean#L337-L354) | [flow L246](flow.tex#L246), [guide L121](guide.tex#L121) |
 | [`Cut.Net.countedSearch_eq`](../DFVS/Network.lean#L356-L370) · [statement](../DFVS/Network.lean#L356-L360) · [proof](../DFVS/Network.lean#L361-L370) | [flow L219](flow.tex#L219), [flow L228](flow.tex#L228) |
 
 ## [5. Graph traversals and cycle detection](primitives.tex)
@@ -631,7 +631,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Scan.Represents.recOn`](../DFVS/ReachScan.lean#L339-L341) | §5 |
 | [`Scan.Represents.exact_edge`](../DFVS/ReachScan.lean#L340) | §5 |
 | [`Scan.Represents.simple`](../DFVS/ReachScan.lean#L341) | §5 |
-| [`Scan.lists`](../DFVS/ReachScan.lean#L347-L348) | [main L192](main.tex#L192) |
+| [`Scan.lists`](../DFVS/ReachScan.lean#L347-L348) | [main L190](main.tex#L190) |
 | [`Scan.lists_represents`](../DFVS/ReachScan.lean#L351-L354) · [statement](../DFVS/ReachScan.lean#L351) · [proof](../DFVS/ReachScan.lean#L352-L354) | §5 |
 | [`Scan.Represents.entries_eq`](../DFVS/ReachScan.lean#L356-L367) · [statement](../DFVS/ReachScan.lean#L356-L357) · [proof](../DFVS/ReachScan.lean#L358-L367) | [reachscan L20](reachscan.tex#L20) |
 | [`Scan.Represents.reach`](../DFVS/ReachScan.lean#L369-L374) · [statement](../DFVS/ReachScan.lean#L369-L372) · [proof](../DFVS/ReachScan.lean#L373-L374) | [reachscan L23](reachscan.tex#L23), [reachscan L36](reachscan.tex#L36) |
@@ -668,7 +668,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`SCC.Good.closed`](../DFVS/SCC.lean#L47) (private) | §5 |
 | [`SCC.Good.order`](../DFVS/SCC.lean#L48) (private) | §5 |
 | [`SCC.good_start`](../DFVS/SCC.lean#L50-L51) (private) · [statement](../DFVS/SCC.lean#L50) · [proof](../DFVS/SCC.lean#L51) | §5 |
-| [`SCC.adj`](../DFVS/SCC.lean#L55) (private) | [main L192](main.tex#L192) |
+| [`SCC.adj`](../DFVS/SCC.lean#L55) (private) | [main L190](main.tex#L190) |
 | [`SCC.mem_adj`](../DFVS/SCC.lean#L57-L58) (private) · [statement](../DFVS/SCC.lean#L57) · [proof](../DFVS/SCC.lean#L58) | §5 |
 | [`SCC.visit`](../DFVS/SCC.lean#L62-L66) (private) | [scc L34](scc.tex#L34) |
 | [`SCC.toll`](../DFVS/SCC.lean#L68-L69) (private) | §5 |
@@ -741,7 +741,7 @@ Regenerate this file with `./paper/build.sh`.
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`tower`](../DFVS/Hierarchy.lean#L19-L21) | [main L121](main.tex#L121) |
+| [`tower`](../DFVS/Hierarchy.lean#L19-L21) | [main L119](main.tex#L119) |
 | [`tower_zero`](../DFVS/Hierarchy.lean#L23) · [statement](../DFVS/Hierarchy.lean#L23) · [proof](../DFVS/Hierarchy.lean#L23) | §6 |
 | [`tower_succ`](../DFVS/Hierarchy.lean#L24) · [statement](../DFVS/Hierarchy.lean#L24) · [proof](../DFVS/Hierarchy.lean#L24) | §6 |
 | [`tower_strictMono`](../DFVS/Hierarchy.lean#L26-L27) · [statement](../DFVS/Hierarchy.lean#L26) · [proof](../DFVS/Hierarchy.lean#L27) | §6 |
@@ -756,7 +756,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`period_mono`](../DFVS/Hierarchy.lean#L52-L53) · [statement](../DFVS/Hierarchy.lean#L52) · [proof](../DFVS/Hierarchy.lean#L53) | §6 |
 | [`period_succ`](../DFVS/Hierarchy.lean#L54-L55) · [statement](../DFVS/Hierarchy.lean#L54) · [proof](../DFVS/Hierarchy.lean#L55) | §6 |
 | [`tower_exists`](../DFVS/Hierarchy.lean#L57-L58) (private) · [statement](../DFVS/Hierarchy.lean#L57) · [proof](../DFVS/Hierarchy.lean#L58) | §6 |
-| [`logStar`](../DFVS/Hierarchy.lean#L60) | [main L121](main.tex#L121) |
+| [`logStar`](../DFVS/Hierarchy.lean#L60) | [main L119](main.tex#L119) |
 | [`le_tower_logStar`](../DFVS/Hierarchy.lean#L61) · [statement](../DFVS/Hierarchy.lean#L61) · [proof](../DFVS/Hierarchy.lean#L61) | §6 |
 | [`logStar_le`](../DFVS/Hierarchy.lean#L62) · [statement](../DFVS/Hierarchy.lean#L62) · [proof](../DFVS/Hierarchy.lean#L62) | §6 |
 | [`logStar_mono`](../DFVS/Hierarchy.lean#L63) · [statement](../DFVS/Hierarchy.lean#L63) · [proof](../DFVS/Hierarchy.lean#L63) | §6 |
@@ -807,7 +807,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`offset`](../DFVS/Hierarchy.lean#L340) | [branching L147](branching.tex#L147) |
 | [`offset_lt`](../DFVS/Hierarchy.lean#L342-L343) · [statement](../DFVS/Hierarchy.lean#L342) · [proof](../DFVS/Hierarchy.lean#L343) | §6 |
 | [`anchorCost_le`](../DFVS/Hierarchy.lean#L345-L371) · [statement](../DFVS/Hierarchy.lean#L345-L346) · [proof](../DFVS/Hierarchy.lean#L347-L371) | [branching L151](branching.tex#L151), [branching L158](branching.tex#L158) |
-| [`sum_anchor_le`](../DFVS/Hierarchy.lean#L373-L376) · [statement](../DFVS/Hierarchy.lean#L373-L374) · [proof](../DFVS/Hierarchy.lean#L375-L376) | [branching L151](branching.tex#L151), [branching L158](branching.tex#L158) |
+| [`sum_anchor_le`](../DFVS/Hierarchy.lean#L373-L376) · [statement](../DFVS/Hierarchy.lean#L373-L374) · [proof](../DFVS/Hierarchy.lean#L375-L376) | [branching L151](branching.tex#L151), [branching L158](branching.tex#L158), [ticketquery L168](ticketquery.tex#L168) |
 
 ### [Branching](../DFVS/Branching.lean)
 
@@ -927,7 +927,7 @@ Regenerate this file with `./paper/build.sh`.
 | Lean declaration | Manuscript |
 |---|---|
 | [`Profile.select`](../DFVS/Algorithm.lean#L21-L25) | [algorithm L64](algorithm.tex#L64) |
-| [`Profile.solve`](../DFVS/Algorithm.lean#L27-L37) | [algorithm L31](algorithm.tex#L31), [guide L34](guide.tex#L34) |
+| [`Profile.solve`](../DFVS/Algorithm.lean#L27-L37) | [algorithm L31](algorithm.tex#L31), [guide L36](guide.tex#L36) |
 | [`Profile.run`](../DFVS/Algorithm.lean#L39-L40) | [algorithm L121](algorithm.tex#L121), [algorithm L365](algorithm.tex#L365) |
 | [`Sweep.Needed`](../DFVS/Algorithm.lean#L47) | [algorithm L142](algorithm.tex#L142) |
 | [`Sweep.GoodSplit`](../DFVS/Algorithm.lean#L49-L54) | §7 |
@@ -942,7 +942,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Sweep.Faithful.splits`](../DFVS/Algorithm.lean#L122) | §7 |
 | [`Sweep.faithful_exists`](../DFVS/Algorithm.lean#L124-L128) · [statement](../DFVS/Algorithm.lean#L124) · [proof](../DFVS/Algorithm.lean#L125-L128) | [algorithm L148](algorithm.tex#L148), [algorithm L160](algorithm.tex#L160) |
 | [`Sweep.solve_correct`](../DFVS/Algorithm.lean#L131-L149) · [statement](../DFVS/Algorithm.lean#L131-L134) · [proof](../DFVS/Algorithm.lean#L135-L149) | [algorithm L208](algorithm.tex#L208), [algorithm L215](algorithm.tex#L215) |
-| [`Sweep.run_correct`](../DFVS/Algorithm.lean#L151-L174) · [statement](../DFVS/Algorithm.lean#L151) · [proof](../DFVS/Algorithm.lean#L152-L174) | [algorithm L208](algorithm.tex#L208), [algorithm L215](algorithm.tex#L215), [guide L34](guide.tex#L34) |
+| [`Sweep.run_correct`](../DFVS/Algorithm.lean#L151-L174) · [statement](../DFVS/Algorithm.lean#L151) · [proof](../DFVS/Algorithm.lean#L152-L174) | [algorithm L208](algorithm.tex#L208), [algorithm L215](algorithm.tex#L215), [guide L36](guide.tex#L36) |
 | [`output`](../DFVS/Algorithm.lean#L178-L179) | §7 |
 | [`accept`](../DFVS/Algorithm.lean#L181-L182) | [ram L129](ram.tex#L129), [ram L135](ram.tex#L135) |
 | [`decideAccept`](../DFVS/Algorithm.lean#L185-L188) | [algorithm L128](algorithm.tex#L128) |
@@ -950,7 +950,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`results_sound`](../DFVS/Algorithm.lean#L194-L197) · [statement](../DFVS/Algorithm.lean#L194-L195) · [proof](../DFVS/Algorithm.lean#L196-L197) | §7 |
 | [`results_complete`](../DFVS/Algorithm.lean#L199-L205) · [statement](../DFVS/Algorithm.lean#L199-L201) · [proof](../DFVS/Algorithm.lean#L202-L205) | §7 |
 | [`disjointSolver`](../DFVS/Algorithm.lean#L209-L211) | [algorithm L132](algorithm.tex#L132), [algorithm L450](algorithm.tex#L450) |
-| [`disjoint_correct`](../DFVS/Algorithm.lean#L213-L227) · [statement](../DFVS/Algorithm.lean#L213) · [proof](../DFVS/Algorithm.lean#L214-L227) | [algorithm L234](algorithm.tex#L234), [conclusion L52](conclusion.tex#L52), [guide L34](guide.tex#L34) |
+| [`disjoint_correct`](../DFVS/Algorithm.lean#L213-L227) · [statement](../DFVS/Algorithm.lean#L213) · [proof](../DFVS/Algorithm.lean#L214-L227) | [algorithm L234](algorithm.tex#L234), [conclusion L52](conclusion.tex#L52), [guide L36](guide.tex#L36) |
 
 ### [Meter](../DFVS/Meter.lean)
 
@@ -989,9 +989,9 @@ Regenerate this file with `./paper/build.sh`.
 | [`activeVisits_le`](../DFVS/Visits.lean#L95-L102) · [statement](../DFVS/Visits.lean#L95-L98) · [proof](../DFVS/Visits.lean#L99-L102) | [algorithm L283](algorithm.tex#L283) |
 | [`measuredSides`](../DFVS/Visits.lean#L106-L109) | [algorithm L253](algorithm.tex#L253), [ramreach L110](ramreach.tex#L110) |
 | [`measuredSides_eq`](../DFVS/Visits.lean#L111-L116) · [statement](../DFVS/Visits.lean#L111-L113) · [proof](../DFVS/Visits.lean#L114-L116) | [flow L255](flow.tex#L255), [ramreach L129](ramreach.tex#L129) |
-| [`measuredFilter`](../DFVS/Visits.lean#L118-L120) | [algorithm L412](algorithm.tex#L412), [guide L118](guide.tex#L118) |
+| [`measuredFilter`](../DFVS/Visits.lean#L118-L120) | [algorithm L412](algorithm.tex#L412), [guide L120](guide.tex#L120) |
 | [`measuredFilter_eq`](../DFVS/Visits.lean#L122-L127) · [statement](../DFVS/Visits.lean#L122-L124) · [proof](../DFVS/Visits.lean#L125-L127) | [algorithm L416](algorithm.tex#L416) |
-| [`measuredCandidate`](../DFVS/Visits.lean#L129-L133) | [algorithm L414](algorithm.tex#L414), [guide L117](guide.tex#L117) |
+| [`measuredCandidate`](../DFVS/Visits.lean#L129-L133) | [algorithm L414](algorithm.tex#L414), [guide L119](guide.tex#L119) |
 | [`measuredCandidate_eq`](../DFVS/Visits.lean#L135-L140) · [statement](../DFVS/Visits.lean#L135-L138) · [proof](../DFVS/Visits.lean#L139-L140) | [algorithm L416](algorithm.tex#L416) |
 | [`walk_compare`](../DFVS/Visits.lean#L144-L158) · [statement](../DFVS/Visits.lean#L144-L150) · [proof](../DFVS/Visits.lean#L151-L158) | [algorithm L430](algorithm.tex#L430) |
 | [`Profile.metered_compare`](../DFVS/Visits.lean#L165-L189) · [statement](../DFVS/Visits.lean#L165-L170) · [proof](../DFVS/Visits.lean#L171-L189) | [algorithm L430](algorithm.tex#L430) |
@@ -1014,9 +1014,9 @@ Regenerate this file with `./paper/build.sh`.
 | [`Profile.maskPrefix_spec`](../DFVS/Visits.lean#L258-L276) · [statement](../DFVS/Visits.lean#L258-L263) · [proof](../DFVS/Visits.lean#L264-L276) | [algorithm L376](algorithm.tex#L376) |
 | [`Profile.maskTable`](../DFVS/Visits.lean#L280-L282) | [algorithm L370](algorithm.tex#L370) |
 | [`Profile.maskTable_eq`](../DFVS/Visits.lean#L285-L297) · [statement](../DFVS/Visits.lean#L285-L286) · [proof](../DFVS/Visits.lean#L287-L297) | [algorithm L382](algorithm.tex#L382) |
-| [`Profile.runVisitsWith`](../DFVS/Visits.lean#L303-L325) | [guide L115](guide.tex#L115) |
+| [`Profile.runVisitsWith`](../DFVS/Visits.lean#L303-L325) | [guide L117](guide.tex#L117) |
 | [`Profile.runVisitsWith_eq`](../DFVS/Visits.lean#L327-L336) · [statement](../DFVS/Visits.lean#L327-L329) · [proof](../DFVS/Visits.lean#L330-L336) | [algorithm L419](algorithm.tex#L419) |
-| [`Profile.prepareVisits`](../DFVS/Visits.lean#L339-L342) | [algorithm L370](algorithm.tex#L370), [guide L114](guide.tex#L114) |
+| [`Profile.prepareVisits`](../DFVS/Visits.lean#L339-L342) | [algorithm L370](algorithm.tex#L370), [guide L116](guide.tex#L116) |
 | [`Profile.runVisits`](../DFVS/Visits.lean#L344) | §7 |
 | [`Profile.runVisits_eq`](../DFVS/Visits.lean#L346-L349) · [statement](../DFVS/Visits.lean#L346-L348) · [proof](../DFVS/Visits.lean#L349) | [algorithm L420](algorithm.tex#L420) |
 | [`Profile.masks_subset`](../DFVS/Visits.lean#L352-L365) · [statement](../DFVS/Visits.lean#L352) · [proof](../DFVS/Visits.lean#L353-L365) | §7 |
@@ -1025,12 +1025,12 @@ Regenerate this file with `./paper/build.sh`.
 | [`Profile.prepareVisits_eq`](../DFVS/Visits.lean#L390-L393) · [statement](../DFVS/Visits.lean#L390-L391) · [proof](../DFVS/Visits.lean#L392-L393) | [algorithm L421](algorithm.tex#L421) |
 | [`Profile.setupVisits_le`](../DFVS/Visits.lean#L396-L408) · [statement](../DFVS/Visits.lean#L396-L398) · [proof](../DFVS/Visits.lean#L399-L408) | §7 |
 | [`Profile.setup_cycle_le`](../DFVS/Visits.lean#L411-L414) · [statement](../DFVS/Visits.lean#L411-L413) · [proof](../DFVS/Visits.lean#L414) | [algorithm L410](algorithm.tex#L410) |
-| [`Profile.executeVisits`](../DFVS/Visits.lean#L419-L422) | [algorithm L395](algorithm.tex#L395), [guide L114](guide.tex#L114), [ram L176](ram.tex#L176) |
+| [`Profile.executeVisits`](../DFVS/Visits.lean#L419-L422) | [algorithm L395](algorithm.tex#L395), [guide L116](guide.tex#L116), [ram L176](ram.tex#L176) |
 | [`Profile.executeVisits_spec`](../DFVS/Visits.lean#L426-L440) · [statement](../DFVS/Visits.lean#L426-L430) · [proof](../DFVS/Visits.lean#L431-L440) | [algorithm L394](algorithm.tex#L394), [algorithm L401](algorithm.tex#L401), [compression L180](compression.tex#L180) |
 | [`totalVisits`](../DFVS/Visits.lean#L444-L445) | [algorithm L398](algorithm.tex#L398), [algorithm L454](algorithm.tex#L454) |
 | [`totalVisits_le`](../DFVS/Visits.lean#L447-L452) · [statement](../DFVS/Visits.lean#L447-L448) · [proof](../DFVS/Visits.lean#L449-L452) | [algorithm L394](algorithm.tex#L394), [algorithm L401](algorithm.tex#L401) |
 | [`scaled_totalWork_le`](../DFVS/Visits.lean#L456-L472) · [statement](../DFVS/Visits.lean#L456-L458) · [proof](../DFVS/Visits.lean#L459-L472) | [algorithm L466](algorithm.tex#L466) |
-| [`totalVisits_bound`](../DFVS/Visits.lean#L474-L479) · [statement](../DFVS/Visits.lean#L474-L476) · [proof](../DFVS/Visits.lean#L477-L479) | [algorithm L467](algorithm.tex#L467), [compression L201](compression.tex#L201), [guide L36](guide.tex#L36) |
+| [`totalVisits_bound`](../DFVS/Visits.lean#L474-L479) · [statement](../DFVS/Visits.lean#L474-L476) · [proof](../DFVS/Visits.lean#L477-L479) | [algorithm L467](algorithm.tex#L467), [compression L201](compression.tex#L201), [guide L38](guide.tex#L38) |
 
 ## [8. Minimum compression and transfer to arc deletion](compression.tex)
 
@@ -1047,7 +1047,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Compression.preprocess`](../DFVS/Compression.lean#L70-L81) · [statement](../DFVS/Compression.lean#L70-L72) · [proof](../DFVS/Compression.lean#L73-L81) | [compression L29](compression.tex#L29) |
 | [`Compression.Run.mk`](../DFVS/Compression.lean#L86) | §8 |
 | [`Compression.Run.mk.noConfusion`](../DFVS/Compression.lean#L86) | §8 |
-| [`Compression.Run`](../DFVS/Compression.lean#L86-L88) | [main L127](main.tex#L127) |
+| [`Compression.Run`](../DFVS/Compression.lean#L86-L88) | [main L125](main.tex#L125) |
 | [`Compression.Run.casesOn`](../DFVS/Compression.lean#L86-L88) | §8 |
 | [`Compression.Run.noConfusion`](../DFVS/Compression.lean#L86-L88) | §8 |
 | [`Compression.Run.rec`](../DFVS/Compression.lean#L86-L88) | §8 |
@@ -1057,7 +1057,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Compression.Solver`](../DFVS/Compression.lean#L90) | §8 |
 | [`Compression.DisjointCorrect`](../DFVS/Compression.lean#L93-L96) | §8 |
 | [`Compression.Correct`](../DFVS/Compression.lean#L98-L100) | §8 |
-| [`Compression.Minimum`](../DFVS/Compression.lean#L102-L103) | [main L127](main.tex#L127) |
+| [`Compression.Minimum`](../DFVS/Compression.lean#L102-L103) | [main L125](main.tex#L125) |
 | [`Compression.first`](../DFVS/Compression.lean#L106-L114) (private) | §8 |
 | [`Compression.first_some`](../DFVS/Compression.lean#L116-L127) (private) · [statement](../DFVS/Compression.lean#L116-L117) · [proof](../DFVS/Compression.lean#L118-L127) | §8 |
 | [`Compression.first_none`](../DFVS/Compression.lean#L129-L140) (private) · [statement](../DFVS/Compression.lean#L129-L130) · [proof](../DFVS/Compression.lean#L131-L140) | §8 |
@@ -1138,7 +1138,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Compression.trial_tracks`](../DFVS/Measured.lean#L46-L61) (private) · [statement](../DFVS/Measured.lean#L46-L48) · [proof](../DFVS/Measured.lean#L49-L61) | §8 |
 | [`Compression.trial_head`](../DFVS/Measured.lean#L63-L75) (private) · [statement](../DFVS/Measured.lean#L63-L65) · [proof](../DFVS/Measured.lean#L66-L75) | §8 |
 | [`Compression.arcCount_remove_le`](../DFVS/Measured.lean#L79-L83) · [statement](../DFVS/Measured.lean#L79-L80) · [proof](../DFVS/Measured.lean#L81-L83) | §8 |
-| [`Compression.measuredCall`](../DFVS/Measured.lean#L90-L94) | [algorithm L438](algorithm.tex#L438), [guide L113](guide.tex#L113), [ram L187](ram.tex#L187) |
+| [`Compression.measuredCall`](../DFVS/Measured.lean#L90-L94) | [algorithm L438](algorithm.tex#L438), [guide L115](guide.tex#L115), [ram L187](ram.tex#L187) |
 | [`Compression.measuredCall_work`](../DFVS/Measured.lean#L96-L100) · [statement](../DFVS/Measured.lean#L96-L97) · [proof](../DFVS/Measured.lean#L98-L100) | [algorithm L455](algorithm.tex#L455) |
 | [`Compression.measuredCall_out`](../DFVS/Measured.lean#L102-L109) · [statement](../DFVS/Measured.lean#L102-L103) · [proof](../DFVS/Measured.lean#L104-L109) | [algorithm L451](algorithm.tex#L451) |
 | [`Compression.call_slack`](../DFVS/Measured.lean#L112-L116) (private) · [statement](../DFVS/Measured.lean#L112-L114) · [proof](../DFVS/Measured.lean#L115-L116) | [compression L202](compression.tex#L202) |
@@ -1165,7 +1165,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Compression.measuredLeast`](../DFVS/Measured.lean#L347-L357) | §8 |
 | [`Compression.carry`](../DFVS/Measured.lean#L359-L361) (private) | §8 |
 | [`Compression.least_tracks`](../DFVS/Measured.lean#L363-L404) (private) · [statement](../DFVS/Measured.lean#L363-L367) · [proof](../DFVS/Measured.lean#L368-L404) | [compression L257](compression.tex#L257) |
-| [`Compression.measuredOracle`](../DFVS/Measured.lean#L409-L413) | [compression L162](compression.tex#L162), [guide L107](guide.tex#L107) |
+| [`Compression.measuredOracle`](../DFVS/Measured.lean#L409-L413) | [compression L162](compression.tex#L162), [guide L109](guide.tex#L109) |
 | [`Compression.measuredOracle_spec`](../DFVS/Measured.lean#L417-L430) · [statement](../DFVS/Measured.lean#L417-L420) · [proof](../DFVS/Measured.lean#L421-L430) | [compression L170](compression.tex#L170), [compression L178](compression.tex#L178) |
 | [`Compression.measuredOracle_bound`](../DFVS/Measured.lean#L432-L440) · [statement](../DFVS/Measured.lean#L432-L433) · [proof](../DFVS/Measured.lean#L434-L440) | [compression L170](compression.tex#L170), [compression L178](compression.tex#L178) |
 
@@ -1189,7 +1189,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Arcs.project_card`](../DFVS/Arcs.lean#L119-L124) · [statement](../DFVS/Arcs.lean#L119) · [proof](../DFVS/Arcs.lean#L120-L124) | §8 |
 | [`Arcs.lift_walk`](../DFVS/Arcs.lean#L126-L138) (private) · [statement](../DFVS/Arcs.lean#L126-L128) · [proof](../DFVS/Arcs.lean#L129-L138) | §8 |
 | [`Arcs.toFAS`](../DFVS/Arcs.lean#L140-L143) · [statement](../DFVS/Arcs.lean#L140-L141) · [proof](../DFVS/Arcs.lean#L142-L143) | [compression L358](compression.tex#L358) |
-| [`Arcs.reduction`](../DFVS/Arcs.lean#L146-L153) · [statement](../DFVS/Arcs.lean#L146-L148) · [proof](../DFVS/Arcs.lean#L149-L153) | [compression L325](compression.tex#L325), [compression L338](compression.tex#L338), [guide L38](guide.tex#L38) |
+| [`Arcs.reduction`](../DFVS/Arcs.lean#L146-L153) · [statement](../DFVS/Arcs.lean#L146-L148) · [proof](../DFVS/Arcs.lean#L149-L153) | [compression L325](compression.tex#L325), [compression L338](compression.tex#L338), [guide L40](guide.tex#L40) |
 | [`Arcs.vertex_count`](../DFVS/Arcs.lean#L158-L160) · [statement](../DFVS/Arcs.lean#L158-L159) · [proof](../DFVS/Arcs.lean#L160) | [compression L372](compression.tex#L372) |
 | [`Arcs.arc_count`](../DFVS/Arcs.lean#L166-L188) · [statement](../DFVS/Arcs.lean#L166-L168) · [proof](../DFVS/Arcs.lean#L169-L188) | [compression L372](compression.tex#L372) |
 
@@ -1343,7 +1343,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.descend`](../DFVS/Decompose.lean#L30-L44) | §9 |
 | [`Recursive.descend_spec`](../DFVS/Decompose.lean#L46-L93) · [statement](../DFVS/Decompose.lean#L46-L48) · [proof](../DFVS/Decompose.lean#L49-L93) | [recursive L221](recursive.tex#L221) |
 | [`Recursive.splitWith`](../DFVS/Decompose.lean#L97-L101) | §9 |
-| [`Recursive.split_structural`](../DFVS/Decompose.lean#L103-L127) · [statement](../DFVS/Decompose.lean#L103-L104) · [proof](../DFVS/Decompose.lean#L105-L127) | [guide L22](guide.tex#L22), [recursive L214](recursive.tex#L214), [recursive L221](recursive.tex#L221) |
+| [`Recursive.split_structural`](../DFVS/Decompose.lean#L103-L127) · [statement](../DFVS/Decompose.lean#L103-L104) · [proof](../DFVS/Decompose.lean#L105-L127) | [guide L24](guide.tex#L24), [recursive L214](recursive.tex#L214), [recursive L221](recursive.tex#L221) |
 | [`Recursive.split_rounds`](../DFVS/Decompose.lean#L131-L135) · [statement](../DFVS/Decompose.lean#L131-L133) · [proof](../DFVS/Decompose.lean#L134-L135) | §9 |
 
 ### [Chain](../DFVS/Chain.lean)
@@ -1454,7 +1454,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Recursive.measuredRegions_eq`](../DFVS/SplitCost.lean#L150-L155) · [statement](../DFVS/SplitCost.lean#L150-L151) · [proof](../DFVS/SplitCost.lean#L152-L155) | [recursive L339](recursive.tex#L339) |
 | [`Recursive.meteredDescend`](../DFVS/SplitCost.lean#L157-L171) | §9 |
 | [`Recursive.meteredDescend_spec`](../DFVS/SplitCost.lean#L173-L196) · [statement](../DFVS/SplitCost.lean#L173-L176) · [proof](../DFVS/SplitCost.lean#L177-L196) | [recursive L352](recursive.tex#L352) |
-| [`Recursive.meteredSplit`](../DFVS/SplitCost.lean#L199-L205) | [guide L105](guide.tex#L105) |
+| [`Recursive.meteredSplit`](../DFVS/SplitCost.lean#L199-L205) | [guide L107](guide.tex#L107) |
 | [`Recursive.splitCost`](../DFVS/SplitCost.lean#L207) | §9 |
 | [`Recursive.meteredSplit_out`](../DFVS/SplitCost.lean#L209-L218) · [statement](../DFVS/SplitCost.lean#L209-L210) · [proof](../DFVS/SplitCost.lean#L211-L218) | [recursive L269](recursive.tex#L269), [recursive L274](recursive.tex#L274) |
 | [`Recursive.splitCost_le`](../DFVS/SplitCost.lean#L220-L244) · [statement](../DFVS/SplitCost.lean#L220) · [proof](../DFVS/SplitCost.lean#L221-L244) | [recursive L269](recursive.tex#L269), [recursive L274](recursive.tex#L274) |
@@ -1467,33 +1467,33 @@ Regenerate this file with `./paper/build.sh`.
 | Lean declaration | Manuscript |
 |---|---|
 | [`Recursive.Tracks`](../DFVS/Full.lean#L15) | [conclusion L88](conclusion.tex#L88) |
-| [`Recursive.recombine`](../DFVS/Full.lean#L17-L21) | [guide L107](guide.tex#L107) |
+| [`Recursive.recombine`](../DFVS/Full.lean#L17-L21) | [guide L109](guide.tex#L109) |
 | [`Recursive.recombine_tracks`](../DFVS/Full.lean#L23-L35) · [statement](../DFVS/Full.lean#L23-L26) · [proof](../DFVS/Full.lean#L27-L35) | [conclusion L101](conclusion.tex#L101), [conclusion L113](conclusion.tex#L113) |
-| [`Recursive.measuredSearch`](../DFVS/Full.lean#L37-L49) | [conclusion L97](conclusion.tex#L97), [guide L104](guide.tex#L104) |
+| [`Recursive.measuredSearch`](../DFVS/Full.lean#L37-L49) | [conclusion L97](conclusion.tex#L97), [guide L106](guide.tex#L106) |
 | [`Recursive.measuredSearch_tracks`](../DFVS/Full.lean#L51-L71) · [statement](../DFVS/Full.lean#L51-L53) · [proof](../DFVS/Full.lean#L54-L71) | [conclusion L95](conclusion.tex#L95), [conclusion L101](conclusion.tex#L101) |
-| [`Recursive.algorithm`](../DFVS/Full.lean#L73-L74) | [conclusion L119](conclusion.tex#L119), [guide L103](guide.tex#L103) |
-| [`Recursive.algorithm_spec`](../DFVS/Full.lean#L76-L90) · [statement](../DFVS/Full.lean#L76-L78) · [proof](../DFVS/Full.lean#L79-L90) | [conclusion L118](conclusion.tex#L118), [conclusion L127](conclusion.tex#L127), [guide L22](guide.tex#L22) |
+| [`Recursive.algorithm`](../DFVS/Full.lean#L73-L74) | [conclusion L119](conclusion.tex#L119), [guide L105](guide.tex#L105) |
+| [`Recursive.algorithm_spec`](../DFVS/Full.lean#L76-L90) · [statement](../DFVS/Full.lean#L76-L78) · [proof](../DFVS/Full.lean#L79-L90) | [conclusion L118](conclusion.tex#L118), [conclusion L127](conclusion.tex#L127), [guide L24](guide.tex#L24) |
 
 ### [Main](../DFVS/Main.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`dfvs`](../DFVS/Main.lean#L20-L21) | [guide L65](guide.tex#L65), [guide L103](guide.tex#L103), [main L137](main.tex#L137), [ram L65](ram.tex#L65), [ram L219](ram.tex#L219), [ram L223](ram.tex#L223), [ram L256](ram.tex#L256), [ram L273](ram.tex#L273) |
-| [`proposition9`](../DFVS/Main.lean#L25-L37) · [statement](../DFVS/Main.lean#L25-L31) · [proof](../DFVS/Main.lean#L32-L37) | [algorithm L436](algorithm.tex#L436), [algorithm L446](algorithm.tex#L446), [guide L36](guide.tex#L36) |
-| [`theorem1_explicit`](../DFVS/Main.lean#L40-L44) · [statement](../DFVS/Main.lean#L40-L42) · [proof](../DFVS/Main.lean#L43-L44) | [guide L18](guide.tex#L18), [main L153](main.tex#L153), [main L158](main.tex#L158) |
-| [`theorem1`](../DFVS/Main.lean#L47-L51) · [statement](../DFVS/Main.lean#L47-L49) · [proof](../DFVS/Main.lean#L50-L51) | [guide L18](guide.tex#L18), [main L153](main.tex#L153), [main L158](main.tex#L158) |
-| [`theorem2`](../DFVS/Main.lean#L55-L60) · [statement](../DFVS/Main.lean#L55-L57) · [proof](../DFVS/Main.lean#L58-L60) | [compression L379](compression.tex#L379), [guide L20](guide.tex#L20), [main L136](main.tex#L136), [main L145](main.tex#L145) |
-| [`no_answer_iff`](../DFVS/Main.lean#L62-L68) · [statement](../DFVS/Main.lean#L62-L63) · [proof](../DFVS/Main.lean#L64-L68) | [guide L20](guide.tex#L20), [main L136](main.tex#L136), [main L145](main.tex#L145) |
-| [`multigraph`](../DFVS/Main.lean#L71-L84) · [statement](../DFVS/Main.lean#L71-L74) · [proof](../DFVS/Main.lean#L75-L84) | [compression L292](compression.tex#L292), [compression L319](compression.tex#L319), [guide L20](guide.tex#L20) |
-| [`dfas`](../DFVS/Main.lean#L87-L89) | [compression L378](compression.tex#L378), [guide L66](guide.tex#L66), [main L165](main.tex#L165) |
-| [`corollary10`](../DFVS/Main.lean#L91-L116) · [statement](../DFVS/Main.lean#L91-L95) · [proof](../DFVS/Main.lean#L96-L116) | [compression L325](compression.tex#L325), [compression L338](compression.tex#L338), [guide L38](guide.tex#L38), [main L164](main.tex#L164), [main L171](main.tex#L171) |
-| [`corollary10_coarse`](../DFVS/Main.lean#L118-L122) · [statement](../DFVS/Main.lean#L118-L119) · [proof](../DFVS/Main.lean#L120-L122) | [guide L38](guide.tex#L38), [main L164](main.tex#L164), [main L171](main.tex#L171) |
+| [`dfvs`](../DFVS/Main.lean#L20-L21) | [guide L67](guide.tex#L67), [guide L105](guide.tex#L105), [main L135](main.tex#L135), [ram L65](ram.tex#L65), [ram L219](ram.tex#L219), [ram L223](ram.tex#L223), [ram L256](ram.tex#L256), [ram L273](ram.tex#L273) |
+| [`proposition9`](../DFVS/Main.lean#L25-L37) · [statement](../DFVS/Main.lean#L25-L31) · [proof](../DFVS/Main.lean#L32-L37) | [algorithm L436](algorithm.tex#L436), [algorithm L446](algorithm.tex#L446), [guide L38](guide.tex#L38) |
+| [`theorem1_explicit`](../DFVS/Main.lean#L40-L44) · [statement](../DFVS/Main.lean#L40-L42) · [proof](../DFVS/Main.lean#L43-L44) | [guide L18](guide.tex#L18), [main L151](main.tex#L151), [main L156](main.tex#L156) |
+| [`theorem1`](../DFVS/Main.lean#L47-L51) · [statement](../DFVS/Main.lean#L47-L49) · [proof](../DFVS/Main.lean#L50-L51) | [guide L18](guide.tex#L18), [main L151](main.tex#L151), [main L156](main.tex#L156) |
+| [`theorem2`](../DFVS/Main.lean#L55-L60) · [statement](../DFVS/Main.lean#L55-L57) · [proof](../DFVS/Main.lean#L58-L60) | [compression L379](compression.tex#L379), [guide L22](guide.tex#L22), [main L134](main.tex#L134), [main L143](main.tex#L143) |
+| [`no_answer_iff`](../DFVS/Main.lean#L62-L68) · [statement](../DFVS/Main.lean#L62-L63) · [proof](../DFVS/Main.lean#L64-L68) | [guide L22](guide.tex#L22), [main L134](main.tex#L134), [main L143](main.tex#L143) |
+| [`multigraph`](../DFVS/Main.lean#L71-L84) · [statement](../DFVS/Main.lean#L71-L74) · [proof](../DFVS/Main.lean#L75-L84) | [compression L292](compression.tex#L292), [compression L319](compression.tex#L319), [guide L22](guide.tex#L22) |
+| [`dfas`](../DFVS/Main.lean#L87-L89) | [compression L378](compression.tex#L378), [guide L68](guide.tex#L68), [main L163](main.tex#L163) |
+| [`corollary10`](../DFVS/Main.lean#L91-L116) · [statement](../DFVS/Main.lean#L91-L95) · [proof](../DFVS/Main.lean#L96-L116) | [compression L325](compression.tex#L325), [compression L338](compression.tex#L338), [guide L40](guide.tex#L40), [main L162](main.tex#L162), [main L169](main.tex#L169) |
+| [`corollary10_coarse`](../DFVS/Main.lean#L118-L122) · [statement](../DFVS/Main.lean#L118-L119) · [proof](../DFVS/Main.lean#L120-L122) | [guide L40](guide.tex#L40), [main L162](main.tex#L162), [main L169](main.tex#L169) |
 | [`Arcs.collectPair`](../DFVS/Main.lean#L143-L144) (private) | §10 |
 | [`Arcs.collapse`](../DFVS/Main.lean#L148-L149) | [compression L297](compression.tex#L297) |
 | [`Arcs.collectPair_spec`](../DFVS/Main.lean#L151-L167) (private) · [statement](../DFVS/Main.lean#L151-L155) · [proof](../DFVS/Main.lean#L156-L167) | §10 |
 | [`Arcs.collapse_spec`](../DFVS/Main.lean#L169-L172) · [statement](../DFVS/Main.lean#L169-L171) · [proof](../DFVS/Main.lean#L172) | [compression L315](compression.tex#L315) |
 | [`Arcs.collapse_all`](../DFVS/Main.lean#L176-L183) · [statement](../DFVS/Main.lean#L176-L178) · [proof](../DFVS/Main.lean#L179-L183) | [compression L317](compression.tex#L317) |
-| [`dfvsMulti`](../DFVS/Main.lean#L193-L196) | [compression L297](compression.tex#L297), [compression L298](compression.tex#L298), [compression L306](compression.tex#L306), [guide L65](guide.tex#L65), [ram L66](ram.tex#L66) |
+| [`dfvsMulti`](../DFVS/Main.lean#L193-L196) | [compression L297](compression.tex#L297), [compression L298](compression.tex#L298), [compression L306](compression.tex#L306), [guide L67](guide.tex#L67), [ram L66](ram.tex#L66) |
 | [`dfvsMulti_eq`](../DFVS/Main.lean#L198-L202) · [statement](../DFVS/Main.lean#L198-L200) · [proof](../DFVS/Main.lean#L201-L202) | [compression L319](compression.tex#L319) |
 | [`multigraph_scan`](../DFVS/Main.lean#L205-L217) · [statement](../DFVS/Main.lean#L205-L208) · [proof](../DFVS/Main.lean#L209-L217) | [compression L305](compression.tex#L305), [compression L312](compression.tex#L312) |
 | [`multigraph_scan_coarse`](../DFVS/Main.lean#L219-L224) · [statement](../DFVS/Main.lean#L219-L221) · [proof](../DFVS/Main.lean#L222-L224) | [compression L305](compression.tex#L305), [compression L312](compression.tex#L312) |
@@ -2046,7 +2046,7 @@ Regenerate this file with `./paper/build.sh`.
 |---|---|
 | [`RamStream.Packet`](../DFVS/RamStream.lean#L15) | §11 |
 | [`RamStream.check`](../DFVS/RamStream.lean#L20-L23) | §11 |
-| [`RamStream.consume`](../DFVS/RamStream.lean#L27-L35) | [guide L69](guide.tex#L69), [ram L110](ram.tex#L110), [ram L130](ram.tex#L130), [ram L160](ram.tex#L160) |
+| [`RamStream.consume`](../DFVS/RamStream.lean#L27-L35) | [guide L71](guide.tex#L71), [ram L110](ram.tex#L110), [ram L130](ram.tex#L130), [ram L160](ram.tex#L160) |
 | [`RamStream.encode`](../DFVS/RamStream.lean#L37) | §11 |
 | [`RamStream.check_spec`](../DFVS/RamStream.lean#L39-L49) · [statement](../DFVS/RamStream.lean#L39-L42) · [proof](../DFVS/RamStream.lean#L43-L49) | [ram L137](ram.tex#L137) |
 | [`RamStream.consume_spec`](../DFVS/RamStream.lean#L51-L67) · [statement](../DFVS/RamStream.lean#L51-L55) · [proof](../DFVS/RamStream.lean#L56-L67) | [ram L126](ram.tex#L126), [ram L134](ram.tex#L134) |
@@ -2112,7 +2112,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`RamStream.tailStops`](../DFVS/RamMachine.lean#L217-L220) (private) · [statement](../DFVS/RamMachine.lean#L217-L218) · [proof](../DFVS/RamMachine.lean#L219-L220) | §11 |
 | [`RamStream.loop`](../DFVS/RamMachine.lean#L224-L232) | §11 |
 | [`RamStream.loop_at`](../DFVS/RamMachine.lean#L234-L251) (private) · [statement](../DFVS/RamMachine.lean#L234-L237) · [proof](../DFVS/RamMachine.lean#L238-L251) | §11 |
-| [`RamStream.machine`](../DFVS/RamMachine.lean#L253-L255) | [guide L71](guide.tex#L71), [ram L159](ram.tex#L159), [ram L196](ram.tex#L196) |
+| [`RamStream.machine`](../DFVS/RamMachine.lean#L253-L255) | [guide L73](guide.tex#L73), [ram L159](ram.tex#L159), [ram L196](ram.tex#L196) |
 | [`RamStream.machine_eq`](../DFVS/RamMachine.lean#L257-L261) · [statement](../DFVS/RamMachine.lean#L257-L258) · [proof](../DFVS/RamMachine.lean#L259-L261) | [ram L158](ram.tex#L158), [ram L164](ram.tex#L164) |
 
 ### [RamLabel](../DFVS/RamLabel.lean)
@@ -3138,7 +3138,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Indexed.Data.Active.retry`](../DFVS/RamDivideBounds.lean#L42-L45) | §14 |
 | [`Indexed.Data.Active.counter`](../DFVS/RamDivideBounds.lean#L47-L50) · [statement](../DFVS/RamDivideBounds.lean#L47) · [proof](../DFVS/RamDivideBounds.lean#L48-L50) | §14 |
 | [`Indexed.Data.Active.tables`](../DFVS/RamDivideBounds.lean#L54-L83) · [statement](../DFVS/RamDivideBounds.lean#L54-L62) · [proof](../DFVS/RamDivideBounds.lean#L63-L83) | [indexedsplit L317](indexedsplit.tex#L317), [indexedsplit L324](indexedsplit.tex#L324) |
-| [`Indexed.Data.split_budget`](../DFVS/RamDivideBounds.lean#L85-L89) · [statement](../DFVS/RamDivideBounds.lean#L85-L86) · [proof](../DFVS/RamDivideBounds.lean#L87-L89) | [indexedsplit L330](indexedsplit.tex#L330) |
+| [`Indexed.Data.split_budget`](../DFVS/RamDivideBounds.lean#L85-L89) · [statement](../DFVS/RamDivideBounds.lean#L85-L86) · [proof](../DFVS/RamDivideBounds.lean#L87-L89) | [indexedsplit L330](indexedsplit.tex#L330), [recrun L63](recrun.tex#L63) |
 
 ## [15. Generating the branches in order](indexedticket.tex)
 
@@ -3188,7 +3188,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`RamTicket.ticket_limit`](../DFVS/RamTicketCode.lean#L216-L217) · [statement](../DFVS/RamTicketCode.lean#L216) · [proof](../DFVS/RamTicketCode.lean#L217) | [indexedticket L168](indexedticket.tex#L168) |
 | [`RamTicket.ticket_bound`](../DFVS/RamTicketCode.lean#L219-L222) · [statement](../DFVS/RamTicketCode.lean#L219-L220) · [proof](../DFVS/RamTicketCode.lean#L221-L222) | §15 |
 | [`RamTicket.level_bound`](../DFVS/RamTicketCode.lean#L224-L225) · [statement](../DFVS/RamTicketCode.lean#L224) · [proof](../DFVS/RamTicketCode.lean#L225) | §15 |
-| [`RamTicket.period_bound`](../DFVS/RamTicketCode.lean#L229-L236) · [statement](../DFVS/RamTicketCode.lean#L229) · [proof](../DFVS/RamTicketCode.lean#L230-L236) | §15 |
+| [`RamTicket.period_bound`](../DFVS/RamTicketCode.lean#L229-L236) · [statement](../DFVS/RamTicketCode.lean#L229) · [proof](../DFVS/RamTicketCode.lean#L230-L236) | [ticketquery L72](ticketquery.tex#L72) |
 | [`RamTicket.mask_size`](../DFVS/RamTicketCode.lean#L238-L240) · [statement](../DFVS/RamTicketCode.lean#L238) · [proof](../DFVS/RamTicketCode.lean#L239-L240) | [thinnest L51](thinnest.tex#L51) |
 | [`RamTicket.size_bound`](../DFVS/RamTicketCode.lean#L242-L244) · [statement](../DFVS/RamTicketCode.lean#L242) · [proof](../DFVS/RamTicketCode.lean#L243-L244) | §15 |
 | [`RamTicket.budget_bound`](../DFVS/RamTicketCode.lean#L246-L248) · [statement](../DFVS/RamTicketCode.lean#L246) · [proof](../DFVS/RamTicketCode.lean#L247-L248) | §15 |
@@ -3548,7 +3548,7 @@ Regenerate this file with `./paper/build.sh`.
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`Indexed.Data.chooseCut`](../DFVS/RamPool.lean#L17-L22) | [pool L13](pool.tex#L13) |
+| [`Indexed.Data.chooseCut`](../DFVS/RamPool.lean#L17-L22) | [pool L13](pool.tex#L13), [residentisa L53](residentisa.tex#L53) |
 | [`Indexed.Data.vol_pos`](../DFVS/RamPool.lean#L26) · [statement](../DFVS/RamPool.lean#L26) · [proof](../DFVS/RamPool.lean#L26) | §16 |
 | [`Indexed.Data.small`](../DFVS/RamPool.lean#L28-L29) · [statement](../DFVS/RamPool.lean#L28) · [proof](../DFVS/RamPool.lean#L29) | §16 |
 | [`Indexed.Data.unit_cost`](../DFVS/RamPool.lean#L31-L32) · [statement](../DFVS/RamPool.lean#L31) · [proof](../DFVS/RamPool.lean#L32) | §16 |
@@ -3566,7 +3566,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Indexed.Data.Valid.trace_family`](../DFVS/RamPool.lean#L158-L170) · [statement](../DFVS/RamPool.lean#L158-L160) · [proof](../DFVS/RamPool.lean#L161-L170) | [indexedsweep L96](indexedsweep.tex#L96), [indexedsweep L101](indexedsweep.tex#L101) |
 | [`Indexed.Data.Valid.witness_time`](../DFVS/RamPool.lean#L172-L185) · [statement](../DFVS/RamPool.lean#L172-L173) · [proof](../DFVS/RamPool.lean#L174-L185) | §16 |
 | [`Indexed.Data.Valid.test_time`](../DFVS/RamPool.lean#L187-L209) · [statement](../DFVS/RamPool.lean#L187-L188) · [proof](../DFVS/RamPool.lean#L189-L209) | [indexedsweep L134](indexedsweep.tex#L134) |
-| [`Indexed.Data.traceChoice`](../DFVS/RamPool.lean#L216-L221) | [gatepool L12](gatepool.tex#L12), [gatepool L34](gatepool.tex#L34) |
+| [`Indexed.Data.traceChoice`](../DFVS/RamPool.lean#L216-L221) | [gatepool L12](gatepool.tex#L12), [gatepool L34](gatepool.tex#L34), [residentisa L53](residentisa.tex#L53) |
 | [`Indexed.Data.Valid.trace_exists`](../DFVS/RamPool.lean#L225-L236) · [statement](../DFVS/RamPool.lean#L225-L228) · [proof](../DFVS/RamPool.lean#L229-L236) | [gatepool L47](gatepool.tex#L47), [indexedsweep L117](indexedsweep.tex#L117), [indexedsweep L126](indexedsweep.tex#L126) |
 | [`Indexed.Data.Valid.trace_time`](../DFVS/RamPool.lean#L238-L264) · [statement](../DFVS/RamPool.lean#L238-L239) · [proof](../DFVS/RamPool.lean#L240-L264) | [indexedsweep L117](indexedsweep.tex#L117), [indexedsweep L126](indexedsweep.tex#L126) |
 
@@ -3647,7 +3647,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Indexed.Data.GoodSet`](../DFVS/RamDisjoint.lean#L36-L37) | §16 |
 | [`Indexed.Data.Valid.checkSet`](../DFVS/RamDisjoint.lean#L40-L56) · [statement](../DFVS/RamDisjoint.lean#L40-L41) · [proof](../DFVS/RamDisjoint.lean#L42-L56) | §16 |
 | [`Indexed.Data.checkSet_time`](../DFVS/RamDisjoint.lean#L58-L62) · [statement](../DFVS/RamDisjoint.lean#L58-L59) · [proof](../DFVS/RamDisjoint.lean#L60-L62) | §16 |
-| [`Indexed.Data.proposal`](../DFVS/RamDisjoint.lean#L64-L65) | [ticketsearch L27](ticketsearch.tex#L27) |
+| [`Indexed.Data.proposal`](../DFVS/RamDisjoint.lean#L64-L65) | [ticketsearch L30](ticketsearch.tex#L30) |
 | [`Indexed.Data.Valid.visit_time`](../DFVS/RamDisjoint.lean#L67-L84) · [statement](../DFVS/RamDisjoint.lean#L67-L69) · [proof](../DFVS/RamDisjoint.lean#L70-L84) | §16 |
 | [`Indexed.Data.Valid.fold_spec`](../DFVS/RamDisjoint.lean#L86-L107) · [statement](../DFVS/RamDisjoint.lean#L86-L90) · [proof](../DFVS/RamDisjoint.lean#L91-L107) | [indexedsweep L272](indexedsweep.tex#L272) |
 | [`Indexed.Data.Valid.disjoint_time`](../DFVS/RamDisjoint.lean#L109-L126) · [statement](../DFVS/RamDisjoint.lean#L109-L110) · [proof](../DFVS/RamDisjoint.lean#L111-L126) | [indexedsweep L253](indexedsweep.tex#L253), [indexedsweep L262](indexedsweep.tex#L262) |
@@ -3781,7 +3781,7 @@ Regenerate this file with `./paper/build.sh`.
 |---|---|
 | [`Indexed.oracleFree`](../DFVS/RamEnd.lean#L16) | [guessguard L56](guessguard.tex#L56), [restoration L10](restoration.tex#L10) |
 | [`Indexed.oracleFree_spec`](../DFVS/RamEnd.lean#L18-L19) · [statement](../DFVS/RamEnd.lean#L18) · [proof](../DFVS/RamEnd.lean#L19) | [indexedsearch L318](indexedsearch.tex#L318) |
-| [`Indexed.dfvs`](../DFVS/RamEnd.lean#L24-L26) | [guide L126](guide.tex#L126), [indexedsearch L296](indexedsearch.tex#L296), [words L284](words.tex#L284) |
+| [`Indexed.dfvs`](../DFVS/RamEnd.lean#L24-L26) | [guide L128](guide.tex#L128), [indexedsearch L296](indexedsearch.tex#L296), [words L284](words.tex#L284) |
 | [`Indexed.relation`](../DFVS/RamEnd.lean#L28) | [indexedsearch L296](indexedsearch.tex#L296) |
 | [`Indexed.bound`](../DFVS/RamEnd.lean#L30) | §17 |
 | [`Indexed.dfvs_spec`](../DFVS/RamEnd.lean#L32-L59) · [statement](../DFVS/RamEnd.lean#L32-L34) · [proof](../DFVS/RamEnd.lean#L35-L59) | [indexedsearch L304](indexedsearch.tex#L304), [indexedsearch L315](indexedsearch.tex#L315) |
@@ -4043,7 +4043,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Indexed.WordRAM.exact_run`](../DFVS/RamWord.lean#L85-L94) · [statement](../DFVS/RamWord.lean#L85-L88) · [proof](../DFVS/RamWord.lean#L89-L94) | [words L188](words.tex#L188), [words L195](words.tex#L195) |
 | [`Indexed.WordRAM.emptyBank`](../DFVS/RamWord.lean#L100) | §18 |
 | [`Indexed.WordRAM.startDFVS`](../DFVS/RamWord.lean#L102) | §18 |
-| [`Indexed.WordRAM.solver`](../DFVS/RamWord.lean#L107-L124) · [statement](../DFVS/RamWord.lean#L107-L118) · [proof](../DFVS/RamWord.lean#L119-L124) | [guide L128](guide.tex#L128) |
+| [`Indexed.WordRAM.solver`](../DFVS/RamWord.lean#L107-L124) · [statement](../DFVS/RamWord.lean#L107-L118) · [proof](../DFVS/RamWord.lean#L119-L124) | [guide L130](guide.tex#L130) |
 
 ### [RamPhysical](../DFVS/RamPhysical.lean)
 
@@ -4055,9 +4055,9 @@ Regenerate this file with `./paper/build.sh`.
 | [`Indexed.WordRAM.fetch`](../DFVS/RamPhysical.lean#L30) | [words L234](words.tex#L234) |
 | [`Indexed.WordRAM.output`](../DFVS/RamPhysical.lean#L32-L36) | §18 |
 | [`Indexed.WordRAM.output_spec`](../DFVS/RamPhysical.lean#L38-L51) · [statement](../DFVS/RamPhysical.lean#L38-L39) · [proof](../DFVS/RamPhysical.lean#L40-L51) | [words L217](words.tex#L217), [words L224](words.tex#L224) |
-| [`Indexed.WordRAM.execute`](../DFVS/RamPhysical.lean#L54-L58) | [guide L124](guide.tex#L124), [words L241](words.tex#L241) |
+| [`Indexed.WordRAM.execute`](../DFVS/RamPhysical.lean#L54-L58) | [guide L126](guide.tex#L126), [words L241](words.tex#L241) |
 | [`Indexed.WordRAM.execute_spec`](../DFVS/RamPhysical.lean#L60-L91) · [statement](../DFVS/RamPhysical.lean#L60-L63) · [proof](../DFVS/RamPhysical.lean#L64-L91) | [words L239](words.tex#L239), [words L256](words.tex#L256) |
-| [`Indexed.WordRAM.physical`](../DFVS/RamPhysical.lean#L96-L121) · [statement](../DFVS/RamPhysical.lean#L96-L109) · [proof](../DFVS/RamPhysical.lean#L110-L121) | [guide L125](guide.tex#L125), [words L239](words.tex#L239), [words L256](words.tex#L256) |
+| [`Indexed.WordRAM.physical`](../DFVS/RamPhysical.lean#L96-L121) · [statement](../DFVS/RamPhysical.lean#L96-L109) · [proof](../DFVS/RamPhysical.lean#L110-L121) | [guide L127](guide.tex#L127), [words L239](words.tex#L239), [words L256](words.tex#L256) |
 
 ### [RamDriver](../DFVS/RamDriver.lean)
 
@@ -4069,7 +4069,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Indexed.WordRAM.result`](../DFVS/RamDriver.lean#L60-L64) | §18 |
 | [`Indexed.WordRAM.runWith`](../DFVS/RamDriver.lean#L66-L67) | §18 |
 | [`Indexed.WordRAM.runWith_eq`](../DFVS/RamDriver.lean#L69-L78) · [statement](../DFVS/RamDriver.lean#L69-L70) · [proof](../DFVS/RamDriver.lean#L71-L78) | [words L298](words.tex#L298) |
-| [`Indexed.WordRAM.solve`](../DFVS/RamDriver.lean#L82-L87) | [guide L124](guide.tex#L124), [words L276](words.tex#L276), [words L309](words.tex#L309) |
+| [`Indexed.WordRAM.solve`](../DFVS/RamDriver.lean#L82-L87) | [guide L126](guide.tex#L126), [words L276](words.tex#L276), [words L309](words.tex#L309) |
 | [`Indexed.WordRAM.solve_spec`](../DFVS/RamDriver.lean#L89-L93) · [statement](../DFVS/RamDriver.lean#L89-L91) · [proof](../DFVS/RamDriver.lean#L92-L93) | [words L283](words.tex#L283), [words L290](words.tex#L290) |
 | [`Indexed.WordRAM.output_time`](../DFVS/RamDriver.lean#L95-L98) (private) · [statement](../DFVS/RamDriver.lean#L95-L97) · [proof](../DFVS/RamDriver.lean#L98) | §18 |
 | [`Indexed.WordRAM.execute_eq`](../DFVS/RamDriver.lean#L102-L130) · [statement](../DFVS/RamDriver.lean#L102-L106) · [proof](../DFVS/RamDriver.lean#L107-L130) | [words L283](words.tex#L283), [words L290](words.tex#L290) |
@@ -4563,7 +4563,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Indexed.RecControl.pending`](../DFVS/RamRecTrace.lean#L45-L48) (private) | §22 |
 | [`Indexed.RecControl.primitive`](../DFVS/RamRecTrace.lean#L50-L53) | [recursion L79](recursion.tex#L79) |
 | [`Indexed.RecControl.charge`](../DFVS/RamRecTrace.lean#L55) | §22 |
-| [`Indexed.RecControl.task_spec`](../DFVS/RamRecTrace.lean#L57-L82) · [statement](../DFVS/RamRecTrace.lean#L57-L63) · [proof](../DFVS/RamRecTrace.lean#L64-L82) | [recursion L103](recursion.tex#L103), [recursion L110](recursion.tex#L110) |
+| [`Indexed.RecControl.task_spec`](../DFVS/RamRecTrace.lean#L57-L82) · [statement](../DFVS/RamRecTrace.lean#L57-L63) · [proof](../DFVS/RamRecTrace.lean#L64-L82) | [recrun L84](recrun.tex#L84), [recursion L103](recursion.tex#L103), [recursion L110](recursion.tex#L110) |
 | [`Indexed.RecControl.Tree`](../DFVS/RamRecTrace.lean#L86-L89) | §22 |
 | [`Indexed.RecControl.Tree.below`](../DFVS/RamRecTrace.lean#L86-L89) | §22 |
 | [`Indexed.RecControl.Tree.brecOn`](../DFVS/RamRecTrace.lean#L86-L89) | §22 |
@@ -5051,7 +5051,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.Merge.rejected`](../frontier/Merge.lean#L299-L316) · [statement](../frontier/Merge.lean#L299-L303) · [proof](../frontier/Merge.lean#L304-L316) | [merge L33](merge.tex#L33), [merge L42](merge.tex#L42) |
 | [`Flat.Merge.W`](../frontier/Merge.lean#L320-L323) | [merge L14](merge.tex#L14) |
 | [`Flat.Merge.charge`](../frontier/Merge.lean#L325-L332) | §22 |
-| [`Flat.Merge.join_eq`](../frontier/Merge.lean#L334-L343) · [statement](../frontier/Merge.lean#L334-L340) · [proof](../frontier/Merge.lean#L341-L343) | [merge L72](merge.tex#L72), [merge L83](merge.tex#L83), [schedule L63](schedule.tex#L63) |
+| [`Flat.Merge.join_eq`](../frontier/Merge.lean#L334-L343) · [statement](../frontier/Merge.lean#L334-L340) · [proof](../frontier/Merge.lean#L341-L343) | [merge L72](merge.tex#L72), [merge L83](merge.tex#L83), [recrun L73](recrun.tex#L73), [schedule L63](schedule.tex#L63) |
 | [`Flat.Merge.charge_le`](../frontier/Merge.lean#L345-L358) · [statement](../frontier/Merge.lean#L345-L350) · [proof](../frontier/Merge.lean#L351-L358) | [merge L72](merge.tex#L72), [merge L83](merge.tex#L83) |
 | [`Flat.Merge.lookup`](../frontier/Merge.lean#L360-L371) (private) · [statement](../frontier/Merge.lean#L360-L364) · [proof](../frontier/Merge.lean#L365-L371) | [merge L56](merge.tex#L56) |
 | [`Flat.Merge.Merged.mk`](../frontier/Merge.lean#L374) | §22 |
@@ -5126,7 +5126,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.Ports.root_bound`](../frontier/Ports.lean#L190-L195) · [statement](../frontier/Ports.lean#L190-L191) · [proof](../frontier/Ports.lean#L192-L195) | [ports L85](ports.tex#L85), [ports L94](ports.tex#L94) |
 | [`Flat.Ports.clipped`](../frontier/Ports.lean#L197-L205) · [statement](../frontier/Ports.lean#L197-L202) · [proof](../frontier/Ports.lean#L203-L205) | [ports L85](ports.tex#L85), [ports L94](ports.tex#L94) |
 
-## [23. Data storage throughout the recursion](slots.tex)
+## [23. From recursive data storage to one program](slots.tex)
 
 ### [Copy](../frontier/Copy.lean)
 
@@ -5471,8 +5471,8 @@ Regenerate this file with `./paper/build.sh`.
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`Flat.Slots.stride`](../frontier/Slots.lean#L16) | [slots L14](slots.tex#L14) |
-| [`Flat.Slots.width`](../frontier/Slots.lean#L18) | [slots L14](slots.tex#L14) |
+| [`Flat.Slots.stride`](../frontier/Slots.lean#L16) | [slots L19](slots.tex#L19) |
+| [`Flat.Slots.width`](../frontier/Slots.lean#L18) | [slots L19](slots.tex#L19) |
 | [`Flat.Slots.room`](../frontier/Slots.lean#L20-L29) · [statement](../frontier/Slots.lean#L20-L21) · [proof](../frontier/Slots.lean#L22-L29) | [guessinput L49](guessinput.tex#L49), [schedule L127](schedule.tex#L127) |
 | [`Flat.Slots.capacity`](../frontier/Slots.lean#L31-L34) · [statement](../frontier/Slots.lean#L31) · [proof](../frontier/Slots.lean#L32-L34) | [schedule L128](schedule.tex#L128) |
 | [`Flat.Slots.Keep`](../frontier/Slots.lean#L36) | §23 |
@@ -5488,9 +5488,9 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.Slots.BankAt.frame`](../frontier/Slots.lean#L63-L65) · [statement](../frontier/Slots.lean#L63-L64) · [proof](../frontier/Slots.lean#L65) | §23 |
 | [`Flat.Slots.GraphAt`](../frontier/Slots.lean#L67-L68) | §23 |
 | [`Flat.Slots.GraphAt.diagonal`](../frontier/Slots.lean#L70-L72) · [statement](../frontier/Slots.lean#L70-L71) · [proof](../frontier/Slots.lean#L72) | §23 |
-| [`Flat.Slots.length_le`](../frontier/Slots.lean#L74-L75) · [statement](../frontier/Slots.lean#L74-L75) · [proof](../frontier/Slots.lean#L75) | [slots L38](slots.tex#L38) |
+| [`Flat.Slots.length_le`](../frontier/Slots.lean#L74-L75) · [statement](../frontier/Slots.lean#L74-L75) · [proof](../frontier/Slots.lean#L75) | [slots L43](slots.tex#L43) |
 | [`Flat.Slots.Snapshot.mk`](../frontier/Slots.lean#L77) | §23 |
-| [`Flat.Slots.Snapshot`](../frontier/Slots.lean#L77-L82) | [slots L14](slots.tex#L14) |
+| [`Flat.Slots.Snapshot`](../frontier/Slots.lean#L77-L82) | [slots L19](slots.tex#L19) |
 | [`Flat.Slots.Snapshot.casesOn`](../frontier/Slots.lean#L77-L82) | §23 |
 | [`Flat.Slots.Snapshot.rec`](../frontier/Slots.lean#L77-L82) | §23 |
 | [`Flat.Slots.Snapshot.recOn`](../frontier/Slots.lean#L77-L82) | §23 |
@@ -6354,7 +6354,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.Accumulator.request`](../frontier/Accumulator.lean#L57-L62) · [statement](../frontier/Accumulator.lean#L57-L58) · [proof](../frontier/Accumulator.lean#L59-L62) | §23 |
 | [`Flat.Accumulator.accept`](../frontier/Accumulator.lean#L64-L73) · [statement](../frontier/Accumulator.lean#L64-L66) · [proof](../frontier/Accumulator.lean#L67-L73) | §23 |
 | [`Flat.Accumulator.charge`](../frontier/Accumulator.lean#L79-L81) | §23 |
-| [`Flat.Accumulator.charge_le`](../frontier/Accumulator.lean#L83-L96) · [statement](../frontier/Accumulator.lean#L83-L84) · [proof](../frontier/Accumulator.lean#L85-L96) | [accumulator L64](accumulator.tex#L64), [accumulator L70](accumulator.tex#L70) |
+| [`Flat.Accumulator.charge_le`](../frontier/Accumulator.lean#L83-L96) · [statement](../frontier/Accumulator.lean#L83-L84) · [proof](../frontier/Accumulator.lean#L85-L96) | [accumulator L64](accumulator.tex#L64), [accumulator L70](accumulator.tex#L70), [backframe L46](backframe.tex#L46) |
 | [`Flat.Accumulator.Visit`](../frontier/Accumulator.lean#L101-L115) | [accumulator L8](accumulator.tex#L8) |
 | [`Flat.Accumulator.Visit.casesOn`](../frontier/Accumulator.lean#L101-L115) | §23 |
 | [`Flat.Accumulator.Visit.rec`](../frontier/Accumulator.lean#L101-L115) | §23 |
@@ -6471,10 +6471,10 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.Budgets.unwind_lower`](../frontier/Budgets.lean#L193-L201) (private) · [statement](../frontier/Budgets.lean#L193-L194) · [proof](../frontier/Budgets.lean#L195-L201) | §23 |
 | [`Flat.Budgets.ascent_le`](../frontier/Budgets.lean#L203-L207) · [statement](../frontier/Budgets.lean#L203-L204) · [proof](../frontier/Budgets.lean#L205-L207) | §23 |
 | [`Flat.Budgets.allowance_le`](../frontier/Budgets.lean#L209-L221) · [statement](../frontier/Budgets.lean#L209-L210) · [proof](../frontier/Budgets.lean#L211-L221) | [budgets L67](budgets.tex#L67) |
-| [`Flat.Budgets.charge`](../frontier/Budgets.lean#L223-L224) | §23 |
+| [`Flat.Budgets.charge`](../frontier/Budgets.lean#L223-L224) | [backframe L86](backframe.tex#L86), [recrun L32](recrun.tex#L32) |
 | [`Flat.Budgets.charge_le`](../frontier/Budgets.lean#L226-L232) · [statement](../frontier/Budgets.lean#L226-L227) · [proof](../frontier/Budgets.lean#L228-L232) | [budgets L59](budgets.tex#L59), [budgets L67](budgets.tex#L67) |
 | [`Flat.Budgets.Execution.mk`](../frontier/Budgets.lean#L236) | §23 |
-| [`Flat.Budgets.Execution`](../frontier/Budgets.lean#L236-L241) | §23 |
+| [`Flat.Budgets.Execution`](../frontier/Budgets.lean#L236-L241) | [recrun L31](recrun.tex#L31) |
 | [`Flat.Budgets.Execution.casesOn`](../frontier/Budgets.lean#L236-L241) | §23 |
 | [`Flat.Budgets.Execution.rec`](../frontier/Budgets.lean#L236-L241) | §23 |
 | [`Flat.Budgets.Execution.recOn`](../frontier/Budgets.lean#L236-L241) | §23 |
@@ -6859,7 +6859,7 @@ Regenerate this file with `./paper/build.sh`.
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`Flat.NetMasks.room`](../frontier/NetMasks.lean#L19-L27) · [statement](../frontier/NetMasks.lean#L19) · [proof](../frontier/NetMasks.lean#L20-L27) | [cutpick L51](cutpick.tex#L51), [farside L45](farside.tex#L45), [netbuild L51](netbuild.tex#L51), [netflow L48](netflow.tex#L48), [netmasks L34](netmasks.tex#L34), [netmasks L39](netmasks.tex#L39), [netmedian L31](netmedian.tex#L31), [walkbuild L72](walkbuild.tex#L72), [walkreach L56](walkreach.tex#L56) |
+| [`Flat.NetMasks.room`](../frontier/NetMasks.lean#L19-L27) · [statement](../frontier/NetMasks.lean#L19) · [proof](../frontier/NetMasks.lean#L20-L27) | [cutpick L51](cutpick.tex#L51), [farside L45](farside.tex#L45), [netbuild L51](netbuild.tex#L51), [netflow L48](netflow.tex#L48), [netmasks L34](netmasks.tex#L34), [netmasks L39](netmasks.tex#L39), [netmedian L31](netmedian.tex#L31), [walkbuild L72](walkbuild.tex#L72), [walkplacement L82](walkplacement.tex#L82), [walkreach L56](walkreach.tex#L56) |
 | [`Flat.NetMasks.cost`](../frontier/NetMasks.lean#L29) | [netmasks L3](netmasks.tex#L3) |
 | [`Flat.NetMasks.cost_le`](../frontier/NetMasks.lean#L31-L33) · [statement](../frontier/NetMasks.lean#L31) · [proof](../frontier/NetMasks.lean#L32-L33) | [netmasks L12](netmasks.tex#L12), [netmasks L22](netmasks.tex#L22) |
 | [`Flat.NetMasks.Built.mk`](../frontier/NetMasks.lean#L35) | §23 |
@@ -8048,7 +8048,7 @@ Regenerate this file with `./paper/build.sh`.
 | Lean declaration | Manuscript |
 |---|---|
 | [`Flat.Slots.leaf`](../frontier/Schedule.lean#L16-L25) · [statement](../frontier/Schedule.lean#L16-L18) · [proof](../frontier/Schedule.lean#L19-L25) | §23 |
-| [`Flat.Slots.cheap`](../frontier/Schedule.lean#L27-L33) · [statement](../frontier/Schedule.lean#L27-L28) · [proof](../frontier/Schedule.lean#L29-L33) | [schedule L100](schedule.tex#L100) |
+| [`Flat.Slots.cheap`](../frontier/Schedule.lean#L27-L33) · [statement](../frontier/Schedule.lean#L27-L28) · [proof](../frontier/Schedule.lean#L29-L33) | [recrun L86](recrun.tex#L86), [schedule L100](schedule.tex#L100) |
 | [`Flat.Slots.subkey`](../frontier/Schedule.lean#L35-L36) | §23 |
 | [`Flat.Slots.subnames`](../frontier/Schedule.lean#L38-L40) · [statement](../frontier/Schedule.lean#L38-L39) · [proof](../frontier/Schedule.lean#L40) | §23 |
 | [`Flat.Slots.fork`](../frontier/Schedule.lean#L42-L81) · [statement](../frontier/Schedule.lean#L42-L50) · [proof](../frontier/Schedule.lean#L51-L81) | [schedule L70](schedule.tex#L70), [schedule L80](schedule.tex#L80) |
@@ -8070,7 +8070,7 @@ Regenerate this file with `./paper/build.sh`.
 |---|---|
 | [`Flat.Slots.answer`](../frontier/Joint.lean#L13-L14) | §23 |
 | [`Flat.Slots.readback`](../frontier/Joint.lean#L16-L25) · [statement](../frontier/Joint.lean#L16-L17) · [proof](../frontier/Joint.lean#L18-L25) | [schedule L107](schedule.tex#L107), [schedule L123](schedule.tex#L123) |
-| [`Flat.Slots.joint`](../frontier/Joint.lean#L27-L55) · [statement](../frontier/Joint.lean#L27-L44) · [proof](../frontier/Joint.lean#L45-L55) | [guide L170](guide.tex#L170), [schedule L107](schedule.tex#L107), [schedule L123](schedule.tex#L123) |
+| [`Flat.Slots.joint`](../frontier/Joint.lean#L27-L55) · [statement](../frontier/Joint.lean#L27-L44) · [proof](../frontier/Joint.lean#L45-L55) | [guide L174](guide.tex#L174), [schedule L107](schedule.tex#L107), [schedule L123](schedule.tex#L123) |
 
 ### [Dedup](../frontier/Dedup.lean)
 
@@ -8101,9 +8101,9 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.Dedup.mark`](../frontier/Dedup.lean#L184-L192) (private) · [statement](../frontier/Dedup.lean#L184-L185) · [proof](../frontier/Dedup.lean#L186-L192) | §23 |
 | [`Flat.Dedup.below`](../frontier/Dedup.lean#L194-L198) (private) · [statement](../frontier/Dedup.lean#L194-L195) · [proof](../frontier/Dedup.lean#L196-L198) | §23 |
 | [`Flat.Dedup.scan`](../frontier/Dedup.lean#L202-L255) (private) · [statement](../frontier/Dedup.lean#L202-L210) · [proof](../frontier/Dedup.lean#L211-L255) | §23 |
-| [`Flat.Dedup.room`](../frontier/Dedup.lean#L257-L268) · [statement](../frontier/Dedup.lean#L257-L259) · [proof](../frontier/Dedup.lean#L260-L268) | [dedup L51](dedup.tex#L51) |
+| [`Flat.Dedup.room`](../frontier/Dedup.lean#L257-L268) · [statement](../frontier/Dedup.lean#L257-L259) · [proof](../frontier/Dedup.lean#L260-L268) | [dedup L51](dedup.tex#L51), [endspec L95](endspec.tex#L95) |
 | [`Flat.Dedup.memory`](../frontier/Dedup.lean#L270) | §23 |
-| [`Flat.Dedup.input_fits`](../frontier/Dedup.lean#L272-L297) · [statement](../frontier/Dedup.lean#L272-L273) · [proof](../frontier/Dedup.lean#L274-L297) | §23 |
+| [`Flat.Dedup.input_fits`](../frontier/Dedup.lean#L272-L297) · [statement](../frontier/Dedup.lean#L272-L273) · [proof](../frontier/Dedup.lean#L274-L297) | [endspec L96](endspec.tex#L96) |
 | [`Flat.Dedup.clear`](../frontier/Dedup.lean#L299-L310) (private) · [statement](../frontier/Dedup.lean#L299-L300) · [proof](../frontier/Dedup.lean#L301-L310) | [dedup L32](dedup.tex#L32) |
 | [`Flat.Dedup.input_block`](../frontier/Dedup.lean#L312-L319) · [statement](../frontier/Dedup.lean#L312-L313) · [proof](../frontier/Dedup.lean#L314-L319) | [dedup L28](dedup.tex#L28) |
 | [`Flat.Dedup.bounded`](../frontier/Dedup.lean#L321-L323) · [statement](../frontier/Dedup.lean#L321-L323) · [proof](../frontier/Dedup.lean#L323) | [dedup L53](dedup.tex#L53) |
@@ -8139,10 +8139,10 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.Raw.Built.trace`](../frontier/Raw.lean#L55) | §23 |
 | [`Flat.Raw.build`](../frontier/Raw.lean#L60-L87) · [statement](../frontier/Raw.lean#L60-L62) · [proof](../frontier/Raw.lean#L63-L87) | [raw L8](raw.tex#L8), [raw L16](raw.tex#L16) |
 | [`Flat.Raw.path`](../frontier/Raw.lean#L89-L107) · [statement](../frontier/Raw.lean#L89-L93) · [proof](../frontier/Raw.lean#L94-L107) | [raw L8](raw.tex#L8), [raw L16](raw.tex#L16) |
-| [`Flat.Raw.total`](../frontier/Raw.lean#L110-L112) | §23 |
+| [`Flat.Raw.total`](../frontier/Raw.lean#L110-L112) | [recrun L117](recrun.tex#L117) |
 | [`Flat.Raw.deadline`](../frontier/Raw.lean#L114-L123) · [statement](../frontier/Raw.lean#L114-L115) · [proof](../frontier/Raw.lean#L116-L123) | [raw L34](raw.tex#L34), [raw L44](raw.tex#L44) |
-| [`Flat.Raw.minimum`](../frontier/Raw.lean#L125-L133) · [statement](../frontier/Raw.lean#L125-L128) · [proof](../frontier/Raw.lean#L129-L133) | [raw L34](raw.tex#L34), [raw L44](raw.tex#L44) |
-| [`Flat.Raw.solver`](../frontier/Raw.lean#L138-L172) · [statement](../frontier/Raw.lean#L138-L160) · [proof](../frontier/Raw.lean#L161-L172) | [guide L169](guide.tex#L169), [raw L34](raw.tex#L34), [raw L44](raw.tex#L44) |
+| [`Flat.Raw.minimum`](../frontier/Raw.lean#L125-L133) · [statement](../frontier/Raw.lean#L125-L128) · [proof](../frontier/Raw.lean#L129-L133) | [raw L34](raw.tex#L34), [raw L44](raw.tex#L44), [recrun L115](recrun.tex#L115) |
+| [`Flat.Raw.solver`](../frontier/Raw.lean#L138-L172) · [statement](../frontier/Raw.lean#L138-L160) · [proof](../frontier/Raw.lean#L161-L172) | [guide L173](guide.tex#L173), [raw L34](raw.tex#L34), [raw L44](raw.tex#L44) |
 
 ### [CheckCycle](../frontier/CheckCycle.lean)
 
@@ -8152,12 +8152,12 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.CheckCycle.size`](../frontier/CheckCycle.lean#L18-L19) · [statement](../frontier/CheckCycle.lean#L18) · [proof](../frontier/CheckCycle.lean#L19) | §23 |
 | [`Flat.CheckCycle.parts`](../frontier/CheckCycle.lean#L21-L25) · [statement](../frontier/CheckCycle.lean#L21-L22) · [proof](../frontier/CheckCycle.lean#L23-L25) | §23 |
 | [`Flat.CheckCycle.join`](../frontier/CheckCycle.lean#L27-L31) · [statement](../frontier/CheckCycle.lean#L27-L28) · [proof](../frontier/CheckCycle.lean#L29-L31) | [checkcycle L36](checkcycle.tex#L36) |
-| [`Flat.CheckCycle.agrees`](../frontier/CheckCycle.lean#L35-L40) · [statement](../frontier/CheckCycle.lean#L35-L36) · [proof](../frontier/CheckCycle.lean#L37-L40) | [checkcycle L12](checkcycle.tex#L12), [checkcycle L23](checkcycle.tex#L23) |
+| [`Flat.CheckCycle.agrees`](../frontier/CheckCycle.lean#L35-L40) · [statement](../frontier/CheckCycle.lean#L35-L36) · [proof](../frontier/CheckCycle.lean#L37-L40) | [checkcycle L12](checkcycle.tex#L12), [checkcycle L23](checkcycle.tex#L23), [walkisacheck L45](walkisacheck.tex#L45) |
 | [`Flat.CheckCycle.cost`](../frontier/CheckCycle.lean#L42-L44) | [checkcycle L42](checkcycle.tex#L42) |
 | [`Flat.CheckCycle.cost_le`](../frontier/CheckCycle.lean#L47-L54) · [statement](../frontier/CheckCycle.lean#L47-L48) · [proof](../frontier/CheckCycle.lean#L49-L54) | [checkcycle L12](checkcycle.tex#L12), [checkcycle L23](checkcycle.tex#L23) |
 | [`Flat.CheckCycle.word`](../frontier/CheckCycle.lean#L56-L57) | [checkcycle L42](checkcycle.tex#L42) |
 | [`Flat.CheckCycle.Tested.mk`](../frontier/CheckCycle.lean#L59) | §23 |
-| [`Flat.CheckCycle.Tested`](../frontier/CheckCycle.lean#L59-L75) | [checkcycle L3](checkcycle.tex#L3) |
+| [`Flat.CheckCycle.Tested`](../frontier/CheckCycle.lean#L59-L75) | [checkcycle L3](checkcycle.tex#L3), [walkisacheck L15](walkisacheck.tex#L15) |
 | [`Flat.CheckCycle.Tested.casesOn`](../frontier/CheckCycle.lean#L59-L75) | §23 |
 | [`Flat.CheckCycle.Tested.rec`](../frontier/CheckCycle.lean#L59-L75) | §23 |
 | [`Flat.CheckCycle.Tested.recOn`](../frontier/CheckCycle.lean#L59-L75) | §23 |
@@ -8234,12 +8234,12 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.CheckSet.fixed`](../frontier/CheckSet.lean#L17-L20) · [statement](../frontier/CheckSet.lean#L17) · [proof](../frontier/CheckSet.lean#L18-L20) | §23 |
 | [`Flat.CheckSet.entry`](../frontier/CheckSet.lean#L22) | [checkset L3](checkset.tex#L3) |
 | [`Flat.CheckSet.verdict`](../frontier/CheckSet.lean#L24-L39) · [statement](../frontier/CheckSet.lean#L24-L25) · [proof](../frontier/CheckSet.lean#L26-L39) | [checkset L34](checkset.tex#L34) |
-| [`Flat.CheckSet.charge`](../frontier/CheckSet.lean#L43) | [checkset L37](checkset.tex#L37) |
-| [`Flat.CheckSet.agrees`](../frontier/CheckSet.lean#L45-L49) · [statement](../frontier/CheckSet.lean#L45-L47) · [proof](../frontier/CheckSet.lean#L48-L49) | [checkset L11](checkset.tex#L11), [checkset L24](checkset.tex#L24) |
-| [`Flat.CheckSet.lower`](../frontier/CheckSet.lean#L51-L57) · [statement](../frontier/CheckSet.lean#L51-L52) · [proof](../frontier/CheckSet.lean#L53-L57) | [checkset L44](checkset.tex#L44), [ticketsearch L58](ticketsearch.tex#L58) |
+| [`Flat.CheckSet.charge`](../frontier/CheckSet.lean#L43) | [checkset L37](checkset.tex#L37), [walkisacheck L57](walkisacheck.tex#L57) |
+| [`Flat.CheckSet.agrees`](../frontier/CheckSet.lean#L45-L49) · [statement](../frontier/CheckSet.lean#L45-L47) · [proof](../frontier/CheckSet.lean#L48-L49) | [checkset L11](checkset.tex#L11), [checkset L24](checkset.tex#L24), [walkisacheck L66](walkisacheck.tex#L66) |
+| [`Flat.CheckSet.lower`](../frontier/CheckSet.lean#L51-L57) · [statement](../frontier/CheckSet.lean#L51-L52) · [proof](../frontier/CheckSet.lean#L53-L57) | [checkset L44](checkset.tex#L44), [ticketsearch L61](ticketsearch.tex#L61) |
 | [`Flat.CheckSet.charge_le`](../frontier/CheckSet.lean#L59-L64) · [statement](../frontier/CheckSet.lean#L59-L60) · [proof](../frontier/CheckSet.lean#L61-L64) | [checkset L11](checkset.tex#L11), [checkset L24](checkset.tex#L24) |
 | [`Flat.CheckSet.Tested.mk`](../frontier/CheckSet.lean#L66) | §23 |
-| [`Flat.CheckSet.Tested`](../frontier/CheckSet.lean#L66-L77) | [checkset L3](checkset.tex#L3) |
+| [`Flat.CheckSet.Tested`](../frontier/CheckSet.lean#L66-L77) | [checkset L3](checkset.tex#L3), [walkisacheck L52](walkisacheck.tex#L52) |
 | [`Flat.CheckSet.Tested.casesOn`](../frontier/CheckSet.lean#L66-L77) | §23 |
 | [`Flat.CheckSet.Tested.rec`](../frontier/CheckSet.lean#L66-L77) | §23 |
 | [`Flat.CheckSet.Tested.recOn`](../frontier/CheckSet.lean#L66-L77) | §23 |
@@ -8369,7 +8369,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.CutStage.save`](../frontier/CutStage.lean#L65) | §23 |
 | [`Flat.CutStage.stage`](../frontier/CutStage.lean#L66) | §23 |
 | [`Flat.CutStage.moveCost`](../frontier/CutStage.lean#L68) | §23 |
-| [`Flat.CutStage.cost`](../frontier/CutStage.lean#L70-L71) | §23 |
+| [`Flat.CutStage.cost`](../frontier/CutStage.lean#L70-L71) | [residentisa L23](residentisa.tex#L23) |
 | [`Flat.CutStage.paid`](../frontier/CutStage.lean#L73-L78) · [statement](../frontier/CutStage.lean#L73-L74) · [proof](../frontier/CutStage.lean#L75-L78) | [cutstage L13](cutstage.tex#L13), [cutstage L22](cutstage.tex#L22) |
 | [`Flat.CutStage.Saved`](../frontier/CutStage.lean#L80-L81) | [cutstage L3](cutstage.tex#L3) |
 | [`Flat.CutStage.Saved.frame`](../frontier/CutStage.lean#L83-L90) · [statement](../frontier/CutStage.lean#L83-L84) · [proof](../frontier/CutStage.lean#L85-L90) | [cutstage L43](cutstage.tex#L43), [cutstage L50](cutstage.tex#L50) |
@@ -9181,7 +9181,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.TicketCredit.outer_le`](../frontier/TicketCredit.lean#L257-L264) · [statement](../frontier/TicketCredit.lean#L257-L258) · [proof](../frontier/TicketCredit.lean#L259-L264) | [ticketmachine L147](ticketmachine.tex#L147) |
 | [`Flat.TicketCredit.overhead`](../frontier/TicketCredit.lean#L268-L269) | [ticketdigits L88](ticketdigits.tex#L88) |
 | [`Flat.TicketCredit.paid`](../frontier/TicketCredit.lean#L271-L279) · [statement](../frontier/TicketCredit.lean#L271-L272) · [proof](../frontier/TicketCredit.lean#L273-L279) | [ticketdigits L54](ticketdigits.tex#L54), [ticketdigits L66](ticketdigits.tex#L66) |
-| [`Flat.TicketCredit.overhead_le`](../frontier/TicketCredit.lean#L281-L284) · [statement](../frontier/TicketCredit.lean#L281-L282) · [proof](../frontier/TicketCredit.lean#L283-L284) | [ticketsearch L65](ticketsearch.tex#L65) |
+| [`Flat.TicketCredit.overhead_le`](../frontier/TicketCredit.lean#L281-L284) · [statement](../frontier/TicketCredit.lean#L281-L282) · [proof](../frontier/TicketCredit.lean#L283-L284) | [ticketsearch L68](ticketsearch.tex#L68) |
 
 ### [TicketDigits](../frontier/TicketDigits.lean)
 
@@ -9364,46 +9364,41 @@ Regenerate this file with `./paper/build.sh`.
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`Flat.TicketSearch.Ready.mk`](../frontier/TicketSearch.lean#L16) | §23 |
-| [`Flat.TicketSearch.Ready`](../frontier/TicketSearch.lean#L16-L19) | [ticketsearch L3](ticketsearch.tex#L3) |
-| [`Flat.TicketSearch.Ready.casesOn`](../frontier/TicketSearch.lean#L16-L19) | §23 |
-| [`Flat.TicketSearch.Ready.rec`](../frontier/TicketSearch.lean#L16-L19) | §23 |
-| [`Flat.TicketSearch.Ready.recOn`](../frontier/TicketSearch.lean#L16-L19) | §23 |
-| [`Flat.TicketSearch.Ready.words`](../frontier/TicketSearch.lean#L17) | §23 |
-| [`Flat.TicketSearch.Ready.graph`](../frontier/TicketSearch.lean#L18) | §23 |
-| [`Flat.TicketSearch.Ready.forbidden`](../frontier/TicketSearch.lean#L19) | §23 |
-| [`Flat.TicketSearch.fee`](../frontier/TicketSearch.lean#L21-L25) | [ticketsearch L38](ticketsearch.tex#L38) |
-| [`Flat.TicketSearch.fee_le`](../frontier/TicketSearch.lean#L27-L36) · [statement](../frontier/TicketSearch.lean#L27-L28) · [proof](../frontier/TicketSearch.lean#L29-L36) | [ticketsearch L46](ticketsearch.tex#L46), [ticketsearch L52](ticketsearch.tex#L52) |
-| [`Flat.TicketSearch.bill`](../frontier/TicketSearch.lean#L38-L40) | [ticketsearch L38](ticketsearch.tex#L38) |
-| [`Flat.TicketSearch.bill_le`](../frontier/TicketSearch.lean#L42-L48) · [statement](../frontier/TicketSearch.lean#L42-L43) · [proof](../frontier/TicketSearch.lean#L44-L48) | [ticketlink L47](ticketlink.tex#L47), [ticketmachine L150](ticketmachine.tex#L150), [ticketsearch L46](ticketsearch.tex#L46), [ticketsearch L52](ticketsearch.tex#L52) |
-| [`Flat.TicketSearch.charge`](../frontier/TicketSearch.lean#L50-L53) | [ticketsearch L38](ticketsearch.tex#L38) |
-| [`Flat.TicketSearch.charge_le`](../frontier/TicketSearch.lean#L55-L61) · [statement](../frontier/TicketSearch.lean#L55-L56) · [proof](../frontier/TicketSearch.lean#L57-L61) | [ticketlink L50](ticketlink.tex#L50), [ticketsearch L46](ticketsearch.tex#L46), [ticketsearch L52](ticketsearch.tex#L52) |
-| [`Flat.TicketSearch.Attempt.mk`](../frontier/TicketSearch.lean#L63) | §23 |
-| [`Flat.TicketSearch.Attempt`](../frontier/TicketSearch.lean#L63-L71) | [ticketlink L7](ticketlink.tex#L7), [ticketsearch L3](ticketsearch.tex#L3) |
-| [`Flat.TicketSearch.Attempt.casesOn`](../frontier/TicketSearch.lean#L63-L71) | §23 |
-| [`Flat.TicketSearch.Attempt.rec`](../frontier/TicketSearch.lean#L63-L71) | §23 |
-| [`Flat.TicketSearch.Attempt.recOn`](../frontier/TicketSearch.lean#L63-L71) | §23 |
-| [`Flat.TicketSearch.Attempt.trace`](../frontier/TicketSearch.lean#L65) | §23 |
-| [`Flat.TicketSearch.Attempt.ready`](../frontier/TicketSearch.lean#L70) | §23 |
-| [`Flat.TicketSearch.Attempt.result`](../frontier/TicketSearch.lean#L71) | §23 |
-| [`Flat.TicketSearch.attempt`](../frontier/TicketSearch.lean#L74-L96) · [statement](../frontier/TicketSearch.lean#L74-L76) · [proof](../frontier/TicketSearch.lean#L77-L96) | [ticketsearch L13](ticketsearch.tex#L13), [ticketsearch L22](ticketsearch.tex#L22) |
-| [`Flat.TicketSearch.Trace`](../frontier/TicketSearch.lean#L98-L107) | [ticketsearch L3](ticketsearch.tex#L3) |
-| [`Flat.TicketSearch.Trace.casesOn`](../frontier/TicketSearch.lean#L98-L107) | §23 |
-| [`Flat.TicketSearch.Trace.rec`](../frontier/TicketSearch.lean#L98-L107) | §23 |
-| [`Flat.TicketSearch.Trace.recOn`](../frontier/TicketSearch.lean#L98-L107) | §23 |
-| [`Flat.TicketSearch.Trace.done`](../frontier/TicketSearch.lean#L100) | §23 |
-| [`Flat.TicketSearch.Trace.skip`](../frontier/TicketSearch.lean#L101-L103) | §23 |
-| [`Flat.TicketSearch.Trace.test`](../frontier/TicketSearch.lean#L104-L107) | §23 |
-| [`Flat.TicketSearch.loop`](../frontier/TicketSearch.lean#L109-L125) · [statement](../frontier/TicketSearch.lean#L109-L113) · [proof](../frontier/TicketSearch.lean#L114-L125) | [ticketsearch L13](ticketsearch.tex#L13), [ticketsearch L22](ticketsearch.tex#L22) |
-| [`Flat.TicketSearch.Computed.mk`](../frontier/TicketSearch.lean#L127) | §23 |
-| [`Flat.TicketSearch.Computed`](../frontier/TicketSearch.lean#L127-L132) | §23 |
-| [`Flat.TicketSearch.Computed.casesOn`](../frontier/TicketSearch.lean#L127-L132) | §23 |
-| [`Flat.TicketSearch.Computed.rec`](../frontier/TicketSearch.lean#L127-L132) | §23 |
-| [`Flat.TicketSearch.Computed.recOn`](../frontier/TicketSearch.lean#L127-L132) | §23 |
-| [`Flat.TicketSearch.Computed.trace`](../frontier/TicketSearch.lean#L129) | §23 |
-| [`Flat.TicketSearch.Computed.ready`](../frontier/TicketSearch.lean#L131) | §23 |
-| [`Flat.TicketSearch.Computed.result`](../frontier/TicketSearch.lean#L132) | §23 |
-| [`Flat.TicketSearch.execute`](../frontier/TicketSearch.lean#L134-L142) · [statement](../frontier/TicketSearch.lean#L134-L135) · [proof](../frontier/TicketSearch.lean#L136-L142) | [ticketsearch L13](ticketsearch.tex#L13), [ticketsearch L22](ticketsearch.tex#L22) |
+| [`Flat.TicketSearch.Attempt.mk`](../frontier/TicketSearch.lean#L13) | §23 |
+| [`Flat.TicketSearch.Attempt`](../frontier/TicketSearch.lean#L13-L29) | [ticketlink L7](ticketlink.tex#L7), [ticketsearch L3](ticketsearch.tex#L3) |
+| [`Flat.TicketSearch.Attempt.casesOn`](../frontier/TicketSearch.lean#L13-L29) | §23 |
+| [`Flat.TicketSearch.Attempt.rec`](../frontier/TicketSearch.lean#L13-L29) | §23 |
+| [`Flat.TicketSearch.Attempt.recOn`](../frontier/TicketSearch.lean#L13-L29) | §23 |
+| [`Flat.TicketSearch.Attempt.trace`](../frontier/TicketSearch.lean#L15) | §23 |
+| [`Flat.TicketSearch.Attempt.ready`](../frontier/TicketSearch.lean#L20) | §23 |
+| [`Flat.TicketSearch.Attempt.result`](../frontier/TicketSearch.lean#L21) | §23 |
+| [`Flat.TicketSearch.Attempt.valid`](../frontier/TicketSearch.lean#L22) | §23 |
+| [`Flat.TicketSearch.Attempt.names`](../frontier/TicketSearch.lean#L23) | §23 |
+| [`Flat.TicketSearch.Attempt.volume`](../frontier/TicketSearch.lean#L24) | §23 |
+| [`Flat.TicketSearch.Attempt.budget`](../frontier/TicketSearch.lean#L25) | §23 |
+| [`Flat.TicketSearch.Attempt.vertices`](../frontier/TicketSearch.lean#L26) | §23 |
+| [`Flat.TicketSearch.Attempt.count`](../frontier/TicketSearch.lean#L27) | §23 |
+| [`Flat.TicketSearch.Attempt.initial`](../frontier/TicketSearch.lean#L28) | §23 |
+| [`Flat.TicketSearch.Attempt.certified`](../frontier/TicketSearch.lean#L29) | [walkcert L41](walkcert.tex#L41) |
+| [`Flat.WalkISA.physicalAttempt`](../frontier/TicketSearch.lean#L45-L76) · [statement](../frontier/TicketSearch.lean#L45-L47) · [proof](../frontier/TicketSearch.lean#L48-L76) | [ticketsearch L26](ticketsearch.tex#L26), [walkcert L13](walkcert.tex#L13), [walkcert L24](walkcert.tex#L24) |
+| [`Flat.TicketSearch.attempt`](../frontier/TicketSearch.lean#L89-L93) · [statement](../frontier/TicketSearch.lean#L89-L91) · [proof](../frontier/TicketSearch.lean#L92-L93) | [ticketsearch L13](ticketsearch.tex#L13), [ticketsearch L22](ticketsearch.tex#L22) |
+| [`Flat.TicketSearch.Trace`](../frontier/TicketSearch.lean#L95-L104) | [ticketsearch L3](ticketsearch.tex#L3) |
+| [`Flat.TicketSearch.Trace.casesOn`](../frontier/TicketSearch.lean#L95-L104) | §23 |
+| [`Flat.TicketSearch.Trace.rec`](../frontier/TicketSearch.lean#L95-L104) | §23 |
+| [`Flat.TicketSearch.Trace.recOn`](../frontier/TicketSearch.lean#L95-L104) | §23 |
+| [`Flat.TicketSearch.Trace.done`](../frontier/TicketSearch.lean#L97) | §23 |
+| [`Flat.TicketSearch.Trace.skip`](../frontier/TicketSearch.lean#L98-L100) | §23 |
+| [`Flat.TicketSearch.Trace.test`](../frontier/TicketSearch.lean#L101-L104) | §23 |
+| [`Flat.TicketSearch.loop`](../frontier/TicketSearch.lean#L106-L122) · [statement](../frontier/TicketSearch.lean#L106-L110) · [proof](../frontier/TicketSearch.lean#L111-L122) | [ticketsearch L13](ticketsearch.tex#L13), [ticketsearch L22](ticketsearch.tex#L22) |
+| [`Flat.TicketSearch.Computed.mk`](../frontier/TicketSearch.lean#L124) | §23 |
+| [`Flat.TicketSearch.Computed`](../frontier/TicketSearch.lean#L124-L129) | §23 |
+| [`Flat.TicketSearch.Computed.casesOn`](../frontier/TicketSearch.lean#L124-L129) | §23 |
+| [`Flat.TicketSearch.Computed.rec`](../frontier/TicketSearch.lean#L124-L129) | §23 |
+| [`Flat.TicketSearch.Computed.recOn`](../frontier/TicketSearch.lean#L124-L129) | §23 |
+| [`Flat.TicketSearch.Computed.trace`](../frontier/TicketSearch.lean#L126) | §23 |
+| [`Flat.TicketSearch.Computed.ready`](../frontier/TicketSearch.lean#L128) | §23 |
+| [`Flat.TicketSearch.Computed.result`](../frontier/TicketSearch.lean#L129) | §23 |
+| [`Flat.TicketSearch.execute`](../frontier/TicketSearch.lean#L131-L139) · [statement](../frontier/TicketSearch.lean#L131-L132) · [proof](../frontier/TicketSearch.lean#L133-L139) | [ticketsearch L13](ticketsearch.tex#L13), [ticketsearch L22](ticketsearch.tex#L22) |
 
 ### [WalkBuild](../frontier/WalkBuild.lean)
 
@@ -9591,7 +9586,7 @@ Regenerate this file with `./paper/build.sh`.
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`Flat.WalkRun.price`](../frontier/WalkRun.lean#L19-L21) | §23 |
+| [`Flat.WalkRun.price`](../frontier/WalkRun.lean#L19-L21) | [walkisagraph L176](walkisagraph.tex#L176) |
 | [`Flat.WalkRun.price_le`](../frontier/WalkRun.lean#L23-L29) · [statement](../frontier/WalkRun.lean#L23) · [proof](../frontier/WalkRun.lean#L24-L29) | [walkcalls L94](walkcalls.tex#L94) |
 | [`Flat.WalkRun.total_le`](../frontier/WalkRun.lean#L31-L37) · [statement](../frontier/WalkRun.lean#L31-L32) · [proof](../frontier/WalkRun.lean#L33-L37) | §23 |
 | [`Flat.WalkRun.charge`](../frontier/WalkRun.lean#L39-L42) | [walkcalls L56](walkcalls.tex#L56) |
@@ -9898,7 +9893,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.GateMachine.ready`](../frontier/GateSelect.lean#L24-L31) · [statement](../frontier/GateSelect.lean#L24-L26) · [proof](../frontier/GateSelect.lean#L27-L31) | §23 |
 | [`Flat.GateMachine.initial`](../frontier/GateSelect.lean#L33-L46) · [statement](../frontier/GateSelect.lean#L33-L34) · [proof](../frontier/GateSelect.lean#L35-L46) | §23 |
 | [`Flat.GateMachine.task`](../frontier/GateSelect.lean#L50-L51) | §23 |
-| [`Flat.GateMachine.cost`](../frontier/GateSelect.lean#L53-L54) | [linkwitness L112](linkwitness.tex#L112) |
+| [`Flat.GateMachine.cost`](../frontier/GateSelect.lean#L53-L54) | [linkwitness L112](linkwitness.tex#L112), [residentisa L89](residentisa.tex#L89) |
 | [`Flat.GateMachine.select_val`](../frontier/GateSelect.lean#L56-L62) · [statement](../frontier/GateSelect.lean#L56-L57) · [proof](../frontier/GateSelect.lean#L58-L62) | [gatemachine L136](gatemachine.tex#L136) |
 | [`Flat.GateMachine.select_time`](../frontier/GateSelect.lean#L64-L71) · [statement](../frontier/GateSelect.lean#L64-L65) · [proof](../frontier/GateSelect.lean#L66-L71) | [gatemachine L143](gatemachine.tex#L143) |
 | [`Flat.GateMachine.cost_le`](../frontier/GateSelect.lean#L73-L77) · [statement](../frontier/GateSelect.lean#L73-L74) · [proof](../frontier/GateSelect.lean#L75-L77) | [gatemachine L94](gatemachine.tex#L94), [gatemachine L101](gatemachine.tex#L101), [linkwitness L114](linkwitness.tex#L114) |
@@ -9962,8 +9957,8 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.WalkState.Started.saved`](../frontier/WalkState.lean#L65) | §23 |
 | [`Flat.WalkState.Started.state`](../frontier/WalkState.lean#L66) | §23 |
 | [`Flat.WalkState.Started.trace`](../frontier/WalkState.lean#L67) | §23 |
-| [`Flat.WalkState.start`](../frontier/WalkState.lean#L69-L85) · [statement](../frontier/WalkState.lean#L69-L71) · [proof](../frontier/WalkState.lean#L72-L85) | [ticketsearch L24](ticketsearch.tex#L24) |
-| [`Flat.WalkState.finish`](../frontier/WalkState.lean#L87-L92) · [statement](../frontier/WalkState.lean#L87-L89) · [proof](../frontier/WalkState.lean#L90-L92) | [ticketsearch L28](ticketsearch.tex#L28) |
+| [`Flat.WalkState.start`](../frontier/WalkState.lean#L69-L85) · [statement](../frontier/WalkState.lean#L69-L71) · [proof](../frontier/WalkState.lean#L72-L85) | [ticketsearch L27](ticketsearch.tex#L27) |
+| [`Flat.WalkState.finish`](../frontier/WalkState.lean#L87-L92) · [statement](../frontier/WalkState.lean#L87-L89) · [proof](../frontier/WalkState.lean#L90-L92) | [ticketsearch L31](ticketsearch.tex#L31) |
 
 ### [WalkUpdate](../frontier/WalkUpdate.lean)
 
@@ -9971,7 +9966,7 @@ Regenerate this file with `./paper/build.sh`.
 |---|---|
 | [`Flat.WalkState.updateCost`](../frontier/WalkUpdate.lean#L12-L14) | §23 |
 | [`Flat.WalkState.endpoints`](../frontier/WalkUpdate.lean#L16) | §23 |
-| [`Flat.WalkState.update_eq`](../frontier/WalkUpdate.lean#L19-L22) · [statement](../frontier/WalkUpdate.lean#L19-L20) · [proof](../frontier/WalkUpdate.lean#L21-L22) | [ticketsearch L56](ticketsearch.tex#L56) |
+| [`Flat.WalkState.update_eq`](../frontier/WalkUpdate.lean#L19-L22) · [statement](../frontier/WalkUpdate.lean#L19-L20) · [proof](../frontier/WalkUpdate.lean#L21-L22) | [ticketsearch L59](ticketsearch.tex#L59) |
 | [`Flat.WalkState.next`](../frontier/WalkUpdate.lean#L24-L25) | §23 |
 | [`Flat.WalkState.Updated.mk`](../frontier/WalkUpdate.lean#L27) | §23 |
 | [`Flat.WalkState.Updated`](../frontier/WalkUpdate.lean#L27-L38) | [walkcalls L30](walkcalls.tex#L30) |
@@ -10085,7 +10080,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.CutLoad.Chosen.result`](../frontier/PoolResident.lean#L38) | §23 |
 | [`Flat.CutLoad.Chosen.trace`](../frontier/PoolResident.lean#L39) | §23 |
 | [`Flat.CutLoad.choose`](../frontier/PoolResident.lean#L45-L55) · [statement](../frontier/PoolResident.lean#L45-L47) · [proof](../frontier/PoolResident.lean#L48-L55) | [maskload L100](maskload.tex#L100), [maskload L106](maskload.tex#L106) |
-| [`Flat.CutLoad.charge`](../frontier/PoolResident.lean#L57-L58) | §23 |
+| [`Flat.CutLoad.charge`](../frontier/PoolResident.lean#L57-L58) | [walkisagraph L184](walkisagraph.tex#L184) |
 | [`Flat.CutLoad.charge_le`](../frontier/PoolResident.lean#L61-L71) · [statement](../frontier/PoolResident.lean#L61-L62) · [proof](../frontier/PoolResident.lean#L63-L71) | [maskload L100](maskload.tex#L100), [maskload L106](maskload.tex#L106) |
 
 ### [GateResident](../frontier/GateResident.lean)
@@ -10237,7 +10232,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.Shade.Feed.next`](../frontier/ShadeFeed.lean#L20-L23) | §23 |
 | [`Flat.Shade.feed`](../frontier/ShadeFeed.lean#L25-L57) · [statement](../frontier/ShadeFeed.lean#L25-L28) · [proof](../frontier/ShadeFeed.lean#L29-L57) | [shade L34](shade.tex#L34) |
 | [`Flat.Shade.range`](../frontier/ShadeFeed.lean#L59-L63) · [statement](../frontier/ShadeFeed.lean#L59-L60) · [proof](../frontier/ShadeFeed.lean#L61-L63) | §23 |
-| [`Flat.Shade.equal`](../frontier/ShadeFeed.lean#L65-L71) · [statement](../frontier/ShadeFeed.lean#L65-L68) · [proof](../frontier/ShadeFeed.lean#L69-L71) | [shade L25](shade.tex#L25), [shade L33](shade.tex#L33) |
+| [`Flat.Shade.equal`](../frontier/ShadeFeed.lean#L65-L71) · [statement](../frontier/ShadeFeed.lean#L65-L68) · [proof](../frontier/ShadeFeed.lean#L69-L71) | [shade L25](shade.tex#L25), [shade L33](shade.tex#L33), [walkisagraph L136](walkisagraph.tex#L136) |
 
 ### [ShadeColor](../frontier/ShadeColor.lean)
 
@@ -10352,7 +10347,7 @@ Regenerate this file with `./paper/build.sh`.
 |---|---|
 | [`Flat.ThinNest.bank`](../frontier/ThinNest.lean#L16) | [thinnest L35](thinnest.tex#L35) |
 | [`Flat.ThinNest.rank`](../frontier/ThinNest.lean#L18-L19) | §23 |
-| [`Flat.ThinNest.cost`](../frontier/ThinNest.lean#L21-L30) | [thinnest L35](thinnest.tex#L35) |
+| [`Flat.ThinNest.cost`](../frontier/ThinNest.lean#L21-L30) | [thinnest L35](thinnest.tex#L35), [walkisagraph L111](walkisagraph.tex#L111) |
 | [`Flat.ThinNest.cost_le`](../frontier/ThinNest.lean#L33-L47) · [statement](../frontier/ThinNest.lean#L33-L34) · [proof](../frontier/ThinNest.lean#L35-L47) | [thinnest L43](thinnest.tex#L43), [thinnest L49](thinnest.tex#L49) |
 | [`Flat.ThinNest.Trace`](../frontier/ThinNest.lean#L49-L54) | [thinnest L35](thinnest.tex#L35) |
 | [`Flat.ThinNest.Trace.casesOn`](../frontier/ThinNest.lean#L49-L54) | §23 |
@@ -10379,7 +10374,7 @@ Regenerate this file with `./paper/build.sh`.
 |---|---|
 | [`Flat.WalkCalls.Node.size`](../frontier/WalkBranch.lean#L12) | §23 |
 | [`Flat.WalkCalls.Node.bound`](../frontier/WalkBranch.lean#L13) | §23 |
-| [`Flat.WalkCalls.Node.label`](../frontier/WalkBranch.lean#L14-L15) | §23 |
+| [`Flat.WalkCalls.Node.label`](../frontier/WalkBranch.lean#L14-L15) | [walkpaint L49](walkpaint.tex#L49) |
 | [`Flat.WalkCalls.Node.active`](../frontier/WalkBranch.lean#L17) | §23 |
 | [`Flat.WalkCalls.Node.pick`](../frontier/WalkBranch.lean#L19-L20) | §23 |
 | [`Flat.WalkCalls.Node.selected`](../frontier/WalkBranch.lean#L22) | §23 |
@@ -10388,7 +10383,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.WalkCalls.Node.queryCost`](../frontier/WalkBranch.lean#L39-L40) | §23 |
 | [`Flat.WalkCalls.Node.query_le`](../frontier/WalkBranch.lean#L42-L47) · [statement](../frontier/WalkBranch.lean#L42-L43) · [proof](../frontier/WalkBranch.lean#L44-L47) | §23 |
 | [`Flat.WalkCalls.Node.overhead`](../frontier/WalkBranch.lean#L49-L51) | §23 |
-| [`Flat.WalkCalls.Node.price`](../frontier/WalkBranch.lean#L53-L55) | §23 |
+| [`Flat.WalkCalls.Node.price`](../frontier/WalkBranch.lean#L53-L55) | [walkisagraph L97](walkisagraph.tex#L97) |
 | [`Flat.WalkCalls.Node.price_le`](../frontier/WalkBranch.lean#L57-L65) · [statement](../frontier/WalkBranch.lean#L57) · [proof](../frontier/WalkBranch.lean#L58-L65) | §23 |
 
 ### [WalkSelect](../frontier/WalkSelect.lean)
@@ -10979,7 +10974,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.CutControl.Project`](../frontier/CutBridge.lean#L35-L41) | §23 |
 | [`Flat.CutControl.gate`](../frontier/CutBridge.lean#L43-L50) · [statement](../frontier/CutBridge.lean#L43-L47) · [proof](../frontier/CutBridge.lean#L48-L50) | [cutcontrol L67](cutcontrol.tex#L67) |
 | [`Flat.CutControl.witness_fee`](../frontier/CutBridge.lean#L52-L60) · [statement](../frontier/CutBridge.lean#L52-L57) · [proof](../frontier/CutBridge.lean#L58-L60) | [cutcontrol L57](cutcontrol.tex#L57), [cutcontrol L62](cutcontrol.tex#L62), [linkwitness L50](linkwitness.tex#L50) |
-| [`Flat.CutControl.cut_fee`](../frontier/CutBridge.lean#L62-L71) · [statement](../frontier/CutBridge.lean#L62-L67) · [proof](../frontier/CutBridge.lean#L68-L71) | [cutcontrol L57](cutcontrol.tex#L57), [cutcontrol L62](cutcontrol.tex#L62) |
+| [`Flat.CutControl.cut_fee`](../frontier/CutBridge.lean#L62-L71) · [statement](../frontier/CutBridge.lean#L62-L67) · [proof](../frontier/CutBridge.lean#L68-L71) | [cutcontrol L57](cutcontrol.tex#L57), [cutcontrol L62](cutcontrol.tex#L62), [residentisa L77](residentisa.tex#L77) |
 
 ### [LinkInput](../frontier/LinkInput.lean)
 
@@ -12057,19 +12052,19 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.ProfileMachine.output`](../frontier/ProfileMachine.lean#L22-L24) | §23 |
 | [`Flat.ProfileMachine.cost`](../frontier/ProfileMachine.lean#L26-L29) | §23 |
 | [`Flat.ProfileMachine.Computed.mk`](../frontier/ProfileMachine.lean#L31) | §23 |
-| [`Flat.ProfileMachine.Computed`](../frontier/ProfileMachine.lean#L31-L36) | §23 |
-| [`Flat.ProfileMachine.Computed.casesOn`](../frontier/ProfileMachine.lean#L31-L36) | §23 |
-| [`Flat.ProfileMachine.Computed.rec`](../frontier/ProfileMachine.lean#L31-L36) | §23 |
-| [`Flat.ProfileMachine.Computed.recOn`](../frontier/ProfileMachine.lean#L31-L36) | §23 |
+| [`Flat.ProfileMachine.Computed`](../frontier/ProfileMachine.lean#L31-L38) | §23 |
+| [`Flat.ProfileMachine.Computed.casesOn`](../frontier/ProfileMachine.lean#L31-L38) | §23 |
+| [`Flat.ProfileMachine.Computed.rec`](../frontier/ProfileMachine.lean#L31-L38) | §23 |
+| [`Flat.ProfileMachine.Computed.recOn`](../frontier/ProfileMachine.lean#L31-L38) | §23 |
 | [`Flat.ProfileMachine.Computed.words`](../frontier/ProfileMachine.lean#L32) | §23 |
 | [`Flat.ProfileMachine.Computed.initial`](../frontier/ProfileMachine.lean#L33) | §23 |
 | [`Flat.ProfileMachine.Computed.trace`](../frontier/ProfileMachine.lean#L34) | §23 |
-| [`Flat.ProfileMachine.Computed.halt`](../frontier/ProfileMachine.lean#L38-L42) · [statement](../frontier/ProfileMachine.lean#L38-L40) · [proof](../frontier/ProfileMachine.lean#L41-L42) | §23 |
-| [`Flat.ProfileMachine.fail`](../frontier/ProfileMachine.lean#L44-L48) · [statement](../frontier/ProfileMachine.lean#L44-L45) · [proof](../frontier/ProfileMachine.lean#L46-L48) | [profilemachine L13](profilemachine.tex#L13), [profilemachine L26](profilemachine.tex#L26) |
-| [`Flat.ProfileMachine.prefixRun`](../frontier/ProfileMachine.lean#L50-L76) · [statement](../frontier/ProfileMachine.lean#L50-L58) · [proof](../frontier/ProfileMachine.lean#L59-L76) | §23 |
-| [`Flat.ProfileMachine.accept`](../frontier/ProfileMachine.lean#L78-L101) · [statement](../frontier/ProfileMachine.lean#L78-L80) · [proof](../frontier/ProfileMachine.lean#L81-L101) | [profilemachine L13](profilemachine.tex#L13), [profilemachine L26](profilemachine.tex#L26) |
-| [`Flat.ProfileMachine.Post`](../frontier/ProfileMachine.lean#L103-L107) | §23 |
-| [`Flat.ProfileMachine.execute`](../frontier/ProfileMachine.lean#L109-L132) · [statement](../frontier/ProfileMachine.lean#L109-L113) · [proof](../frontier/ProfileMachine.lean#L114-L132) | [profilemachine L13](profilemachine.tex#L13), [profilemachine L26](profilemachine.tex#L26) |
+| [`Flat.ProfileMachine.Computed.halt`](../frontier/ProfileMachine.lean#L40-L44) · [statement](../frontier/ProfileMachine.lean#L40-L42) · [proof](../frontier/ProfileMachine.lean#L43-L44) | §23 |
+| [`Flat.ProfileMachine.fail`](../frontier/ProfileMachine.lean#L46-L51) · [statement](../frontier/ProfileMachine.lean#L46-L47) · [proof](../frontier/ProfileMachine.lean#L48-L51) | [profilemachine L13](profilemachine.tex#L13), [profilemachine L26](profilemachine.tex#L26) |
+| [`Flat.ProfileMachine.prefixRun`](../frontier/ProfileMachine.lean#L53-L79) · [statement](../frontier/ProfileMachine.lean#L53-L61) · [proof](../frontier/ProfileMachine.lean#L62-L79) | §23 |
+| [`Flat.ProfileMachine.accept`](../frontier/ProfileMachine.lean#L81-L109) · [statement](../frontier/ProfileMachine.lean#L81-L83) · [proof](../frontier/ProfileMachine.lean#L84-L109) | [profilemachine L13](profilemachine.tex#L13), [profilemachine L26](profilemachine.tex#L26) |
+| [`Flat.ProfileMachine.Post`](../frontier/ProfileMachine.lean#L111-L115) | §23 |
+| [`Flat.ProfileMachine.execute`](../frontier/ProfileMachine.lean#L117-L140) · [statement](../frontier/ProfileMachine.lean#L117-L121) · [proof](../frontier/ProfileMachine.lean#L122-L140) | [profilemachine L13](profilemachine.tex#L13), [profilemachine L26](profilemachine.tex#L26) |
 
 ### [ProfileCopy](../frontier/ProfileCopy.lean)
 
@@ -12084,19 +12079,19 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.ProfileCopy.arg_values`](../frontier/ProfileCopy.lean#L28-L31) · [statement](../frontier/ProfileCopy.lean#L28-L29) · [proof](../frontier/ProfileCopy.lean#L30-L31) | §23 |
 | [`Flat.ProfileCopy.cost`](../frontier/ProfileCopy.lean#L33-L37) | [profilemachine L44](profilemachine.tex#L44) |
 | [`Flat.ProfileCopy.Prepared.mk`](../frontier/ProfileCopy.lean#L39) | §23 |
-| [`Flat.ProfileCopy.Prepared`](../frontier/ProfileCopy.lean#L39-L44) | §23 |
-| [`Flat.ProfileCopy.Prepared.casesOn`](../frontier/ProfileCopy.lean#L39-L44) | §23 |
-| [`Flat.ProfileCopy.Prepared.rec`](../frontier/ProfileCopy.lean#L39-L44) | §23 |
-| [`Flat.ProfileCopy.Prepared.recOn`](../frontier/ProfileCopy.lean#L39-L44) | §23 |
+| [`Flat.ProfileCopy.Prepared`](../frontier/ProfileCopy.lean#L39-L46) | §23 |
+| [`Flat.ProfileCopy.Prepared.casesOn`](../frontier/ProfileCopy.lean#L39-L46) | §23 |
+| [`Flat.ProfileCopy.Prepared.rec`](../frontier/ProfileCopy.lean#L39-L46) | §23 |
+| [`Flat.ProfileCopy.Prepared.recOn`](../frontier/ProfileCopy.lean#L39-L46) | §23 |
 | [`Flat.ProfileCopy.Prepared.words`](../frontier/ProfileCopy.lean#L40) | §23 |
 | [`Flat.ProfileCopy.Prepared.initial`](../frontier/ProfileCopy.lean#L41) | §23 |
 | [`Flat.ProfileCopy.Prepared.trace`](../frontier/ProfileCopy.lean#L42) | §23 |
-| [`Flat.ProfileCopy.Prepared.halt`](../frontier/ProfileCopy.lean#L46-L50) · [statement](../frontier/ProfileCopy.lean#L46-L48) · [proof](../frontier/ProfileCopy.lean#L49-L50) | [profilemachine L48](profilemachine.tex#L48), [profilemachine L56](profilemachine.tex#L56) |
-| [`Flat.ProfileCopy.bounded`](../frontier/ProfileCopy.lean#L52-L59) · [statement](../frontier/ProfileCopy.lean#L52-L53) · [proof](../frontier/ProfileCopy.lean#L54-L59) | §23 |
-| [`Flat.ProfileCopy.skip`](../frontier/ProfileCopy.lean#L61-L77) · [statement](../frontier/ProfileCopy.lean#L61-L63) · [proof](../frontier/ProfileCopy.lean#L64-L77) | §23 |
-| [`Flat.ProfileCopy.accept`](../frontier/ProfileCopy.lean#L79-L118) · [statement](../frontier/ProfileCopy.lean#L79-L84) · [proof](../frontier/ProfileCopy.lean#L85-L118) | [profilemachine L48](profilemachine.tex#L48), [profilemachine L56](profilemachine.tex#L56) |
-| [`Flat.ProfileCopy.Post`](../frontier/ProfileCopy.lean#L120-L123) | §23 |
-| [`Flat.ProfileCopy.execute`](../frontier/ProfileCopy.lean#L125-L154) · [statement](../frontier/ProfileCopy.lean#L125-L129) · [proof](../frontier/ProfileCopy.lean#L130-L154) | [profilemachine L48](profilemachine.tex#L48), [profilemachine L56](profilemachine.tex#L56) |
+| [`Flat.ProfileCopy.Prepared.halt`](../frontier/ProfileCopy.lean#L48-L52) · [statement](../frontier/ProfileCopy.lean#L48-L50) · [proof](../frontier/ProfileCopy.lean#L51-L52) | [profilemachine L48](profilemachine.tex#L48), [profilemachine L56](profilemachine.tex#L56) |
+| [`Flat.ProfileCopy.bounded`](../frontier/ProfileCopy.lean#L54-L61) · [statement](../frontier/ProfileCopy.lean#L54-L55) · [proof](../frontier/ProfileCopy.lean#L56-L61) | §23 |
+| [`Flat.ProfileCopy.skip`](../frontier/ProfileCopy.lean#L63-L79) · [statement](../frontier/ProfileCopy.lean#L63-L65) · [proof](../frontier/ProfileCopy.lean#L66-L79) | §23 |
+| [`Flat.ProfileCopy.accept`](../frontier/ProfileCopy.lean#L81-L120) · [statement](../frontier/ProfileCopy.lean#L81-L86) · [proof](../frontier/ProfileCopy.lean#L87-L120) | [profilemachine L48](profilemachine.tex#L48), [profilemachine L56](profilemachine.tex#L56) |
+| [`Flat.ProfileCopy.Post`](../frontier/ProfileCopy.lean#L122-L125) | §23 |
+| [`Flat.ProfileCopy.execute`](../frontier/ProfileCopy.lean#L127-L156) · [statement](../frontier/ProfileCopy.lean#L127-L131) · [proof](../frontier/ProfileCopy.lean#L132-L156) | [profilemachine L48](profilemachine.tex#L48), [profilemachine L56](profilemachine.tex#L56) |
 
 ### [TicketCore](../frontier/TicketCore.lean)
 
@@ -12161,44 +12156,56 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.TicketCore.count_args`](../frontier/TicketEnter.lean#L33-L39) · [statement](../frontier/TicketEnter.lean#L33-L35) · [proof](../frontier/TicketEnter.lean#L36-L39) | §23 |
 | [`Flat.TicketCore.begin_run`](../frontier/TicketEnter.lean#L41-L53) · [statement](../frontier/TicketEnter.lean#L41-L44) · [proof](../frontier/TicketEnter.lean#L45-L53) | §23 |
 | [`Flat.TicketCore.onExit`](../frontier/TicketEnter.lean#L55) | §23 |
-| [`Flat.TicketCore.prepare`](../frontier/TicketEnter.lean#L57-L79) · [statement](../frontier/TicketEnter.lean#L57-L61) · [proof](../frontier/TicketEnter.lean#L62-L79) | §23 |
-| [`Flat.TicketCore.open_counter`](../frontier/TicketEnter.lean#L81-L87) · [statement](../frontier/TicketEnter.lean#L81-L85) · [proof](../frontier/TicketEnter.lean#L86-L87) | §23 |
-| [`Flat.TicketCore.close_counter`](../frontier/TicketEnter.lean#L89-L96) · [statement](../frontier/TicketEnter.lean#L89-L91) · [proof](../frontier/TicketEnter.lean#L92-L96) | §23 |
-| [`Flat.TicketCore.return_outer`](../frontier/TicketEnter.lean#L98-L115) · [statement](../frontier/TicketEnter.lean#L98-L100) · [proof](../frontier/TicketEnter.lean#L101-L115) | §23 |
+| [`Flat.TicketCore.prepare`](../frontier/TicketEnter.lean#L57-L80) · [statement](../frontier/TicketEnter.lean#L57-L62) · [proof](../frontier/TicketEnter.lean#L63-L80) | §23 |
+| [`Flat.TicketCore.open_counter`](../frontier/TicketEnter.lean#L82-L88) · [statement](../frontier/TicketEnter.lean#L82-L86) · [proof](../frontier/TicketEnter.lean#L87-L88) | §23 |
+| [`Flat.TicketCore.close_counter`](../frontier/TicketEnter.lean#L90-L97) · [statement](../frontier/TicketEnter.lean#L90-L92) · [proof](../frontier/TicketEnter.lean#L93-L97) | §23 |
+| [`Flat.TicketCore.return_outer`](../frontier/TicketEnter.lean#L99-L116) · [statement](../frontier/TicketEnter.lean#L99-L101) · [proof](../frontier/TicketEnter.lean#L102-L116) | §23 |
 
 ### [TicketWorker](../frontier/TicketWorker.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
 | [`Flat.TicketCore.Held`](../frontier/TicketWorker.lean#L15-L16) | §23 |
-| [`Flat.TicketCore.Walk`](../frontier/TicketWorker.lean#L19-L29) | §23 |
-| [`Flat.TicketCore.Walk.casesOn`](../frontier/TicketWorker.lean#L19-L29) | §23 |
-| [`Flat.TicketCore.Walk.rec`](../frontier/TicketWorker.lean#L19-L29) | §23 |
-| [`Flat.TicketCore.Walk.recOn`](../frontier/TicketWorker.lean#L19-L29) | §23 |
-| [`Flat.TicketCore.Walk.pass`](../frontier/TicketWorker.lean#L21) | §23 |
-| [`Flat.TicketCore.Walk.call`](../frontier/TicketWorker.lean#L22-L26) | §23 |
-| [`Flat.TicketCore.Walk.seq`](../frontier/TicketWorker.lean#L27-L29) | §23 |
-| [`Flat.TicketCore.resume`](../frontier/TicketWorker.lean#L31-L34) · [statement](../frontier/TicketWorker.lean#L31) · [proof](../frontier/TicketWorker.lean#L32-L34) | §23 |
-| [`Flat.TicketCore.Walk.runs`](../frontier/TicketWorker.lean#L36-L41) · [statement](../frontier/TicketWorker.lean#L36-L37) · [proof](../frontier/TicketWorker.lean#L38-L41) | §23 |
-| [`Flat.TicketCore.keep`](../frontier/TicketWorker.lean#L43-L49) · [statement](../frontier/TicketWorker.lean#L43-L44) · [proof](../frontier/TicketWorker.lean#L45-L49) | §23 |
-| [`Flat.TicketCore.inner_walk`](../frontier/TicketWorker.lean#L51-L68) · [statement](../frontier/TicketWorker.lean#L51-L55) · [proof](../frontier/TicketWorker.lean#L56-L68) | [ticketmachine L91](ticketmachine.tex#L91) |
-| [`Flat.TicketCore.Stage`](../frontier/TicketWorker.lean#L70-L83) | §23 |
-| [`Flat.TicketCore.Stage.casesOn`](../frontier/TicketWorker.lean#L70-L83) | §23 |
-| [`Flat.TicketCore.Stage.rec`](../frontier/TicketWorker.lean#L70-L83) | §23 |
-| [`Flat.TicketCore.Stage.recOn`](../frontier/TicketWorker.lean#L70-L83) | §23 |
-| [`Flat.TicketCore.Stage.skip`](../frontier/TicketWorker.lean#L71-L72) | §23 |
-| [`Flat.TicketCore.Stage.visit`](../frontier/TicketWorker.lean#L73-L83) | §23 |
-| [`Flat.TicketCore.stage`](../frontier/TicketWorker.lean#L85-L127) · [statement](../frontier/TicketWorker.lean#L85-L87) · [proof](../frontier/TicketWorker.lean#L88-L127) | §23 |
+| [`Flat.TicketCore.Record.mk`](../frontier/TicketWorker.lean#L19) | §23 |
+| [`Flat.TicketCore.Record`](../frontier/TicketWorker.lean#L19-L25) | [ticketpatch L72](ticketpatch.tex#L72) |
+| [`Flat.TicketCore.Record.casesOn`](../frontier/TicketWorker.lean#L19-L25) | §23 |
+| [`Flat.TicketCore.Record.rec`](../frontier/TicketWorker.lean#L19-L25) | §23 |
+| [`Flat.TicketCore.Record.recOn`](../frontier/TicketWorker.lean#L19-L25) | §23 |
+| [`Flat.TicketCore.Record.height`](../frontier/TicketWorker.lean#L20) | §23 |
+| [`Flat.TicketCore.Record.levels_eq`](../frontier/TicketWorker.lean#L21) | §23 |
+| [`Flat.TicketCore.Record.offset`](../frontier/TicketWorker.lean#L22) | §23 |
+| [`Flat.TicketCore.Record.first`](../frontier/TicketWorker.lean#L23) | §23 |
+| [`Flat.TicketCore.Record.second`](../frontier/TicketWorker.lean#L24) | §23 |
+| [`Flat.TicketCore.Record.rows`](../frontier/TicketWorker.lean#L25) | §23 |
+| [`Flat.TicketCore.Walk`](../frontier/TicketWorker.lean#L28-L38) | §23 |
+| [`Flat.TicketCore.Walk.casesOn`](../frontier/TicketWorker.lean#L28-L38) | §23 |
+| [`Flat.TicketCore.Walk.rec`](../frontier/TicketWorker.lean#L28-L38) | §23 |
+| [`Flat.TicketCore.Walk.recOn`](../frontier/TicketWorker.lean#L28-L38) | §23 |
+| [`Flat.TicketCore.Walk.pass`](../frontier/TicketWorker.lean#L30) | §23 |
+| [`Flat.TicketCore.Walk.call`](../frontier/TicketWorker.lean#L31-L35) | §23 |
+| [`Flat.TicketCore.Walk.seq`](../frontier/TicketWorker.lean#L36-L38) | §23 |
+| [`Flat.TicketCore.resume`](../frontier/TicketWorker.lean#L40-L43) · [statement](../frontier/TicketWorker.lean#L40) · [proof](../frontier/TicketWorker.lean#L41-L43) | §23 |
+| [`Flat.TicketCore.Walk.runs`](../frontier/TicketWorker.lean#L45-L50) · [statement](../frontier/TicketWorker.lean#L45-L46) · [proof](../frontier/TicketWorker.lean#L47-L50) | §23 |
+| [`Flat.TicketCore.keep`](../frontier/TicketWorker.lean#L52-L58) · [statement](../frontier/TicketWorker.lean#L52-L53) · [proof](../frontier/TicketWorker.lean#L54-L58) | §23 |
+| [`Flat.TicketCore.rowKeep`](../frontier/TicketWorker.lean#L60-L66) · [statement](../frontier/TicketWorker.lean#L60-L61) · [proof](../frontier/TicketWorker.lean#L62-L66) | §23 |
+| [`Flat.TicketCore.inner_walk`](../frontier/TicketWorker.lean#L68-L89) · [statement](../frontier/TicketWorker.lean#L68-L76) · [proof](../frontier/TicketWorker.lean#L77-L89) | [ticketmachine L91](ticketmachine.tex#L91), [ticketpatch L84](ticketpatch.tex#L84) |
+| [`Flat.TicketCore.Stage`](../frontier/TicketWorker.lean#L91-L105) | §23 |
+| [`Flat.TicketCore.Stage.casesOn`](../frontier/TicketWorker.lean#L91-L105) | §23 |
+| [`Flat.TicketCore.Stage.rec`](../frontier/TicketWorker.lean#L91-L105) | §23 |
+| [`Flat.TicketCore.Stage.recOn`](../frontier/TicketWorker.lean#L91-L105) | §23 |
+| [`Flat.TicketCore.Stage.skip`](../frontier/TicketWorker.lean#L92-L93) | §23 |
+| [`Flat.TicketCore.Stage.visit`](../frontier/TicketWorker.lean#L94-L105) | §23 |
+| [`Flat.TicketCore.stage`](../frontier/TicketWorker.lean#L107-L157) · [statement](../frontier/TicketWorker.lean#L107-L109) · [proof](../frontier/TicketWorker.lean#L110-L157) | §23 |
 
 ### [TicketWalk](../frontier/TicketWalk.lean)
 
 | Lean declaration | Manuscript |
 |---|---|
 | [`Flat.TicketCore.fee`](../frontier/TicketWalk.lean#L15-L18) | [ticketmachine L129](ticketmachine.tex#L129) |
-| [`Flat.TicketCore.single`](../frontier/TicketWalk.lean#L20-L51) · [statement](../frontier/TicketWalk.lean#L20-L23) · [proof](../frontier/TicketWalk.lean#L24-L51) | §23 |
-| [`Flat.TicketCore.outsideEntry`](../frontier/TicketWalk.lean#L53-L54) | §23 |
-| [`Flat.TicketCore.double`](../frontier/TicketWalk.lean#L56-L74) · [statement](../frontier/TicketWalk.lean#L56-L60) · [proof](../frontier/TicketWalk.lean#L61-L74) | §23 |
-| [`Flat.TicketCore.finish`](../frontier/TicketWalk.lean#L76-L84) · [statement](../frontier/TicketWalk.lean#L76-L79) · [proof](../frontier/TicketWalk.lean#L80-L84) | §23 |
+| [`Flat.TicketCore.single`](../frontier/TicketWalk.lean#L20-L56) · [statement](../frontier/TicketWalk.lean#L20-L23) · [proof](../frontier/TicketWalk.lean#L24-L56) | §23 |
+| [`Flat.TicketCore.outsideEntry`](../frontier/TicketWalk.lean#L58-L59) | §23 |
+| [`Flat.TicketCore.double`](../frontier/TicketWalk.lean#L61-L79) · [statement](../frontier/TicketWalk.lean#L61-L65) · [proof](../frontier/TicketWalk.lean#L66-L79) | §23 |
+| [`Flat.TicketCore.finish`](../frontier/TicketWalk.lean#L81-L89) · [statement](../frontier/TicketWalk.lean#L81-L84) · [proof](../frontier/TicketWalk.lean#L85-L89) | §23 |
 
 ### [TicketController](../frontier/TicketController.lean)
 
@@ -12451,7 +12458,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.LinkTrial.direct`](../frontier/LinkRoute.lean#L21-L27) · [statement](../frontier/LinkRoute.lean#L21-L23) · [proof](../frontier/LinkRoute.lean#L24-L27) | §23 |
 | [`Flat.LinkTrial.forward`](../frontier/LinkRoute.lean#L29-L38) · [statement](../frontier/LinkRoute.lean#L29-L33) · [proof](../frontier/LinkRoute.lean#L34-L38) | §23 |
 | [`Flat.LinkTrial.Responds.mk`](../frontier/LinkRoute.lean#L40) | §23 |
-| [`Flat.LinkTrial.Responds`](../frontier/LinkRoute.lean#L40-L45) | [linktrial L50](linktrial.tex#L50) |
+| [`Flat.LinkTrial.Responds`](../frontier/LinkRoute.lean#L40-L45) | §23 |
 | [`Flat.LinkTrial.Responds.casesOn`](../frontier/LinkRoute.lean#L40-L45) | §23 |
 | [`Flat.LinkTrial.Responds.rec`](../frontier/LinkRoute.lean#L40-L45) | §23 |
 | [`Flat.LinkTrial.Responds.recOn`](../frontier/LinkRoute.lean#L40-L45) | §23 |
@@ -12510,7 +12517,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.LinkTrial.Checked.toTested`](../frontier/LinkExecute.lean#L15-L17) | §23 |
 | [`Flat.LinkTrial.Checked.linked`](../frontier/LinkExecute.lean#L16) | §23 |
 | [`Flat.LinkTrial.execute`](../frontier/LinkExecute.lean#L19-L32) · [statement](../frontier/LinkExecute.lean#L19-L23) · [proof](../frontier/LinkExecute.lean#L24-L32) | [linktrial L15](linktrial.tex#L15), [linktrial L26](linktrial.tex#L26) |
-| [`Flat.LinkTrial.measured`](../frontier/LinkExecute.lean#L34-L39) · [statement](../frontier/LinkExecute.lean#L34-L37) · [proof](../frontier/LinkExecute.lean#L38-L39) | [linktrial L57](linktrial.tex#L57) |
+| [`Flat.LinkTrial.measured`](../frontier/LinkExecute.lean#L34-L39) · [statement](../frontier/LinkExecute.lean#L34-L37) · [proof](../frontier/LinkExecute.lean#L38-L39) | [linktrial L59](linktrial.tex#L59) |
 
 ### [GateGuard](../frontier/GateGuard.lean)
 
@@ -12572,7 +12579,7 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.GateGuard.Decided.halt`](../frontier/GateGuard.lean#L228-L232) · [statement](../frontier/GateGuard.lean#L228-L230) · [proof](../frontier/GateGuard.lean#L231-L232) | [gateguard L12](gateguard.tex#L12), [gateguard L26](gateguard.tex#L26) |
 | [`Flat.GateGuard.cost_le`](../frontier/GateGuard.lean#L234-L237) · [statement](../frontier/GateGuard.lean#L234-L235) · [proof](../frontier/GateGuard.lean#L236-L237) | §23 |
 | [`Flat.GateGuard.guard`](../frontier/GateGuard.lean#L241-L251) · [statement](../frontier/GateGuard.lean#L241-L249) · [proof](../frontier/GateGuard.lean#L250-L251) | [gateguard L12](gateguard.tex#L12), [gateguard L26](gateguard.tex#L26) |
-| [`Flat.GateGuard.charge_le`](../frontier/GateGuard.lean#L253-L267) · [statement](../frontier/GateGuard.lean#L253-L254) · [proof](../frontier/GateGuard.lean#L255-L267) | [gateguard L12](gateguard.tex#L12), [gateguard L26](gateguard.tex#L26) |
+| [`Flat.GateGuard.charge_le`](../frontier/GateGuard.lean#L253-L267) · [statement](../frontier/GateGuard.lean#L253-L254) · [proof](../frontier/GateGuard.lean#L255-L267) | [gateguard L12](gateguard.tex#L12), [gateguard L26](gateguard.tex#L26), [residentisa L94](residentisa.tex#L94) |
 
 ### [TicketStatic](../frontier/TicketStatic.lean)
 
@@ -13435,16 +13442,16 @@ Regenerate this file with `./paper/build.sh`.
 
 | Lean declaration | Manuscript |
 |---|---|
-| [`Flat.LinkTrial.Visits`](../frontier/LinkVisits.lean#L17-L26) | [linktrial L50](linktrial.tex#L50) |
-| [`Flat.LinkTrial.Visits.casesOn`](../frontier/LinkVisits.lean#L17-L26) | §23 |
-| [`Flat.LinkTrial.Visits.rec`](../frontier/LinkVisits.lean#L17-L26) | §23 |
-| [`Flat.LinkTrial.Visits.recOn`](../frontier/LinkVisits.lean#L17-L26) | §23 |
-| [`Flat.LinkTrial.Visits.code`](../frontier/LinkVisits.lean#L19) | §23 |
-| [`Flat.LinkTrial.Visits.call`](../frontier/LinkVisits.lean#L20-L24) | §23 |
-| [`Flat.LinkTrial.Visits.seq`](../frontier/LinkVisits.lean#L25-L26) | §23 |
-| [`Flat.LinkTrial.reply`](../frontier/LinkVisits.lean#L28-L29) | §23 |
-| [`Flat.LinkTrial.Service.out`](../frontier/LinkVisits.lean#L31-L39) · [statement](../frontier/LinkVisits.lean#L31-L34) · [proof](../frontier/LinkVisits.lean#L35-L39) | §23 |
-| [`Flat.LinkTrial.Stage.run`](../frontier/LinkVisits.lean#L41-L54) · [statement](../frontier/LinkVisits.lean#L41-L45) · [proof](../frontier/LinkVisits.lean#L46-L54) | [linktrial L57](linktrial.tex#L57) |
+| [`Flat.LinkTrial.reply`](../frontier/LinkVisits.lean#L15-L16) | [linktrial L50](linktrial.tex#L50) |
+| [`Flat.LinkTrial.Visits`](../frontier/LinkVisits.lean#L20-L28) | [linktrial L50](linktrial.tex#L50) |
+| [`Flat.LinkTrial.Visits.casesOn`](../frontier/LinkVisits.lean#L20-L28) | §23 |
+| [`Flat.LinkTrial.Visits.rec`](../frontier/LinkVisits.lean#L20-L28) | §23 |
+| [`Flat.LinkTrial.Visits.recOn`](../frontier/LinkVisits.lean#L20-L28) | §23 |
+| [`Flat.LinkTrial.Visits.code`](../frontier/LinkVisits.lean#L22) | §23 |
+| [`Flat.LinkTrial.Visits.call`](../frontier/LinkVisits.lean#L23-L26) | §23 |
+| [`Flat.LinkTrial.Visits.seq`](../frontier/LinkVisits.lean#L27-L28) | §23 |
+| [`Flat.LinkTrial.Service.out`](../frontier/LinkVisits.lean#L30-L38) · [statement](../frontier/LinkVisits.lean#L30-L33) · [proof](../frontier/LinkVisits.lean#L34-L38) | §23 |
+| [`Flat.LinkTrial.Stage.run`](../frontier/LinkVisits.lean#L40-L60) · [statement](../frontier/LinkVisits.lean#L40-L44) · [proof](../frontier/LinkVisits.lean#L45-L60) | [linktrial L59](linktrial.tex#L59) |
 
 ### [LinkCycle](../frontier/LinkCycle.lean)
 
@@ -13543,7 +13550,2631 @@ Regenerate this file with `./paper/build.sh`.
 | [`Flat.LinkCarry.beginLoop`](../frontier/LinkEnumeration.lean#L25-L37) · [statement](../frontier/LinkEnumeration.lean#L25-L29) · [proof](../frontier/LinkEnumeration.lean#L30-L37) | [linkcarry L25](linkcarry.tex#L25) |
 | [`Flat.LinkCarry.execute`](../frontier/LinkEnumeration.lean#L40-L64) · [statement](../frontier/LinkEnumeration.lean#L40-L48) · [proof](../frontier/LinkEnumeration.lean#L49-L64) | [linkcarry L12](linkcarry.tex#L12), [linkcarry L21](linkcarry.tex#L21) |
 
-## [24. A complete search on the word RAM](search.tex)
+### [LinkStage](../frontier/LinkStage.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.LinkStage.moveArgs`](../frontier/LinkStage.lean#L16-L17) | §23 |
+| [`Flat.LinkStage.move`](../frontier/LinkStage.lean#L19) | §23 |
+| [`Flat.LinkStage.move_good`](../frontier/LinkStage.lean#L21) · [statement](../frontier/LinkStage.lean#L21) · [proof](../frontier/LinkStage.lean#L21) | §23 |
+| [`Flat.LinkStage.move_run`](../frontier/LinkStage.lean#L23-L51) · [statement](../frontier/LinkStage.lean#L23-L29) · [proof](../frontier/LinkStage.lean#L30-L51) | §23 |
+| [`Flat.LinkStage.isoArgs`](../frontier/LinkStage.lean#L53-L55) | §23 |
+| [`Flat.LinkStage.filter`](../frontier/LinkStage.lean#L57) | §23 |
+| [`Flat.LinkStage.filter_good`](../frontier/LinkStage.lean#L59) · [statement](../frontier/LinkStage.lean#L59) · [proof](../frontier/LinkStage.lean#L59) | §23 |
+| [`Flat.LinkStage.filter_run`](../frontier/LinkStage.lean#L61-L82) · [statement](../frontier/LinkStage.lean#L61-L64) · [proof](../frontier/LinkStage.lean#L65-L82) | §23 |
+
+### [LinkArchive](../frontier/LinkArchive.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.LinkStage.saveArgs`](../frontier/LinkArchive.lean#L16-L17) | §23 |
+| [`Flat.LinkStage.installArgs`](../frontier/LinkArchive.lean#L19-L21) | §23 |
+| [`Flat.LinkStage.restoreArgs`](../frontier/LinkArchive.lean#L23-L24) | §23 |
+| [`Flat.LinkStage.saveCall`](../frontier/LinkArchive.lean#L26) | §23 |
+| [`Flat.LinkStage.install`](../frontier/LinkArchive.lean#L27) | §23 |
+| [`Flat.LinkStage.restore`](../frontier/LinkArchive.lean#L28) | §23 |
+| [`Flat.LinkStage.archive`](../frontier/LinkArchive.lean#L29) | §23 |
+| [`Flat.LinkStage.restore_good`](../frontier/LinkArchive.lean#L31) · [statement](../frontier/LinkArchive.lean#L31) · [proof](../frontier/LinkArchive.lean#L31) | §23 |
+| [`Flat.LinkStage.archive_good`](../frontier/LinkArchive.lean#L33-L35) · [statement](../frontier/LinkArchive.lean#L33) · [proof](../frontier/LinkArchive.lean#L34-L35) | §23 |
+| [`Flat.LinkStage.small`](../frontier/LinkArchive.lean#L37-L38) · [statement](../frontier/LinkArchive.lean#L37) · [proof](../frontier/LinkArchive.lean#L38) | §23 |
+| [`Flat.LinkStage.save_run`](../frontier/LinkArchive.lean#L40-L61) · [statement](../frontier/LinkArchive.lean#L40-L43) · [proof](../frontier/LinkArchive.lean#L44-L61) | §23 |
+| [`Flat.LinkStage.restore_run`](../frontier/LinkArchive.lean#L63-L85) · [statement](../frontier/LinkArchive.lean#L63-L66) · [proof](../frontier/LinkArchive.lean#L67-L85) | §23 |
+| [`Flat.LinkStage.install_run`](../frontier/LinkArchive.lean#L87-L112) · [statement](../frontier/LinkArchive.lean#L87-L91) · [proof](../frontier/LinkArchive.lean#L92-L112) | §23 |
+| [`Flat.LinkStage.cost`](../frontier/LinkArchive.lean#L114-L115) | §23 |
+| [`Flat.LinkStage.archive_run`](../frontier/LinkArchive.lean#L117-L130) · [statement](../frontier/LinkArchive.lean#L117-L120) · [proof](../frontier/LinkArchive.lean#L121-L130) | [residentisa L36](residentisa.tex#L36) |
+| [`Flat.LinkStage.cost_eq`](../frontier/LinkArchive.lean#L132-L134) · [statement](../frontier/LinkArchive.lean#L132-L133) · [proof](../frontier/LinkArchive.lean#L134) | [residentisa L37](residentisa.tex#L37) |
+
+### [LinkPoolEnd](../frontier/LinkPoolEnd.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.LinkStage.clear`](../frontier/LinkPoolEnd.lean#L18) | §23 |
+| [`Flat.LinkStage.output`](../frontier/LinkPoolEnd.lean#L19) | §23 |
+| [`Flat.LinkStage.finish`](../frontier/LinkPoolEnd.lean#L20) | §23 |
+| [`Flat.LinkStage.finish_good`](../frontier/LinkPoolEnd.lean#L22-L25) · [statement](../frontier/LinkPoolEnd.lean#L22) · [proof](../frontier/LinkPoolEnd.lean#L23-L25) | §23 |
+| [`Flat.LinkStage.finish_run`](../frontier/LinkPoolEnd.lean#L27-L48) · [statement](../frontier/LinkPoolEnd.lean#L27-L30) · [proof](../frontier/LinkPoolEnd.lean#L31-L48) | §23 |
+
+### [ResidentISA](../frontier/ResidentISA.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.ResidentISA.saved`](../frontier/ResidentISA.lean#L18) | §23 |
+| [`Flat.ResidentISA.Keep`](../frontier/ResidentISA.lean#L19) | §23 |
+| [`Flat.ResidentISA.Keep.trans`](../frontier/ResidentISA.lean#L21-L22) · [statement](../frontier/ResidentISA.lean#L21) · [proof](../frontier/ResidentISA.lean#L22) | §23 |
+| [`Flat.ResidentISA.Header.mk`](../frontier/ResidentISA.lean#L24) | §23 |
+| [`Flat.ResidentISA.Header`](../frontier/ResidentISA.lean#L24-L29) | §23 |
+| [`Flat.ResidentISA.Header.casesOn`](../frontier/ResidentISA.lean#L24-L29) | §23 |
+| [`Flat.ResidentISA.Header.rec`](../frontier/ResidentISA.lean#L24-L29) | §23 |
+| [`Flat.ResidentISA.Header.recOn`](../frontier/ResidentISA.lean#L24-L29) | §23 |
+| [`Flat.ResidentISA.Header.volume`](../frontier/ResidentISA.lean#L25) | §23 |
+| [`Flat.ResidentISA.Header.vertices`](../frontier/ResidentISA.lean#L26) | §23 |
+| [`Flat.ResidentISA.Header.arcs`](../frontier/ResidentISA.lean#L27) | §23 |
+| [`Flat.ResidentISA.Header.exponent`](../frontier/ResidentISA.lean#L28) | §23 |
+| [`Flat.ResidentISA.Header.ctrl`](../frontier/ResidentISA.lean#L29) | §23 |
+| [`Flat.ResidentISA.Header.frame`](../frontier/ResidentISA.lean#L31-L34) · [statement](../frontier/ResidentISA.lean#L31) · [proof](../frontier/ResidentISA.lean#L32-L34) | §23 |
+| [`Flat.ResidentISA.workerArgs`](../frontier/ResidentISA.lean#L36-L40) | §23 |
+| [`Flat.ResidentISA.load`](../frontier/ResidentISA.lean#L42-L43) | §23 |
+| [`Flat.ResidentISA.worker`](../frontier/ResidentISA.lean#L45-L46) | §23 |
+| [`Flat.ResidentISA.worker_good`](../frontier/ResidentISA.lean#L48-L49) · [statement](../frontier/ResidentISA.lean#L48-L49) · [proof](../frontier/ResidentISA.lean#L49) | §23 |
+| [`Flat.ResidentISA.Header.init`](../frontier/ResidentISA.lean#L52-L67) · [statement](../frontier/ResidentISA.lean#L52-L55) · [proof](../frontier/ResidentISA.lean#L56-L67) | §23 |
+| [`Flat.ResidentISA.worker_run`](../frontier/ResidentISA.lean#L69-L79) · [statement](../frontier/ResidentISA.lean#L69-L73) · [proof](../frontier/ResidentISA.lean#L74-L79) | §23 |
+| [`Flat.ResidentISA.archive`](../frontier/ResidentISA.lean#L81) | §23 |
+| [`Flat.ResidentISA.restore`](../frontier/ResidentISA.lean#L82) | §23 |
+| [`Flat.ResidentISA.reject`](../frontier/ResidentISA.lean#L83) | §23 |
+| [`Flat.ResidentISA.archive_good`](../frontier/ResidentISA.lean#L85) · [statement](../frontier/ResidentISA.lean#L85) · [proof](../frontier/ResidentISA.lean#L85) | §23 |
+| [`Flat.ResidentISA.restore_good`](../frontier/ResidentISA.lean#L86) · [statement](../frontier/ResidentISA.lean#L86) · [proof](../frontier/ResidentISA.lean#L86) | §23 |
+| [`Flat.ResidentISA.reject_good`](../frontier/ResidentISA.lean#L87) · [statement](../frontier/ResidentISA.lean#L87) · [proof](../frontier/ResidentISA.lean#L87) | §23 |
+
+### [ResidentISAFrame](../frontier/ResidentISAFrame.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.ResidentISA.archive_run`](../frontier/ResidentISAFrame.lean#L14-L23) · [statement](../frontier/ResidentISAFrame.lean#L14-L18) · [proof](../frontier/ResidentISAFrame.lean#L19-L23) | [residentisa L15](residentisa.tex#L15), [residentisa L27](residentisa.tex#L27) |
+| [`Flat.ResidentISA.restore_run`](../frontier/ResidentISAFrame.lean#L25-L33) · [statement](../frontier/ResidentISAFrame.lean#L25-L28) · [proof](../frontier/ResidentISAFrame.lean#L29-L33) | [residentisa L15](residentisa.tex#L15), [residentisa L27](residentisa.tex#L27) |
+| [`Flat.ResidentISA.returned`](../frontier/ResidentISAFrame.lean#L35-L44) · [statement](../frontier/ResidentISAFrame.lean#L35-L40) · [proof](../frontier/ResidentISAFrame.lean#L41-L44) | §23 |
+
+### [ResidentISAGuard](../frontier/ResidentISAGuard.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.ResidentISA.Request.mk`](../frontier/ResidentISAGuard.lean#L14) | §23 |
+| [`Flat.ResidentISA.Request`](../frontier/ResidentISAGuard.lean#L14-L20) | §23 |
+| [`Flat.ResidentISA.Request.casesOn`](../frontier/ResidentISAGuard.lean#L14-L20) | §23 |
+| [`Flat.ResidentISA.Request.rec`](../frontier/ResidentISAGuard.lean#L14-L20) | §23 |
+| [`Flat.ResidentISA.Request.recOn`](../frontier/ResidentISAGuard.lean#L14-L20) | §23 |
+| [`Flat.ResidentISA.Request.toHeader`](../frontier/ResidentISAGuard.lean#L15-L20) | §23 |
+| [`Flat.ResidentISA.Request.terminals`](../frontier/ResidentISAGuard.lean#L16) | §23 |
+| [`Flat.ResidentISA.Request.budget`](../frontier/ResidentISAGuard.lean#L17) | §23 |
+| [`Flat.ResidentISA.Request.depth`](../frontier/ResidentISAGuard.lean#L18) | §23 |
+| [`Flat.ResidentISA.Request.target`](../frontier/ResidentISAGuard.lean#L19) | §23 |
+| [`Flat.ResidentISA.Request.ticket`](../frontier/ResidentISAGuard.lean#L20) | §23 |
+| [`Flat.ResidentISA.Request.frame`](../frontier/ResidentISAGuard.lean#L22-L28) · [statement](../frontier/ResidentISAGuard.lean#L22-L23) · [proof](../frontier/ResidentISAGuard.lean#L24-L28) | §23 |
+| [`Flat.ResidentISA.guardArgs`](../frontier/ResidentISAGuard.lean#L30-L34) | §23 |
+| [`Flat.ResidentISA.guard`](../frontier/ResidentISAGuard.lean#L36) | §23 |
+| [`Flat.ResidentISA.guard_good`](../frontier/ResidentISAGuard.lean#L38) · [statement](../frontier/ResidentISAGuard.lean#L38) · [proof](../frontier/ResidentISAGuard.lean#L38) | §23 |
+| [`Flat.ResidentISA.guard_run`](../frontier/ResidentISAGuard.lean#L41-L69) · [statement](../frontier/ResidentISAGuard.lean#L41-L47) · [proof](../frontier/ResidentISAGuard.lean#L48-L69) | §23 |
+
+### [ResidentISATrial](../frontier/ResidentISATrial.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.ResidentISA.selectArgs`](../frontier/ResidentISATrial.lean#L11-L13) | §23 |
+| [`Flat.ResidentISA.choose`](../frontier/ResidentISATrial.lean#L15) | §23 |
+| [`Flat.ResidentISA.choose_good`](../frontier/ResidentISATrial.lean#L17) · [statement](../frontier/ResidentISATrial.lean#L17) · [proof](../frontier/ResidentISATrial.lean#L17) | §23 |
+| [`Flat.ResidentISA.choose_start`](../frontier/ResidentISATrial.lean#L22-L36) · [statement](../frontier/ResidentISATrial.lean#L22-L26) · [proof](../frontier/ResidentISATrial.lean#L27-L36) | §23 |
+| [`Flat.ResidentISA.choose_run`](../frontier/ResidentISATrial.lean#L40-L65) · [statement](../frontier/ResidentISATrial.lean#L40-L47) · [proof](../frontier/ResidentISATrial.lean#L48-L65) | §23 |
+
+### [ResidentISAGate](../frontier/ResidentISAGate.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.ResidentISA.accept`](../frontier/ResidentISAGate.lean#L11) | §23 |
+| [`Flat.ResidentISA.gate`](../frontier/ResidentISAGate.lean#L12) | §23 |
+| [`Flat.ResidentISA.gate_good`](../frontier/ResidentISAGate.lean#L14-L16) · [statement](../frontier/ResidentISAGate.lean#L14) · [proof](../frontier/ResidentISAGate.lean#L15-L16) | §23 |
+| [`Flat.ResidentISA.gateBill`](../frontier/ResidentISAGate.lean#L21-L26) | §23 |
+| [`Flat.ResidentISA.gateBill_le`](../frontier/ResidentISAGate.lean#L28-L35) · [statement](../frontier/ResidentISAGate.lean#L28-L29) · [proof](../frontier/ResidentISAGate.lean#L30-L35) | §23 |
+| [`Flat.ResidentISA.gate_run`](../frontier/ResidentISAGate.lean#L37-L74) · [statement](../frontier/ResidentISAGate.lean#L37-L43) · [proof](../frontier/ResidentISAGate.lean#L44-L74) | [residentisa L80](residentisa.tex#L80) |
+
+### [ResidentISACut](../frontier/ResidentISACut.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.ResidentISA.CutRequest.mk`](../frontier/ResidentISACut.lean#L11) | §23 |
+| [`Flat.ResidentISA.CutRequest`](../frontier/ResidentISACut.lean#L11-L14) | §23 |
+| [`Flat.ResidentISA.CutRequest.casesOn`](../frontier/ResidentISACut.lean#L11-L14) | §23 |
+| [`Flat.ResidentISA.CutRequest.rec`](../frontier/ResidentISACut.lean#L11-L14) | §23 |
+| [`Flat.ResidentISA.CutRequest.recOn`](../frontier/ResidentISACut.lean#L11-L14) | §23 |
+| [`Flat.ResidentISA.CutRequest.toHeader`](../frontier/ResidentISACut.lean#L12-L14) | §23 |
+| [`Flat.ResidentISA.CutRequest.budget`](../frontier/ResidentISACut.lean#L13) | §23 |
+| [`Flat.ResidentISA.CutRequest.ticket`](../frontier/ResidentISACut.lean#L14) | §23 |
+| [`Flat.ResidentISA.pathArgs`](../frontier/ResidentISACut.lean#L16-L19) | §23 |
+| [`Flat.ResidentISA.path`](../frontier/ResidentISACut.lean#L21) | §23 |
+| [`Flat.ResidentISA.path_good`](../frontier/ResidentISACut.lean#L23) · [statement](../frontier/ResidentISACut.lean#L23) · [proof](../frontier/ResidentISACut.lean#L23) | §23 |
+| [`Flat.ResidentISA.CutRequest.frame`](../frontier/ResidentISACut.lean#L28-L31) · [statement](../frontier/ResidentISACut.lean#L28-L29) · [proof](../frontier/ResidentISACut.lean#L30-L31) | §23 |
+| [`Flat.ResidentISA.path_start`](../frontier/ResidentISACut.lean#L34-L49) · [statement](../frontier/ResidentISACut.lean#L34-L38) · [proof](../frontier/ResidentISACut.lean#L39-L49) | §23 |
+| [`Flat.ResidentISA.path_run`](../frontier/ResidentISACut.lean#L53-L80) · [statement](../frontier/ResidentISACut.lean#L53-L62) · [proof](../frontier/ResidentISACut.lean#L63-L80) | §23 |
+
+### [ResidentISAPool](../frontier/ResidentISAPool.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.ResidentISA.clearFlag`](../frontier/ResidentISAPool.lean#L11) | §23 |
+| [`Flat.ResidentISA.returnCut`](../frontier/ResidentISAPool.lean#L13-L15) | §23 |
+| [`Flat.ResidentISA.cut`](../frontier/ResidentISAPool.lean#L17) | §23 |
+| [`Flat.ResidentISA.returnCut_good`](../frontier/ResidentISAPool.lean#L19-L21) · [statement](../frontier/ResidentISAPool.lean#L19) · [proof](../frontier/ResidentISAPool.lean#L20-L21) | §23 |
+| [`Flat.ResidentISA.cut_good`](../frontier/ResidentISAPool.lean#L23-L24) · [statement](../frontier/ResidentISAPool.lean#L23) · [proof](../frontier/ResidentISAPool.lean#L24) | §23 |
+| [`Flat.ResidentISA.finish_run`](../frontier/ResidentISAPool.lean#L29-L57) · [statement](../frontier/ResidentISAPool.lean#L29-L35) · [proof](../frontier/ResidentISAPool.lean#L36-L57) | §23 |
+| [`Flat.ResidentISA.cut_run`](../frontier/ResidentISAPool.lean#L61-L83) · [statement](../frontier/ResidentISAPool.lean#L61-L67) · [proof](../frontier/ResidentISAPool.lean#L68-L83) | [residentisa L68](residentisa.tex#L68) |
+
+### [ResidentISARun](../frontier/ResidentISARun.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.ResidentISA.block`](../frontier/ResidentISARun.lean#L11-L12) | §23 |
+| [`Flat.ResidentISA.program`](../frontier/ResidentISARun.lean#L14) | [residentisa L3](residentisa.tex#L3) |
+| [`Flat.ResidentISA.good`](../frontier/ResidentISARun.lean#L16-L21) · [statement](../frontier/ResidentISARun.lean#L16) · [proof](../frontier/ResidentISARun.lean#L17-L21) | §23 |
+| [`Flat.ResidentISA.fixed`](../frontier/ResidentISARun.lean#L23) · [statement](../frontier/ResidentISARun.lean#L23) · [proof](../frontier/ResidentISARun.lean#L23) | §23 |
+| [`Flat.ResidentISA.Run.mk`](../frontier/ResidentISARun.lean#L28) | §23 |
+| [`Flat.ResidentISA.Run`](../frontier/ResidentISARun.lean#L28-L32) | §23 |
+| [`Flat.ResidentISA.Run.casesOn`](../frontier/ResidentISARun.lean#L28-L32) | §23 |
+| [`Flat.ResidentISA.Run.rec`](../frontier/ResidentISARun.lean#L28-L32) | §23 |
+| [`Flat.ResidentISA.Run.recOn`](../frontier/ResidentISARun.lean#L28-L32) | §23 |
+| [`Flat.ResidentISA.Run.trace`](../frontier/ResidentISARun.lean#L29) | §23 |
+| [`Flat.ResidentISA.Run.stop`](../frontier/ResidentISARun.lean#L30) | §23 |
+| [`Flat.ResidentISA.Run.flag`](../frontier/ResidentISARun.lean#L31) | §23 |
+| [`Flat.ResidentISA.Run.frame`](../frontier/ResidentISARun.lean#L32) | §23 |
+| [`Flat.ResidentISA.Run.runs`](../frontier/ResidentISARun.lean#L34-L37) · [statement](../frontier/ResidentISARun.lean#L34-L35) · [proof](../frontier/ResidentISARun.lean#L36-L37) | §23 |
+| [`Flat.ResidentISA.Run.halt`](../frontier/ResidentISARun.lean#L39-L41) · [statement](../frontier/ResidentISARun.lean#L39-L40) · [proof](../frontier/ResidentISARun.lean#L41) | §23 |
+| [`Flat.ResidentISA.close`](../frontier/ResidentISARun.lean#L43-L54) · [statement](../frontier/ResidentISARun.lean#L43-L44) · [proof](../frontier/ResidentISARun.lean#L45-L54) | §23 |
+| [`Flat.ResidentISA.traceChoice`](../frontier/ResidentISARun.lean#L58-L68) · [statement](../frontier/ResidentISARun.lean#L58-L64) · [proof](../frontier/ResidentISARun.lean#L65-L68) | §23 |
+| [`Flat.ResidentISA.chooseCut`](../frontier/ResidentISARun.lean#L70-L80) · [statement](../frontier/ResidentISARun.lean#L70-L76) · [proof](../frontier/ResidentISARun.lean#L77-L80) | §23 |
+
+### [ResidentISASolve](../frontier/ResidentISASolve.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.ResidentISA.initial`](../frontier/ResidentISASolve.lean#L13-L17) | [residentisa L3](residentisa.tex#L3) |
+| [`Flat.ResidentISA.bounded`](../frontier/ResidentISASolve.lean#L20-L45) · [statement](../frontier/ResidentISASolve.lean#L20-L23) · [proof](../frontier/ResidentISASolve.lean#L24-L45) | §23 |
+| [`Flat.ResidentISA.solveGate`](../frontier/ResidentISASolve.lean#L49-L67) · [statement](../frontier/ResidentISASolve.lean#L49-L56) · [proof](../frontier/ResidentISASolve.lean#L57-L67) | [residentisa L47](residentisa.tex#L47), [residentisa L60](residentisa.tex#L60) |
+| [`Flat.ResidentISA.solveCut`](../frontier/ResidentISASolve.lean#L69-L85) · [statement](../frontier/ResidentISASolve.lean#L69-L77) · [proof](../frontier/ResidentISASolve.lean#L78-L85) | [residentisa L47](residentisa.tex#L47), [residentisa L60](residentisa.tex#L60) |
+
+### [WalkISAGate](../frontier/WalkISAGate.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Applied.mk`](../frontier/WalkISAGate.lean#L18) | §23 |
+| [`Flat.WalkISA.Applied`](../frontier/WalkISAGate.lean#L18-L22) | [walkisagraph L68](walkisagraph.tex#L68) |
+| [`Flat.WalkISA.Applied.casesOn`](../frontier/WalkISAGate.lean#L18-L22) | §23 |
+| [`Flat.WalkISA.Applied.rec`](../frontier/WalkISAGate.lean#L18-L22) | §23 |
+| [`Flat.WalkISA.Applied.recOn`](../frontier/WalkISAGate.lean#L18-L22) | §23 |
+| [`Flat.WalkISA.Applied.toStage`](../frontier/WalkISAGate.lean#L20-L22) | §23 |
+| [`Flat.WalkISA.Applied.calls`](../frontier/WalkISAGate.lean#L21) | §23 |
+| [`Flat.WalkISA.apply`](../frontier/WalkISAGate.lean#L24-L53) · [statement](../frontier/WalkISAGate.lean#L24-L29) · [proof](../frontier/WalkISAGate.lean#L30-L53) | §23 |
+| [`Flat.WalkISA.gate_run`](../frontier/WalkISAGate.lean#L55-L73) · [statement](../frontier/WalkISAGate.lean#L55-L60) · [proof](../frontier/WalkISAGate.lean#L61-L73) | §23 |
+| [`Flat.WalkISA.clear`](../frontier/WalkISAGate.lean#L76) | §23 |
+| [`Flat.WalkISA.clear_good`](../frontier/WalkISAGate.lean#L78-L79) · [statement](../frontier/WalkISAGate.lean#L78) · [proof](../frontier/WalkISAGate.lean#L79) | §23 |
+| [`Flat.WalkISA.clear_run`](../frontier/WalkISAGate.lean#L82-L94) · [statement](../frontier/WalkISAGate.lean#L82-L85) · [proof](../frontier/WalkISAGate.lean#L86-L94) | §23 |
+
+### [WalkISAFrame](../frontier/WalkISAFrame.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Run.mk`](../frontier/WalkISAFrame.lean#L15) | §23 |
+| [`Flat.WalkISA.Run`](../frontier/WalkISAFrame.lean#L15-L17) | [walkisagraph L37](walkisagraph.tex#L37) |
+| [`Flat.WalkISA.Run.casesOn`](../frontier/WalkISAFrame.lean#L15-L17) | §23 |
+| [`Flat.WalkISA.Run.rec`](../frontier/WalkISAFrame.lean#L15-L17) | §23 |
+| [`Flat.WalkISA.Run.recOn`](../frontier/WalkISAFrame.lean#L15-L17) | §23 |
+| [`Flat.WalkISA.Run.trace`](../frontier/WalkISAFrame.lean#L16) | §23 |
+| [`Flat.WalkISA.Run.frame`](../frontier/WalkISAFrame.lean#L17) | §23 |
+| [`Flat.WalkISA.Run.seq`](../frontier/WalkISAFrame.lean#L19-L20) · [statement](../frontier/WalkISAFrame.lean#L19-L20) · [proof](../frontier/WalkISAFrame.lean#L20) | §23 |
+| [`Flat.WalkISA.Run.bounded`](../frontier/WalkISAFrame.lean#L22-L23) · [statement](../frontier/WalkISAFrame.lean#L22) · [proof](../frontier/WalkISAFrame.lean#L23) | §23 |
+| [`Flat.WalkISA.On`](../frontier/WalkISAFrame.lean#L25-L27) | [walkisagraph L37](walkisagraph.tex#L37) |
+| [`Flat.WalkISA.On.seq`](../frontier/WalkISAFrame.lean#L29-L33) · [statement](../frontier/WalkISAFrame.lean#L29) · [proof](../frontier/WalkISAFrame.lean#L30-L33) | §23 |
+| [`Flat.WalkISA.employ`](../frontier/WalkISAFrame.lean#L35-L43) · [statement](../frontier/WalkISAFrame.lean#L35-L38) · [proof](../frontier/WalkISAFrame.lean#L39-L43) | [walkisagraph L60](walkisagraph.tex#L60) |
+| [`Flat.WalkISA.copy`](../frontier/WalkISAFrame.lean#L45) | §23 |
+| [`Flat.WalkISA.copy_good`](../frontier/WalkISAFrame.lean#L47-L48) · [statement](../frontier/WalkISAFrame.lean#L47) · [proof](../frontier/WalkISAFrame.lean#L48) | §23 |
+| [`Flat.WalkISA.transfer`](../frontier/WalkISAFrame.lean#L50) | §23 |
+| [`Flat.WalkISA.move`](../frontier/WalkISAFrame.lean#L52-L61) · [statement](../frontier/WalkISAFrame.lean#L52-L56) · [proof](../frontier/WalkISAFrame.lean#L57-L61) | §23 |
+| [`Flat.WalkISA.prime`](../frontier/WalkISAFrame.lean#L63) | §23 |
+| [`Flat.WalkISA.primeTime`](../frontier/WalkISAFrame.lean#L64) | §23 |
+| [`Flat.WalkISA.prime_good`](../frontier/WalkISAFrame.lean#L66) · [statement](../frontier/WalkISAFrame.lean#L66) · [proof](../frontier/WalkISAFrame.lean#L66) | §23 |
+| [`Flat.WalkISA.reset`](../frontier/WalkISAFrame.lean#L68-L75) · [statement](../frontier/WalkISAFrame.lean#L68-L70) · [proof](../frontier/WalkISAFrame.lean#L71-L75) | §23 |
+| [`Flat.WalkISA.gate`](../frontier/WalkISAFrame.lean#L77) | §23 |
+| [`Flat.WalkISA.gateTime`](../frontier/WalkISAFrame.lean#L78) | §23 |
+| [`Flat.WalkISA.gate_good`](../frontier/WalkISAFrame.lean#L80-L81) · [statement](../frontier/WalkISAFrame.lean#L80) · [proof](../frontier/WalkISAFrame.lean#L81) | §23 |
+| [`Flat.WalkISA.mask`](../frontier/WalkISAFrame.lean#L83-L93) · [statement](../frontier/WalkISAFrame.lean#L83-L88) · [proof](../frontier/WalkISAFrame.lean#L89-L93) | §23 |
+
+### [WalkISAState](../frontier/WalkISAState.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.start`](../frontier/WalkISAState.lean#L15) | §23 |
+| [`Flat.WalkISA.finish`](../frontier/WalkISAState.lean#L16) | §23 |
+| [`Flat.WalkISA.retire`](../frontier/WalkISAState.lean#L17-L20) | §23 |
+| [`Flat.WalkISA.retireTime`](../frontier/WalkISAState.lean#L22) | §23 |
+| [`Flat.WalkISA.start_good`](../frontier/WalkISAState.lean#L24) · [statement](../frontier/WalkISAState.lean#L24) · [proof](../frontier/WalkISAState.lean#L24) | §23 |
+| [`Flat.WalkISA.finish_good`](../frontier/WalkISAState.lean#L25) · [statement](../frontier/WalkISAState.lean#L25) · [proof](../frontier/WalkISAState.lean#L25) | §23 |
+| [`Flat.WalkISA.retire_good`](../frontier/WalkISAState.lean#L26-L27) · [statement](../frontier/WalkISAState.lean#L26) · [proof](../frontier/WalkISAState.lean#L27) | §23 |
+| [`Flat.WalkISA.start_run`](../frontier/WalkISAState.lean#L29-L33) · [statement](../frontier/WalkISAState.lean#L29-L30) · [proof](../frontier/WalkISAState.lean#L31-L33) | [walkisagraph L40](walkisagraph.tex#L40), [walkisagraph L57](walkisagraph.tex#L57) |
+| [`Flat.WalkISA.finish_run`](../frontier/WalkISAState.lean#L35-L40) · [statement](../frontier/WalkISAState.lean#L35-L36) · [proof](../frontier/WalkISAState.lean#L37-L40) | [walkisagraph L40](walkisagraph.tex#L40), [walkisagraph L57](walkisagraph.tex#L57) |
+| [`Flat.WalkISA.update`](../frontier/WalkISAState.lean#L44-L88) · [statement](../frontier/WalkISAState.lean#L44-L47) · [proof](../frontier/WalkISAState.lean#L48-L88) | [walkisagraph L40](walkisagraph.tex#L40), [walkisagraph L57](walkisagraph.tex#L57) |
+
+### [WalkISAThin](../frontier/WalkISAThin.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.loadList`](../frontier/WalkISAThin.lean#L20-L21) | §23 |
+| [`Flat.WalkISA.loadList_good`](../frontier/WalkISAThin.lean#L23-L24) · [statement](../frontier/WalkISAThin.lean#L23) · [proof](../frontier/WalkISAThin.lean#L24) | §23 |
+| [`Flat.WalkISA.loadList_run`](../frontier/WalkISAThin.lean#L26-L47) · [statement](../frontier/WalkISAThin.lean#L26-L29) · [proof](../frontier/WalkISAThin.lean#L30-L47) | §23 |
+| [`Flat.WalkISA.countArgs`](../frontier/WalkISAThin.lean#L56-L61) | §23 |
+| [`Flat.WalkISA.count`](../frontier/WalkISAThin.lean#L63-L64) | §23 |
+| [`Flat.WalkISA.count_good`](../frontier/WalkISAThin.lean#L66) · [statement](../frontier/WalkISAThin.lean#L66) · [proof](../frontier/WalkISAThin.lean#L66) | §23 |
+| [`Flat.WalkISA.count_run`](../frontier/WalkISAThin.lean#L69-L96) · [statement](../frontier/WalkISAThin.lean#L69-L73) · [proof](../frontier/WalkISAThin.lean#L74-L96) | §23 |
+| [`Flat.WalkISA.thin`](../frontier/WalkISAThin.lean#L98) | §23 |
+| [`Flat.WalkISA.thin_good`](../frontier/WalkISAThin.lean#L100-L101) · [statement](../frontier/WalkISAThin.lean#L100) · [proof](../frontier/WalkISAThin.lean#L101) | §23 |
+| [`Flat.WalkISA.thin_run`](../frontier/WalkISAThin.lean#L103-L123) · [statement](../frontier/WalkISAThin.lean#L103-L108) · [proof](../frontier/WalkISAThin.lean#L109-L123) | [walkisagraph L108](walkisagraph.tex#L108) |
+
+### [WalkISAShade](../frontier/WalkISAShade.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.tintArgs`](../frontier/WalkISAShade.lean#L15-L20) | §23 |
+| [`Flat.WalkISA.tint`](../frontier/WalkISAShade.lean#L22-L23) | §23 |
+| [`Flat.WalkISA.tint_good`](../frontier/WalkISAShade.lean#L25-L26) · [statement](../frontier/WalkISAShade.lean#L25) · [proof](../frontier/WalkISAShade.lean#L26) | §23 |
+| [`Flat.WalkISA.Paint.mk`](../frontier/WalkISAShade.lean#L28) | §23 |
+| [`Flat.WalkISA.Paint`](../frontier/WalkISAShade.lean#L28-L31) | §23 |
+| [`Flat.WalkISA.Paint.casesOn`](../frontier/WalkISAShade.lean#L28-L31) | §23 |
+| [`Flat.WalkISA.Paint.rec`](../frontier/WalkISAShade.lean#L28-L31) | §23 |
+| [`Flat.WalkISA.Paint.recOn`](../frontier/WalkISAShade.lean#L28-L31) | §23 |
+| [`Flat.WalkISA.Paint.toHeader`](../frontier/WalkISAShade.lean#L28-L31) | §23 |
+| [`Flat.WalkISA.Paint.lev`](../frontier/WalkISAShade.lean#L29) | §23 |
+| [`Flat.WalkISA.Paint.size`](../frontier/WalkISAShade.lean#L30) | §23 |
+| [`Flat.WalkISA.Paint.first`](../frontier/WalkISAShade.lean#L31) | §23 |
+| [`Flat.WalkISA.brush`](../frontier/WalkISAShade.lean#L33-L34) | §23 |
+| [`Flat.WalkISA.tint_run`](../frontier/WalkISAShade.lean#L37-L77) · [statement](../frontier/WalkISAShade.lean#L37-L44) · [proof](../frontier/WalkISAShade.lean#L45-L77) | §23 |
+
+### [WalkISAJobs](../frontier/WalkISAJobs.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.write`](../frontier/WalkISAJobs.lean#L17-L20) | §23 |
+| [`Flat.WalkISA.write_good`](../frontier/WalkISAJobs.lean#L22-L25) · [statement](../frontier/WalkISAJobs.lean#L22) · [proof](../frontier/WalkISAJobs.lean#L23-L25) | §23 |
+| [`Flat.WalkISA.feed`](../frontier/WalkISAJobs.lean#L27-L29) | §23 |
+| [`Flat.WalkISA.feed_good`](../frontier/WalkISAJobs.lean#L31-L32) · [statement](../frontier/WalkISAJobs.lean#L31) · [proof](../frontier/WalkISAJobs.lean#L32) | §23 |
+| [`Flat.WalkISA.put`](../frontier/WalkISAJobs.lean#L34) | §23 |
+| [`Flat.WalkISA.write_run`](../frontier/WalkISAJobs.lean#L36-L38) · [statement](../frontier/WalkISAJobs.lean#L36) · [proof](../frontier/WalkISAJobs.lean#L37-L38) | §23 |
+| [`Flat.WalkISA.feed_run`](../frontier/WalkISAJobs.lean#L40-L56) · [statement](../frontier/WalkISAJobs.lean#L40-L42) · [proof](../frontier/WalkISAJobs.lean#L43-L56) | §23 |
+| [`Flat.WalkISA.activate`](../frontier/WalkISAJobs.lean#L58-L59) | §23 |
+| [`Flat.WalkISA.Kind`](../frontier/WalkISAJobs.lean#L61-L64) | §23 |
+| [`Flat.WalkISA.Kind.casesOn`](../frontier/WalkISAJobs.lean#L61-L64) | §23 |
+| [`Flat.WalkISA.Kind.ctorElim`](../frontier/WalkISAJobs.lean#L61-L64) | §23 |
+| [`Flat.WalkISA.Kind.noConfusion`](../frontier/WalkISAJobs.lean#L61-L64) | §23 |
+| [`Flat.WalkISA.Kind.rec`](../frontier/WalkISAJobs.lean#L61-L64) | §23 |
+| [`Flat.WalkISA.Kind.recOn`](../frontier/WalkISAJobs.lean#L61-L64) | §23 |
+| [`Flat.WalkISA.Kind.choose`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.choose.elim`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.init`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.init.elim`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.inner`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.inner.elim`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.label`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.label.elim`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.nested`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.nested.elim`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.plain`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.plain.elim`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.root`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.root.elim`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.take`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.take.elim`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.thinNext`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.thinNext.elim`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.thinRoot`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.thinRoot.elim`](../frontier/WalkISAJobs.lean#L62) | §23 |
+| [`Flat.WalkISA.Kind.color`](../frontier/WalkISAJobs.lean#L63) | §23 |
+| [`Flat.WalkISA.Kind.color.elim`](../frontier/WalkISAJobs.lean#L63) | §23 |
+| [`Flat.WalkISA.Kind.done`](../frontier/WalkISAJobs.lean#L63) | §23 |
+| [`Flat.WalkISA.Kind.done.elim`](../frontier/WalkISAJobs.lean#L63) | §23 |
+| [`Flat.WalkISA.Kind.remove`](../frontier/WalkISAJobs.lean#L63) | §23 |
+| [`Flat.WalkISA.Kind.remove.elim`](../frontier/WalkISAJobs.lean#L63) | §23 |
+| [`Flat.WalkISA.instDecidableEqKind`](../frontier/WalkISAJobs.lean#L64) | §23 |
+| [`Flat.WalkISA.Kind.block`](../frontier/WalkISAJobs.lean#L66-L79) | [walkisagraph L9](walkisagraph.tex#L9) |
+| [`Flat.WalkISA.Kind.good`](../frontier/WalkISAJobs.lean#L81-L95) · [statement](../frontier/WalkISAJobs.lean#L81) · [proof](../frontier/WalkISAJobs.lean#L82-L95) | [walkisagraph L18](walkisagraph.tex#L18) |
+| [`Flat.WalkISA.Job.mk`](../frontier/WalkISAJobs.lean#L97) | §23 |
+| [`Flat.WalkISA.Job.mk.noConfusion`](../frontier/WalkISAJobs.lean#L97) | §23 |
+| [`Flat.WalkISA.Job`](../frontier/WalkISAJobs.lean#L97-L102) | [walkisagraph L9](walkisagraph.tex#L9) |
+| [`Flat.WalkISA.Job.casesOn`](../frontier/WalkISAJobs.lean#L97-L102) | §23 |
+| [`Flat.WalkISA.Job.noConfusion`](../frontier/WalkISAJobs.lean#L97-L102) | §23 |
+| [`Flat.WalkISA.Job.rec`](../frontier/WalkISAJobs.lean#L97-L102) | §23 |
+| [`Flat.WalkISA.Job.recOn`](../frontier/WalkISAJobs.lean#L97-L102) | §23 |
+| [`Flat.WalkISA.Job.kind`](../frontier/WalkISAJobs.lean#L98) | §23 |
+| [`Flat.WalkISA.Job.depth`](../frontier/WalkISAJobs.lean#L99) | §23 |
+| [`Flat.WalkISA.Job.size`](../frontier/WalkISAJobs.lean#L100) | §23 |
+| [`Flat.WalkISA.Job.rank`](../frontier/WalkISAJobs.lean#L101) | §23 |
+| [`Flat.WalkISA.Job.arg`](../frontier/WalkISAJobs.lean#L102) | §23 |
+| [`Flat.WalkISA.Input.mk`](../frontier/WalkISAJobs.lean#L104) | §23 |
+| [`Flat.WalkISA.Input`](../frontier/WalkISAJobs.lean#L104-L112) | [walkisagraph L9](walkisagraph.tex#L9) |
+| [`Flat.WalkISA.Input.casesOn`](../frontier/WalkISAJobs.lean#L104-L112) | §23 |
+| [`Flat.WalkISA.Input.rec`](../frontier/WalkISAJobs.lean#L104-L112) | §23 |
+| [`Flat.WalkISA.Input.recOn`](../frontier/WalkISAJobs.lean#L104-L112) | §23 |
+| [`Flat.WalkISA.Input.toHeader`](../frontier/WalkISAJobs.lean#L105-L112) | §23 |
+| [`Flat.WalkISA.Input.terminals`](../frontier/WalkISAJobs.lean#L106) | §23 |
+| [`Flat.WalkISA.Input.budget`](../frontier/WalkISAJobs.lean#L107) | §23 |
+| [`Flat.WalkISA.Input.depth`](../frontier/WalkISAJobs.lean#L108) | §23 |
+| [`Flat.WalkISA.Input.size`](../frontier/WalkISAJobs.lean#L109) | §23 |
+| [`Flat.WalkISA.Input.rank`](../frontier/WalkISAJobs.lean#L110) | §23 |
+| [`Flat.WalkISA.Input.arg`](../frontier/WalkISAJobs.lean#L111) | §23 |
+| [`Flat.WalkISA.Input.zero`](../frontier/WalkISAJobs.lean#L112) | §23 |
+| [`Flat.WalkISA.wide`](../frontier/WalkISAJobs.lean#L114) | §23 |
+| [`Flat.WalkISA.Acts`](../frontier/WalkISAJobs.lean#L116-L118) | [walkisagraph L21](walkisagraph.tex#L21), [walkplacement L99](walkplacement.tex#L99) |
+| [`Flat.WalkISA.Steps`](../frontier/WalkISAJobs.lean#L120-L126) | [walkisagraph L21](walkisagraph.tex#L21) |
+| [`Flat.WalkISA.Steps.casesOn`](../frontier/WalkISAJobs.lean#L120-L126) | §23 |
+| [`Flat.WalkISA.Steps.rec`](../frontier/WalkISAJobs.lean#L120-L126) | §23 |
+| [`Flat.WalkISA.Steps.recOn`](../frontier/WalkISAJobs.lean#L120-L126) | §23 |
+| [`Flat.WalkISA.Steps.skip`](../frontier/WalkISAJobs.lean#L121) | §23 |
+| [`Flat.WalkISA.Steps.step`](../frontier/WalkISAJobs.lean#L122-L123) | §23 |
+| [`Flat.WalkISA.Steps.seq`](../frontier/WalkISAJobs.lean#L124-L126) | §23 |
+| [`Flat.WalkISA.narrow`](../frontier/WalkISAJobs.lean#L128-L129) · [statement](../frontier/WalkISAJobs.lean#L128) · [proof](../frontier/WalkISAJobs.lean#L129) | §23 |
+| [`Flat.WalkISA.simple`](../frontier/WalkISAJobs.lean#L131-L135) · [statement](../frontier/WalkISAJobs.lean#L131-L132) · [proof](../frontier/WalkISAJobs.lean#L133-L135) | §23 |
+
+### [WalkISARead](../frontier/WalkISARead.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.reading`](../frontier/WalkISARead.lean#L15-L16) | [walkisagraph L79](walkisagraph.tex#L79) |
+| [`Flat.WalkISA.Source`](../frontier/WalkISARead.lean#L18-L21) | [walkisagraph L79](walkisagraph.tex#L79) |
+| [`Flat.WalkISA.Source.casesOn`](../frontier/WalkISARead.lean#L18-L21) | §23 |
+| [`Flat.WalkISA.Source.rec`](../frontier/WalkISARead.lean#L18-L21) | §23 |
+| [`Flat.WalkISA.Source.recOn`](../frontier/WalkISARead.lean#L18-L21) | §23 |
+| [`Flat.WalkISA.Source.root`](../frontier/WalkISARead.lean#L20) | §23 |
+| [`Flat.WalkISA.Source.inner`](../frontier/WalkISARead.lean#L21) | §23 |
+| [`Flat.WalkISA.Source.frame`](../frontier/WalkISARead.lean#L25-L29) · [statement](../frontier/WalkISARead.lean#L25-L26) · [proof](../frontier/WalkISARead.lean#L27-L29) | §23 |
+| [`Flat.WalkISA.get`](../frontier/WalkISARead.lean#L31-L72) · [statement](../frontier/WalkISARead.lean#L31-L33) · [proof](../frontier/WalkISARead.lean#L34-L72) | [walkisagraph L87](walkisagraph.tex#L87) |
+
+### [WalkISABatch](../frontier/WalkISABatch.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Batch`](../frontier/WalkISABatch.lean#L12-L13) | [walkisagraph L21](walkisagraph.tex#L21) |
+| [`Flat.WalkISA.Batch.skip`](../frontier/WalkISABatch.lean#L15) · [statement](../frontier/WalkISABatch.lean#L15) · [proof](../frontier/WalkISABatch.lean#L15) | §23 |
+| [`Flat.WalkISA.Batch.mono`](../frontier/WalkISABatch.lean#L17-L20) · [statement](../frontier/WalkISABatch.lean#L17-L18) · [proof](../frontier/WalkISABatch.lean#L19-L20) | §23 |
+| [`Flat.WalkISA.Batch.step`](../frontier/WalkISABatch.lean#L22-L23) · [statement](../frontier/WalkISABatch.lean#L22-L23) · [proof](../frontier/WalkISABatch.lean#L23) | §23 |
+| [`Flat.WalkISA.Batch.seq`](../frontier/WalkISABatch.lean#L25-L29) · [statement](../frontier/WalkISABatch.lean#L25-L26) · [proof](../frontier/WalkISABatch.lean#L27-L29) | §23 |
+| [`Flat.WalkISA.digits`](../frontier/WalkISABatch.lean#L31-L36) · [statement](../frontier/WalkISABatch.lean#L31-L33) · [proof](../frontier/WalkISABatch.lean#L34-L36) | [walkisagraph L127](walkisagraph.tex#L127) |
+| [`Flat.WalkISA.colors`](../frontier/WalkISABatch.lean#L38-L40) | §23 |
+| [`Flat.WalkISA.feedAll`](../frontier/WalkISABatch.lean#L42-L55) · [statement](../frontier/WalkISABatch.lean#L42-L44) · [proof](../frontier/WalkISABatch.lean#L45-L55) | [walkisagraph L132](walkisagraph.tex#L132) |
+
+### [WalkISACut](../frontier/WalkISACut.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.ResidentISA.cut_paid`](../frontier/WalkISACut.lean#L17-L38) · [statement](../frontier/WalkISACut.lean#L17-L23) · [proof](../frontier/WalkISACut.lean#L24-L38) | §23 |
+| [`Flat.WalkISA.cut`](../frontier/WalkISACut.lean#L51) | §23 |
+| [`Flat.WalkISA.remove`](../frontier/WalkISACut.lean#L53-L77) · [statement](../frontier/WalkISACut.lean#L53-L58) · [proof](../frontier/WalkISACut.lean#L59-L77) | [walkisagraph L187](walkisagraph.tex#L187) |
+
+### [WalkISANest](../frontier/WalkISANest.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.thinning`](../frontier/WalkISANest.lean#L14-L15) | §23 |
+| [`Flat.WalkISA.chain`](../frontier/WalkISANest.lean#L17-L20) | §23 |
+| [`Flat.WalkISA.thinned`](../frontier/WalkISANest.lean#L23-L36) · [statement](../frontier/WalkISANest.lean#L23-L26) · [proof](../frontier/WalkISANest.lean#L27-L36) | §23 |
+| [`Flat.WalkISA.shrink`](../frontier/WalkISANest.lean#L39-L53) · [statement](../frontier/WalkISANest.lean#L39-L42) · [proof](../frontier/WalkISANest.lean#L43-L53) | [walkisagraph L112](walkisagraph.tex#L112) |
+
+### [WalkISAExpand](../frontier/WalkISAExpand.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.intersection`](../frontier/WalkISAExpand.lean#L18) | §23 |
+| [`Flat.WalkISA.blendTime`](../frontier/WalkISAExpand.lean#L20) | §23 |
+| [`Flat.WalkISA.intersect`](../frontier/WalkISAExpand.lean#L23-L46) · [statement](../frontier/WalkISAExpand.lean#L23-L26) · [proof](../frontier/WalkISAExpand.lean#L27-L46) | §23 |
+| [`Flat.WalkISA.expand`](../frontier/WalkISAExpand.lean#L48-L70) · [statement](../frontier/WalkISAExpand.lean#L48-L51) · [proof](../frontier/WalkISAExpand.lean#L52-L70) | §23 |
+
+### [WalkISAChoose](../frontier/WalkISAChoose.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.pick`](../frontier/WalkISAChoose.lean#L15-L17) | §23 |
+| [`Flat.WalkISA.selection`](../frontier/WalkISAChoose.lean#L19-L21) | §23 |
+| [`Flat.WalkISA.selects`](../frontier/WalkISAChoose.lean#L23) | §23 |
+| [`Flat.WalkISA.option`](../frontier/WalkISAChoose.lean#L25-L26) · [statement](../frontier/WalkISAChoose.lean#L25) · [proof](../frontier/WalkISAChoose.lean#L26) | §23 |
+| [`Flat.WalkISA.gate_fee`](../frontier/WalkISAChoose.lean#L28-L34) · [statement](../frontier/WalkISAChoose.lean#L28-L29) · [proof](../frontier/WalkISAChoose.lean#L30-L34) | [walkisagraph L123](walkisagraph.tex#L123) |
+| [`Flat.WalkISA.choose`](../frontier/WalkISAChoose.lean#L36-L83) · [statement](../frontier/WalkISAChoose.lean#L36-L38) · [proof](../frontier/WalkISAChoose.lean#L39-L83) | [walkisagraph L90](walkisagraph.tex#L90), [walkisagraph L100](walkisagraph.tex#L100) |
+
+### [WalkISAColor](../frontier/WalkISAColor.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.color`](../frontier/WalkISAColor.lean#L17) | §23 |
+| [`Flat.WalkISA.paint`](../frontier/WalkISAColor.lean#L19) | [walkisagraph L79](walkisagraph.tex#L79) |
+| [`Flat.WalkISA.prepare`](../frontier/WalkISAColor.lean#L22-L34) · [statement](../frontier/WalkISAColor.lean#L22-L24) · [proof](../frontier/WalkISAColor.lean#L25-L34) | [walkisagraph L90](walkisagraph.tex#L90), [walkisagraph L100](walkisagraph.tex#L100) |
+| [`Flat.WalkISA.price`](../frontier/WalkISAColor.lean#L36-L41) · [statement](../frontier/WalkISAColor.lean#L36-L38) · [proof](../frontier/WalkISAColor.lean#L39-L41) | [walkisagraph L90](walkisagraph.tex#L90), [walkisagraph L100](walkisagraph.tex#L100) |
+
+### [WalkISARoute](../frontier/WalkISARoute.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Route`](../frontier/WalkISARoute.lean#L18-L30) | [walkisagraph L152](walkisagraph.tex#L152) |
+| [`Flat.WalkISA.Route.casesOn`](../frontier/WalkISARoute.lean#L18-L30) | §23 |
+| [`Flat.WalkISA.Route.rec`](../frontier/WalkISARoute.lean#L18-L30) | §23 |
+| [`Flat.WalkISA.Route.recOn`](../frontier/WalkISARoute.lean#L18-L30) | §23 |
+| [`Flat.WalkISA.Route.still`](../frontier/WalkISARoute.lean#L20) | §23 |
+| [`Flat.WalkISA.Route.leaf`](../frontier/WalkISARoute.lean#L21-L24) | §23 |
+| [`Flat.WalkISA.Route.branch`](../frontier/WalkISARoute.lean#L25-L27) | §23 |
+| [`Flat.WalkISA.Route.seq`](../frontier/WalkISARoute.lean#L28-L30) | §23 |
+| [`Flat.WalkISA.route`](../frontier/WalkISARoute.lean#L32-L44) · [statement](../frontier/WalkISARoute.lean#L32-L34) · [proof](../frontier/WalkISARoute.lean#L35-L44) | [walkisagraph L160](walkisagraph.tex#L160) |
+| [`Flat.WalkISA.retire_price`](../frontier/WalkISARoute.lean#L47-L50) · [statement](../frontier/WalkISARoute.lean#L47-L48) · [proof](../frontier/WalkISARoute.lean#L49-L50) | [walkisagraph L189](walkisagraph.tex#L189) |
+| [`Flat.WalkISA.execute`](../frontier/WalkISARoute.lean#L53-L115) · [statement](../frontier/WalkISARoute.lean#L53-L59) · [proof](../frontier/WalkISARoute.lean#L60-L115) | [walkcert L27](walkcert.tex#L27), [walkisagraph L163](walkisagraph.tex#L163), [walkisagraph L179](walkisagraph.tex#L179) |
+
+### [WalkISAPlan](../frontier/WalkISAPlan.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.true_case`](../frontier/WalkISAPlan.lean#L12-L16) · [statement](../frontier/WalkISAPlan.lean#L12-L13) · [proof](../frontier/WalkISAPlan.lean#L14-L16) | §23 |
+| [`Flat.WalkISA.true_rec`](../frontier/WalkISAPlan.lean#L18-L22) · [statement](../frontier/WalkISAPlan.lean#L18-L19) · [proof](../frontier/WalkISAPlan.lean#L20-L22) | §23 |
+| [`Flat.WalkISA.cast_requests`](../frontier/WalkISAPlan.lean#L24-L30) · [statement](../frontier/WalkISAPlan.lean#L24-L28) · [proof](../frontier/WalkISAPlan.lean#L29-L30) | §23 |
+| [`Flat.WalkISA.row`](../frontier/WalkISAPlan.lean#L32-L34) | [walkorder L49](walkorder.tex#L49) |
+| [`Flat.WalkISA.false_case`](../frontier/WalkISAPlan.lean#L36-L40) · [statement](../frontier/WalkISAPlan.lean#L36-L37) · [proof](../frontier/WalkISAPlan.lean#L38-L40) | §23 |
+| [`Flat.WalkISA.false_rec`](../frontier/WalkISAPlan.lean#L42-L46) · [statement](../frontier/WalkISAPlan.lean#L42-L43) · [proof](../frontier/WalkISAPlan.lean#L44-L46) | §23 |
+| [`Flat.WalkISA.noLeaf`](../frontier/WalkISAPlan.lean#L48-L53) · [statement](../frontier/WalkISAPlan.lean#L48-L49) · [proof](../frontier/WalkISAPlan.lean#L50-L53) | [walkorder L133](walkorder.tex#L133) |
+| [`Flat.WalkISA.atLeaf`](../frontier/WalkISAPlan.lean#L55-L62) · [statement](../frontier/WalkISAPlan.lean#L55-L58) · [proof](../frontier/WalkISAPlan.lean#L59-L62) | [walkorder L36](walkorder.tex#L36), [walkorder L44](walkorder.tex#L44) |
+| [`Flat.WalkISA.sons`](../frontier/WalkISAPlan.lean#L64-L67) | §23 |
+| [`Flat.WalkISA.succRec`](../frontier/WalkISAPlan.lean#L69-L70) · [statement](../frontier/WalkISAPlan.lean#L69-L70) · [proof](../frontier/WalkISAPlan.lean#L70) | §23 |
+| [`Flat.WalkISA.req_bind`](../frontier/WalkISAPlan.lean#L72-L75) · [statement](../frontier/WalkISAPlan.lean#L72-L75) · [proof](../frontier/WalkISAPlan.lean#L75) | §23 |
+| [`Flat.WalkISA.req_skip`](../frontier/WalkISAPlan.lean#L77-L80) · [statement](../frontier/WalkISAPlan.lean#L77-L80) · [proof](../frontier/WalkISAPlan.lean#L80) | §23 |
+| [`Flat.WalkISA.atNode`](../frontier/WalkISAPlan.lean#L83-L98) · [statement](../frontier/WalkISAPlan.lean#L83-L88) · [proof](../frontier/WalkISAPlan.lean#L89-L98) | [walkorder L36](walkorder.tex#L36), [walkorder L44](walkorder.tex#L44) |
+| [`Flat.WalkISA.atChild`](../frontier/WalkISAPlan.lean#L100-L109) · [statement](../frontier/WalkISAPlan.lean#L100-L105) · [proof](../frontier/WalkISAPlan.lean#L106-L109) | [walkorder L36](walkorder.tex#L36), [walkorder L44](walkorder.tex#L44) |
+| [`Flat.WalkISA.noChild`](../frontier/WalkISAPlan.lean#L111-L120) · [statement](../frontier/WalkISAPlan.lean#L111-L112) · [proof](../frontier/WalkISAPlan.lean#L113-L120) | [walkorder L58](walkorder.tex#L58) |
+
+### [WalkISAMotion](../frontier/WalkISAMotion.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Cursor`](../frontier/WalkISAMotion.lean#L12-L14) | [walkorder L16](walkorder.tex#L16) |
+| [`Flat.WalkISA.Cursor.casesOn`](../frontier/WalkISAMotion.lean#L12-L14) | §23 |
+| [`Flat.WalkISA.Cursor.ctorElim`](../frontier/WalkISAMotion.lean#L12-L14) | §23 |
+| [`Flat.WalkISA.Cursor.noConfusion`](../frontier/WalkISAMotion.lean#L12-L14) | §23 |
+| [`Flat.WalkISA.Cursor.rec`](../frontier/WalkISAMotion.lean#L12-L14) | §23 |
+| [`Flat.WalkISA.Cursor.recOn`](../frontier/WalkISAMotion.lean#L12-L14) | §23 |
+| [`Flat.WalkISA.Cursor.direct`](../frontier/WalkISAMotion.lean#L13) | §23 |
+| [`Flat.WalkISA.Cursor.direct.elim`](../frontier/WalkISAMotion.lean#L13) | §23 |
+| [`Flat.WalkISA.Cursor.direct.noConfusion`](../frontier/WalkISAMotion.lean#L13) | §23 |
+| [`Flat.WalkISA.Cursor.seek`](../frontier/WalkISAMotion.lean#L14) | §23 |
+| [`Flat.WalkISA.Cursor.seek.elim`](../frontier/WalkISAMotion.lean#L14) | §23 |
+| [`Flat.WalkISA.Cursor.seek.noConfusion`](../frontier/WalkISAMotion.lean#L14) | §23 |
+| [`Flat.WalkISA.Entry`](../frontier/WalkISAMotion.lean#L16-L21) | [walkorder L16](walkorder.tex#L16) |
+| [`Flat.WalkISA.Entry.casesOn`](../frontier/WalkISAMotion.lean#L16-L21) | §23 |
+| [`Flat.WalkISA.Entry.rec`](../frontier/WalkISAMotion.lean#L16-L21) | §23 |
+| [`Flat.WalkISA.Entry.recOn`](../frontier/WalkISAMotion.lean#L16-L21) | §23 |
+| [`Flat.WalkISA.Entry.direct`](../frontier/WalkISAMotion.lean#L17) | §23 |
+| [`Flat.WalkISA.Entry.seek`](../frontier/WalkISAMotion.lean#L18-L21) | §23 |
+| [`Flat.WalkISA.weight`](../frontier/WalkISAMotion.lean#L23) | [walkorder L24](walkorder.tex#L24) |
+| [`Flat.WalkISA.bottom`](../frontier/WalkISAMotion.lean#L25-L26) | §23 |
+| [`Flat.WalkISA.split`](../frontier/WalkISAMotion.lean#L28-L30) | §23 |
+| [`Flat.WalkISA.Motion`](../frontier/WalkISAMotion.lean#L32-L41) | [walkorder L24](walkorder.tex#L24) |
+| [`Flat.WalkISA.Motion.casesOn`](../frontier/WalkISAMotion.lean#L32-L41) | §23 |
+| [`Flat.WalkISA.Motion.rec`](../frontier/WalkISAMotion.lean#L32-L41) | §23 |
+| [`Flat.WalkISA.Motion.recOn`](../frontier/WalkISAMotion.lean#L32-L41) | §23 |
+| [`Flat.WalkISA.Motion.stay`](../frontier/WalkISAMotion.lean#L33) | §23 |
+| [`Flat.WalkISA.Motion.leaf`](../frontier/WalkISAMotion.lean#L34-L35) | §23 |
+| [`Flat.WalkISA.Motion.node`](../frontier/WalkISAMotion.lean#L36-L38) | §23 |
+| [`Flat.WalkISA.Motion.seq`](../frontier/WalkISAMotion.lean#L39-L41) | §23 |
+| [`Flat.WalkISA.Path`](../frontier/WalkISAMotion.lean#L43-L45) | [walkorder L24](walkorder.tex#L24) |
+| [`Flat.WalkISA.subset`](../frontier/WalkISAMotion.lean#L50-L67) · [statement](../frontier/WalkISAMotion.lean#L50-L51) · [proof](../frontier/WalkISAMotion.lean#L52-L67) | [walkorder L63](walkorder.tex#L63), [walkorder L69](walkorder.tex#L69) |
+| [`Flat.WalkISA.weight_node`](../frontier/WalkISAMotion.lean#L69-L78) · [statement](../frontier/WalkISAMotion.lean#L69-L71) · [proof](../frontier/WalkISAMotion.lean#L72-L78) | [walkorder L63](walkorder.tex#L63), [walkorder L69](walkorder.tex#L69) |
+
+### [WalkISAChildren](../frontier/WalkISAChildren.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Ordered`](../frontier/WalkISAChildren.lean#L11-L15) | §23 |
+| [`Flat.WalkISA.traverse`](../frontier/WalkISAChildren.lean#L17-L20) | §23 |
+| [`Flat.WalkISA.output`](../frontier/WalkISAChildren.lean#L22-L24) | §23 |
+| [`Flat.WalkISA.descend`](../frontier/WalkISAChildren.lean#L26-L71) · [statement](../frontier/WalkISAChildren.lean#L26-L33) · [proof](../frontier/WalkISAChildren.lean#L34-L71) | [walkorder L82](walkorder.tex#L82), [walkorder L89](walkorder.tex#L89) |
+
+### [WalkISAArchive](../frontier/WalkISAArchive.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkCheck.stage`](../frontier/WalkISAArchive.lean#L14) | §23 |
+| [`Flat.WalkCheck.save`](../frontier/WalkISAArchive.lean#L15) | §23 |
+| [`Flat.WalkCheck.isoArgs`](../frontier/WalkISAArchive.lean#L20-L22) | §23 |
+| [`Flat.WalkCheck.filter`](../frontier/WalkISAArchive.lean#L24) | §23 |
+| [`Flat.WalkCheck.filter_good`](../frontier/WalkISAArchive.lean#L26) · [statement](../frontier/WalkISAArchive.lean#L26) · [proof](../frontier/WalkISAArchive.lean#L26) | §23 |
+| [`Flat.WalkCheck.filter_run`](../frontier/WalkISAArchive.lean#L28-L49) · [statement](../frontier/WalkISAArchive.lean#L28-L31) · [proof](../frontier/WalkISAArchive.lean#L32-L49) | §23 |
+| [`Flat.WalkCheck.saveArgs`](../frontier/WalkISAArchive.lean#L51-L52) | §23 |
+| [`Flat.WalkCheck.installArgs`](../frontier/WalkISAArchive.lean#L54-L56) | §23 |
+| [`Flat.WalkCheck.restoreArgs`](../frontier/WalkISAArchive.lean#L58-L59) | §23 |
+| [`Flat.WalkCheck.saveCall`](../frontier/WalkISAArchive.lean#L61) | §23 |
+| [`Flat.WalkCheck.install`](../frontier/WalkISAArchive.lean#L62) | §23 |
+| [`Flat.WalkCheck.restore`](../frontier/WalkISAArchive.lean#L63) | §23 |
+| [`Flat.WalkCheck.archive`](../frontier/WalkISAArchive.lean#L64) | §23 |
+| [`Flat.WalkCheck.restore_good`](../frontier/WalkISAArchive.lean#L66) · [statement](../frontier/WalkISAArchive.lean#L66) · [proof](../frontier/WalkISAArchive.lean#L66) | §23 |
+| [`Flat.WalkCheck.archive_good`](../frontier/WalkISAArchive.lean#L68-L69) · [statement](../frontier/WalkISAArchive.lean#L68) · [proof](../frontier/WalkISAArchive.lean#L69) | §23 |
+| [`Flat.WalkCheck.save_run`](../frontier/WalkISAArchive.lean#L72-L93) · [statement](../frontier/WalkISAArchive.lean#L72-L75) · [proof](../frontier/WalkISAArchive.lean#L76-L93) | §23 |
+| [`Flat.WalkCheck.restore_run`](../frontier/WalkISAArchive.lean#L95-L117) · [statement](../frontier/WalkISAArchive.lean#L95-L98) · [proof](../frontier/WalkISAArchive.lean#L99-L117) | §23 |
+| [`Flat.WalkCheck.install_run`](../frontier/WalkISAArchive.lean#L119-L144) · [statement](../frontier/WalkISAArchive.lean#L119-L123) · [proof](../frontier/WalkISAArchive.lean#L124-L144) | §23 |
+| [`Flat.WalkCheck.cost`](../frontier/WalkISAArchive.lean#L146-L147) | §23 |
+| [`Flat.WalkCheck.archive_run`](../frontier/WalkISAArchive.lean#L149-L163) · [statement](../frontier/WalkISAArchive.lean#L149-L154) · [proof](../frontier/WalkISAArchive.lean#L155-L163) | [walkisacheck L11](walkisacheck.tex#L11), [walkisacheck L21](walkisacheck.tex#L21) |
+
+### [WalkISAPivot](../frontier/WalkISAPivot.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkCheck.params`](../frontier/WalkISAPivot.lean#L16-L18) | §23 |
+| [`Flat.WalkCheck.pivot`](../frontier/WalkISAPivot.lean#L20) | §23 |
+| [`Flat.WalkCheck.pivot_good`](../frontier/WalkISAPivot.lean#L22-L23) · [statement](../frontier/WalkISAPivot.lean#L22) · [proof](../frontier/WalkISAPivot.lean#L23) | §23 |
+| [`Flat.WalkCheck.pivot_run`](../frontier/WalkISAPivot.lean#L25-L33) · [statement](../frontier/WalkISAPivot.lean#L25-L28) · [proof](../frontier/WalkISAPivot.lean#L29-L33) | §23 |
+| [`Flat.WalkCheck.test`](../frontier/WalkISAPivot.lean#L35-L36) | §23 |
+| [`Flat.WalkCheck.cycles`](../frontier/WalkISAPivot.lean#L38) | [walkisacheck L3](walkisacheck.tex#L3) |
+| [`Flat.WalkCheck.test_good`](../frontier/WalkISAPivot.lean#L40) · [statement](../frontier/WalkISAPivot.lean#L40) · [proof](../frontier/WalkISAPivot.lean#L40) | §23 |
+| [`Flat.WalkCheck.cycles_good`](../frontier/WalkISAPivot.lean#L42-L43) · [statement](../frontier/WalkISAPivot.lean#L42) · [proof](../frontier/WalkISAPivot.lean#L43) | §23 |
+| [`Flat.WalkCheck.fixedCost`](../frontier/WalkISAPivot.lean#L45-L47) | §23 |
+| [`Flat.WalkCheck.cycle_run`](../frontier/WalkISAPivot.lean#L49-L83) · [statement](../frontier/WalkISAPivot.lean#L49-L53) · [proof](../frontier/WalkISAPivot.lean#L54-L83) | [walkisacheck L11](walkisacheck.tex#L11), [walkisacheck L21](walkisacheck.tex#L21) |
+
+### [WalkISACheck](../frontier/WalkISACheck.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkCheck.maskArgs`](../frontier/WalkISACheck.lean#L14-L17) | §23 |
+| [`Flat.WalkCheck.check`](../frontier/WalkISACheck.lean#L19-L20) | §23 |
+| [`Flat.WalkCheck.check_good`](../frontier/WalkISACheck.lean#L22) · [statement](../frontier/WalkISACheck.lean#L22) · [proof](../frontier/WalkISACheck.lean#L22) | §23 |
+| [`Flat.WalkCheck.check_run`](../frontier/WalkISACheck.lean#L25-L59) · [statement](../frontier/WalkISACheck.lean#L25-L29) · [proof](../frontier/WalkISACheck.lean#L30-L59) | §23 |
+| [`Flat.WalkCheck.vote`](../frontier/WalkISACheck.lean#L61-L62) | §23 |
+| [`Flat.WalkCheck.block`](../frontier/WalkISACheck.lean#L64) | [walkisacheck L3](walkisacheck.tex#L3) |
+| [`Flat.WalkCheck.good`](../frontier/WalkISACheck.lean#L66-L68) · [statement](../frontier/WalkISACheck.lean#L66) · [proof](../frontier/WalkISACheck.lean#L67-L68) | §23 |
+| [`Flat.WalkCheck.vote_run`](../frontier/WalkISACheck.lean#L70-L83) · [statement](../frontier/WalkISACheck.lean#L70-L72) · [proof](../frontier/WalkISACheck.lean#L73-L83) | [walkisacheck L65](walkisacheck.tex#L65) |
+| [`Flat.WalkCheck.bill`](../frontier/WalkISACheck.lean#L89-L93) · [statement](../frontier/WalkISACheck.lean#L89-L90) · [proof](../frontier/WalkISACheck.lean#L91-L93) | [walkisacheck L50](walkisacheck.tex#L50), [walkisacheck L60](walkisacheck.tex#L60) |
+| [`Flat.WalkCheck.execute`](../frontier/WalkISACheck.lean#L95-L109) · [statement](../frontier/WalkISACheck.lean#L95-L100) · [proof](../frontier/WalkISACheck.lean#L101-L109) | [walkisacheck L50](walkisacheck.tex#L50), [walkisacheck L60](walkisacheck.tex#L60) |
+
+### [TicketFee](../frontier/TicketFee.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketSearch.Ready.mk`](../frontier/TicketFee.lean#L16) | §23 |
+| [`Flat.TicketSearch.Ready`](../frontier/TicketFee.lean#L16-L19) | [ticketsearch L3](ticketsearch.tex#L3) |
+| [`Flat.TicketSearch.Ready.casesOn`](../frontier/TicketFee.lean#L16-L19) | §23 |
+| [`Flat.TicketSearch.Ready.rec`](../frontier/TicketFee.lean#L16-L19) | §23 |
+| [`Flat.TicketSearch.Ready.recOn`](../frontier/TicketFee.lean#L16-L19) | §23 |
+| [`Flat.TicketSearch.Ready.words`](../frontier/TicketFee.lean#L17) | §23 |
+| [`Flat.TicketSearch.Ready.graph`](../frontier/TicketFee.lean#L18) | §23 |
+| [`Flat.TicketSearch.Ready.forbidden`](../frontier/TicketFee.lean#L19) | §23 |
+| [`Flat.TicketSearch.fee`](../frontier/TicketFee.lean#L21-L25) | [ticketsearch L41](ticketsearch.tex#L41) |
+| [`Flat.TicketSearch.fee_le`](../frontier/TicketFee.lean#L27-L36) · [statement](../frontier/TicketFee.lean#L27-L28) · [proof](../frontier/TicketFee.lean#L29-L36) | [ticketsearch L49](ticketsearch.tex#L49), [ticketsearch L55](ticketsearch.tex#L55) |
+| [`Flat.TicketSearch.bill`](../frontier/TicketFee.lean#L38-L40) | [ticketsearch L41](ticketsearch.tex#L41) |
+| [`Flat.TicketSearch.bill_le`](../frontier/TicketFee.lean#L42-L48) · [statement](../frontier/TicketFee.lean#L42-L43) · [proof](../frontier/TicketFee.lean#L44-L48) | [ticketlink L47](ticketlink.tex#L47), [ticketmachine L150](ticketmachine.tex#L150), [ticketsearch L49](ticketsearch.tex#L49), [ticketsearch L55](ticketsearch.tex#L55) |
+| [`Flat.TicketSearch.charge`](../frontier/TicketFee.lean#L50-L53) | [ticketsearch L41](ticketsearch.tex#L41) |
+| [`Flat.TicketSearch.charge_le`](../frontier/TicketFee.lean#L55-L61) · [statement](../frontier/TicketFee.lean#L55-L56) · [proof](../frontier/TicketFee.lean#L57-L61) | [ticketlink L50](ticketlink.tex#L50), [ticketsearch L49](ticketsearch.tex#L49), [ticketsearch L55](ticketsearch.tex#L55) |
+
+### [WalkISACert](../frontier/WalkISACert.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.beginJob`](../frontier/WalkISACert.lean#L18) | §23 |
+| [`Flat.WalkISA.endJob`](../frontier/WalkISACert.lean#L19) | §23 |
+| [`Flat.WalkISA.schedule`](../frontier/WalkISACert.lean#L20) | [walkcert L3](walkcert.tex#L3) |
+| [`Flat.WalkISA.Proposed`](../frontier/WalkISACert.lean#L22-L25) | [walkcert L3](walkcert.tex#L3) |
+| [`Flat.WalkISA.cert`](../frontier/WalkISACert.lean#L27-L31) | [walkcert L3](walkcert.tex#L3) |
+| [`Flat.WalkISA.end_le`](../frontier/WalkISACert.lean#L34-L37) · [statement](../frontier/WalkISACert.lean#L34-L35) · [proof](../frontier/WalkISACert.lean#L36-L37) | [walkcert L36](walkcert.tex#L36) |
+
+### [WalkISATraversal](../frontier/WalkISATraversal.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.ordered`](../frontier/WalkISATraversal.lean#L14-L47) · [statement](../frontier/WalkISATraversal.lean#L14-L15) · [proof](../frontier/WalkISATraversal.lean#L16-L47) | [walkorder L82](walkorder.tex#L82), [walkorder L89](walkorder.tex#L89) |
+| [`Flat.WalkISA.planned_route`](../frontier/WalkISATraversal.lean#L49-L78) · [statement](../frontier/WalkISATraversal.lean#L49-L50) · [proof](../frontier/WalkISATraversal.lean#L51-L78) | [walkcert L25](walkcert.tex#L25), [walkorder L82](walkorder.tex#L82), [walkorder L89](walkorder.tex#L89) |
+
+### [RecMove](../frontier/RecMove.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.Moved.mk`](../frontier/RecMove.lean#L15) | §23 |
+| [`Flat.RecRAM.Moved`](../frontier/RecMove.lean#L15-L18) | §23 |
+| [`Flat.RecRAM.Moved.casesOn`](../frontier/RecMove.lean#L15-L18) | §23 |
+| [`Flat.RecRAM.Moved.rec`](../frontier/RecMove.lean#L15-L18) | §23 |
+| [`Flat.RecRAM.Moved.recOn`](../frontier/RecMove.lean#L15-L18) | §23 |
+| [`Flat.RecRAM.Moved.same`](../frontier/RecMove.lean#L16) | §23 |
+| [`Flat.RecRAM.Moved.words`](../frontier/RecMove.lean#L17) | §23 |
+| [`Flat.RecRAM.Moved.frame`](../frontier/RecMove.lean#L18) | §23 |
+| [`Flat.RecRAM.graphArgs`](../frontier/RecMove.lean#L22-L24) | §23 |
+| [`Flat.RecRAM.graph`](../frontier/RecMove.lean#L26-L27) | §23 |
+| [`Flat.RecRAM.graph_good`](../frontier/RecMove.lean#L29-L30) · [statement](../frontier/RecMove.lean#L29) · [proof](../frontier/RecMove.lean#L30) | §23 |
+| [`Flat.RecRAM.graphTime`](../frontier/RecMove.lean#L32) | §23 |
+| [`Flat.RecRAM.moveGraph`](../frontier/RecMove.lean#L35-L78) · [statement](../frontier/RecMove.lean#L35-L44) · [proof](../frontier/RecMove.lean#L45-L78) | [recops L85](recops.tex#L85) |
+| [`Flat.RecRAM.scatterArgs`](../frontier/RecMove.lean#L80-L84) | §23 |
+| [`Flat.RecRAM.scatter`](../frontier/RecMove.lean#L86-L87) | §23 |
+| [`Flat.RecRAM.scatter_good`](../frontier/RecMove.lean#L89-L90) · [statement](../frontier/RecMove.lean#L89) · [proof](../frontier/RecMove.lean#L90) | §23 |
+| [`Flat.RecRAM.scatterTime`](../frontier/RecMove.lean#L92) | §23 |
+| [`Flat.RecRAM.moveMask`](../frontier/RecMove.lean#L95-L135) · [statement](../frontier/RecMove.lean#L95-L105) · [proof](../frontier/RecMove.lean#L106-L135) | [recops L81](recops.tex#L81) |
+
+### [RecData](../frontier/RecData.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.Control.mk`](../frontier/RecData.lean#L15) | §23 |
+| [`Flat.RecRAM.Control`](../frontier/RecData.lean#L15-L20) | §23 |
+| [`Flat.RecRAM.Control.casesOn`](../frontier/RecData.lean#L15-L20) | §23 |
+| [`Flat.RecRAM.Control.rec`](../frontier/RecData.lean#L15-L20) | §23 |
+| [`Flat.RecRAM.Control.recOn`](../frontier/RecData.lean#L15-L20) | §23 |
+| [`Flat.RecRAM.Control.volume`](../frontier/RecData.lean#L16) | §23 |
+| [`Flat.RecRAM.Control.start`](../frontier/RecData.lean#L17) | §23 |
+| [`Flat.RecRAM.Control.fuel`](../frontier/RecData.lean#L18) | §23 |
+| [`Flat.RecRAM.Control.bits`](../frontier/RecData.lean#L19) | §23 |
+| [`Flat.RecRAM.Control.high`](../frontier/RecData.lean#L20) | §23 |
+| [`Flat.RecRAM.Local.mk`](../frontier/RecData.lean#L22) | §23 |
+| [`Flat.RecRAM.Local`](../frontier/RecData.lean#L22-L26) | §23 |
+| [`Flat.RecRAM.Local.casesOn`](../frontier/RecData.lean#L22-L26) | §23 |
+| [`Flat.RecRAM.Local.rec`](../frontier/RecData.lean#L22-L26) | §23 |
+| [`Flat.RecRAM.Local.recOn`](../frontier/RecData.lean#L22-L26) | §23 |
+| [`Flat.RecRAM.Local.toControl`](../frontier/RecData.lean#L23-L26) | §23 |
+| [`Flat.RecRAM.Local.budget`](../frontier/RecData.lean#L24) | §23 |
+| [`Flat.RecRAM.Local.n`](../frontier/RecData.lean#L25) | §23 |
+| [`Flat.RecRAM.Local.m`](../frontier/RecData.lean#L26) | §23 |
+| [`Flat.RecRAM.Frame.mk`](../frontier/RecData.lean#L28) | §23 |
+| [`Flat.RecRAM.Frame`](../frontier/RecData.lean#L28-L35) | §23 |
+| [`Flat.RecRAM.Frame.casesOn`](../frontier/RecData.lean#L28-L35) | §23 |
+| [`Flat.RecRAM.Frame.rec`](../frontier/RecData.lean#L28-L35) | §23 |
+| [`Flat.RecRAM.Frame.recOn`](../frontier/RecData.lean#L28-L35) | §23 |
+| [`Flat.RecRAM.Frame.toLocal`](../frontier/RecData.lean#L29-L35) | §23 |
+| [`Flat.RecRAM.Frame.zero`](../frontier/RecData.lean#L30) | §23 |
+| [`Flat.RecRAM.Frame.parent`](../frontier/RecData.lean#L31) | §23 |
+| [`Flat.RecRAM.Frame.left`](../frontier/RecData.lean#L32) | §23 |
+| [`Flat.RecRAM.Frame.right`](../frontier/RecData.lean#L33) | §23 |
+| [`Flat.RecRAM.Frame.child`](../frontier/RecData.lean#L34) | §23 |
+| [`Flat.RecRAM.Frame.active`](../frontier/RecData.lean#L35) | §23 |
+| [`Flat.RecRAM.Local.frame`](../frontier/RecData.lean#L37-L41) · [statement](../frontier/RecData.lean#L37) · [proof](../frontier/RecData.lean#L38-L41) | §23 |
+| [`Flat.RecRAM.Frame.frame`](../frontier/RecData.lean#L43-L46) · [statement](../frontier/RecData.lean#L43) · [proof](../frontier/RecData.lean#L44-L46) | §23 |
+| [`Flat.RecRAM.initArgs`](../frontier/RecData.lean#L48-L51) | §23 |
+| [`Flat.RecRAM.initiate`](../frontier/RecData.lean#L53-L63) · [statement](../frontier/RecData.lean#L53-L55) · [proof](../frontier/RecData.lean#L56-L63) | §23 |
+| [`Flat.RecRAM.put`](../frontier/RecData.lean#L65-L66) | §23 |
+| [`Flat.RecRAM.spill`](../frontier/RecData.lean#L68-L70) | §23 |
+| [`Flat.RecRAM.spill_good`](../frontier/RecData.lean#L72-L79) · [statement](../frontier/RecData.lean#L72) · [proof](../frontier/RecData.lean#L73-L79) | §23 |
+| [`Flat.RecRAM.stored`](../frontier/RecData.lean#L81-L82) | §23 |
+| [`Flat.RecRAM.put_run`](../frontier/RecData.lean#L84-L96) · [statement](../frontier/RecData.lean#L84-L85) · [proof](../frontier/RecData.lean#L86-L96) | §23 |
+| [`Flat.RecRAM.spill_run`](../frontier/RecData.lean#L98-L120) · [statement](../frontier/RecData.lean#L98-L101) · [proof](../frontier/RecData.lean#L102-L120) | [recops L102](recops.tex#L102) |
+| [`Flat.RecRAM.save`](../frontier/RecData.lean#L122-L132) · [statement](../frontier/RecData.lean#L122-L127) · [proof](../frontier/RecData.lean#L128-L132) | §23 |
+
+### [RecArchive](../frontier/RecArchive.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.Saved`](../frontier/RecArchive.lean#L15-L16) | §23 |
+| [`Flat.RecRAM.saved`](../frontier/RecArchive.lean#L18-L22) · [statement](../frontier/RecArchive.lean#L18) · [proof](../frontier/RecArchive.lean#L19-L22) | §23 |
+| [`Flat.RecRAM.graphFrame`](../frontier/RecArchive.lean#L24-L26) · [statement](../frontier/RecArchive.lean#L24-L25) · [proof](../frontier/RecArchive.lean#L26) | §23 |
+| [`Flat.RecRAM.savedFrame`](../frontier/RecArchive.lean#L28-L36) · [statement](../frontier/RecArchive.lean#L28-L30) · [proof](../frontier/RecArchive.lean#L31-L36) | §23 |
+| [`Flat.RecRAM.transfer`](../frontier/RecArchive.lean#L38-L40) | §23 |
+| [`Flat.RecRAM.transfer_good`](../frontier/RecArchive.lean#L42-L43) · [statement](../frontier/RecArchive.lean#L42) · [proof](../frontier/RecArchive.lean#L43) | §23 |
+| [`Flat.RecRAM.transferTime`](../frontier/RecArchive.lean#L45) | §23 |
+| [`Flat.RecRAM.transfer_run`](../frontier/RecArchive.lean#L48-L93) · [statement](../frontier/RecArchive.lean#L48-L56) · [proof](../frontier/RecArchive.lean#L57-L93) | [recops L67](recops.tex#L67), [recops L79](recops.tex#L79) |
+| [`Flat.RecRAM.archive`](../frontier/RecArchive.lean#L95) | §23 |
+| [`Flat.RecRAM.restore`](../frontier/RecArchive.lean#L96) | §23 |
+| [`Flat.RecRAM.archive_run`](../frontier/RecArchive.lean#L98-L108) · [statement](../frontier/RecArchive.lean#L98-L102) · [proof](../frontier/RecArchive.lean#L103-L108) | §23 |
+| [`Flat.RecRAM.restore_run`](../frontier/RecArchive.lean#L110-L120) · [statement](../frontier/RecArchive.lean#L110-L114) · [proof](../frontier/RecArchive.lean#L115-L120) | §23 |
+
+### [RecChild](../frontier/RecChild.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.childArgs`](../frontier/RecChild.lean#L15-L19) | §23 |
+| [`Flat.RecRAM.countArgs`](../frontier/RecChild.lean#L21-L23) | §23 |
+| [`Flat.RecRAM.restrict`](../frontier/RecChild.lean#L25-L27) | §23 |
+| [`Flat.RecRAM.restrict_good`](../frontier/RecChild.lean#L29-L30) · [statement](../frontier/RecChild.lean#L29) · [proof](../frontier/RecChild.lean#L30) | §23 |
+| [`Flat.RecRAM.smallChild`](../frontier/RecChild.lean#L32-L35) · [statement](../frontier/RecChild.lean#L32) · [proof](../frontier/RecChild.lean#L33-L35) | §23 |
+| [`Flat.RecRAM.restrict_run`](../frontier/RecChild.lean#L38-L111) · [statement](../frontier/RecChild.lean#L38-L46) · [proof](../frontier/RecChild.lean#L47-L111) | [recops L96](recops.tex#L96) |
+
+### [RecHeader](../frontier/RecHeader.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.Header`](../frontier/RecHeader.lean#L20-L21) | §23 |
+| [`Flat.RecRAM.Header.frame`](../frontier/RecHeader.lean#L23-L25) · [statement](../frontier/RecHeader.lean#L23-L24) · [proof](../frontier/RecHeader.lean#L25) | §23 |
+| [`Flat.RecRAM.metaArgs`](../frontier/RecHeader.lean#L27) | §23 |
+| [`Flat.RecRAM.metaRegs`](../frontier/RecHeader.lean#L29) | §23 |
+| [`Flat.RecRAM.downArgs`](../frontier/RecHeader.lean#L31-L33) | §23 |
+| [`Flat.RecRAM.down`](../frontier/RecHeader.lean#L35-L36) | §23 |
+| [`Flat.RecRAM.down_good`](../frontier/RecHeader.lean#L38-L39) · [statement](../frontier/RecHeader.lean#L38) · [proof](../frontier/RecHeader.lean#L39) | §23 |
+| [`Flat.RecRAM.descend`](../frontier/RecHeader.lean#L42-L79) · [statement](../frontier/RecHeader.lean#L42-L49) · [proof](../frontier/RecHeader.lean#L50-L79) | [recops L104](recops.tex#L104) |
+| [`Flat.RecRAM.popArgs`](../frontier/RecHeader.lean#L81-L85) | §23 |
+| [`Flat.RecRAM.pop`](../frontier/RecHeader.lean#L87) | §23 |
+| [`Flat.RecRAM.pop_good`](../frontier/RecHeader.lean#L89) · [statement](../frontier/RecHeader.lean#L89) · [proof](../frontier/RecHeader.lean#L89) | §23 |
+| [`Flat.RecRAM.ascend`](../frontier/RecHeader.lean#L92-L117) · [statement](../frontier/RecHeader.lean#L92-L96) · [proof](../frontier/RecHeader.lean#L97-L117) | [recops L67](recops.tex#L67), [recops L79](recops.tex#L79) |
+
+### [RecSpawn](../frontier/RecSpawn.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.Entry.mk`](../frontier/RecSpawn.lean#L15) | §23 |
+| [`Flat.RecRAM.Entry`](../frontier/RecSpawn.lean#L15-L18) | §23 |
+| [`Flat.RecRAM.Entry.casesOn`](../frontier/RecSpawn.lean#L15-L18) | §23 |
+| [`Flat.RecRAM.Entry.rec`](../frontier/RecSpawn.lean#L15-L18) | §23 |
+| [`Flat.RecRAM.Entry.recOn`](../frontier/RecSpawn.lean#L15-L18) | §23 |
+| [`Flat.RecRAM.Entry.toLocal`](../frontier/RecSpawn.lean#L16-L18) | §23 |
+| [`Flat.RecRAM.Entry.graph`](../frontier/RecSpawn.lean#L17) | §23 |
+| [`Flat.RecRAM.Entry.words`](../frontier/RecSpawn.lean#L18) | §23 |
+| [`Flat.RecRAM.Context.mk`](../frontier/RecSpawn.lean#L20) | §23 |
+| [`Flat.RecRAM.Context`](../frontier/RecSpawn.lean#L20-L30) | §23 |
+| [`Flat.RecRAM.Context.casesOn`](../frontier/RecSpawn.lean#L20-L30) | §23 |
+| [`Flat.RecRAM.Context.rec`](../frontier/RecSpawn.lean#L20-L30) | §23 |
+| [`Flat.RecRAM.Context.recOn`](../frontier/RecSpawn.lean#L20-L30) | §23 |
+| [`Flat.RecRAM.Context.valid`](../frontier/RecSpawn.lean#L21) | §23 |
+| [`Flat.RecRAM.Context.names`](../frontier/RecSpawn.lean#L22) | §23 |
+| [`Flat.RecRAM.Context.small`](../frontier/RecSpawn.lean#L23) | §23 |
+| [`Flat.RecRAM.Context.limit`](../frontier/RecSpawn.lean#L24) | §23 |
+| [`Flat.RecRAM.Context.budget`](../frontier/RecSpawn.lean#L25) | §23 |
+| [`Flat.RecRAM.Context.space`](../frontier/RecSpawn.lean#L26) | §23 |
+| [`Flat.RecRAM.Context.size`](../frontier/RecSpawn.lean#L27) | §23 |
+| [`Flat.RecRAM.Context.pos`](../frontier/RecSpawn.lean#L28) | §23 |
+| [`Flat.RecRAM.Context.fits`](../frontier/RecSpawn.lean#L29) | §23 |
+| [`Flat.RecRAM.Context.max`](../frontier/RecSpawn.lean#L30) | §23 |
+| [`Flat.RecRAM.Waiting.mk`](../frontier/RecSpawn.lean#L34) | §23 |
+| [`Flat.RecRAM.Waiting`](../frontier/RecSpawn.lean#L34-L38) | §23 |
+| [`Flat.RecRAM.Waiting.casesOn`](../frontier/RecSpawn.lean#L34-L38) | §23 |
+| [`Flat.RecRAM.Waiting.rec`](../frontier/RecSpawn.lean#L34-L38) | §23 |
+| [`Flat.RecRAM.Waiting.recOn`](../frontier/RecSpawn.lean#L34-L38) | §23 |
+| [`Flat.RecRAM.Waiting.saved`](../frontier/RecSpawn.lean#L36) | §23 |
+| [`Flat.RecRAM.Waiting.header`](../frontier/RecSpawn.lean#L37) | §23 |
+| [`Flat.RecRAM.Waiting.child`](../frontier/RecSpawn.lean#L38) | §23 |
+| [`Flat.RecRAM.Waiting.frame`](../frontier/RecSpawn.lean#L40-L47) · [statement](../frontier/RecSpawn.lean#L40-L43) · [proof](../frontier/RecSpawn.lean#L44-L47) | §23 |
+| [`Flat.RecRAM.spawn`](../frontier/RecSpawn.lean#L49-L50) | §23 |
+| [`Flat.RecRAM.spawn_good`](../frontier/RecSpawn.lean#L52-L53) · [statement](../frontier/RecSpawn.lean#L52) · [proof](../frontier/RecSpawn.lean#L53) | §23 |
+| [`Flat.RecRAM.spawn_run`](../frontier/RecSpawn.lean#L56-L89) · [statement](../frontier/RecSpawn.lean#L56-L65) · [proof](../frontier/RecSpawn.lean#L66-L89) | [recops L67](recops.tex#L67), [recops L79](recops.tex#L79) |
+| [`Flat.RecRAM.first`](../frontier/RecSpawn.lean#L91) | §23 |
+| [`Flat.RecRAM.first_good`](../frontier/RecSpawn.lean#L93) · [statement](../frontier/RecSpawn.lean#L93) · [proof](../frontier/RecSpawn.lean#L93) | §23 |
+| [`Flat.RecRAM.first_run`](../frontier/RecSpawn.lean#L95-L110) · [statement](../frontier/RecSpawn.lean#L95-L101) · [proof](../frontier/RecSpawn.lean#L102-L110) | [recops L112](recops.tex#L112), [recops L121](recops.tex#L121) |
+
+### [RecNext](../frontier/RecNext.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.Returned.mk`](../frontier/RecNext.lean#L16) | §23 |
+| [`Flat.RecRAM.Returned`](../frontier/RecNext.lean#L16-L20) | §23 |
+| [`Flat.RecRAM.Returned.casesOn`](../frontier/RecNext.lean#L16-L20) | §23 |
+| [`Flat.RecRAM.Returned.rec`](../frontier/RecNext.lean#L16-L20) | §23 |
+| [`Flat.RecRAM.Returned.recOn`](../frontier/RecNext.lean#L16-L20) | §23 |
+| [`Flat.RecRAM.Returned.toControl`](../frontier/RecNext.lean#L17-L20) | §23 |
+| [`Flat.RecRAM.Returned.words`](../frontier/RecNext.lean#L18) | §23 |
+| [`Flat.RecRAM.Returned.flag`](../frontier/RecNext.lean#L19) | §23 |
+| [`Flat.RecRAM.Returned.result`](../frontier/RecNext.lean#L20) | §23 |
+| [`Flat.RecRAM.inherited`](../frontier/RecNext.lean#L24-L26) · [statement](../frontier/RecNext.lean#L24-L25) · [proof](../frontier/RecNext.lean#L26) | §23 |
+| [`Flat.RecRAM.empty`](../frontier/RecNext.lean#L28) | §23 |
+| [`Flat.RecRAM.saveLeft`](../frontier/RecNext.lean#L29) | §23 |
+| [`Flat.RecRAM.saveLeft_good`](../frontier/RecNext.lean#L31-L32) · [statement](../frontier/RecNext.lean#L31) · [proof](../frontier/RecNext.lean#L32) | §23 |
+| [`Flat.RecRAM.saveLeft_run`](../frontier/RecNext.lean#L34-L61) · [statement](../frontier/RecNext.lean#L34-L39) · [proof](../frontier/RecNext.lean#L40-L61) | §23 |
+| [`Flat.RecRAM.rightArgs`](../frontier/RecNext.lean#L63) | §23 |
+| [`Flat.RecRAM.nextChild`](../frontier/RecNext.lean#L65) | §23 |
+| [`Flat.RecRAM.next_good`](../frontier/RecNext.lean#L67-L68) · [statement](../frontier/RecNext.lean#L67) · [proof](../frontier/RecNext.lean#L68) | §23 |
+| [`Flat.RecRAM.Joined.mk`](../frontier/RecNext.lean#L70) | §23 |
+| [`Flat.RecRAM.Joined`](../frontier/RecNext.lean#L70-L75) | §23 |
+| [`Flat.RecRAM.Joined.casesOn`](../frontier/RecNext.lean#L70-L75) | §23 |
+| [`Flat.RecRAM.Joined.rec`](../frontier/RecNext.lean#L70-L75) | §23 |
+| [`Flat.RecRAM.Joined.recOn`](../frontier/RecNext.lean#L70-L75) | §23 |
+| [`Flat.RecRAM.Joined.current`](../frontier/RecNext.lean#L72) | §23 |
+| [`Flat.RecRAM.Joined.previous`](../frontier/RecNext.lean#L74) | §23 |
+| [`Flat.RecRAM.Joined.reply`](../frontier/RecNext.lean#L75) | §23 |
+| [`Flat.RecRAM.Joined.frame`](../frontier/RecNext.lean#L77-L82) · [statement](../frontier/RecNext.lean#L77-L79) · [proof](../frontier/RecNext.lean#L80-L82) | §23 |
+| [`Flat.RecRAM.next_run`](../frontier/RecNext.lean#L85-L122) · [statement](../frontier/RecNext.lean#L85-L91) · [proof](../frontier/RecNext.lean#L92-L122) | [recops L112](recops.tex#L112), [recops L121](recops.tex#L121) |
+
+### [RecJoin](../frontier/RecJoin.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.mergeArgs`](../frontier/RecJoin.lean#L17-L22) | §23 |
+| [`Flat.RecRAM.merge`](../frontier/RecJoin.lean#L24) | §23 |
+| [`Flat.RecRAM.merge_good`](../frontier/RecJoin.lean#L26) · [statement](../frontier/RecJoin.lean#L26) · [proof](../frontier/RecJoin.lean#L26) | §23 |
+| [`Flat.RecRAM.merge_run`](../frontier/RecJoin.lean#L29-L70) · [statement](../frontier/RecJoin.lean#L29-L35) · [proof](../frontier/RecJoin.lean#L36-L70) | [recops L138](recops.tex#L138) |
+| [`Flat.RecRAM.combine`](../frontier/RecJoin.lean#L72-L73) | §23 |
+| [`Flat.RecRAM.combine_good`](../frontier/RecJoin.lean#L75-L77) · [statement](../frontier/RecJoin.lean#L75) · [proof](../frontier/RecJoin.lean#L76-L77) | §23 |
+| [`Flat.RecRAM.combine_run`](../frontier/RecJoin.lean#L80-L126) · [statement](../frontier/RecJoin.lean#L80-L87) · [proof](../frontier/RecJoin.lean#L88-L126) | [recops L112](recops.tex#L112), [recops L121](recops.tex#L121) |
+
+### [RecPlan](../frontier/RecPlan.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.protectArgs`](../frontier/RecPlan.lean#L15) | §23 |
+| [`Flat.RecRAM.protect`](../frontier/RecPlan.lean#L16) | §23 |
+| [`Flat.RecRAM.splitArgs`](../frontier/RecPlan.lean#L18-L20) | §23 |
+| [`Flat.RecRAM.recoverArgs`](../frontier/RecPlan.lean#L22-L25) | §23 |
+| [`Flat.RecRAM.plan`](../frontier/RecPlan.lean#L27-L28) | §23 |
+| [`Flat.RecRAM.plan_good`](../frontier/RecPlan.lean#L30-L32) · [statement](../frontier/RecPlan.lean#L30) · [proof](../frontier/RecPlan.lean#L31-L32) | §23 |
+| [`Flat.RecRAM.protect_run`](../frontier/RecPlan.lean#L34-L54) · [statement](../frontier/RecPlan.lean#L34-L37) · [proof](../frontier/RecPlan.lean#L38-L54) | [recops L24](recops.tex#L24), [recops L34](recops.tex#L34) |
+| [`Flat.RecRAM.arrange`](../frontier/RecPlan.lean#L56-L67) · [statement](../frontier/RecPlan.lean#L56-L58) · [proof](../frontier/RecPlan.lean#L59-L67) | §23 |
+| [`Flat.RecRAM.recover`](../frontier/RecPlan.lean#L69-L84) · [statement](../frontier/RecPlan.lean#L69-L72) · [proof](../frontier/RecPlan.lean#L73-L84) | §23 |
+| [`Flat.RecRAM.Planned.mk`](../frontier/RecPlan.lean#L86) | §23 |
+| [`Flat.RecRAM.Planned`](../frontier/RecPlan.lean#L86-L93) | §23 |
+| [`Flat.RecRAM.Planned.casesOn`](../frontier/RecPlan.lean#L86-L93) | §23 |
+| [`Flat.RecRAM.Planned.rec`](../frontier/RecPlan.lean#L86-L93) | §23 |
+| [`Flat.RecRAM.Planned.recOn`](../frontier/RecPlan.lean#L86-L93) | §23 |
+| [`Flat.RecRAM.Planned.toLocal`](../frontier/RecPlan.lean#L87-L93) | §23 |
+| [`Flat.RecRAM.Planned.words`](../frontier/RecPlan.lean#L88) | §23 |
+| [`Flat.RecRAM.Planned.flag`](../frontier/RecPlan.lean#L89) | §23 |
+| [`Flat.RecRAM.Planned.budget'`](../frontier/RecPlan.lean#L90) | §23 |
+| [`Flat.RecRAM.Planned.stage`](../frontier/RecPlan.lean#L91) | §23 |
+| [`Flat.RecRAM.Planned.prior`](../frontier/RecPlan.lean#L92) | §23 |
+| [`Flat.RecRAM.Planned.ready`](../frontier/RecPlan.lean#L93) | §23 |
+| [`Flat.RecRAM.plan_run`](../frontier/RecPlan.lean#L97-L114) · [statement](../frontier/RecPlan.lean#L97-L101) · [proof](../frontier/RecPlan.lean#L102-L114) | [recops L24](recops.tex#L24), [recops L34](recops.tex#L34) |
+
+### [RecProgram](../frontier/RecProgram.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.assembly`](../frontier/RecProgram.lean#L16-L33) | §23 |
+| [`Flat.RecRAM.assembly_length`](../frontier/RecProgram.lean#L36-L42) · [statement](../frontier/RecProgram.lean#L36-L37) · [proof](../frontier/RecProgram.lean#L38-L42) | [recrun L22](recrun.tex#L22) |
+| [`Flat.RecRAM.controller`](../frontier/RecProgram.lean#L44-L45) | §23 |
+| [`Flat.RecRAM.controller_good`](../frontier/RecProgram.lean#L47-L74) · [statement](../frontier/RecProgram.lean#L47) · [proof](../frontier/RecProgram.lean#L48-L74) | §23 |
+| [`Flat.RecRAM.Sites.mk`](../frontier/RecProgram.lean#L76) | §23 |
+| [`Flat.RecRAM.Sites`](../frontier/RecProgram.lean#L76-L93) | §23 |
+| [`Flat.RecRAM.Sites.casesOn`](../frontier/RecProgram.lean#L76-L93) | §23 |
+| [`Flat.RecRAM.Sites.rec`](../frontier/RecProgram.lean#L76-L93) | §23 |
+| [`Flat.RecRAM.Sites.recOn`](../frontier/RecProgram.lean#L76-L93) | §23 |
+| [`Flat.RecRAM.Sites.head`](../frontier/RecProgram.lean#L77) | §23 |
+| [`Flat.RecRAM.Sites.split`](../frontier/RecProgram.lean#L78) | §23 |
+| [`Flat.RecRAM.Sites.choice`](../frontier/RecProgram.lean#L79) | §23 |
+| [`Flat.RecRAM.Sites.address`](../frontier/RecProgram.lean#L80) | §23 |
+| [`Flat.RecRAM.Sites.left`](../frontier/RecProgram.lean#L81) | §23 |
+| [`Flat.RecRAM.Sites.jump`](../frontier/RecProgram.lean#L82) | §23 |
+| [`Flat.RecRAM.Sites.pass`](../frontier/RecProgram.lean#L83) | §23 |
+| [`Flat.RecRAM.Sites.fail`](../frontier/RecProgram.lean#L84) | §23 |
+| [`Flat.RecRAM.Sites.ret`](../frontier/RecProgram.lean#L85) | §23 |
+| [`Flat.RecRAM.Sites.up`](../frontier/RecProgram.lean#L86) | §23 |
+| [`Flat.RecRAM.Sites.route`](../frontier/RecProgram.lean#L87) | §23 |
+| [`Flat.RecRAM.Sites.right`](../frontier/RecProgram.lean#L89) | §23 |
+| [`Flat.RecRAM.Sites.back`](../frontier/RecProgram.lean#L90) | §23 |
+| [`Flat.RecRAM.Sites.merge`](../frontier/RecProgram.lean#L91) | §23 |
+| [`Flat.RecRAM.Sites.call`](../frontier/RecProgram.lean#L92) | §23 |
+| [`Flat.RecRAM.Sites.resume`](../frontier/RecProgram.lean#L93) | §23 |
+| [`Flat.RecRAM.cut`](../frontier/RecProgram.lean#L95-L98) (private) · [statement](../frontier/RecProgram.lean#L95-L97) · [proof](../frontier/RecProgram.lean#L98) | §23 |
+| [`Flat.RecRAM.sites`](../frontier/RecProgram.lean#L101-L122) · [statement](../frontier/RecProgram.lean#L101) · [proof](../frontier/RecProgram.lean#L102-L122) | [recrun L22](recrun.tex#L22) |
+
+### [RecDispatch](../frontier/RecDispatch.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.yes`](../frontier/RecDispatch.lean#L18-L21) · [statement](../frontier/RecDispatch.lean#L18-L19) · [proof](../frontier/RecDispatch.lean#L20-L21) | §23 |
+| [`Flat.RecRAM.no`](../frontier/RecDispatch.lean#L23-L26) · [statement](../frontier/RecDispatch.lean#L23-L24) · [proof](../frontier/RecDispatch.lean#L25-L26) | §23 |
+| [`Flat.RecRAM.jmp`](../frontier/RecDispatch.lean#L28-L29) · [statement](../frontier/RecDispatch.lean#L28) · [proof](../frontier/RecDispatch.lean#L29) | §23 |
+| [`Flat.RecRAM.set`](../frontier/RecDispatch.lean#L31-L33) · [statement](../frontier/RecDispatch.lean#L31-L32) · [proof](../frontier/RecDispatch.lean#L33) | §23 |
+| [`Flat.RecRAM.placed`](../frontier/RecDispatch.lean#L35-L39) · [statement](../frontier/RecDispatch.lean#L35-L37) · [proof](../frontier/RecDispatch.lean#L38-L39) | §23 |
+| [`Flat.RecRAM.reject`](../frontier/RecDispatch.lean#L41-L45) · [statement](../frontier/RecDispatch.lean#L41-L43) · [proof](../frontier/RecDispatch.lean#L44-L45) | §23 |
+| [`Flat.RecRAM.control0`](../frontier/RecDispatch.lean#L47-L48) · [statement](../frontier/RecDispatch.lean#L47) · [proof](../frontier/RecDispatch.lean#L48) | §23 |
+| [`Flat.RecRAM.exhausted`](../frontier/RecDispatch.lean#L50-L56) · [statement](../frontier/RecDispatch.lean#L50-L52) · [proof](../frontier/RecDispatch.lean#L53-L56) | §23 |
+| [`Flat.RecRAM.positive`](../frontier/RecDispatch.lean#L58-L65) · [statement](../frontier/RecDispatch.lean#L58-L60) · [proof](../frontier/RecDispatch.lean#L61-L65) | §23 |
+| [`Flat.RecRAM.vacuous`](../frontier/RecDispatch.lean#L67-L83) · [statement](../frontier/RecDispatch.lean#L67-L70) · [proof](../frontier/RecDispatch.lean#L71-L83) | §23 |
+| [`Flat.RecRAM.failed`](../frontier/RecDispatch.lean#L85-L90) · [statement](../frontier/RecDispatch.lean#L85-L87) · [proof](../frontier/RecDispatch.lean#L88-L90) | §23 |
+| [`Flat.RecRAM.planning`](../frontier/RecDispatch.lean#L94-L105) · [statement](../frontier/RecDispatch.lean#L94-L99) · [proof](../frontier/RecDispatch.lean#L100-L105) | §23 |
+| [`Flat.RecRAM.launch`](../frontier/RecDispatch.lean#L108-L118) · [statement](../frontier/RecDispatch.lean#L108-L112) · [proof](../frontier/RecDispatch.lean#L113-L118) | §23 |
+
+### [RecContinue](../frontier/RecContinue.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.test_return`](../frontier/RecContinue.lean#L18-L26) · [statement](../frontier/RecContinue.lean#L18-L19) · [proof](../frontier/RecContinue.lean#L20-L26) | §23 |
+| [`Flat.RecRAM.finish`](../frontier/RecContinue.lean#L28-L36) · [statement](../frontier/RecContinue.lean#L28-L30) · [proof](../frontier/RecContinue.lean#L31-L36) | §23 |
+| [`Flat.RecRAM.openFrame`](../frontier/RecContinue.lean#L38-L54) · [statement](../frontier/RecContinue.lean#L38-L42) · [proof](../frontier/RecContinue.lean#L43-L54) | §23 |
+| [`Flat.RecRAM.right`](../frontier/RecContinue.lean#L58-L70) · [statement](../frontier/RecContinue.lean#L58-L63) · [proof](../frontier/RecContinue.lean#L64-L70) | §23 |
+
+### [RecVisits](../frontier/RecVisits.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.response`](../frontier/RecVisits.lean#L25-L26) | §23 |
+| [`Flat.RecRAM.Visits`](../frontier/RecVisits.lean#L30-L46) | [recrun L24](recrun.tex#L24) |
+| [`Flat.RecRAM.Visits.casesOn`](../frontier/RecVisits.lean#L30-L46) | §23 |
+| [`Flat.RecRAM.Visits.rec`](../frontier/RecVisits.lean#L30-L46) | §23 |
+| [`Flat.RecRAM.Visits.recOn`](../frontier/RecVisits.lean#L30-L46) | §23 |
+| [`Flat.RecRAM.Visits.boot`](../frontier/RecVisits.lean#L32-L33) | §23 |
+| [`Flat.RecRAM.Visits.code`](../frontier/RecVisits.lean#L34) | §23 |
+| [`Flat.RecRAM.Visits.call`](../frontier/RecVisits.lean#L35-L44) | §23 |
+| [`Flat.RecRAM.Visits.seq`](../frontier/RecVisits.lean#L45-L46) | §23 |
+| [`Flat.RecRAM.Visits.bounded`](../frontier/RecVisits.lean#L48-L64) · [statement](../frontier/RecVisits.lean#L48-L49) · [proof](../frontier/RecVisits.lean#L50-L64) | §23 |
+| [`Flat.RecRAM.ordinary`](../frontier/RecVisits.lean#L66-L68) · [statement](../frontier/RecVisits.lean#L66-L67) · [proof](../frontier/RecVisits.lean#L68) | §23 |
+| [`Flat.RecRAM.service`](../frontier/RecVisits.lean#L72-L81) · [statement](../frontier/RecVisits.lean#L72-L76) · [proof](../frontier/RecVisits.lean#L77-L81) | §23 |
+| [`Flat.RecRAM.dispatch`](../frontier/RecVisits.lean#L86-L125) · [statement](../frontier/RecVisits.lean#L86-L95) · [proof](../frontier/RecVisits.lean#L96-L125) | §23 |
+| [`Flat.RecRAM.join`](../frontier/RecVisits.lean#L127-L137) · [statement](../frontier/RecVisits.lean#L127-L132) · [proof](../frontier/RecVisits.lean#L133-L137) | [recrun L39](recrun.tex#L39), [recrun L51](recrun.tex#L51) |
+
+### [RecRun](../frontier/RecRun.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.Computes`](../frontier/RecRun.lean#L21-L26) | §23 |
+| [`Flat.RecRAM.fork`](../frontier/RecRun.lean#L29-L66) · [statement](../frontier/RecRun.lean#L29-L38) · [proof](../frontier/RecRun.lean#L39-L66) | [recrun L39](recrun.tex#L39), [recrun L51](recrun.tex#L51) |
+| [`Flat.RecRAM.execute`](../frontier/RecRun.lean#L69-L137) · [statement](../frontier/RecRun.lean#L69-L73) · [proof](../frontier/RecRun.lean#L74-L137) | [recrun L39](recrun.tex#L39), [recrun L51](recrun.tex#L51) |
+
+### [RecRoot](../frontier/RecRoot.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.bootArgs`](../frontier/RecRoot.lean#L20-L22) | §23 |
+| [`Flat.RecRAM.opening`](../frontier/RecRoot.lean#L24) | §23 |
+| [`Flat.RecRAM.search`](../frontier/RecRoot.lean#L26) | §23 |
+| [`Flat.RecRAM.program`](../frontier/RecRoot.lean#L28) | §23 |
+| [`Flat.RecRAM.start_size`](../frontier/RecRoot.lean#L30) · [statement](../frontier/RecRoot.lean#L30) · [proof](../frontier/RecRoot.lean#L30) | §23 |
+| [`Flat.RecRAM.program_size`](../frontier/RecRoot.lean#L32-L35) · [statement](../frontier/RecRoot.lean#L32) · [proof](../frontier/RecRoot.lean#L33-L35) | [recrun L92](recrun.tex#L92), [recrun L103](recrun.tex#L103) |
+| [`Flat.RecRAM.fixed`](../frontier/RecRoot.lean#L37-L38) · [statement](../frontier/RecRoot.lean#L37) · [proof](../frontier/RecRoot.lean#L38) | §23 |
+| [`Flat.RecRAM.boot`](../frontier/RecRoot.lean#L40-L55) · [statement](../frontier/RecRoot.lean#L40-L44) · [proof](../frontier/RecRoot.lean#L45-L55) | §23 |
+| [`Flat.RecRAM.boot_run`](../frontier/RecRoot.lean#L57-L73) · [statement](../frontier/RecRoot.lean#L57-L63) · [proof](../frontier/RecRoot.lean#L64-L73) | §23 |
+| [`Flat.RecRAM.raw`](../frontier/RecRoot.lean#L76-L109) · [statement](../frontier/RecRoot.lean#L76-L84) · [proof](../frontier/RecRoot.lean#L85-L109) | §23 |
+| [`Flat.RecRAM.deadline`](../frontier/RecRoot.lean#L111-L115) · [statement](../frontier/RecRoot.lean#L111-L112) · [proof](../frontier/RecRoot.lean#L113-L115) | §23 |
+| [`Flat.RecRAM.solver`](../frontier/RecRoot.lean#L117-L134) · [statement](../frontier/RecRoot.lean#L117-L126) · [proof](../frontier/RecRoot.lean#L127-L134) | [recrun L92](recrun.tex#L92), [recrun L103](recrun.tex#L103) |
+
+### [TicketPatch](../frontier/TicketPatch.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketPatch.R`](../frontier/TicketPatch.lean#L8) | §23 |
+| [`Flat.TicketPatch.Cmd`](../frontier/TicketPatch.lean#L9) | §23 |
+| [`Flat.TicketPatch.Code`](../frontier/TicketPatch.lean#L10) | §23 |
+| [`Flat.TicketPatch.Reg`](../frontier/TicketPatch.lean#L11) | §23 |
+| [`Flat.TicketPatch.layout`](../frontier/TicketPatch.lean#L13-L20) | [ticketpatch L19](ticketpatch.tex#L19) |
+| [`Flat.TicketPatch.patched`](../frontier/TicketPatch.lean#L22) | §23 |
+| [`Flat.TicketPatch.length`](../frontier/TicketPatch.lean#L24-L25) · [statement](../frontier/TicketPatch.lean#L24) · [proof](../frontier/TicketPatch.lean#L25) | §23 |
+| [`Flat.TicketPatch.entry`](../frontier/TicketPatch.lean#L27-L30) · [statement](../frontier/TicketPatch.lean#L27) · [proof](../frontier/TicketPatch.lean#L28-L30) | §23 |
+| [`Flat.TicketPatch.away`](../frontier/TicketPatch.lean#L32-L34) · [statement](../frontier/TicketPatch.lean#L32-L33) · [proof](../frontier/TicketPatch.lean#L34) | §23 |
+| [`Flat.TicketPatch.fixed`](../frontier/TicketPatch.lean#L36-L53) · [statement](../frontier/TicketPatch.lean#L36) · [proof](../frontier/TicketPatch.lean#L37-L53) | §23 |
+| [`Flat.TicketPatch.pass`](../frontier/TicketPatch.lean#L55-L61) · [statement](../frontier/TicketPatch.lean#L55-L56) · [proof](../frontier/TicketPatch.lean#L57-L61) | §23 |
+| [`Flat.TicketPatch.reset`](../frontier/TicketPatch.lean#L63-L66) · [statement](../frontier/TicketPatch.lean#L63) · [proof](../frontier/TicketPatch.lean#L64-L66) | §23 |
+| [`Flat.TicketPatch.event`](../frontier/TicketPatch.lean#L68-L74) · [statement](../frontier/TicketPatch.lean#L68-L70) · [proof](../frontier/TicketPatch.lean#L71-L74) | §23 |
+| [`Flat.TicketPatch.halt`](../frontier/TicketPatch.lean#L76-L85) · [statement](../frontier/TicketPatch.lean#L76-L77) · [proof](../frontier/TicketPatch.lean#L78-L85) | §23 |
+| [`Flat.TicketPatch.loads`](../frontier/TicketPatch.lean#L87-L89) | §23 |
+| [`Flat.TicketPatch.port`](../frontier/TicketPatch.lean#L91) | §23 |
+| [`Flat.TicketPatch.site`](../frontier/TicketPatch.lean#L92) | §23 |
+| [`Flat.TicketPatch.back`](../frontier/TicketPatch.lean#L93) | §23 |
+| [`Flat.TicketPatch.finish`](../frontier/TicketPatch.lean#L94) | §23 |
+| [`Flat.TicketPatch.code`](../frontier/TicketPatch.lean#L96-L101) | [ticketpatch L19](ticketpatch.tex#L19) |
+| [`Flat.TicketPatch.body`](../frontier/TicketPatch.lean#L103-L110) | §23 |
+| [`Flat.TicketPatch.good`](../frontier/TicketPatch.lean#L112-L122) · [statement](../frontier/TicketPatch.lean#L112) · [proof](../frontier/TicketPatch.lean#L113-L122) | §23 |
+| [`Flat.TicketPatch.Placed.mk`](../frontier/TicketPatch.lean#L124) | §23 |
+| [`Flat.TicketPatch.Placed`](../frontier/TicketPatch.lean#L124-L132) | §23 |
+| [`Flat.TicketPatch.Placed.casesOn`](../frontier/TicketPatch.lean#L124-L132) | §23 |
+| [`Flat.TicketPatch.Placed.rec`](../frontier/TicketPatch.lean#L124-L132) | §23 |
+| [`Flat.TicketPatch.Placed.recOn`](../frontier/TicketPatch.lean#L124-L132) | §23 |
+| [`Flat.TicketPatch.Placed.link`](../frontier/TicketPatch.lean#L125) | §23 |
+| [`Flat.TicketPatch.Placed.test`](../frontier/TicketPatch.lean#L126) | §23 |
+| [`Flat.TicketPatch.Placed.skip`](../frontier/TicketPatch.lean#L127) | §23 |
+| [`Flat.TicketPatch.Placed.load`](../frontier/TicketPatch.lean#L128) | §23 |
+| [`Flat.TicketPatch.Placed.worker`](../frontier/TicketPatch.lean#L129) | §23 |
+| [`Flat.TicketPatch.Placed.move`](../frontier/TicketPatch.lean#L130) | §23 |
+| [`Flat.TicketPatch.Placed.jump`](../frontier/TicketPatch.lean#L131) | §23 |
+| [`Flat.TicketPatch.Placed.result`](../frontier/TicketPatch.lean#L132) | §23 |
+| [`Flat.TicketPatch.placed`](../frontier/TicketPatch.lean#L134-L145) · [statement](../frontier/TicketPatch.lean#L134-L135) · [proof](../frontier/TicketPatch.lean#L136-L145) | §23 |
+
+### [TicketWindow](../frontier/TicketWindow.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketPatch.localWidth`](../frontier/TicketWindow.lean#L11) | [ticketpatch L3](ticketpatch.tex#L3) |
+| [`Flat.TicketPatch.base`](../frontier/TicketWindow.lean#L12) | §23 |
+| [`Flat.TicketPatch.joint`](../frontier/TicketWindow.lean#L13) | [recwide L14](recwide.tex#L14), [ticketpatch L3](ticketpatch.tex#L3) |
+| [`Flat.TicketPatch.bits`](../frontier/TicketWindow.lean#L14) | §23 |
+| [`Flat.TicketPatch.space`](../frontier/TicketWindow.lean#L16-L18) · [statement](../frontier/TicketWindow.lean#L16) · [proof](../frontier/TicketWindow.lean#L17-L18) | §23 |
+| [`Flat.TicketPatch.graph_word`](../frontier/TicketWindow.lean#L20-L22) · [statement](../frontier/TicketWindow.lean#L20-L21) · [proof](../frontier/TicketWindow.lean#L22) | §23 |
+| [`Flat.TicketPatch.digit_word`](../frontier/TicketWindow.lean#L24-L25) · [statement](../frontier/TicketWindow.lean#L24-L25) · [proof](../frontier/TicketWindow.lean#L25) | §23 |
+| [`Flat.TicketPatch.Window.mk`](../frontier/TicketWindow.lean#L27) | §23 |
+| [`Flat.TicketPatch.Window`](../frontier/TicketWindow.lean#L27-L35) | [ticketpatch L3](ticketpatch.tex#L3) |
+| [`Flat.TicketPatch.Window.casesOn`](../frontier/TicketWindow.lean#L27-L35) | §23 |
+| [`Flat.TicketPatch.Window.rec`](../frontier/TicketWindow.lean#L27-L35) | §23 |
+| [`Flat.TicketPatch.Window.recOn`](../frontier/TicketWindow.lean#L27-L35) | §23 |
+| [`Flat.TicketPatch.Window.saved`](../frontier/TicketWindow.lean#L29) | §23 |
+| [`Flat.TicketPatch.Window.flag`](../frontier/TicketWindow.lean#L30) | §23 |
+| [`Flat.TicketPatch.Window.pointer`](../frontier/TicketWindow.lean#L31) | §23 |
+| [`Flat.TicketPatch.Window.regs`](../frontier/TicketWindow.lean#L32) | §23 |
+| [`Flat.TicketPatch.Window.atBase`](../frontier/TicketWindow.lean#L33) | §23 |
+| [`Flat.TicketPatch.Window.mem`](../frontier/TicketWindow.lean#L34) | §23 |
+| [`Flat.TicketPatch.Window.clean`](../frontier/TicketWindow.lean#L35) | §23 |
+| [`Flat.TicketPatch.Window.view`](../frontier/TicketWindow.lean#L40-L43) · [statement](../frontier/TicketWindow.lean#L40) · [proof](../frontier/TicketWindow.lean#L41-L43) | §23 |
+| [`Flat.TicketPatch.outside`](../frontier/TicketWindow.lean#L45-L52) · [statement](../frontier/TicketWindow.lean#L45-L46) · [proof](../frontier/TicketWindow.lean#L47-L52) | §23 |
+| [`Flat.TicketPatch.extra`](../frontier/TicketWindow.lean#L54-L62) · [statement](../frontier/TicketWindow.lean#L54-L55) · [proof](../frontier/TicketWindow.lean#L56-L62) | §23 |
+| [`Flat.TicketPatch.Window.transfer`](../frontier/TicketWindow.lean#L64-L81) · [statement](../frontier/TicketWindow.lean#L64-L67) · [proof](../frontier/TicketWindow.lean#L68-L81) | §23 |
+| [`Flat.TicketPatch.Placed.pass`](../frontier/TicketWindow.lean#L83-L89) · [statement](../frontier/TicketWindow.lean#L83-L86) · [proof](../frontier/TicketWindow.lean#L87-L89) | §23 |
+| [`Flat.TicketPatch.Placed.openPort`](../frontier/TicketWindow.lean#L91-L97) · [statement](../frontier/TicketWindow.lean#L91-L93) · [proof](../frontier/TicketWindow.lean#L94-L97) | §23 |
+| [`Flat.TicketPatch.Placed.resume`](../frontier/TicketWindow.lean#L99-L112) · [statement](../frontier/TicketWindow.lean#L99-L101) · [proof](../frontier/TicketWindow.lean#L102-L112) | [ticketpatch L28](ticketpatch.tex#L28), [ticketpatch L36](ticketpatch.tex#L36) |
+| [`Flat.TicketPatch.Placed.close`](../frontier/TicketWindow.lean#L114-L133) · [statement](../frontier/TicketWindow.lean#L114-L118) · [proof](../frontier/TicketWindow.lean#L119-L133) | §23 |
+
+### [RecCallback](../frontier/RecCallback.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.upper`](../frontier/RecCallback.lean#L13) | §23 |
+| [`Flat.RecRAM.K`](../frontier/RecCallback.lean#L15) | §23 |
+| [`Flat.RecRAM.digits`](../frontier/RecCallback.lean#L16) | §23 |
+| [`Flat.RecRAM.bits`](../frontier/RecCallback.lean#L17) | §23 |
+| [`Flat.RecRAM.Image.mk`](../frontier/RecCallback.lean#L19) | §23 |
+| [`Flat.RecRAM.Image`](../frontier/RecCallback.lean#L19-L24) | [recwide L13](recwide.tex#L13) |
+| [`Flat.RecRAM.Image.casesOn`](../frontier/RecCallback.lean#L19-L24) | §23 |
+| [`Flat.RecRAM.Image.rec`](../frontier/RecCallback.lean#L19-L24) | §23 |
+| [`Flat.RecRAM.Image.recOn`](../frontier/RecCallback.lean#L19-L24) | §23 |
+| [`Flat.RecRAM.Image.regs`](../frontier/RecCallback.lean#L20) | §23 |
+| [`Flat.RecRAM.Image.root`](../frontier/RecCallback.lean#L21) | §23 |
+| [`Flat.RecRAM.Image.mem`](../frontier/RecCallback.lean#L22) | §23 |
+| [`Flat.RecRAM.Image.graph`](../frontier/RecCallback.lean#L23) | §23 |
+| [`Flat.RecRAM.Image.digit`](../frontier/RecCallback.lean#L24) | §23 |
+| [`Flat.RecRAM.Callback`](../frontier/RecCallback.lean#L28-L38) | [recwide L67](recwide.tex#L67) |
+
+### [RecLocal](../frontier/RecLocal.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.hole`](../frontier/RecLocal.lean#L8) | §23 |
+| [`Flat.RecRAM.inner`](../frontier/RecLocal.lean#L9) | §23 |
+| [`Flat.RecRAM.hole_good`](../frontier/RecLocal.lean#L11-L13) · [statement](../frontier/RecLocal.lean#L11) · [proof](../frontier/RecLocal.lean#L12-L13) | §23 |
+| [`Flat.RecRAM.inner_fixed`](../frontier/RecLocal.lean#L15) · [statement](../frontier/RecLocal.lean#L15) · [proof](../frontier/RecLocal.lean#L15) | §23 |
+| [`Flat.RecRAM.guard`](../frontier/RecLocal.lean#L17-L24) | §23 |
+| [`Flat.RecRAM.small`](../frontier/RecLocal.lean#L26-L27) | §23 |
+| [`Flat.RecRAM.ok`](../frontier/RecLocal.lean#L29-L39) | §23 |
+| [`Flat.RecRAM.validCode`](../frontier/RecLocal.lean#L41-L43) | [recwide L43](recwide.tex#L43) |
+| [`Flat.RecRAM.checked`](../frontier/RecLocal.lean#L47) · [statement](../frontier/RecLocal.lean#L47) · [proof](../frontier/RecLocal.lean#L47) | [recwide L19](recwide.tex#L19), [recwide L28](recwide.tex#L28) |
+
+### [RecClean](../frontier/RecClean.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.valid_at`](../frontier/RecClean.lean#L15-L28) · [statement](../frontier/RecClean.lean#L15-L16) · [proof](../frontier/RecClean.lean#L17-L28) | §23 |
+| [`Flat.RecRAM.Clean.mk`](../frontier/RecClean.lean#L30) | §23 |
+| [`Flat.RecRAM.Clean`](../frontier/RecClean.lean#L30-L32) | §23 |
+| [`Flat.RecRAM.Clean.casesOn`](../frontier/RecClean.lean#L30-L32) | §23 |
+| [`Flat.RecRAM.Clean.rec`](../frontier/RecClean.lean#L30-L32) | §23 |
+| [`Flat.RecRAM.Clean.recOn`](../frontier/RecClean.lean#L30-L32) | §23 |
+| [`Flat.RecRAM.Clean.regs`](../frontier/RecClean.lean#L31) | §23 |
+| [`Flat.RecRAM.Clean.mem`](../frontier/RecClean.lean#L32) | §23 |
+| [`Flat.RecRAM.Clean.shift`](../frontier/RecClean.lean#L34-L37) · [statement](../frontier/RecClean.lean#L34) · [proof](../frontier/RecClean.lean#L35-L37) | §23 |
+| [`Flat.RecRAM.Clean.assign`](../frontier/RecClean.lean#L39-L55) · [statement](../frontier/RecClean.lean#L39-L42) · [proof](../frontier/RecClean.lean#L43-L55) | §23 |
+| [`Flat.RecRAM.extend`](../frontier/RecClean.lean#L57-L58) | §23 |
+| [`Flat.RecRAM.expand`](../frontier/RecClean.lean#L60-L61) | §23 |
+| [`Flat.RecRAM.low`](../frontier/RecClean.lean#L63-L65) · [statement](../frontier/RecClean.lean#L63) · [proof](../frontier/RecClean.lean#L64-L65) | §23 |
+| [`Flat.RecRAM.store`](../frontier/RecClean.lean#L67-L76) · [statement](../frontier/RecClean.lean#L67-L69) · [proof](../frontier/RecClean.lean#L70-L76) | §23 |
+| [`Flat.RecRAM.operation`](../frontier/RecClean.lean#L78-L108) · [statement](../frontier/RecClean.lean#L78-L80) · [proof](../frontier/RecClean.lean#L81-L108) | §23 |
+| [`Flat.RecRAM.next`](../frontier/RecClean.lean#L110-L140) · [statement](../frontier/RecClean.lean#L110-L111) · [proof](../frontier/RecClean.lean#L112-L140) | §23 |
+| [`Flat.RecRAM.tidy`](../frontier/RecClean.lean#L142-L149) · [statement](../frontier/RecClean.lean#L142-L143) · [proof](../frontier/RecClean.lean#L144-L149) | [recwide L19](recwide.tex#L19), [recwide L28](recwide.tex#L28) |
+
+### [RecWide](../frontier/RecWide.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.rewriteRegs`](../frontier/RecWide.lean#L17-L18) | §23 |
+| [`Flat.RecRAM.embed`](../frontier/RecWide.lean#L20-L37) | §23 |
+| [`Flat.RecRAM.project`](../frontier/RecWide.lean#L39-L47) · [statement](../frontier/RecWide.lean#L39-L40) · [proof](../frontier/RecWide.lean#L41-L47) | §23 |
+| [`Flat.RecRAM.base_reg`](../frontier/RecWide.lean#L49-L50) · [statement](../frontier/RecWide.lean#L49-L50) · [proof](../frontier/RecWide.lean#L50) | §23 |
+| [`Flat.RecRAM.exit`](../frontier/RecWide.lean#L52-L53) | §23 |
+| [`Flat.RecRAM.body`](../frontier/RecWide.lean#L55) | §23 |
+| [`Flat.RecRAM.block`](../frontier/RecWide.lean#L57-L58) | §23 |
+| [`Flat.RecRAM.inner_size`](../frontier/RecWide.lean#L60-L61) · [statement](../frontier/RecWide.lean#L60) · [proof](../frontier/RecWide.lean#L61) | §23 |
+| [`Flat.RecRAM.body_size`](../frontier/RecWide.lean#L63) · [statement](../frontier/RecWide.lean#L63) · [proof](../frontier/RecWide.lean#L63) | §23 |
+| [`Flat.RecRAM.mapped`](../frontier/RecWide.lean#L65-L81) · [statement](../frontier/RecWide.lean#L65-L66) · [proof](../frontier/RecWide.lean#L67-L81) | §23 |
+| [`Flat.RecRAM.block_good`](../frontier/RecWide.lean#L83-L85) · [statement](../frontier/RecWide.lean#L83) · [proof](../frontier/RecWide.lean#L84-L85) | §23 |
+| [`Flat.RecRAM.Placed.mk`](../frontier/RecWide.lean#L87) | §23 |
+| [`Flat.RecRAM.Placed`](../frontier/RecWide.lean#L87-L92) | §23 |
+| [`Flat.RecRAM.Placed.casesOn`](../frontier/RecWide.lean#L87-L92) | §23 |
+| [`Flat.RecRAM.Placed.rec`](../frontier/RecWide.lean#L87-L92) | §23 |
+| [`Flat.RecRAM.Placed.recOn`](../frontier/RecWide.lean#L87-L92) | §23 |
+| [`Flat.RecRAM.Placed.head`](../frontier/RecWide.lean#L88) | §23 |
+| [`Flat.RecRAM.Placed.call`](../frontier/RecWide.lean#L89) | §23 |
+| [`Flat.RecRAM.Placed.service`](../frontier/RecWide.lean#L90) | §23 |
+| [`Flat.RecRAM.Placed.back`](../frontier/RecWide.lean#L91) | §23 |
+| [`Flat.RecRAM.Placed.last`](../frontier/RecWide.lean#L92) | §23 |
+| [`Flat.RecRAM.start_end`](../frontier/RecWide.lean#L94-L99) (private) · [statement](../frontier/RecWide.lean#L94-L95) · [proof](../frontier/RecWide.lean#L96-L99) | §23 |
+| [`Flat.RecRAM.inner_sites`](../frontier/RecWide.lean#L101-L102) · [statement](../frontier/RecWide.lean#L101) · [proof](../frontier/RecWide.lean#L102) | §23 |
+| [`Flat.RecRAM.place`](../frontier/RecWide.lean#L104-L115) · [statement](../frontier/RecWide.lean#L104) · [proof](../frontier/RecWide.lean#L105-L115) | §23 |
+| [`Flat.RecRAM.bits_le`](../frontier/RecWide.lean#L117-L119) · [statement](../frontier/RecWide.lean#L117) · [proof](../frontier/RecWide.lean#L118-L119) | §23 |
+| [`Flat.RecRAM.Placed.lift`](../frontier/RecWide.lean#L121-L133) · [statement](../frontier/RecWide.lean#L121-L124) · [proof](../frontier/RecWide.lean#L125-L133) | [recwide L19](recwide.tex#L19), [recwide L28](recwide.tex#L28) |
+
+### [RecLift](../frontier/RecLift.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.Relation345`](../frontier/RecLift.lean#L17) | §23 |
+| [`Flat.RecRAM.Implements.mk`](../frontier/RecLift.lean#L21) | §23 |
+| [`Flat.RecRAM.Implements`](../frontier/RecLift.lean#L21-L35) | [recwide L90](recwide.tex#L90) |
+| [`Flat.RecRAM.Implements.casesOn`](../frontier/RecLift.lean#L21-L35) | §23 |
+| [`Flat.RecRAM.Implements.rec`](../frontier/RecLift.lean#L21-L35) | §23 |
+| [`Flat.RecRAM.Implements.recOn`](../frontier/RecLift.lean#L21-L35) | §23 |
+| [`Flat.RecRAM.Implements.code`](../frontier/RecLift.lean#L23) | §23 |
+| [`Flat.RecRAM.Implements.trans`](../frontier/RecLift.lean#L24) | §23 |
+| [`Flat.RecRAM.Implements.service`](../frontier/RecLift.lean#L25) | §23 |
+| [`Flat.RecRAM.Callback.implements`](../frontier/RecLift.lean#L37-L42) · [statement](../frontier/RecLift.lean#L37-L38) · [proof](../frontier/RecLift.lean#L39-L42) | §23 |
+| [`Flat.RecRAM.reset_clean`](../frontier/RecLift.lean#L46-L57) · [statement](../frontier/RecLift.lean#L46-L48) · [proof](../frontier/RecLift.lean#L49-L57) | §23 |
+| [`Flat.RecRAM.substitute`](../frontier/RecLift.lean#L60-L84) · [statement](../frontier/RecLift.lean#L60-L64) · [proof](../frontier/RecLift.lean#L65-L84) | [endspec L85](endspec.tex#L85), [recwide L79](recwide.tex#L79), [recwide L94](recwide.tex#L94) |
+
+### [RecInit](../frontier/RecInit.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.clearArgs`](../frontier/RecInit.lean#L17-L22) | §23 |
+| [`Flat.RecRAM.prepare`](../frontier/RecInit.lean#L24) | §23 |
+| [`Flat.RecRAM.prepare_good`](../frontier/RecInit.lean#L26-L27) · [statement](../frontier/RecInit.lean#L26) · [proof](../frontier/RecInit.lean#L27) | §23 |
+| [`Flat.RecRAM.prepare_size`](../frontier/RecInit.lean#L29) · [statement](../frontier/RecInit.lean#L29) · [proof](../frontier/RecInit.lean#L29) | §23 |
+| [`Flat.RecRAM.cleared`](../frontier/RecInit.lean#L33-L55) · [statement](../frontier/RecInit.lean#L33-L37) · [proof](../frontier/RecInit.lean#L38-L55) | §23 |
+| [`Flat.RecRAM.initial`](../frontier/RecInit.lean#L57-L74) · [statement](../frontier/RecInit.lean#L57-L63) · [proof](../frontier/RecInit.lean#L64-L74) | §23 |
+| [`Flat.RecRAM.front`](../frontier/RecInit.lean#L76-L77) | §23 |
+| [`Flat.RecRAM.front_size`](../frontier/RecInit.lean#L79-L80) · [statement](../frontier/RecInit.lean#L79) · [proof](../frontier/RecInit.lean#L80) | §23 |
+| [`Flat.RecRAM.front_good`](../frontier/RecInit.lean#L82-L84) · [statement](../frontier/RecInit.lean#L82) · [proof](../frontier/RecInit.lean#L83-L84) | §23 |
+| [`Flat.RecRAM.packed`](../frontier/RecInit.lean#L86) | §23 |
+| [`Flat.RecRAM.packed_good`](../frontier/RecInit.lean#L88-L89) · [statement](../frontier/RecInit.lean#L88) · [proof](../frontier/RecInit.lean#L89) | §23 |
+| [`Flat.RecRAM.packed_size`](../frontier/RecInit.lean#L91-L94) · [statement](../frontier/RecInit.lean#L91) · [proof](../frontier/RecInit.lean#L92-L94) | §23 |
+| [`Flat.RecRAM.packed_sites`](../frontier/RecInit.lean#L96-L99) · [statement](../frontier/RecInit.lean#L96) · [proof](../frontier/RecInit.lean#L97-L99) | §23 |
+
+### [RecStart](../frontier/RecStart.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.Image.initial`](../frontier/RecStart.lean#L17-L26) · [statement](../frontier/RecStart.lean#L17-L19) · [proof](../frontier/RecStart.lean#L20-L26) | §23 |
+| [`Flat.RecRAM.entrance`](../frontier/RecStart.lean#L28-L35) · [statement](../frontier/RecStart.lean#L28-L30) · [proof](../frontier/RecStart.lean#L31-L35) | §23 |
+| [`Flat.RecRAM.start`](../frontier/RecStart.lean#L38-L78) · [statement](../frontier/RecStart.lean#L38-L46) · [proof](../frontier/RecStart.lean#L47-L78) | [recwide L100](recwide.tex#L100) |
+
+### [RecSolve](../frontier/RecSolve.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecRAM.bits_bound`](../frontier/RecSolve.lean#L17-L19) · [statement](../frontier/RecSolve.lean#L17) · [proof](../frontier/RecSolve.lean#L18-L19) | §23 |
+| [`Flat.RecRAM.root_search`](../frontier/RecSolve.lean#L21-L42) · [statement](../frontier/RecSolve.lean#L21-L27) · [proof](../frontier/RecSolve.lean#L28-L42) | [endspec L85](endspec.tex#L85) |
+| [`Flat.RecRAM.output`](../frontier/RecSolve.lean#L44-L52) · [statement](../frontier/RecSolve.lean#L44-L47) · [proof](../frontier/RecSolve.lean#L48-L52) | §23 |
+| [`Flat.RecRAM.packed_trace`](../frontier/RecSolve.lean#L55-L80) · [statement](../frontier/RecSolve.lean#L55-L64) · [proof](../frontier/RecSolve.lean#L65-L80) | [recwide L79](recwide.tex#L79), [recwide L94](recwide.tex#L94) |
+| [`Flat.RecRAM.packed_solver`](../frontier/RecSolve.lean#L82-L94) · [statement](../frontier/RecSolve.lean#L82-L92) · [proof](../frontier/RecSolve.lean#L93-L94) | [recwide L79](recwide.tex#L79), [recwide L94](recwide.tex#L94) |
+
+### [TicketAccess](../frontier/TicketAccess.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketPatch.front`](../frontier/TicketAccess.lean#L11) | §23 |
+| [`Flat.TicketPatch.Header.mk`](../frontier/TicketAccess.lean#L13) | §23 |
+| [`Flat.TicketPatch.Header`](../frontier/TicketAccess.lean#L13-L21) | §23 |
+| [`Flat.TicketPatch.Header.casesOn`](../frontier/TicketAccess.lean#L13-L21) | §23 |
+| [`Flat.TicketPatch.Header.rec`](../frontier/TicketAccess.lean#L13-L21) | §23 |
+| [`Flat.TicketPatch.Header.recOn`](../frontier/TicketAccess.lean#L13-L21) | §23 |
+| [`Flat.TicketPatch.Header.arcs`](../frontier/TicketAccess.lean#L14) | §23 |
+| [`Flat.TicketPatch.Header.budget`](../frontier/TicketAccess.lean#L15) | §23 |
+| [`Flat.TicketPatch.Header.count`](../frontier/TicketAccess.lean#L16) | §23 |
+| [`Flat.TicketPatch.Header.address`](../frontier/TicketAccess.lean#L17) | §23 |
+| [`Flat.TicketPatch.Header.zero`](../frontier/TicketAccess.lean#L18) | §23 |
+| [`Flat.TicketPatch.Header.cap`](../frontier/TicketAccess.lean#L19) | §23 |
+| [`Flat.TicketPatch.Header.verts`](../frontier/TicketAccess.lean#L20) | §23 |
+| [`Flat.TicketPatch.Header.wordSize`](../frontier/TicketAccess.lean#L21) | §23 |
+| [`Flat.TicketPatch.Window.front_eq`](../frontier/TicketAccess.lean#L27-L29) · [statement](../frontier/TicketAccess.lean#L27) · [proof](../frontier/TicketAccess.lean#L28-L29) | §23 |
+| [`Flat.TicketPatch.Window.loaded`](../frontier/TicketAccess.lean#L31-L45) · [statement](../frontier/TicketAccess.lean#L31-L32) · [proof](../frontier/TicketAccess.lean#L33-L45) | §23 |
+| [`Flat.TicketPatch.Loaded.mk`](../frontier/TicketAccess.lean#L47) | §23 |
+| [`Flat.TicketPatch.Loaded`](../frontier/TicketAccess.lean#L47-L58) | [ticketpatch L72](ticketpatch.tex#L72) |
+| [`Flat.TicketPatch.Loaded.casesOn`](../frontier/TicketAccess.lean#L47-L58) | §23 |
+| [`Flat.TicketPatch.Loaded.rec`](../frontier/TicketAccess.lean#L47-L58) | §23 |
+| [`Flat.TicketPatch.Loaded.recOn`](../frontier/TicketAccess.lean#L47-L58) | §23 |
+| [`Flat.TicketPatch.Loaded.fields`](../frontier/TicketAccess.lean#L48) | §23 |
+| [`Flat.TicketPatch.Loaded.accept`](../frontier/TicketAccess.lean#L49) | §23 |
+| [`Flat.TicketPatch.Loaded.row`](../frontier/TicketAccess.lean#L50) | §23 |
+| [`Flat.TicketPatch.Loaded.room`](../frontier/TicketAccess.lean#L51) | §23 |
+| [`Flat.TicketPatch.Loaded.height`](../frontier/TicketAccess.lean#L52) | §23 |
+| [`Flat.TicketPatch.Loaded.levels_eq`](../frontier/TicketAccess.lean#L53) | §23 |
+| [`Flat.TicketPatch.Loaded.offset`](../frontier/TicketAccess.lean#L54) | §23 |
+| [`Flat.TicketPatch.Loaded.first`](../frontier/TicketAccess.lean#L55) | §23 |
+| [`Flat.TicketPatch.Loaded.second`](../frontier/TicketAccess.lean#L56) | §23 |
+| [`Flat.TicketPatch.Loaded.rows`](../frontier/TicketAccess.lean#L57) | §23 |
+| [`Flat.TicketPatch.Loaded.row_end`](../frontier/TicketAccess.lean#L58) | §23 |
+| [`Flat.TicketPatch.Window.arguments`](../frontier/TicketAccess.lean#L60-L103) · [statement](../frontier/TicketAccess.lean#L60-L65) · [proof](../frontier/TicketAccess.lean#L66-L103) | [ticketpatch L28](ticketpatch.tex#L28), [ticketpatch L36](ticketpatch.tex#L36), [ticketpatch L85](ticketpatch.tex#L85) |
+| [`Flat.TicketPatch.reply`](../frontier/TicketAccess.lean#L105-L106) | §23 |
+| [`Flat.TicketPatch.Window.reply`](../frontier/TicketAccess.lean#L108-L123) · [statement](../frontier/TicketAccess.lean#L108-L109) · [proof](../frontier/TicketAccess.lean#L110-L123) | §23 |
+| [`Flat.TicketPatch.Placed.skipRun`](../frontier/TicketAccess.lean#L125-L135) · [statement](../frontier/TicketAccess.lean#L125-L127) · [proof](../frontier/TicketAccess.lean#L128-L135) | §23 |
+| [`Flat.TicketPatch.Placed.submit`](../frontier/TicketAccess.lean#L137-L146) · [statement](../frontier/TicketAccess.lean#L137-L139) · [proof](../frontier/TicketAccess.lean#L140-L146) | §23 |
+
+### [TicketBridge](../frontier/TicketBridge.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketPatch.Witness`](../frontier/TicketBridge.lean#L15) | §23 |
+| [`Flat.TicketPatch.Unrestricted`](../frontier/TicketBridge.lean#L17) | §23 |
+| [`Flat.TicketPatch.Strong`](../frontier/TicketBridge.lean#L19-L21) | §23 |
+| [`Flat.TicketPatch.Trip`](../frontier/TicketBridge.lean#L27-L43) | §23 |
+| [`Flat.TicketPatch.Trip.casesOn`](../frontier/TicketBridge.lean#L27-L43) | §23 |
+| [`Flat.TicketPatch.Trip.rec`](../frontier/TicketBridge.lean#L27-L43) | §23 |
+| [`Flat.TicketPatch.Trip.recOn`](../frontier/TicketBridge.lean#L27-L43) | §23 |
+| [`Flat.TicketPatch.Trip.run`](../frontier/TicketBridge.lean#L29) | §23 |
+| [`Flat.TicketPatch.Trip.test`](../frontier/TicketBridge.lean#L30-L39) | §23 |
+| [`Flat.TicketPatch.Trip.seq`](../frontier/TicketBridge.lean#L40-L43) | §23 |
+| [`Flat.TicketPatch.Contract`](../frontier/TicketBridge.lean#L46-L53) | §23 |
+| [`Flat.TicketPatch.Trace`](../frontier/TicketBridge.lean#L55-L57) | §23 |
+| [`Flat.TicketPatch.Serves`](../frontier/TicketBridge.lean#L59-L61) | §23 |
+| [`Flat.TicketPatch.Trip.runs`](../frontier/TicketBridge.lean#L63-L76) · [statement](../frontier/TicketBridge.lean#L63-L66) · [proof](../frontier/TicketBridge.lean#L67-L76) | §23 |
+| [`Flat.TicketPatch.Step.result`](../frontier/TicketBridge.lean#L78-L80) · [statement](../frontier/TicketBridge.lean#L78-L79) · [proof](../frontier/TicketBridge.lean#L80) | §23 |
+| [`Flat.TicketPatch.split`](../frontier/TicketBridge.lean#L82-L91) · [statement](../frontier/TicketBridge.lean#L82-L86) · [proof](../frontier/TicketBridge.lean#L87-L91) | §23 |
+| [`Flat.TicketPatch.walk`](../frontier/TicketBridge.lean#L93-L124) · [statement](../frontier/TicketBridge.lean#L93-L98) · [proof](../frontier/TicketBridge.lean#L99-L124) | §23 |
+| [`Flat.TicketPatch.run`](../frontier/TicketBridge.lean#L126-L137) · [statement](../frontier/TicketBridge.lean#L126-L134) · [proof](../frontier/TicketBridge.lean#L135-L137) | §23 |
+
+### [TicketInit](../frontier/TicketInit.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketPatch.arg`](../frontier/TicketInit.lean#L9-L19) | §23 |
+| [`Flat.TicketPatch.init`](../frontier/TicketInit.lean#L21-L22) | §23 |
+| [`Flat.TicketPatch.addresses`](../frontier/TicketInit.lean#L24-L30) | §23 |
+| [`Flat.TicketPatch.setup`](../frontier/TicketInit.lean#L32) | §23 |
+| [`Flat.TicketPatch.block`](../frontier/TicketInit.lean#L34) | [ticketpatch L19](ticketpatch.tex#L19) |
+| [`Flat.TicketPatch.size`](../frontier/TicketInit.lean#L36-L38) · [statement](../frontier/TicketInit.lean#L36) · [proof](../frontier/TicketInit.lean#L37-L38) | §23 |
+| [`Flat.TicketPatch.setup_fixed`](../frontier/TicketInit.lean#L40-L48) · [statement](../frontier/TicketInit.lean#L40) · [proof](../frontier/TicketInit.lean#L41-L48) | §23 |
+| [`Flat.TicketPatch.init_good`](../frontier/TicketInit.lean#L50) · [statement](../frontier/TicketInit.lean#L50) · [proof](../frontier/TicketInit.lean#L50) | §23 |
+| [`Flat.TicketPatch.block_good`](../frontier/TicketInit.lean#L52-L53) · [statement](../frontier/TicketInit.lean#L52) · [proof](../frontier/TicketInit.lean#L53) | §23 |
+| [`Flat.TicketPatch.First`](../frontier/TicketInit.lean#L58) | §23 |
+| [`Flat.TicketPatch.top`](../frontier/TicketInit.lean#L59) | §23 |
+| [`Flat.TicketPatch.low`](../frontier/TicketInit.lean#L60) | §23 |
+| [`Flat.TicketPatch.primed`](../frontier/TicketInit.lean#L63-L64) | §23 |
+| [`Flat.TicketPatch.primed_eq`](../frontier/TicketInit.lean#L66-L74) · [statement](../frontier/TicketInit.lean#L66-L67) · [proof](../frontier/TicketInit.lean#L68-L74) | §23 |
+| [`Flat.TicketPatch.init_run`](../frontier/TicketInit.lean#L77-L95) · [statement](../frontier/TicketInit.lean#L77-L79) · [proof](../frontier/TicketInit.lean#L80-L95) | §23 |
+| [`Flat.TicketPatch.slot`](../frontier/TicketInit.lean#L97-L98) · [statement](../frontier/TicketInit.lean#L97) · [proof](../frontier/TicketInit.lean#L98) | §23 |
+| [`Flat.TicketPatch.regs`](../frontier/TicketInit.lean#L101-L104) · [statement](../frontier/TicketInit.lean#L101-L102) · [proof](../frontier/TicketInit.lean#L103-L104) | §23 |
+| [`Flat.TicketPatch.addr`](../frontier/TicketInit.lean#L107-L138) · [statement](../frontier/TicketInit.lean#L107-L111) · [proof](../frontier/TicketInit.lean#L112-L138) | §23 |
+| [`Flat.TicketPatch.clean`](../frontier/TicketInit.lean#L140-L148) · [statement](../frontier/TicketInit.lean#L140-L141) · [proof](../frontier/TicketInit.lean#L142-L148) | §23 |
+| [`Flat.TicketPatch.launch`](../frontier/TicketInit.lean#L150-L184) · [statement](../frontier/TicketInit.lean#L150-L153) · [proof](../frontier/TicketInit.lean#L154-L184) | [ticketpatch L28](ticketpatch.tex#L28), [ticketpatch L36](ticketpatch.tex#L36) |
+
+### [TicketService](../frontier/TicketService.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketPatch.projects`](../frontier/TicketService.lean#L15-L16) | §23 |
+| [`Flat.TicketPatch.lower`](../frontier/TicketService.lean#L18-L19) | §23 |
+| [`Flat.TicketPatch.header`](../frontier/TicketService.lean#L22-L26) · [statement](../frontier/TicketService.lean#L22-L23) · [proof](../frontier/TicketService.lean#L24-L26) | §23 |
+| [`Flat.TicketPatch.returns`](../frontier/TicketService.lean#L29-L41) · [statement](../frontier/TicketService.lean#L29-L32) · [proof](../frontier/TicketService.lean#L33-L41) | §23 |
+| [`Flat.TicketPatch.charge`](../frontier/TicketService.lean#L43-L45) | §23 |
+| [`Flat.TicketPatch.time`](../frontier/TicketService.lean#L47-L53) · [statement](../frontier/TicketService.lean#L47-L48) · [proof](../frontier/TicketService.lean#L49-L53) | [ticketpatch L88](ticketpatch.tex#L88), [ticketpatch L101](ticketpatch.tex#L101) |
+| [`Flat.TicketPatch.charge_le`](../frontier/TicketService.lean#L55-L58) · [statement](../frontier/TicketService.lean#L55-L56) · [proof](../frontier/TicketService.lean#L57-L58) | [ticketpatch L88](ticketpatch.tex#L88), [ticketpatch L101](ticketpatch.tex#L101) |
+| [`Flat.TicketPatch.Replied.mk`](../frontier/TicketService.lean#L60) | §23 |
+| [`Flat.TicketPatch.Replied`](../frontier/TicketService.lean#L60-L64) | §23 |
+| [`Flat.TicketPatch.Replied.casesOn`](../frontier/TicketService.lean#L60-L64) | §23 |
+| [`Flat.TicketPatch.Replied.rec`](../frontier/TicketService.lean#L60-L64) | §23 |
+| [`Flat.TicketPatch.Replied.recOn`](../frontier/TicketService.lean#L60-L64) | §23 |
+| [`Flat.TicketPatch.Replied.mem`](../frontier/TicketService.lean#L62) | §23 |
+| [`Flat.TicketPatch.Replied.reply`](../frontier/TicketService.lean#L63) | §23 |
+| [`Flat.TicketPatch.Replied.saved`](../frontier/TicketService.lean#L64) | §23 |
+| [`Flat.TicketPatch.Verified.mk`](../frontier/TicketService.lean#L66) | §23 |
+| [`Flat.TicketPatch.Verified`](../frontier/TicketService.lean#L66-L71) | §23 |
+| [`Flat.TicketPatch.Verified.casesOn`](../frontier/TicketService.lean#L66-L71) | §23 |
+| [`Flat.TicketPatch.Verified.rec`](../frontier/TicketService.lean#L66-L71) | §23 |
+| [`Flat.TicketPatch.Verified.recOn`](../frontier/TicketService.lean#L66-L71) | §23 |
+| [`Flat.TicketPatch.Verified.trace`](../frontier/TicketService.lean#L69) | §23 |
+| [`Flat.TicketPatch.Completed`](../frontier/TicketService.lean#L73-L75) | §23 |
+| [`Flat.TicketPatch.complete`](../frontier/TicketService.lean#L79-L102) · [statement](../frontier/TicketService.lean#L79-L86) · [proof](../frontier/TicketService.lean#L87-L102) | §23 |
+| [`Flat.TicketPatch.Verified.runs`](../frontier/TicketService.lean#L104-L110) · [statement](../frontier/TicketService.lean#L104-L107) · [proof](../frontier/TicketService.lean#L108-L110) | §23 |
+| [`Flat.TicketPatch.plain`](../frontier/TicketService.lean#L112-L117) · [statement](../frontier/TicketService.lean#L112-L114) · [proof](../frontier/TicketService.lean#L115-L117) | §23 |
+| [`Flat.TicketPatch.execute`](../frontier/TicketService.lean#L119-L124) · [statement](../frontier/TicketService.lean#L119-L123) · [proof](../frontier/TicketService.lean#L124) | §23 |
+| [`Flat.TicketPatch.Completed.runs`](../frontier/TicketService.lean#L126-L130) · [statement](../frontier/TicketService.lean#L126-L129) · [proof](../frontier/TicketService.lean#L130) | §23 |
+| [`Flat.TicketPatch.uniform`](../frontier/TicketService.lean#L132-L141) · [statement](../frontier/TicketService.lean#L132-L136) · [proof](../frontier/TicketService.lean#L137-L141) | [ticketpatch L88](ticketpatch.tex#L88), [ticketpatch L101](ticketpatch.tex#L101) |
+
+### [BackRegisters](../frontier/BackRegisters.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.put`](../frontier/BackRegisters.lean#L12-L13) | §23 |
+| [`Flat.Back.reserve`](../frontier/BackRegisters.lean#L15-L18) | §23 |
+| [`Flat.Back.put_fixed`](../frontier/BackRegisters.lean#L20-L32) · [statement](../frontier/BackRegisters.lean#L20) · [proof](../frontier/BackRegisters.lean#L21-L32) | §23 |
+| [`Flat.Back.reserve_good`](../frontier/BackRegisters.lean#L34-L35) · [statement](../frontier/BackRegisters.lean#L34-L35) · [proof](../frontier/BackRegisters.lean#L35) | §23 |
+| [`Flat.Back.low`](../frontier/BackRegisters.lean#L37) | §23 |
+| [`Flat.Back.high`](../frontier/BackRegisters.lean#L38) | §23 |
+| [`Flat.Back.together`](../frontier/BackRegisters.lean#L40-L45) · [statement](../frontier/BackRegisters.lean#L40) · [proof](../frontier/BackRegisters.lean#L41-L45) | §23 |
+| [`Flat.Back.endReg`](../frontier/BackRegisters.lean#L47-L55) · [statement](../frontier/BackRegisters.lean#L47-L48) · [proof](../frontier/BackRegisters.lean#L49-L55) | §23 |
+| [`Flat.Back.run`](../frontier/BackRegisters.lean#L57-L61) · [statement](../frontier/BackRegisters.lean#L57-L59) · [proof](../frontier/BackRegisters.lean#L60-L61) | [backframe L34](backframe.tex#L34) |
+
+### [BackTrace](../frontier/BackTrace.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.hole`](../frontier/BackTrace.lean#L14) | §23 |
+| [`Flat.Back.hole_good`](../frontier/BackTrace.lean#L16-L18) · [statement](../frontier/BackTrace.lean#L16) · [proof](../frontier/BackTrace.lean#L17-L18) | §23 |
+| [`Flat.Back.R`](../frontier/BackTrace.lean#L20) | §23 |
+| [`Flat.Back.Trace`](../frontier/BackTrace.lean#L27-L36) | [backarchive L46](backarchive.tex#L46) |
+| [`Flat.Back.Trace.casesOn`](../frontier/BackTrace.lean#L27-L36) | §23 |
+| [`Flat.Back.Trace.rec`](../frontier/BackTrace.lean#L27-L36) | §23 |
+| [`Flat.Back.Trace.recOn`](../frontier/BackTrace.lean#L27-L36) | §23 |
+| [`Flat.Back.Trace.code`](../frontier/BackTrace.lean#L29) | §23 |
+| [`Flat.Back.Trace.ticket`](../frontier/BackTrace.lean#L30-L34) | §23 |
+| [`Flat.Back.Trace.seq`](../frontier/BackTrace.lean#L35-L36) | §23 |
+| [`Flat.Back.lift`](../frontier/BackTrace.lean#L38-L50) · [statement](../frontier/BackTrace.lean#L38-L40) · [proof](../frontier/BackTrace.lean#L41-L50) | [backframe L36](backframe.tex#L36) |
+| [`Flat.Back.compression`](../frontier/BackTrace.lean#L52) | §23 |
+| [`Flat.Back.good`](../frontier/BackTrace.lean#L54) · [statement](../frontier/BackTrace.lean#L54) · [proof](../frontier/BackTrace.lean#L54) | §23 |
+| [`Flat.Back.size`](../frontier/BackTrace.lean#L56-L58) · [statement](../frontier/BackTrace.lean#L56) · [proof](../frontier/BackTrace.lean#L57-L58) | §23 |
+
+### [TicketBackCode](../frontier/TicketBackCode.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketBack.lane`](../frontier/TicketBackCode.lean#L12) | §23 |
+| [`Flat.TicketBack.port`](../frontier/TicketBackCode.lean#L14) | §23 |
+| [`Flat.TicketBack.site`](../frontier/TicketBackCode.lean#L15) | §23 |
+| [`Flat.TicketBack.back`](../frontier/TicketBackCode.lean#L16) | §23 |
+| [`Flat.TicketBack.code`](../frontier/TicketBackCode.lean#L18-L23) | §23 |
+| [`Flat.TicketBack.block`](../frontier/TicketBackCode.lean#L25-L32) | [ticketback L3](ticketback.tex#L3) |
+| [`Flat.TicketBack.block_size`](../frontier/TicketBackCode.lean#L36-L40) · [statement](../frontier/TicketBackCode.lean#L36-L37) · [proof](../frontier/TicketBackCode.lean#L38-L40) | [ticketback L14](ticketback.tex#L14), [ticketback L28](ticketback.tex#L28) |
+| [`Flat.TicketBack.block_good`](../frontier/TicketBackCode.lean#L42-L52) · [statement](../frontier/TicketBackCode.lean#L42) · [proof](../frontier/TicketBackCode.lean#L43-L52) | [ticketback L14](ticketback.tex#L14), [ticketback L28](ticketback.tex#L28) |
+| [`Flat.TicketBack.Placed.mk`](../frontier/TicketBackCode.lean#L54) | §23 |
+| [`Flat.TicketBack.Placed`](../frontier/TicketBackCode.lean#L54-L61) | §23 |
+| [`Flat.TicketBack.Placed.casesOn`](../frontier/TicketBackCode.lean#L54-L61) | §23 |
+| [`Flat.TicketBack.Placed.rec`](../frontier/TicketBackCode.lean#L54-L61) | §23 |
+| [`Flat.TicketBack.Placed.recOn`](../frontier/TicketBackCode.lean#L54-L61) | §23 |
+| [`Flat.TicketBack.Placed.init`](../frontier/TicketBackCode.lean#L55) | §23 |
+| [`Flat.TicketBack.Placed.link`](../frontier/TicketBackCode.lean#L56) | §23 |
+| [`Flat.TicketBack.Placed.finish`](../frontier/TicketBackCode.lean#L57) | §23 |
+| [`Flat.TicketBack.Placed.input`](../frontier/TicketBackCode.lean#L58) | §23 |
+| [`Flat.TicketBack.Placed.atCall`](../frontier/TicketBackCode.lean#L59) | §23 |
+| [`Flat.TicketBack.Placed.clear`](../frontier/TicketBackCode.lean#L60) | §23 |
+| [`Flat.TicketBack.Placed.resume`](../frontier/TicketBackCode.lean#L61) | §23 |
+| [`Flat.TicketBack.placed`](../frontier/TicketBackCode.lean#L63-L71) · [statement](../frontier/TicketBackCode.lean#L63) · [proof](../frontier/TicketBackCode.lean#L64-L71) | §23 |
+| [`Flat.TicketBack.W`](../frontier/TicketBackCode.lean#L73) | §23 |
+| [`Flat.TicketBack.Aligned.mk`](../frontier/TicketBackCode.lean#L75) | §23 |
+| [`Flat.TicketBack.Aligned`](../frontier/TicketBackCode.lean#L75-L78) | [ticketback L3](ticketback.tex#L3) |
+| [`Flat.TicketBack.Aligned.casesOn`](../frontier/TicketBackCode.lean#L75-L78) | §23 |
+| [`Flat.TicketBack.Aligned.rec`](../frontier/TicketBackCode.lean#L75-L78) | §23 |
+| [`Flat.TicketBack.Aligned.recOn`](../frontier/TicketBackCode.lean#L75-L78) | §23 |
+| [`Flat.TicketBack.Aligned.regs`](../frontier/TicketBackCode.lean#L76) | §23 |
+| [`Flat.TicketBack.Aligned.base`](../frontier/TicketBackCode.lean#L77) | §23 |
+| [`Flat.TicketBack.Aligned.mem`](../frontier/TicketBackCode.lean#L78) | §23 |
+| [`Flat.TicketBack.widen`](../frontier/TicketBackCode.lean#L80) · [statement](../frontier/TicketBackCode.lean#L80) · [proof](../frontier/TicketBackCode.lean#L80) | §23 |
+| [`Flat.TicketBack.Aligned.view`](../frontier/TicketBackCode.lean#L84-L88) · [statement](../frontier/TicketBackCode.lean#L84) · [proof](../frontier/TicketBackCode.lean#L85-L88) | §23 |
+| [`Flat.TicketBack.Placed.code`](../frontier/TicketBackCode.lean#L90-L109) · [statement](../frontier/TicketBackCode.lean#L90-L94) · [proof](../frontier/TicketBackCode.lean#L95-L109) | [ticketback L37](ticketback.tex#L37) |
+
+### [TicketWitness](../frontier/TicketWitness.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketPatch.Supplies`](../frontier/TicketWitness.lean#L18-L20) | [ticketpatch L122](ticketpatch.tex#L122) |
+| [`Flat.TicketPatch.loop`](../frontier/TicketWitness.lean#L22-L39) · [statement](../frontier/TicketWitness.lean#L22-L27) · [proof](../frontier/TicketWitness.lean#L28-L39) | §23 |
+| [`Flat.TicketPatch.scheduled`](../frontier/TicketWitness.lean#L43-L52) · [statement](../frontier/TicketWitness.lean#L43-L46) · [proof](../frontier/TicketWitness.lean#L47-L52) | §23 |
+| [`Flat.TicketPatch.verified`](../frontier/TicketWitness.lean#L54-L67) · [statement](../frontier/TicketWitness.lean#L54-L60) · [proof](../frontier/TicketWitness.lean#L61-L67) | [ticketpatch L130](ticketpatch.tex#L130), [ticketpatch L140](ticketpatch.tex#L140) |
+
+### [TicketClean](../frontier/TicketClean.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketPatch.Post.mk`](../frontier/TicketClean.lean#L14) | §23 |
+| [`Flat.TicketPatch.Post`](../frontier/TicketClean.lean#L14-L17) | [ticketpatch L122](ticketpatch.tex#L122) |
+| [`Flat.TicketPatch.Post.casesOn`](../frontier/TicketClean.lean#L14-L17) | §23 |
+| [`Flat.TicketPatch.Post.rec`](../frontier/TicketClean.lean#L14-L17) | §23 |
+| [`Flat.TicketPatch.Post.recOn`](../frontier/TicketClean.lean#L14-L17) | §23 |
+| [`Flat.TicketPatch.Post.mem`](../frontier/TicketClean.lean#L15) | §23 |
+| [`Flat.TicketPatch.Post.flag`](../frontier/TicketClean.lean#L16) | §23 |
+| [`Flat.TicketPatch.Post.keep`](../frontier/TicketClean.lean#L17) | §23 |
+| [`Flat.TicketPatch.Worker`](../frontier/TicketClean.lean#L19-L26) | [ticketpatch L122](ticketpatch.tex#L122) |
+| [`Flat.TicketPatch.zeros`](../frontier/TicketClean.lean#L28) | §23 |
+| [`Flat.TicketPatch.clear`](../frontier/TicketClean.lean#L30-L31) | §23 |
+| [`Flat.TicketPatch.clear_good`](../frontier/TicketClean.lean#L33) · [statement](../frontier/TicketClean.lean#L33) · [proof](../frontier/TicketClean.lean#L33) | §23 |
+| [`Flat.TicketPatch.envelope`](../frontier/TicketClean.lean#L35) | §23 |
+| [`Flat.TicketPatch.envelope_good`](../frontier/TicketClean.lean#L37-L38) · [statement](../frontier/TicketClean.lean#L37) · [proof](../frontier/TicketClean.lean#L38) | §23 |
+| [`Flat.TicketPatch.envelope_size`](../frontier/TicketClean.lean#L40-L43) · [statement](../frontier/TicketClean.lean#L40) · [proof](../frontier/TicketClean.lean#L41-L43) | §23 |
+| [`Flat.TicketPatch.Post.clear`](../frontier/TicketClean.lean#L46-L75) · [statement](../frontier/TicketClean.lean#L46-L48) · [proof](../frontier/TicketClean.lean#L49-L75) | §23 |
+| [`Flat.TicketPatch.Trip.worker`](../frontier/TicketClean.lean#L77-L95) · [statement](../frontier/TicketClean.lean#L77-L80) · [proof](../frontier/TicketClean.lean#L81-L95) | [ticketpatch L130](ticketpatch.tex#L130), [ticketpatch L140](ticketpatch.tex#L140) |
+
+### [TicketBack](../frontier/TicketBack.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketBack.Journey`](../frontier/TicketBack.lean#L18-L29) | [ticketback L3](ticketback.tex#L3) |
+| [`Flat.TicketBack.Journey.casesOn`](../frontier/TicketBack.lean#L18-L29) | §23 |
+| [`Flat.TicketBack.Journey.rec`](../frontier/TicketBack.lean#L18-L29) | §23 |
+| [`Flat.TicketBack.Journey.recOn`](../frontier/TicketBack.lean#L18-L29) | §23 |
+| [`Flat.TicketBack.Journey.code`](../frontier/TicketBack.lean#L20-L21) | §23 |
+| [`Flat.TicketBack.Journey.call`](../frontier/TicketBack.lean#L22-L26) | §23 |
+| [`Flat.TicketBack.Journey.seq`](../frontier/TicketBack.lean#L27-L29) | §23 |
+| [`Flat.TicketBack.result`](../frontier/TicketBack.lean#L31-L32) | §23 |
+| [`Flat.TicketBack.reply_eq`](../frontier/TicketBack.lean#L35-L39) · [statement](../frontier/TicketBack.lean#L35-L37) · [proof](../frontier/TicketBack.lean#L38-L39) | §23 |
+| [`Flat.TicketBack.result_bound`](../frontier/TicketBack.lean#L41-L60) · [statement](../frontier/TicketBack.lean#L41-L44) · [proof](../frontier/TicketBack.lean#L45-L60) | §23 |
+| [`Flat.TicketBack.Placed.submit`](../frontier/TicketBack.lean#L62-L84) · [statement](../frontier/TicketBack.lean#L62-L68) · [proof](../frontier/TicketBack.lean#L69-L84) | §23 |
+| [`Flat.TicketBack.Placed.returning`](../frontier/TicketBack.lean#L86-L102) · [statement](../frontier/TicketBack.lean#L86-L90) · [proof](../frontier/TicketBack.lean#L91-L102) | §23 |
+| [`Flat.TicketBack.Placed.restore`](../frontier/TicketBack.lean#L104-L119) · [statement](../frontier/TicketBack.lean#L104-L110) · [proof](../frontier/TicketBack.lean#L111-L119) | §23 |
+| [`Flat.TicketBack.lift`](../frontier/TicketBack.lean#L121-L139) · [statement](../frontier/TicketBack.lean#L121-L126) · [proof](../frontier/TicketBack.lean#L127-L139) | §23 |
+| [`Flat.TicketBack.execute`](../frontier/TicketBack.lean#L141-L168) · [statement](../frontier/TicketBack.lean#L141-L149) · [proof](../frontier/TicketBack.lean#L150-L168) | [ticketback L14](ticketback.tex#L14), [ticketback L28](ticketback.tex#L28) |
+
+### [BackCompression](../frontier/BackCompression.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.Keep`](../frontier/BackCompression.lean#L17) | §23 |
+| [`Flat.Back.Keep.trans`](../frontier/BackCompression.lean#L19-L20) · [statement](../frontier/BackCompression.lean#L19) · [proof](../frontier/BackCompression.lean#L20) | §23 |
+| [`Flat.Back.Keep.assign`](../frontier/BackCompression.lean#L22-L28) · [statement](../frontier/BackCompression.lean#L22-L23) · [proof](../frontier/BackCompression.lean#L24-L28) | §23 |
+| [`Flat.Back.Keep.returned`](../frontier/BackCompression.lean#L30-L36) · [statement](../frontier/BackCompression.lean#L30-L33) · [proof](../frontier/BackCompression.lean#L34-L36) | §23 |
+| [`Flat.Back.saved`](../frontier/BackCompression.lean#L38-L42) · [statement](../frontier/BackCompression.lean#L38) · [proof](../frontier/BackCompression.lean#L39-L42) | §23 |
+| [`Flat.Back.offset`](../frontier/BackCompression.lean#L44) | §23 |
+| [`Flat.Back.offset_eq`](../frontier/BackCompression.lean#L46-L47) · [statement](../frontier/BackCompression.lean#L46) · [proof](../frontier/BackCompression.lean#L47) | §23 |
+| [`Flat.Back.compress`](../frontier/BackCompression.lean#L51-L68) · [statement](../frontier/BackCompression.lean#L51-L59) · [proof](../frontier/BackCompression.lean#L60-L68) | [backframe L11](backframe.tex#L11), [backframe L20](backframe.tex#L20) |
+
+### [BackCursor](../frontier/BackCursor.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.Info.mk`](../frontier/BackCursor.lean#L18) | §23 |
+| [`Flat.Back.Info`](../frontier/BackCursor.lean#L18-L28) | §23 |
+| [`Flat.Back.Info.casesOn`](../frontier/BackCursor.lean#L18-L28) | §23 |
+| [`Flat.Back.Info.rec`](../frontier/BackCursor.lean#L18-L28) | §23 |
+| [`Flat.Back.Info.recOn`](../frontier/BackCursor.lean#L18-L28) | §23 |
+| [`Flat.Back.Info.cap`](../frontier/BackCursor.lean#L19) | §23 |
+| [`Flat.Back.Info.budget`](../frontier/BackCursor.lean#L20) | §23 |
+| [`Flat.Back.Info.count`](../frontier/BackCursor.lean#L21) | §23 |
+| [`Flat.Back.Info.bits`](../frontier/BackCursor.lean#L22) | §23 |
+| [`Flat.Back.Info.size`](../frontier/BackCursor.lean#L23) | §23 |
+| [`Flat.Back.Info.stride`](../frontier/BackCursor.lean#L24) | §23 |
+| [`Flat.Back.Info.zero`](../frontier/BackCursor.lean#L25) | §23 |
+| [`Flat.Back.Info.one`](../frontier/BackCursor.lean#L26) | §23 |
+| [`Flat.Back.Info.start`](../frontier/BackCursor.lean#L27) | §23 |
+| [`Flat.Back.Info.sum`](../frontier/BackCursor.lean#L28) | §23 |
+| [`Flat.Back.Cursor.mk`](../frontier/BackCursor.lean#L30) | §23 |
+| [`Flat.Back.Cursor`](../frontier/BackCursor.lean#L30-L35) | [backarchive L46](backarchive.tex#L46) |
+| [`Flat.Back.Cursor.casesOn`](../frontier/BackCursor.lean#L30-L35) | §23 |
+| [`Flat.Back.Cursor.rec`](../frontier/BackCursor.lean#L30-L35) | §23 |
+| [`Flat.Back.Cursor.recOn`](../frontier/BackCursor.lean#L30-L35) | §23 |
+| [`Flat.Back.Cursor.toInfo`](../frontier/BackCursor.lean#L30-L35) | §23 |
+| [`Flat.Back.Cursor.trial`](../frontier/BackCursor.lean#L31) | §23 |
+| [`Flat.Back.Cursor.ptr`](../frontier/BackCursor.lean#L32) | §23 |
+| [`Flat.Back.Cursor.archive`](../frontier/BackCursor.lean#L33) | §23 |
+| [`Flat.Back.Cursor.input`](../frontier/BackCursor.lean#L34) | §23 |
+| [`Flat.Back.Cursor.dest`](../frontier/BackCursor.lean#L35) | §23 |
+| [`Flat.Back.Cursor.frame`](../frontier/BackCursor.lean#L37-L40) · [statement](../frontier/BackCursor.lean#L37-L38) · [proof](../frontier/BackCursor.lean#L39-L40) | §23 |
+| [`Flat.Back.readArgs`](../frontier/BackCursor.lean#L42-L44) | §23 |
+| [`Flat.Back.read`](../frontier/BackCursor.lean#L46-L71) · [statement](../frontier/BackCursor.lean#L46-L50) · [proof](../frontier/BackCursor.lean#L51-L71) | [backframe L22](backframe.tex#L22) |
+
+### [BackBank](../frontier/BackBank.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.Unchanged`](../frontier/BackBank.lean#L14) | §23 |
+| [`Flat.Back.Unchanged.keep`](../frontier/BackBank.lean#L16-L17) · [statement](../frontier/BackBank.lean#L16) · [proof](../frontier/BackBank.lean#L17) | §23 |
+| [`Flat.Back.Unchanged.input`](../frontier/BackBank.lean#L19-L24) · [statement](../frontier/BackBank.lean#L19-L21) · [proof](../frontier/BackBank.lean#L22-L24) | §23 |
+| [`Flat.Back.bank`](../frontier/BackBank.lean#L26-L52) · [statement](../frontier/BackBank.lean#L26-L35) · [proof](../frontier/BackBank.lean#L36-L52) | [backarchive L39](backarchive.tex#L39) |
+
+### [BackInsert](../frontier/BackInsert.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.insertArgs`](../frontier/BackInsert.lean#L18-L21) | §23 |
+| [`Flat.Back.insert`](../frontier/BackInsert.lean#L23) | §23 |
+| [`Flat.Back.insert_good`](../frontier/BackInsert.lean#L25) · [statement](../frontier/BackInsert.lean#L25) · [proof](../frontier/BackInsert.lean#L25) | §23 |
+| [`Flat.Back.testBit`](../frontier/BackInsert.lean#L27-L45) · [statement](../frontier/BackInsert.lean#L27-L30) · [proof](../frontier/BackInsert.lean#L31-L45) | §23 |
+| [`Flat.Back.inserting`](../frontier/BackInsert.lean#L48-L81) · [statement](../frontier/BackInsert.lean#L48-L54) · [proof](../frontier/BackInsert.lean#L55-L81) | [backframe L27](backframe.tex#L27) |
+
+### [BackScatter](../frontier/BackScatter.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.copyArgs`](../frontier/BackScatter.lean#L14-L16) | §23 |
+| [`Flat.Back.copy`](../frontier/BackScatter.lean#L18) | §23 |
+| [`Flat.Back.copy_good`](../frontier/BackScatter.lean#L20) · [statement](../frontier/BackScatter.lean#L20) · [proof](../frontier/BackScatter.lean#L20) | §23 |
+| [`Flat.Back.scatter`](../frontier/BackScatter.lean#L22-L52) · [statement](../frontier/BackScatter.lean#L22-L27) · [proof](../frontier/BackScatter.lean#L28-L52) | [backframe L44](backframe.tex#L44) |
+
+### [BackDelivery](../frontier/BackDelivery.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.empty`](../frontier/BackDelivery.lean#L17) | §23 |
+| [`Flat.Back.copyFromSaved`](../frontier/BackDelivery.lean#L19) | §23 |
+| [`Flat.Back.deliver`](../frontier/BackDelivery.lean#L21-L22) | §23 |
+| [`Flat.Back.deliver_good`](../frontier/BackDelivery.lean#L24-L25) · [statement](../frontier/BackDelivery.lean#L24) · [proof](../frontier/BackDelivery.lean#L24-L25) | §23 |
+| [`Flat.Back.idle`](../frontier/BackDelivery.lean#L27) · [statement](../frontier/BackDelivery.lean#L27) · [proof](../frontier/BackDelivery.lean#L27) | §23 |
+| [`Flat.Back.resume_words`](../frontier/BackDelivery.lean#L29-L34) · [statement](../frontier/BackDelivery.lean#L29-L30) · [proof](../frontier/BackDelivery.lean#L31-L34) | §23 |
+| [`Flat.Back.delivery`](../frontier/BackDelivery.lean#L36-L66) · [statement](../frontier/BackDelivery.lean#L36-L43) · [proof](../frontier/BackDelivery.lean#L44-L66) | [backframe L44](backframe.tex#L44) |
+
+### [BackApply](../frontier/BackApply.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.prefixScan`](../frontier/BackApply.lean#L18) | §23 |
+| [`Flat.Back.thenCompress`](../frontier/BackApply.lean#L19) | §23 |
+| [`Flat.Back.continuation`](../frontier/BackApply.lean#L20) | §23 |
+| [`Flat.Back.stepFrame`](../frontier/BackApply.lean#L21) | [backarchive L46](backarchive.tex#L46) |
+| [`Flat.Back.frame_good`](../frontier/BackApply.lean#L23-L25) · [statement](../frontier/BackApply.lean#L23) · [proof](../frontier/BackApply.lean#L24-L25) | §23 |
+| [`Flat.Back.workerSite`](../frontier/BackApply.lean#L27) | §23 |
+| [`Flat.Back.resumeAt`](../frontier/BackApply.lean#L31-L73) · [statement](../frontier/BackApply.lean#L31-L45) · [proof](../frontier/BackApply.lean#L46-L73) | [backframe L11](backframe.tex#L11), [backframe L20](backframe.tex#L20) |
+
+### [BackFrame](../frontier/BackFrame.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.applyFrame`](../frontier/BackFrame.lean#L20-L46) · [statement](../frontier/BackFrame.lean#L20-L28) · [proof](../frontier/BackFrame.lean#L29-L46) | [backframe L11](backframe.tex#L11), [backframe L20](backframe.tex#L20) |
+
+### [BackLimit](../frontier/BackLimit.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.checked`](../frontier/BackLimit.lean#L14-L18) · [statement](../frontier/BackLimit.lean#L14-L15) · [proof](../frontier/BackLimit.lean#L16-L18) | [backarchive L65](backarchive.tex#L65) |
+| [`Flat.Back.guess`](../frontier/BackLimit.lean#L20-L41) · [statement](../frontier/BackLimit.lean#L20-L21) · [proof](../frontier/BackLimit.lean#L22-L41) | [backarchive L67](backarchive.tex#L67) |
+| [`Flat.Back.insert_limit`](../frontier/BackLimit.lean#L43-L54) · [statement](../frontier/BackLimit.lean#L43-L44) · [proof](../frontier/BackLimit.lean#L45-L54) | [backarchive L56](backarchive.tex#L56), [backarchive L63](backarchive.tex#L63) |
+| [`Flat.Back.ascent_limit`](../frontier/BackLimit.lean#L56-L66) · [statement](../frontier/BackLimit.lean#L56-L57) · [proof](../frontier/BackLimit.lean#L58-L66) | [backarchive L56](backarchive.tex#L56), [backarchive L63](backarchive.tex#L63) |
+
+### [BackLoop](../frontier/BackLoop.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.retreat`](../frontier/BackLoop.lean#L13) | §23 |
+| [`Flat.Back.rotate`](../frontier/BackLoop.lean#L15) | §23 |
+| [`Flat.Back.reverse`](../frontier/BackLoop.lean#L17-L25) | [backframe L3](backframe.tex#L3) |
+| [`Flat.Back.reverse_good`](../frontier/BackLoop.lean#L27-L32) · [statement](../frontier/BackLoop.lean#L27) · [proof](../frontier/BackLoop.lean#L28-L32) | §23 |
+| [`Flat.Back.after`](../frontier/BackLoop.lean#L34) | §23 |
+| [`Flat.Back.done`](../frontier/BackLoop.lean#L35) | §23 |
+| [`Flat.Back.Loop.mk`](../frontier/BackLoop.lean#L37) | §23 |
+| [`Flat.Back.Loop`](../frontier/BackLoop.lean#L37-L43) | §23 |
+| [`Flat.Back.Loop.casesOn`](../frontier/BackLoop.lean#L37-L43) | §23 |
+| [`Flat.Back.Loop.rec`](../frontier/BackLoop.lean#L37-L43) | §23 |
+| [`Flat.Back.Loop.recOn`](../frontier/BackLoop.lean#L37-L43) | §23 |
+| [`Flat.Back.Loop.test`](../frontier/BackLoop.lean#L38) | §23 |
+| [`Flat.Back.Loop.dec`](../frontier/BackLoop.lean#L39) | §23 |
+| [`Flat.Back.Loop.exec`](../frontier/BackLoop.lean#L40) | §23 |
+| [`Flat.Back.Loop.stop`](../frontier/BackLoop.lean#L41) | §23 |
+| [`Flat.Back.Loop.swap`](../frontier/BackLoop.lean#L42) | §23 |
+| [`Flat.Back.Loop.jump`](../frontier/BackLoop.lean#L43) | §23 |
+| [`Flat.Back.loop`](../frontier/BackLoop.lean#L46-L54) · [statement](../frontier/BackLoop.lean#L46) · [proof](../frontier/BackLoop.lean#L47-L54) | §23 |
+| [`Flat.Back.done_eq`](../frontier/BackLoop.lean#L56-L58) · [statement](../frontier/BackLoop.lean#L56) · [proof](../frontier/BackLoop.lean#L57-L58) | §23 |
+| [`Flat.Back.exit`](../frontier/BackLoop.lean#L60-L65) · [statement](../frontier/BackLoop.lean#L60-L61) · [proof](../frontier/BackLoop.lean#L62-L65) | §23 |
+| [`Flat.Back.abort`](../frontier/BackLoop.lean#L68-L73) · [statement](../frontier/BackLoop.lean#L68-L69) · [proof](../frontier/BackLoop.lean#L70-L73) | §23 |
+
+### [BackMove](../frontier/BackMove.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.Info.change`](../frontier/BackMove.lean#L13-L17) · [statement](../frontier/BackMove.lean#L13-L15) · [proof](../frontier/BackMove.lean#L16-L17) | §23 |
+| [`Flat.Back.backward`](../frontier/BackMove.lean#L19-L45) · [statement](../frontier/BackMove.lean#L19-L22) · [proof](../frontier/BackMove.lean#L23-L45) | [backframe L68](backframe.tex#L68) |
+| [`Flat.Back.forward`](../frontier/BackMove.lean#L49-L74) · [statement](../frontier/BackMove.lean#L49-L53) · [proof](../frontier/BackMove.lean#L54-L74) | [backframe L73](backframe.tex#L73) |
+
+### [BackWalk](../frontier/BackWalk.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.Uniform`](../frontier/BackWalk.lean#L17) | §23 |
+| [`Flat.Back.uniform`](../frontier/BackWalk.lean#L20-L29) · [statement](../frontier/BackWalk.lean#L20-L21) · [proof](../frontier/BackWalk.lean#L22-L29) | [backframe L69](backframe.tex#L69) |
+| [`Flat.Back.credit`](../frontier/BackWalk.lean#L31-L38) · [statement](../frontier/BackWalk.lean#L31-L33) · [proof](../frontier/BackWalk.lean#L34-L38) | [backarchive L56](backarchive.tex#L56), [backarchive L63](backarchive.tex#L63), [backframe L70](backframe.tex#L70) |
+| [`Flat.Back.resumed`](../frontier/BackWalk.lean#L40) | §23 |
+| [`Flat.Back.Result.mk`](../frontier/BackWalk.lean#L42) | §23 |
+| [`Flat.Back.Result`](../frontier/BackWalk.lean#L42-L47) | §23 |
+| [`Flat.Back.Result.casesOn`](../frontier/BackWalk.lean#L42-L47) | §23 |
+| [`Flat.Back.Result.rec`](../frontier/BackWalk.lean#L42-L47) | §23 |
+| [`Flat.Back.Result.recOn`](../frontier/BackWalk.lean#L42-L47) | §23 |
+| [`Flat.Back.Result.info`](../frontier/BackWalk.lean#L43) | §23 |
+| [`Flat.Back.Result.trial`](../frontier/BackWalk.lean#L44) | §23 |
+| [`Flat.Back.Result.globalK`](../frontier/BackWalk.lean#L45) | §23 |
+| [`Flat.Back.Result.reply`](../frontier/BackWalk.lean#L46) | §23 |
+| [`Flat.Back.Result.cursor`](../frontier/BackWalk.lean#L47) | §23 |
+| [`Flat.Back.startAt`](../frontier/BackWalk.lean#L49) | §23 |
+| [`Flat.Back.restart`](../frontier/BackWalk.lean#L53-L61) · [statement](../frontier/BackWalk.lean#L53-L56) · [proof](../frontier/BackWalk.lean#L57-L61) | [backframe L50](backframe.tex#L50), [backframe L57](backframe.tex#L57) |
+
+### [BackUnwind](../frontier/BackUnwind.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.unwindLoop`](../frontier/BackUnwind.lean#L19-L53) · [statement](../frontier/BackUnwind.lean#L19-L28) · [proof](../frontier/BackUnwind.lean#L29-L53) | [backframe L50](backframe.tex#L50), [backframe L57](backframe.tex#L57) |
+
+### [BackRewind](../frontier/BackRewind.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.rewind`](../frontier/BackRewind.lean#L17-L19) | §23 |
+| [`Flat.Back.pass`](../frontier/BackRewind.lean#L21) | [backframe L3](backframe.tex#L3) |
+| [`Flat.Back.pass_good`](../frontier/BackRewind.lean#L23) · [statement](../frontier/BackRewind.lean#L23) · [proof](../frontier/BackRewind.lean#L23) | §23 |
+| [`Flat.Back.rewind_ok`](../frontier/BackRewind.lean#L28-L53) · [statement](../frontier/BackRewind.lean#L28-L32) · [proof](../frontier/BackRewind.lean#L33-L53) | [backframe L60](backframe.tex#L60) |
+| [`Flat.Back.passSite`](../frontier/BackRewind.lean#L55) | §23 |
+| [`Flat.Back.ascend`](../frontier/BackRewind.lean#L58-L84) · [statement](../frontier/BackRewind.lean#L58-L66) · [proof](../frontier/BackRewind.lean#L67-L84) | [backframe L50](backframe.tex#L50), [backframe L57](backframe.tex#L57) |
+
+### [BackBudget](../frontier/BackBudget.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.atTest`](../frontier/BackBudget.lean#L17) | §23 |
+| [`Flat.Back.attempts`](../frontier/BackBudget.lean#L19-L25) | [backframe L3](backframe.tex#L3) |
+| [`Flat.Back.attempts_good`](../frontier/BackBudget.lean#L27-L32) · [statement](../frontier/BackBudget.lean#L27) · [proof](../frontier/BackBudget.lean#L28-L32) | §23 |
+| [`Flat.Back.Trial.mk`](../frontier/BackBudget.lean#L34) | §23 |
+| [`Flat.Back.Trial`](../frontier/BackBudget.lean#L34-L39) | §23 |
+| [`Flat.Back.Trial.casesOn`](../frontier/BackBudget.lean#L34-L39) | §23 |
+| [`Flat.Back.Trial.rec`](../frontier/BackBudget.lean#L34-L39) | §23 |
+| [`Flat.Back.Trial.recOn`](../frontier/BackBudget.lean#L34-L39) | §23 |
+| [`Flat.Back.Trial.body`](../frontier/BackBudget.lean#L35) | §23 |
+| [`Flat.Back.Trial.hit`](../frontier/BackBudget.lean#L36) | §23 |
+| [`Flat.Back.Trial.last`](../frontier/BackBudget.lean#L37) | §23 |
+| [`Flat.Back.Trial.inc`](../frontier/BackBudget.lean#L38) | §23 |
+| [`Flat.Back.Trial.back`](../frontier/BackBudget.lean#L39) | §23 |
+| [`Flat.Back.trial`](../frontier/BackBudget.lean#L41-L45) · [statement](../frontier/BackBudget.lean#L41) · [proof](../frontier/BackBudget.lean#L42-L45) | §23 |
+| [`Flat.Back.retry`](../frontier/BackBudget.lean#L49-L75) · [statement](../frontier/BackBudget.lean#L49-L52) · [proof](../frontier/BackBudget.lean#L53-L75) | [backframe L94](backframe.tex#L94) |
+| [`Flat.Back.Tested.mk`](../frontier/BackBudget.lean#L77) | §23 |
+| [`Flat.Back.Tested`](../frontier/BackBudget.lean#L77-L82) | §23 |
+| [`Flat.Back.Tested.casesOn`](../frontier/BackBudget.lean#L77-L82) | §23 |
+| [`Flat.Back.Tested.rec`](../frontier/BackBudget.lean#L77-L82) | §23 |
+| [`Flat.Back.Tested.recOn`](../frontier/BackBudget.lean#L77-L82) | §23 |
+| [`Flat.Back.Tested.info`](../frontier/BackBudget.lean#L78) | §23 |
+| [`Flat.Back.Tested.trial`](../frontier/BackBudget.lean#L79) | §23 |
+| [`Flat.Back.Tested.globalK`](../frontier/BackBudget.lean#L80) | §23 |
+| [`Flat.Back.Tested.reply`](../frontier/BackBudget.lean#L81) | §23 |
+| [`Flat.Back.Tested.addr`](../frontier/BackBudget.lean#L82) | §23 |
+| [`Flat.Back.tested`](../frontier/BackBudget.lean#L85-L87) · [statement](../frontier/BackBudget.lean#L85-L86) · [proof](../frontier/BackBudget.lean#L87) | §23 |
+
+### [BackTries](../frontier/BackTries.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.tries`](../frontier/BackTries.lean#L19-L46) · [statement](../frontier/BackTries.lean#L19-L28) · [proof](../frontier/BackTries.lean#L29-L46) | [backframe L81](backframe.tex#L81), [backframe L89](backframe.tex#L89) |
+| [`Flat.Back.exitTest`](../frontier/BackTries.lean#L50-L65) · [statement](../frontier/BackTries.lean#L50-L51) · [proof](../frontier/BackTries.lean#L52-L65) | §23 |
+
+### [BackReturn](../frontier/BackReturn.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.returnArgs`](../frontier/BackReturn.lean#L17) | §23 |
+| [`Flat.Back.transfer`](../frontier/BackReturn.lean#L19) | §23 |
+| [`Flat.Back.transfer_good`](../frontier/BackReturn.lean#L21-L22) · [statement](../frontier/BackReturn.lean#L21) · [proof](../frontier/BackReturn.lean#L21-L22) | §23 |
+| [`Flat.Back.send`](../frontier/BackReturn.lean#L25-L54) · [statement](../frontier/BackReturn.lean#L25-L30) · [proof](../frontier/BackReturn.lean#L31-L54) | [backframe L102](backframe.tex#L102) |
+| [`Flat.Back.reverseSearch`](../frontier/BackReturn.lean#L56) | §23 |
+| [`Flat.Back.search_good`](../frontier/BackReturn.lean#L58) · [statement](../frontier/BackReturn.lean#L58) · [proof](../frontier/BackReturn.lean#L58) | §23 |
+| [`Flat.Back.search`](../frontier/BackReturn.lean#L61-L77) · [statement](../frontier/BackReturn.lean#L61-L71) · [proof](../frontier/BackReturn.lean#L72-L77) | [backframe L81](backframe.tex#L81), [backframe L89](backframe.tex#L89) |
+
+### [BackSetup](../frontier/BackSetup.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.Input.mk`](../frontier/BackSetup.lean#L16) | §23 |
+| [`Flat.Back.Input`](../frontier/BackSetup.lean#L16-L22) | [backarchive L3](backarchive.tex#L3) |
+| [`Flat.Back.Input.casesOn`](../frontier/BackSetup.lean#L16-L22) | §23 |
+| [`Flat.Back.Input.rec`](../frontier/BackSetup.lean#L16-L22) | §23 |
+| [`Flat.Back.Input.recOn`](../frontier/BackSetup.lean#L16-L22) | §23 |
+| [`Flat.Back.Input.cap`](../frontier/BackSetup.lean#L17) | §23 |
+| [`Flat.Back.Input.budget`](../frontier/BackSetup.lean#L18) | §23 |
+| [`Flat.Back.Input.count`](../frontier/BackSetup.lean#L19) | §23 |
+| [`Flat.Back.Input.globalK`](../frontier/BackSetup.lean#L20) | §23 |
+| [`Flat.Back.Input.bits`](../frontier/BackSetup.lean#L21) | §23 |
+| [`Flat.Back.Input.arcs`](../frontier/BackSetup.lean#L22) | §23 |
+| [`Flat.Back.Setup.mk`](../frontier/BackSetup.lean#L24) | §23 |
+| [`Flat.Back.Setup`](../frontier/BackSetup.lean#L24-L32) | [backarchive L3](backarchive.tex#L3) |
+| [`Flat.Back.Setup.casesOn`](../frontier/BackSetup.lean#L24-L32) | §23 |
+| [`Flat.Back.Setup.rec`](../frontier/BackSetup.lean#L24-L32) | §23 |
+| [`Flat.Back.Setup.recOn`](../frontier/BackSetup.lean#L24-L32) | §23 |
+| [`Flat.Back.Setup.toInfo`](../frontier/BackSetup.lean#L24-L32) | §23 |
+| [`Flat.Back.Setup.globalK`](../frontier/BackSetup.lean#L25) | §23 |
+| [`Flat.Back.Setup.trial`](../frontier/BackSetup.lean#L26) | §23 |
+| [`Flat.Back.Setup.diag`](../frontier/BackSetup.lean#L27) | §23 |
+| [`Flat.Back.Setup.arcs`](../frontier/BackSetup.lean#L28) | §23 |
+| [`Flat.Back.Setup.mask`](../frontier/BackSetup.lean#L29) | §23 |
+| [`Flat.Back.Setup.base`](../frontier/BackSetup.lean#L30) | §23 |
+| [`Flat.Back.Setup.first`](../frontier/BackSetup.lean#L31) | §23 |
+| [`Flat.Back.Setup.last`](../frontier/BackSetup.lean#L32) | §23 |
+| [`Flat.Back.Setup.frame`](../frontier/BackSetup.lean#L34-L39) · [statement](../frontier/BackSetup.lean#L34-L35) · [proof](../frontier/BackSetup.lean#L36-L39) | §23 |
+| [`Flat.Back.constants`](../frontier/BackSetup.lean#L41-L47) | §23 |
+| [`Flat.Back.init`](../frontier/BackSetup.lean#L50-L69) · [statement](../frontier/BackSetup.lean#L50-L52) · [proof](../frontier/BackSetup.lean#L53-L69) | [backarchive L25](backarchive.tex#L25) |
+
+### [BackAPI](../frontier/BackAPI.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.Solves`](../frontier/BackAPI.lean#L17-L27) | [recattach L11](recattach.tex#L11) |
+
+### [RecAttachSetup](../frontier/RecAttachSetup.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecAttach.low`](../frontier/RecAttachSetup.lean#L19) | §23 |
+| [`Flat.RecAttach.wipe`](../frontier/RecAttachSetup.lean#L21) | §23 |
+| [`Flat.RecAttach.wipe_safe`](../frontier/RecAttachSetup.lean#L23-L26) · [statement](../frontier/RecAttachSetup.lean#L23) · [proof](../frontier/RecAttachSetup.lean#L24-L26) | §23 |
+| [`Flat.RecAttach.wipe_zero`](../frontier/RecAttachSetup.lean#L28-L41) · [statement](../frontier/RecAttachSetup.lean#L28-L29) · [proof](../frontier/RecAttachSetup.lean#L30-L41) | §23 |
+| [`Flat.RecAttach.args`](../frontier/RecAttachSetup.lean#L43-L45) | §23 |
+| [`Flat.RecAttach.init`](../frontier/RecAttachSetup.lean#L47-L48) | §23 |
+| [`Flat.RecAttach.init_good`](../frontier/RecAttachSetup.lean#L50-L51) · [statement](../frontier/RecAttachSetup.lean#L50) · [proof](../frontier/RecAttachSetup.lean#L51) | §23 |
+| [`Flat.RecAttach.init_size`](../frontier/RecAttachSetup.lean#L53-L55) · [statement](../frontier/RecAttachSetup.lean#L53) · [proof](../frontier/RecAttachSetup.lean#L54-L55) | §23 |
+| [`Flat.RecAttach.far`](../frontier/RecAttachSetup.lean#L57-L60) (private) · [statement](../frontier/RecAttachSetup.lean#L57-L59) · [proof](../frontier/RecAttachSetup.lean#L60) | §23 |
+| [`Flat.RecAttach.cleared`](../frontier/RecAttachSetup.lean#L62-L73) · [statement](../frontier/RecAttachSetup.lean#L62-L64) · [proof](../frontier/RecAttachSetup.lean#L65-L73) | §23 |
+| [`Flat.RecAttach.args_image`](../frontier/RecAttachSetup.lean#L75-L79) · [statement](../frontier/RecAttachSetup.lean#L75) · [proof](../frontier/RecAttachSetup.lean#L76-L79) | §23 |
+| [`Flat.RecAttach.small`](../frontier/RecAttachSetup.lean#L81-L82) | §23 |
+| [`Flat.RecAttach.arguments`](../frontier/RecAttachSetup.lean#L85-L120) · [statement](../frontier/RecAttachSetup.lean#L85-L90) · [proof](../frontier/RecAttachSetup.lean#L91-L120) | §23 |
+| [`Flat.RecAttach.start`](../frontier/RecAttachSetup.lean#L122-L129) · [statement](../frontier/RecAttachSetup.lean#L122-L126) · [proof](../frontier/RecAttachSetup.lean#L127-L129) | [recattach L23](recattach.tex#L23), [recattach L31](recattach.tex#L31) |
+
+### [TicketFinish](../frontier/TicketFinish.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketBack.Implements`](../frontier/TicketFinish.lean#L9-L12) | [recattach L15](recattach.tex#L15) |
+| [`Flat.TicketBack.Journey.runs`](../frontier/TicketFinish.lean#L14-L26) · [statement](../frontier/TicketFinish.lean#L14-L18) · [proof](../frontier/TicketFinish.lean#L19-L26) | [recattach L76](recattach.tex#L76) |
+
+### [RecAttachTrace](../frontier/RecAttachTrace.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecAttach.Saved`](../frontier/RecAttachTrace.lean#L19) | §23 |
+| [`Flat.RecAttach.registers`](../frontier/RecAttachTrace.lean#L21) | §23 |
+| [`Flat.RecAttach.first`](../frontier/RecAttachTrace.lean#L22) | §23 |
+| [`Flat.RecAttach.split`](../frontier/RecAttachTrace.lean#L24-L29) · [statement](../frontier/RecAttachTrace.lean#L24) · [proof](../frontier/RecAttachTrace.lean#L25-L29) | §23 |
+| [`Flat.RecAttach.mapped`](../frontier/RecAttachTrace.lean#L31-L32) | §23 |
+| [`Flat.RecAttach.body`](../frontier/RecAttachTrace.lean#L34-L37) | §23 |
+| [`Flat.RecAttach.body_good`](../frontier/RecAttachTrace.lean#L39-L53) · [statement](../frontier/RecAttachTrace.lean#L39) · [proof](../frontier/RecAttachTrace.lean#L40-L53) | §23 |
+| [`Flat.RecAttach.body_run`](../frontier/RecAttachTrace.lean#L57-L64) · [statement](../frontier/RecAttachTrace.lean#L57-L58) · [proof](../frontier/RecAttachTrace.lean#L59-L64) | [recattach L53](recattach.tex#L53) |
+| [`Flat.RecAttach.move`](../frontier/RecAttachTrace.lean#L66) | §23 |
+| [`Flat.RecAttach.forward`](../frontier/RecAttachTrace.lean#L68-L69) | §23 |
+| [`Flat.RecAttach.return_run`](../frontier/RecAttachTrace.lean#L71-L78) · [statement](../frontier/RecAttachTrace.lean#L71-L72) · [proof](../frontier/RecAttachTrace.lean#L73-L78) | §23 |
+| [`Flat.RecAttach.keep`](../frontier/RecAttachTrace.lean#L80-L82) (private) · [statement](../frontier/RecAttachTrace.lean#L80-L82) · [proof](../frontier/RecAttachTrace.lean#L82) | §23 |
+| [`Flat.RecAttach.finish`](../frontier/RecAttachTrace.lean#L84-L97) · [statement](../frontier/RecAttachTrace.lean#L84-L88) · [proof](../frontier/RecAttachTrace.lean#L89-L97) | [recattach L23](recattach.tex#L23), [recattach L31](recattach.tex#L31) |
+| [`Flat.RecAttach.restored`](../frontier/RecAttachTrace.lean#L99-L100) | §23 |
+| [`Flat.RecAttach.worker`](../frontier/RecAttachTrace.lean#L102-L103) | §23 |
+| [`Flat.RecAttach.worker_good`](../frontier/RecAttachTrace.lean#L105-L107) · [statement](../frontier/RecAttachTrace.lean#L105) · [proof](../frontier/RecAttachTrace.lean#L106-L107) | §23 |
+| [`Flat.RecAttach.worker_size`](../frontier/RecAttachTrace.lean#L109-L114) · [statement](../frontier/RecAttachTrace.lean#L109-L110) · [proof](../frontier/RecAttachTrace.lean#L111-L114) | §23 |
+| [`Flat.RecAttach.enter`](../frontier/RecAttachTrace.lean#L118-L137) · [statement](../frontier/RecAttachTrace.lean#L118-L126) · [proof](../frontier/RecAttachTrace.lean#L127-L137) | [recattach L23](recattach.tex#L23), [recattach L31](recattach.tex#L31) |
+| [`Flat.RecAttach.callback`](../frontier/RecAttachTrace.lean#L139-L154) · [statement](../frontier/RecAttachTrace.lean#L139-L140) · [proof](../frontier/RecAttachTrace.lean#L141-L154) | [recattach L59](recattach.tex#L59), [recattach L73](recattach.tex#L73) |
+
+### [RecAttach](../frontier/RecAttach.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.RecAttach.program`](../frontier/RecAttach.lean#L17-L18) | §23 |
+| [`Flat.RecAttach.size`](../frontier/RecAttach.lean#L20-L23) · [statement](../frontier/RecAttach.lean#L20-L21) · [proof](../frontier/RecAttach.lean#L22-L23) | [recattach L59](recattach.tex#L59), [recattach L73](recattach.tex#L73) |
+| [`Flat.RecAttach.fixed`](../frontier/RecAttach.lean#L25-L26) · [statement](../frontier/RecAttach.lean#L25) · [proof](../frontier/RecAttach.lean#L26) | [recattach L88](recattach.tex#L88) |
+| [`Flat.RecAttach.solver`](../frontier/RecAttach.lean#L28-L40) · [statement](../frontier/RecAttach.lean#L28-L39) · [proof](../frontier/RecAttach.lean#L40) | [recattach L59](recattach.tex#L59), [recattach L73](recattach.tex#L73) |
+| [`Flat.RecAttach.exponential`](../frontier/RecAttach.lean#L42-L53) · [statement](../frontier/RecAttach.lean#L42-L44) · [proof](../frontier/RecAttach.lean#L45-L53) | [recattach L94](recattach.tex#L94) |
+
+### [BackClear](../frontier/BackClear.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.resetArgs`](../frontier/BackClear.lean#L19-L20) | §23 |
+| [`Flat.Back.reset`](../frontier/BackClear.lean#L22) | §23 |
+| [`Flat.Back.reset_good`](../frontier/BackClear.lean#L24-L27) · [statement](../frontier/BackClear.lean#L24) · [proof](../frontier/BackClear.lean#L25-L27) | §23 |
+| [`Flat.Back.clear`](../frontier/BackClear.lean#L29-L52) · [statement](../frontier/BackClear.lean#L29-L33) · [proof](../frontier/BackClear.lean#L34-L52) | [backarchive L27](backarchive.tex#L27) |
+
+### [BackList](../frontier/BackList.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.listArgs`](../frontier/BackList.lean#L16-L18) | §23 |
+| [`Flat.Back.listing`](../frontier/BackList.lean#L20) | §23 |
+| [`Flat.Back.listing_good`](../frontier/BackList.lean#L22) · [statement](../frontier/BackList.lean#L22) · [proof](../frontier/BackList.lean#L22) | §23 |
+| [`Flat.Back.extract`](../frontier/BackList.lean#L24-L48) · [statement](../frontier/BackList.lean#L24-L29) · [proof](../frontier/BackList.lean#L30-L48) | [backarchive L27](backarchive.tex#L27) |
+| [`Flat.Back.saveLength`](../frontier/BackList.lean#L50) | §23 |
+| [`Flat.Back.save`](../frontier/BackList.lean#L52-L61) · [statement](../frontier/BackList.lean#L52-L55) · [proof](../frontier/BackList.lean#L56-L61) | [backarchive L28](backarchive.tex#L28) |
+
+### [BackSeed](../frontier/BackSeed.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.seedArgs`](../frontier/BackSeed.lean#L16-L17) | §23 |
+| [`Flat.Back.seed`](../frontier/BackSeed.lean#L19) | §23 |
+| [`Flat.Back.seed_good`](../frontier/BackSeed.lean#L21) · [statement](../frontier/BackSeed.lean#L21) · [proof](../frontier/BackSeed.lean#L21) | §23 |
+| [`Flat.Back.arcRoom`](../frontier/BackSeed.lean#L23-L28) · [statement](../frontier/BackSeed.lean#L23) · [proof](../frontier/BackSeed.lean#L24-L28) | §23 |
+| [`Flat.Back.seedCopy`](../frontier/BackSeed.lean#L30-L62) · [statement](../frontier/BackSeed.lean#L30-L35) · [proof](../frontier/BackSeed.lean#L36-L62) | [backarchive L35](backarchive.tex#L35) |
+
+### [BackHeader](../frontier/BackHeader.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.write`](../frontier/BackHeader.lean#L16) | §23 |
+| [`Flat.Back.write_good`](../frontier/BackHeader.lean#L18-L21) · [statement](../frontier/BackHeader.lean#L18) · [proof](../frontier/BackHeader.lean#L19-L21) | §23 |
+| [`Flat.Back.header`](../frontier/BackHeader.lean#L23-L50) · [statement](../frontier/BackHeader.lean#L23-L29) · [proof](../frontier/BackHeader.lean#L30-L50) | [backarchive L35](backarchive.tex#L35) |
+| [`Flat.Back.startArchive`](../frontier/BackHeader.lean#L52) | §23 |
+| [`Flat.Back.archive_good`](../frontier/BackHeader.lean#L54) · [statement](../frontier/BackHeader.lean#L54) · [proof](../frontier/BackHeader.lean#L54) | §23 |
+
+### [BackDescent](../frontier/BackDescent.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.descendArgs`](../frontier/BackDescent.lean#L16-L18) | §23 |
+| [`Flat.Back.descend`](../frontier/BackDescent.lean#L20) | §23 |
+| [`Flat.Back.descent_good`](../frontier/BackDescent.lean#L22) · [statement](../frontier/BackDescent.lean#L22) · [proof](../frontier/BackDescent.lean#L22) | §23 |
+| [`Flat.Back.saveGraphs`](../frontier/BackDescent.lean#L24-L56) · [statement](../frontier/BackDescent.lean#L24-L30) · [proof](../frontier/BackDescent.lean#L31-L56) | [backarchive L14](backarchive.tex#L14), [backarchive L22](backarchive.tex#L22) |
+| [`Flat.Back.archive`](../frontier/BackDescent.lean#L58) | §23 |
+| [`Flat.Back.archive_fixed`](../frontier/BackDescent.lean#L60-L61) · [statement](../frontier/BackDescent.lean#L60) · [proof](../frontier/BackDescent.lean#L61) | §23 |
+
+### [BackArchive](../frontier/BackArchive.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.archiveRun`](../frontier/BackArchive.lean#L16-L36) · [statement](../frontier/BackArchive.lean#L16-L21) · [proof](../frontier/BackArchive.lean#L22-L36) | [backarchive L14](backarchive.tex#L14), [backarchive L22](backarchive.tex#L22) |
+| [`Flat.Back.prepare`](../frontier/BackArchive.lean#L38-L40) | [backarchive L3](backarchive.tex#L3) |
+| [`Flat.Back.prepare_good`](../frontier/BackArchive.lean#L42-L44) · [statement](../frontier/BackArchive.lean#L42) · [proof](../frontier/BackArchive.lean#L43-L44) | §23 |
+| [`Flat.Back.fixedCost`](../frontier/BackArchive.lean#L46-L47) | §23 |
+| [`Flat.Back.prepared`](../frontier/BackArchive.lean#L49-L67) · [statement](../frontier/BackArchive.lean#L49-L56) · [proof](../frontier/BackArchive.lean#L57-L67) | [backarchive L14](backarchive.tex#L14), [backarchive L22](backarchive.tex#L22) |
+
+### [BackSolve](../frontier/BackSolve.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Back.program`](../frontier/BackSolve.lean#L12) | §23 |
+| [`Flat.Back.ticketPC`](../frontier/BackSolve.lean#L14) | §23 |
+| [`Flat.Back.fixed`](../frontier/BackSolve.lean#L16) · [statement](../frontier/BackSolve.lean#L16) · [proof](../frontier/BackSolve.lean#L16) | §23 |
+| [`Flat.Back.restore`](../frontier/BackSolve.lean#L20-L40) · [statement](../frontier/BackSolve.lean#L20) · [proof](../frontier/BackSolve.lean#L21-L40) | [backframe L81](backframe.tex#L81), [backframe L89](backframe.tex#L89), [endpoint L27](endpoint.tex#L27) |
+
+### [WalkISATicket](../frontier/WalkISATicket.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.attempt`](../frontier/WalkISATicket.lean#L15-L19) · [statement](../frontier/WalkISATicket.lean#L15-L17) · [proof](../frontier/WalkISATicket.lean#L18-L19) | [walkcert L13](walkcert.tex#L13), [walkcert L24](walkcert.tex#L24) |
+| [`Flat.WalkISA.supplies`](../frontier/WalkISATicket.lean#L21-L26) · [statement](../frontier/WalkISATicket.lean#L21-L23) · [proof](../frontier/WalkISATicket.lean#L24-L26) | [walkcert L13](walkcert.tex#L13), [walkcert L24](walkcert.tex#L24) |
+
+### [WalkISAPlacement](../frontier/WalkISAPlacement.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.registers`](../frontier/WalkISAPlacement.lean#L11) | [walkplacement L3](walkplacement.tex#L3) |
+| [`Flat.WalkISA.kept`](../frontier/WalkISAPlacement.lean#L13) | [walkplacement L3](walkplacement.tex#L3) |
+| [`Flat.WalkISA.Away`](../frontier/WalkISAPlacement.lean#L14) | §23 |
+| [`Flat.WalkISA.Away.trans`](../frontier/WalkISAPlacement.lean#L19-L20) · [statement](../frontier/WalkISAPlacement.lean#L19) · [proof](../frontier/WalkISAPlacement.lean#L20) | §23 |
+| [`Flat.WalkISA.fits`](../frontier/WalkISAPlacement.lean#L22) · [statement](../frontier/WalkISAPlacement.lean#L22) · [proof](../frontier/WalkISAPlacement.lean#L22) | §23 |
+| [`Flat.WalkISA.largest`](../frontier/WalkISAPlacement.lean#L24-L26) · [statement](../frontier/WalkISAPlacement.lean#L24) · [proof](../frontier/WalkISAPlacement.lean#L25-L26) | §23 |
+| [`Flat.WalkISA.localCell`](../frontier/WalkISAPlacement.lean#L28-L32) · [statement](../frontier/WalkISAPlacement.lean#L28-L29) · [proof](../frontier/WalkISAPlacement.lean#L30-L32) | [walkplacement L27](walkplacement.tex#L27), [walkplacement L33](walkplacement.tex#L33) |
+| [`Flat.WalkISA.jointRoom`](../frontier/WalkISAPlacement.lean#L34-L35) · [statement](../frontier/WalkISAPlacement.lean#L34) · [proof](../frontier/WalkISAPlacement.lean#L35) | [walkplacement L27](walkplacement.tex#L27), [walkplacement L33](walkplacement.tex#L33) |
+| [`Flat.WalkISA.joint_return`](../frontier/WalkISAPlacement.lean#L37-L57) · [statement](../frontier/WalkISAPlacement.lean#L37-L41) · [proof](../frontier/WalkISAPlacement.lean#L42-L57) | [walkplacement L27](walkplacement.tex#L27), [walkplacement L33](walkplacement.tex#L33) |
+| [`Flat.WalkISA.away_return`](../frontier/WalkISAPlacement.lean#L59-L75) · [statement](../frontier/WalkISAPlacement.lean#L59-L62) · [proof](../frontier/WalkISAPlacement.lean#L63-L75) | §23 |
+| [`Flat.WalkISA.Frame.mk`](../frontier/WalkISAPlacement.lean#L77) | §23 |
+| [`Flat.WalkISA.Frame`](../frontier/WalkISAPlacement.lean#L77-L90) | [walkplacement L3](walkplacement.tex#L3), [walkplacement L21](walkplacement.tex#L21) |
+| [`Flat.WalkISA.Frame.casesOn`](../frontier/WalkISAPlacement.lean#L77-L90) | §23 |
+| [`Flat.WalkISA.Frame.rec`](../frontier/WalkISAPlacement.lean#L77-L90) | §23 |
+| [`Flat.WalkISA.Frame.recOn`](../frontier/WalkISAPlacement.lean#L77-L90) | §23 |
+| [`Flat.WalkISA.Frame.mem`](../frontier/WalkISAPlacement.lean#L78) | §23 |
+| [`Flat.WalkISA.Frame.qval`](../frontier/WalkISAPlacement.lean#L79) | §23 |
+| [`Flat.WalkISA.Frame.vs`](../frontier/WalkISAPlacement.lean#L80) | §23 |
+| [`Flat.WalkISA.Frame.exp`](../frontier/WalkISAPlacement.lean#L81) | §23 |
+| [`Flat.WalkISA.Frame.es`](../frontier/WalkISAPlacement.lean#L82) | §23 |
+| [`Flat.WalkISA.Frame.budget`](../frontier/WalkISAPlacement.lean#L83) | §23 |
+| [`Flat.WalkISA.Frame.terminals`](../frontier/WalkISAPlacement.lean#L84) | §23 |
+| [`Flat.WalkISA.Frame.ptr`](../frontier/WalkISAPlacement.lean#L85) | §23 |
+| [`Flat.WalkISA.Frame.limit`](../frontier/WalkISAPlacement.lean#L86) | §23 |
+| [`Flat.WalkISA.Frame.hv`](../frontier/WalkISAPlacement.lean#L87) | §23 |
+| [`Flat.WalkISA.Frame.hq`](../frontier/WalkISAPlacement.lean#L88) | §23 |
+| [`Flat.WalkISA.Frame.bq`](../frontier/WalkISAPlacement.lean#L89) | §23 |
+| [`Flat.WalkISA.Frame.bound`](../frontier/WalkISAPlacement.lean#L90) | §23 |
+| [`Flat.WalkISA.Frame.next`](../frontier/WalkISAPlacement.lean#L92-L97) · [statement](../frontier/WalkISAPlacement.lean#L92-L93) · [proof](../frontier/WalkISAPlacement.lean#L94-L97) | §23 |
+
+### [WalkISAScrub](../frontier/WalkISAScrub.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.blanks`](../frontier/WalkISAScrub.lean#L10) | §23 |
+| [`Flat.WalkISA.zero_ok`](../frontier/WalkISAScrub.lean#L12-L15) · [statement](../frontier/WalkISAScrub.lean#L12) · [proof](../frontier/WalkISAScrub.lean#L13-L15) | §23 |
+| [`Flat.WalkISA.zero_get`](../frontier/WalkISAScrub.lean#L17-L25) · [statement](../frontier/WalkISAScrub.lean#L17) · [proof](../frontier/WalkISAScrub.lean#L18-L25) | §23 |
+| [`Flat.WalkISA.clearList`](../frontier/WalkISAScrub.lean#L27) | §23 |
+| [`Flat.WalkISA.cleared`](../frontier/WalkISAScrub.lean#L29-L38) · [statement](../frontier/WalkISAScrub.lean#L29) · [proof](../frontier/WalkISAScrub.lean#L30-L38) | §23 |
+| [`Flat.WalkISA.fresh`](../frontier/WalkISAScrub.lean#L40) | [walkplacement L46](walkplacement.tex#L46) |
+| [`Flat.WalkISA.fresh_good`](../frontier/WalkISAScrub.lean#L42) · [statement](../frontier/WalkISAScrub.lean#L42) · [proof](../frontier/WalkISAScrub.lean#L42) | §23 |
+| [`Flat.WalkISA.fresh_run`](../frontier/WalkISAScrub.lean#L44-L54) · [statement](../frontier/WalkISAScrub.lean#L44-L47) · [proof](../frontier/WalkISAScrub.lean#L48-L54) | [walkplacement L56](walkplacement.tex#L56), [walkplacement L63](walkplacement.tex#L63) |
+
+### [WalkISAPort](../frontier/WalkISAPort.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.assign`](../frontier/WalkISAPort.lean#L14-L16) | [walkplacement L46](walkplacement.tex#L46) |
+| [`Flat.WalkISA.DataAt.mk`](../frontier/WalkISAPort.lean#L18) | §23 |
+| [`Flat.WalkISA.DataAt`](../frontier/WalkISAPort.lean#L18-L22) | [walkplacement L46](walkplacement.tex#L46) |
+| [`Flat.WalkISA.DataAt.casesOn`](../frontier/WalkISAPort.lean#L18-L22) | §23 |
+| [`Flat.WalkISA.DataAt.rec`](../frontier/WalkISAPort.lean#L18-L22) | §23 |
+| [`Flat.WalkISA.DataAt.recOn`](../frontier/WalkISAPort.lean#L18-L22) | §23 |
+| [`Flat.WalkISA.DataAt.depth`](../frontier/WalkISAPort.lean#L19) | §23 |
+| [`Flat.WalkISA.DataAt.size`](../frontier/WalkISAPort.lean#L20) | §23 |
+| [`Flat.WalkISA.DataAt.rank`](../frontier/WalkISAPort.lean#L21) | §23 |
+| [`Flat.WalkISA.DataAt.arg`](../frontier/WalkISAPort.lean#L22) | §23 |
+| [`Flat.WalkISA.Small.mk`](../frontier/WalkISAPort.lean#L24) | §23 |
+| [`Flat.WalkISA.Small`](../frontier/WalkISAPort.lean#L24-L28) | [walkplacement L51](walkplacement.tex#L51) |
+| [`Flat.WalkISA.Small.casesOn`](../frontier/WalkISAPort.lean#L24-L28) | §23 |
+| [`Flat.WalkISA.Small.rec`](../frontier/WalkISAPort.lean#L24-L28) | §23 |
+| [`Flat.WalkISA.Small.recOn`](../frontier/WalkISAPort.lean#L24-L28) | §23 |
+| [`Flat.WalkISA.Small.depth`](../frontier/WalkISAPort.lean#L25) | §23 |
+| [`Flat.WalkISA.Small.size`](../frontier/WalkISAPort.lean#L26) | §23 |
+| [`Flat.WalkISA.Small.rank`](../frontier/WalkISAPort.lean#L27) | §23 |
+| [`Flat.WalkISA.Small.arg`](../frontier/WalkISAPort.lean#L28) | §23 |
+| [`Flat.WalkISA.port`](../frontier/WalkISAPort.lean#L30-L31) | §23 |
+| [`Flat.WalkISA.portAway`](../frontier/WalkISAPort.lean#L33-L38) · [statement](../frontier/WalkISAPort.lean#L33) · [proof](../frontier/WalkISAPort.lean#L34-L38) | §23 |
+| [`Flat.WalkISA.portView`](../frontier/WalkISAPort.lean#L40-L42) · [statement](../frontier/WalkISAPort.lean#L40-L41) · [proof](../frontier/WalkISAPort.lean#L42) | §23 |
+| [`Flat.WalkISA.enter`](../frontier/WalkISAPort.lean#L44-L47) · [statement](../frontier/WalkISAPort.lean#L44-L45) · [proof](../frontier/WalkISAPort.lean#L46-L47) | [walkplacement L56](walkplacement.tex#L56), [walkplacement L63](walkplacement.tex#L63) |
+| [`Flat.WalkISA.ctrl`](../frontier/WalkISAPort.lean#L49-L52) · [statement](../frontier/WalkISAPort.lean#L49) · [proof](../frontier/WalkISAPort.lean#L50-L52) | §23 |
+| [`Flat.WalkISA.clean_safe`](../frontier/WalkISAPort.lean#L54-L59) · [statement](../frontier/WalkISAPort.lean#L54-L55) · [proof](../frontier/WalkISAPort.lean#L56-L59) | §23 |
+| [`Flat.WalkISA.bounded`](../frontier/WalkISAPort.lean#L61-L111) · [statement](../frontier/WalkISAPort.lean#L61-L63) · [proof](../frontier/WalkISAPort.lean#L64-L111) | [walkplacement L56](walkplacement.tex#L56), [walkplacement L63](walkplacement.tex#L63) |
+
+### [WalkISACall](../frontier/WalkISACall.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.call`](../frontier/WalkISACall.lean#L15-L16) | [walkplacement L88](walkplacement.tex#L88) |
+| [`Flat.WalkISA.dispatch`](../frontier/WalkISACall.lean#L18) | [walkplacement L88](walkplacement.tex#L88) |
+| [`Flat.WalkISA.call_good`](../frontier/WalkISACall.lean#L20-L21) · [statement](../frontier/WalkISACall.lean#L20) · [proof](../frontier/WalkISACall.lean#L21) | §23 |
+| [`Flat.WalkISA.dispatch_good`](../frontier/WalkISACall.lean#L23) · [statement](../frontier/WalkISACall.lean#L23) · [proof](../frontier/WalkISACall.lean#L23) | §23 |
+| [`Flat.WalkISA.Rest`](../frontier/WalkISACall.lean#L25-L26) | §23 |
+| [`Flat.WalkISA.call_run`](../frontier/WalkISACall.lean#L28-L63) · [statement](../frontier/WalkISACall.lean#L28-L34) · [proof](../frontier/WalkISACall.lean#L35-L63) | [walkplacement L97](walkplacement.tex#L97), [walkplacement L107](walkplacement.tex#L107) |
+| [`Flat.WalkISA.dispatch_run`](../frontier/WalkISACall.lean#L65-L84) · [statement](../frontier/WalkISACall.lean#L65-L69) · [proof](../frontier/WalkISACall.lean#L70-L84) | [walkplacement L97](walkplacement.tex#L97), [walkplacement L107](walkplacement.tex#L107) |
+
+### [WalkWork](../frontier/WalkWork.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Sweep`](../frontier/WalkWork.lean#L11-L25) | §23 |
+
+### [WalkVote](../frontier/WalkVote.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.blankArgs`](../frontier/WalkVote.lean#L14) | §23 |
+| [`Flat.WalkISA.vote`](../frontier/WalkVote.lean#L15) | §23 |
+| [`Flat.WalkISA.vote_good`](../frontier/WalkVote.lean#L17-L18) · [statement](../frontier/WalkVote.lean#L17) · [proof](../frontier/WalkVote.lean#L18) | §23 |
+| [`Flat.WalkISA.clean_args`](../frontier/WalkVote.lean#L20-L32) · [statement](../frontier/WalkVote.lean#L20-L22) · [proof](../frontier/WalkVote.lean#L23-L32) | §23 |
+| [`Flat.WalkISA.vote_run`](../frontier/WalkVote.lean#L35-L52) · [statement](../frontier/WalkVote.lean#L35-L38) · [proof](../frontier/WalkVote.lean#L39-L52) | [walksweep L47](walksweep.tex#L47), [walksweep L55](walksweep.tex#L55) |
+
+### [WalkWorker](../frontier/WalkWorker.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.worker`](../frontier/WalkWorker.lean#L14) | §23 |
+| [`Flat.WalkISA.worker_good`](../frontier/WalkWorker.lean#L16) · [statement](../frontier/WalkWorker.lean#L16) · [proof](../frontier/WalkWorker.lean#L16) | §23 |
+| [`Flat.WalkISA.charge`](../frontier/WalkWorker.lean#L18-L24) · [statement](../frontier/WalkWorker.lean#L18-L20) · [proof](../frontier/WalkWorker.lean#L21-L24) | [walksweep L68](walksweep.tex#L68) |
+| [`Flat.WalkISA.Sweep.implements`](../frontier/WalkWorker.lean#L28-L52) · [statement](../frontier/WalkWorker.lean#L28-L29) · [proof](../frontier/WalkWorker.lean#L30-L52) | [walksweep L47](walksweep.tex#L47), [walksweep L55](walksweep.tex#L55) |
+
+### [TicketQueryCore](../frontier/TicketQueryCore.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.front`](../frontier/TicketQueryCore.lean#L8-L9) | §23 |
+| [`Flat.TicketQuery.code`](../frontier/TicketQueryCore.lean#L11-L16) | §23 |
+| [`Flat.TicketQuery.fixed`](../frontier/TicketQueryCore.lean#L19-L20) · [statement](../frontier/TicketQueryCore.lean#L19) · [proof](../frontier/TicketQueryCore.lean#L20) | §23 |
+| [`Flat.TicketQuery.preserved`](../frontier/TicketQueryCore.lean#L24-L44) · [statement](../frontier/TicketQueryCore.lean#L24-L26) · [proof](../frontier/TicketQueryCore.lean#L27-L44) | §23 |
+| [`Flat.TicketQuery.along`](../frontier/TicketQueryCore.lean#L46-L62) · [statement](../frontier/TicketQueryCore.lean#L46-L48) · [proof](../frontier/TicketQueryCore.lean#L49-L62) | §23 |
+| [`Flat.TicketQuery.active`](../frontier/TicketQueryCore.lean#L64) | §23 |
+| [`Flat.TicketQuery.At`](../frontier/TicketQueryCore.lean#L66) | §23 |
+| [`Flat.TicketQuery.advance`](../frontier/TicketQueryCore.lean#L68-L87) · [statement](../frontier/TicketQueryCore.lean#L68-L69) · [proof](../frontier/TicketQueryCore.lean#L70-L87) | §23 |
+| [`Flat.TicketQuery.main`](../frontier/TicketQueryCore.lean#L89-L90) | §23 |
+| [`Flat.TicketQuery.arrive`](../frontier/TicketQueryCore.lean#L92-L116) · [statement](../frontier/TicketQueryCore.lean#L92-L93) · [proof](../frontier/TicketQueryCore.lean#L94-L116) | §23 |
+
+### [TicketQueryRun](../frontier/TicketQueryRun.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.both`](../frontier/TicketQueryRun.lean#L10-L11) | §23 |
+| [`Flat.TicketQuery.extra`](../frontier/TicketQueryRun.lean#L13-L38) · [statement](../frontier/TicketQueryRun.lean#L13-L14) · [proof](../frontier/TicketQueryRun.lean#L15-L38) | §23 |
+| [`Flat.TicketQuery.source`](../frontier/TicketQueryRun.lean#L40) | §23 |
+| [`Flat.TicketQuery.Answer.mk`](../frontier/TicketQueryRun.lean#L42) | §23 |
+| [`Flat.TicketQuery.Answer`](../frontier/TicketQueryRun.lean#L42-L48) | §23 |
+| [`Flat.TicketQuery.Answer.casesOn`](../frontier/TicketQueryRun.lean#L42-L48) | §23 |
+| [`Flat.TicketQuery.Answer.rec`](../frontier/TicketQueryRun.lean#L42-L48) | §23 |
+| [`Flat.TicketQuery.Answer.recOn`](../frontier/TicketQueryRun.lean#L42-L48) | §23 |
+| [`Flat.TicketQuery.Answer.mem`](../frontier/TicketQueryRun.lean#L43) | §23 |
+| [`Flat.TicketQuery.Answer.period_low`](../frontier/TicketQueryRun.lean#L44) | §23 |
+| [`Flat.TicketQuery.Answer.residue_low`](../frontier/TicketQueryRun.lean#L45) | §23 |
+| [`Flat.TicketQuery.Answer.value`](../frontier/TicketQueryRun.lean#L46) | §23 |
+| [`Flat.TicketQuery.Answer.more`](../frontier/TicketQueryRun.lean#L47) | §23 |
+| [`Flat.TicketQuery.Result`](../frontier/TicketQueryRun.lean#L50-L53) | §23 |
+| [`Flat.TicketQuery.count`](../frontier/TicketQueryRun.lean#L55-L65) · [statement](../frontier/TicketQueryRun.lean#L55) · [proof](../frontier/TicketQueryRun.lean#L56-L65) | [ticketquery L77](ticketquery.tex#L77) |
+| [`Flat.TicketQuery.interval`](../frontier/TicketQueryRun.lean#L67-L85) · [statement](../frontier/TicketQueryRun.lean#L67-L68) · [proof](../frontier/TicketQueryRun.lean#L69-L85) | [ticketquery L78](ticketquery.tex#L78) |
+
+### [TicketQueryArgs](../frontier/TicketQueryArgs.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.Record.mk`](../frontier/TicketQueryArgs.lean#L15) | §23 |
+| [`Flat.TicketQuery.Record`](../frontier/TicketQueryArgs.lean#L15-L22) | [ticketquery L3](ticketquery.tex#L3) |
+| [`Flat.TicketQuery.Record.casesOn`](../frontier/TicketQueryArgs.lean#L15-L22) | §23 |
+| [`Flat.TicketQuery.Record.rec`](../frontier/TicketQueryArgs.lean#L15-L22) | §23 |
+| [`Flat.TicketQuery.Record.recOn`](../frontier/TicketQueryArgs.lean#L15-L22) | §23 |
+| [`Flat.TicketQuery.Record.bits`](../frontier/TicketQueryArgs.lean#L16) | §23 |
+| [`Flat.TicketQuery.Record.height`](../frontier/TicketQueryArgs.lean#L17) | §23 |
+| [`Flat.TicketQuery.Record.levels_eq`](../frontier/TicketQueryArgs.lean#L18) | §23 |
+| [`Flat.TicketQuery.Record.offset`](../frontier/TicketQueryArgs.lean#L19) | §23 |
+| [`Flat.TicketQuery.Record.prior`](../frontier/TicketQueryArgs.lean#L20) | §23 |
+| [`Flat.TicketQuery.Record.rows`](../frontier/TicketQueryArgs.lean#L21) | §23 |
+| [`Flat.TicketQuery.Record.row_end`](../frontier/TicketQueryArgs.lean#L22) | §23 |
+| [`Flat.TicketQuery.of_loaded`](../frontier/TicketQueryArgs.lean#L24-L26) · [statement](../frontier/TicketQueryArgs.lean#L24-L25) · [proof](../frontier/TicketQueryArgs.lean#L26) | §23 |
+| [`Flat.TicketQuery.Record.frame`](../frontier/TicketQueryArgs.lean#L28-L39) · [statement](../frontier/TicketQueryArgs.lean#L28-L29) · [proof](../frontier/TicketQueryArgs.lean#L30-L39) | §23 |
+| [`Flat.TicketQuery.Record.input`](../frontier/TicketQueryArgs.lean#L41-L48) | §23 |
+| [`Flat.TicketQuery.lane`](../frontier/TicketQueryArgs.lean#L50-L63) | §23 |
+| [`Flat.TicketQuery.args`](../frontier/TicketQueryArgs.lean#L65-L71) | §23 |
+| [`Flat.TicketQuery.query`](../frontier/TicketQueryArgs.lean#L73) | [ticketquery L28](ticketquery.tex#L28) |
+| [`Flat.TicketQuery.query_good`](../frontier/TicketQueryArgs.lean#L75) · [statement](../frontier/TicketQueryArgs.lean#L75) · [proof](../frontier/TicketQueryArgs.lean#L75) | §23 |
+| [`Flat.TicketQuery.Record.bound`](../frontier/TicketQueryArgs.lean#L77-L98) · [statement](../frontier/TicketQueryArgs.lean#L77-L78) · [proof](../frontier/TicketQueryArgs.lean#L79-L98) | §23 |
+| [`Flat.TicketQuery.Record.view`](../frontier/TicketQueryArgs.lean#L100-L115) · [statement](../frontier/TicketQueryArgs.lean#L100-L102) · [proof](../frontier/TicketQueryArgs.lean#L103-L115) | §23 |
+| [`Flat.TicketQuery.Record.safe`](../frontier/TicketQueryArgs.lean#L117-L131) · [statement](../frontier/TicketQueryArgs.lean#L117-L118) · [proof](../frontier/TicketQueryArgs.lean#L119-L131) | §23 |
+| [`Flat.TicketQuery.outside`](../frontier/TicketQueryArgs.lean#L133-L147) · [statement](../frontier/TicketQueryArgs.lean#L133-L134) · [proof](../frontier/TicketQueryArgs.lean#L135-L147) | §23 |
+| [`Flat.TicketQuery.word`](../frontier/TicketQueryArgs.lean#L149-L157) · [statement](../frontier/TicketQueryArgs.lean#L149-L150) · [proof](../frontier/TicketQueryArgs.lean#L151-L157) | §23 |
+
+### [TicketQuery](../frontier/TicketQuery.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.Live.mk`](../frontier/TicketQuery.lean#L13) | §23 |
+| [`Flat.TicketQuery.Live`](../frontier/TicketQuery.lean#L13-L17) | [ticketquery L3](ticketquery.tex#L3) |
+| [`Flat.TicketQuery.Live.casesOn`](../frontier/TicketQuery.lean#L13-L17) | §23 |
+| [`Flat.TicketQuery.Live.rec`](../frontier/TicketQuery.lean#L13-L17) | §23 |
+| [`Flat.TicketQuery.Live.recOn`](../frontier/TicketQuery.lean#L13-L17) | §23 |
+| [`Flat.TicketQuery.Live.mem`](../frontier/TicketQuery.lean#L14) | §23 |
+| [`Flat.TicketQuery.Live.frame`](../frontier/TicketQuery.lean#L15) | §23 |
+| [`Flat.TicketQuery.Live.bounded`](../frontier/TicketQuery.lean#L16) | §23 |
+| [`Flat.TicketQuery.Live.time`](../frontier/TicketQuery.lean#L17) | §23 |
+| [`Flat.TicketQuery.Live.record`](../frontier/TicketQuery.lean#L19-L20) · [statement](../frontier/TicketQuery.lean#L19) · [proof](../frontier/TicketQuery.lean#L20) | §23 |
+| [`Flat.TicketQuery.Record.keep`](../frontier/TicketQuery.lean#L22-L34) · [statement](../frontier/TicketQuery.lean#L22-L23) · [proof](../frontier/TicketQuery.lean#L24-L34) | §23 |
+| [`Flat.TicketQuery.Output.mk`](../frontier/TicketQuery.lean#L36) | §23 |
+| [`Flat.TicketQuery.Output`](../frontier/TicketQuery.lean#L36-L43) | §23 |
+| [`Flat.TicketQuery.Output.casesOn`](../frontier/TicketQuery.lean#L36-L43) | §23 |
+| [`Flat.TicketQuery.Output.rec`](../frontier/TicketQuery.lean#L36-L43) | §23 |
+| [`Flat.TicketQuery.Output.recOn`](../frontier/TicketQuery.lean#L36-L43) | §23 |
+| [`Flat.TicketQuery.Output.toLive`](../frontier/TicketQuery.lean#L37-L43) | §23 |
+| [`Flat.TicketQuery.Output.short`](../frontier/TicketQuery.lean#L38) | §23 |
+| [`Flat.TicketQuery.Output.period_low`](../frontier/TicketQuery.lean#L39) | §23 |
+| [`Flat.TicketQuery.Output.residue_low`](../frontier/TicketQuery.lean#L40) | §23 |
+| [`Flat.TicketQuery.Output.value`](../frontier/TicketQuery.lean#L41) | §23 |
+| [`Flat.TicketQuery.Output.more`](../frontier/TicketQuery.lean#L42) | §23 |
+| [`Flat.TicketQuery.invoke`](../frontier/TicketQuery.lean#L45-L70) · [statement](../frontier/TicketQuery.lean#L45-L49) · [proof](../frontier/TicketQuery.lean#L50-L70) | §23 |
+| [`Flat.TicketQuery.anchor_query`](../frontier/TicketQuery.lean#L72-L78) · [statement](../frontier/TicketQuery.lean#L72-L75) · [proof](../frontier/TicketQuery.lean#L76-L78) | [ticketquery L31](ticketquery.tex#L31), [ticketquery L41](ticketquery.tex#L41) |
+| [`Flat.TicketQuery.interval_query`](../frontier/TicketQuery.lean#L80-L91) · [statement](../frontier/TicketQuery.lean#L80-L85) · [proof](../frontier/TicketQuery.lean#L86-L91) | [ticketquery L31](ticketquery.tex#L31), [ticketquery L41](ticketquery.tex#L41) |
+
+### [TicketLocate](../frontier/TicketLocate.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.edge`](../frontier/TicketLocate.lean#L12-L13) | §23 |
+| [`Flat.TicketQuery.gap`](../frontier/TicketLocate.lean#L15-L19) (private) · [statement](../frontier/TicketLocate.lean#L15) · [proof](../frontier/TicketLocate.lean#L16-L19) | §23 |
+| [`Flat.TicketQuery.endpoints`](../frontier/TicketLocate.lean#L21-L95) · [statement](../frontier/TicketLocate.lean#L21-L23) · [proof](../frontier/TicketLocate.lean#L24-L95) | §23 |
+| [`Flat.TicketQuery.room`](../frontier/TicketLocate.lean#L97-L106) · [statement](../frontier/TicketLocate.lean#L97-L98) · [proof](../frontier/TicketLocate.lean#L99-L106) | §23 |
+| [`Flat.TicketQuery.mark`](../frontier/TicketLocate.lean#L108-L113) | §23 |
+| [`Flat.TicketQuery.locator`](../frontier/TicketLocate.lean#L115) | [ticketquery L29](ticketquery.tex#L29) |
+| [`Flat.TicketQuery.locator_good`](../frontier/TicketLocate.lean#L117-L118) · [statement](../frontier/TicketLocate.lean#L117) · [proof](../frontier/TicketLocate.lean#L118) | §23 |
+| [`Flat.TicketQuery.target`](../frontier/TicketLocate.lean#L120) | §23 |
+| [`Flat.TicketQuery.target_eq`](../frontier/TicketLocate.lean#L122-L128) · [statement](../frontier/TicketLocate.lean#L122) · [proof](../frontier/TicketLocate.lean#L123-L128) | §23 |
+| [`Flat.TicketQuery.mark_ok`](../frontier/TicketLocate.lean#L130-L174) · [statement](../frontier/TicketLocate.lean#L130-L135) · [proof](../frontier/TicketLocate.lean#L136-L174) | §23 |
+| [`Flat.TicketQuery.locate_query`](../frontier/TicketLocate.lean#L176-L196) · [statement](../frontier/TicketLocate.lean#L176-L179) · [proof](../frontier/TicketLocate.lean#L180-L196) | [ticketquery L31](ticketquery.tex#L31), [ticketquery L41](ticketquery.tex#L41) |
+
+### [TicketStored](../frontier/TicketStored.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.Held.mk`](../frontier/TicketStored.lean#L12) | §23 |
+| [`Flat.TicketQuery.Held`](../frontier/TicketStored.lean#L12-L14) | [ticketquery L88](ticketquery.tex#L88) |
+| [`Flat.TicketQuery.Held.casesOn`](../frontier/TicketStored.lean#L12-L14) | §23 |
+| [`Flat.TicketQuery.Held.rec`](../frontier/TicketStored.lean#L12-L14) | §23 |
+| [`Flat.TicketQuery.Held.recOn`](../frontier/TicketStored.lean#L12-L14) | §23 |
+| [`Flat.TicketQuery.Held.row`](../frontier/TicketStored.lean#L13) | §23 |
+| [`Flat.TicketQuery.Held.room`](../frontier/TicketStored.lean#L14) | §23 |
+| [`Flat.TicketQuery.Held.left`](../frontier/TicketStored.lean#L16-L17) · [statement](../frontier/TicketStored.lean#L16) · [proof](../frontier/TicketStored.lean#L17) | §23 |
+| [`Flat.TicketQuery.Held.right`](../frontier/TicketStored.lean#L19-L20) · [statement](../frontier/TicketStored.lean#L19) · [proof](../frontier/TicketStored.lean#L20) | §23 |
+| [`Flat.TicketQuery.Held.word`](../frontier/TicketStored.lean#L22) · [statement](../frontier/TicketStored.lean#L22) · [proof](../frontier/TicketStored.lean#L22) | §23 |
+| [`Flat.TicketQuery.Held.addr`](../frontier/TicketStored.lean#L24) · [statement](../frontier/TicketStored.lean#L24) · [proof](../frontier/TicketStored.lean#L24) | §23 |
+| [`Flat.TicketQuery.Resident.mk`](../frontier/TicketStored.lean#L27) | §23 |
+| [`Flat.TicketQuery.Resident`](../frontier/TicketStored.lean#L27-L31) | [ticketquery L3](ticketquery.tex#L3), [ticketquery L18](ticketquery.tex#L18) |
+| [`Flat.TicketQuery.Resident.casesOn`](../frontier/TicketStored.lean#L27-L31) | §23 |
+| [`Flat.TicketQuery.Resident.rec`](../frontier/TicketStored.lean#L27-L31) | §23 |
+| [`Flat.TicketQuery.Resident.recOn`](../frontier/TicketStored.lean#L27-L31) | §23 |
+| [`Flat.TicketQuery.Resident.toRecord`](../frontier/TicketStored.lean#L28-L31) | §23 |
+| [`Flat.TicketQuery.Resident.row`](../frontier/TicketStored.lean#L29) | §23 |
+| [`Flat.TicketQuery.Resident.room`](../frontier/TicketStored.lean#L30) | §23 |
+| [`Flat.TicketQuery.Resident.ptr`](../frontier/TicketStored.lean#L31) | §23 |
+| [`Flat.TicketQuery.resident`](../frontier/TicketStored.lean#L33-L35) · [statement](../frontier/TicketStored.lean#L33-L35) · [proof](../frontier/TicketStored.lean#L35) | [ticketquery L21](ticketquery.tex#L21) |
+| [`Flat.TicketQuery.Resident.frame`](../frontier/TicketStored.lean#L37-L50) · [statement](../frontier/TicketStored.lean#L37-L40) · [proof](../frontier/TicketStored.lean#L41-L50) | [ticketquery L24](ticketquery.tex#L24) |
+| [`Flat.TicketQuery.Resident.held`](../frontier/TicketStored.lean#L52-L53) · [statement](../frontier/TicketStored.lean#L52) · [proof](../frontier/TicketStored.lean#L53) | §23 |
+| [`Flat.TicketQuery.cells_val`](../frontier/TicketStored.lean#L59-L67) (private) · [statement](../frontier/TicketStored.lean#L59-L62) · [proof](../frontier/TicketStored.lean#L63-L67) | §23 |
+| [`Flat.TicketQuery.table_val`](../frontier/TicketStored.lean#L69-L72) · [statement](../frontier/TicketStored.lean#L69-L71) · [proof](../frontier/TicketStored.lean#L72) | §23 |
+| [`Flat.TicketQuery.table_len`](../frontier/TicketStored.lean#L74-L77) · [statement](../frontier/TicketStored.lean#L74-L75) · [proof](../frontier/TicketStored.lean#L76-L77) | §23 |
+| [`Flat.TicketQuery.read_row`](../frontier/TicketStored.lean#L79-L95) (private) · [statement](../frontier/TicketStored.lean#L79-L81) · [proof](../frontier/TicketStored.lean#L82-L95) | §23 |
+| [`Flat.TicketQuery.read_table`](../frontier/TicketStored.lean#L97-L102) · [statement](../frontier/TicketStored.lean#L97-L99) · [proof](../frontier/TicketStored.lean#L100-L102) | §23 |
+| [`Flat.TicketQuery.entries`](../frontier/TicketStored.lean#L104-L113) · [statement](../frontier/TicketStored.lean#L104-L107) · [proof](../frontier/TicketStored.lean#L108-L113) | §23 |
+
+### [WalkRepeat](../frontier/WalkRepeat.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Link.Segment.repeatUntil`](../frontier/WalkRepeat.lean#L8-L11) | [walkpaint L3](walkpaint.tex#L3) |
+| [`Flat.Link.Segment.Good.repeatUntil`](../frontier/WalkRepeat.lean#L13-L19) · [statement](../frontier/WalkRepeat.lean#L13) · [proof](../frontier/WalkRepeat.lean#L14-L19) | §23 |
+| [`Flat.Link.Segment.RunsTo.stop`](../frontier/WalkRepeat.lean#L21-L27) · [statement](../frontier/WalkRepeat.lean#L21-L22) · [proof](../frontier/WalkRepeat.lean#L23-L27) | [walkpaint L18](walkpaint.tex#L18) |
+| [`Flat.Link.Segment.RunsTo.again`](../frontier/WalkRepeat.lean#L29-L41) · [statement](../frontier/WalkRepeat.lean#L29-L31) · [proof](../frontier/WalkRepeat.lean#L32-L41) | [walkpaint L21](walkpaint.tex#L21) |
+
+### [WalkParts](../frontier/WalkParts.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Line`](../frontier/WalkParts.lean#L9-L13) | §23 |
+| [`Flat.WalkISA.Line.casesOn`](../frontier/WalkParts.lean#L9-L13) | §23 |
+| [`Flat.WalkISA.Line.rec`](../frontier/WalkParts.lean#L9-L13) | §23 |
+| [`Flat.WalkISA.Line.recOn`](../frontier/WalkParts.lean#L9-L13) | §23 |
+| [`Flat.WalkISA.Line.nil`](../frontier/WalkParts.lean#L10) | §23 |
+| [`Flat.WalkISA.Line.cons`](../frontier/WalkParts.lean#L11-L13) | §23 |
+| [`Flat.WalkISA.Line.append`](../frontier/WalkParts.lean#L15-L19) · [statement](../frontier/WalkParts.lean#L15-L16) · [proof](../frontier/WalkParts.lean#L17-L19) | [walkcert L55](walkcert.tex#L55) |
+| [`Flat.WalkISA.Steps.line`](../frontier/WalkParts.lean#L21-L25) · [statement](../frontier/WalkParts.lean#L21) · [proof](../frontier/WalkParts.lean#L22-L25) | §23 |
+| [`Flat.WalkISA.Line.steps`](../frontier/WalkParts.lean#L27-L30) · [statement](../frontier/WalkParts.lean#L27) · [proof](../frontier/WalkParts.lean#L28-L30) | [walkcert L58](walkcert.tex#L58) |
+| [`Flat.WalkISA.Steps.empty`](../frontier/WalkParts.lean#L31-L33) · [statement](../frontier/WalkParts.lean#L31) · [proof](../frontier/WalkParts.lean#L32-L33) | [walkcert L45](walkcert.tex#L45), [walkcert L53](walkcert.tex#L53) |
+| [`Flat.WalkISA.Steps.single`](../frontier/WalkParts.lean#L35-L37) · [statement](../frontier/WalkParts.lean#L35) · [proof](../frontier/WalkParts.lean#L36-L37) | [walkcert L45](walkcert.tex#L45), [walkcert L53](walkcert.tex#L53) |
+| [`Flat.WalkISA.Steps.parts`](../frontier/WalkParts.lean#L39-L47) · [statement](../frontier/WalkParts.lean#L39-L40) · [proof](../frontier/WalkParts.lean#L41-L47) | [walkcert L45](walkcert.tex#L45), [walkcert L53](walkcert.tex#L53) |
+
+### [WalkLive](../frontier/WalkLive.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Live.mk`](../frontier/WalkLive.lean#L19) | §23 |
+| [`Flat.WalkISA.Live`](../frontier/WalkLive.lean#L19-L25) | [walkplacement L88](walkplacement.tex#L88) |
+| [`Flat.WalkISA.Live.casesOn`](../frontier/WalkLive.lean#L19-L25) | §23 |
+| [`Flat.WalkISA.Live.rec`](../frontier/WalkLive.lean#L19-L25) | §23 |
+| [`Flat.WalkISA.Live.recOn`](../frontier/WalkLive.lean#L19-L25) | §23 |
+| [`Flat.WalkISA.Live.frame`](../frontier/WalkLive.lean#L21) | §23 |
+| [`Flat.WalkISA.Live.record`](../frontier/WalkLive.lean#L22) | §23 |
+| [`Flat.WalkISA.Live.flag`](../frontier/WalkLive.lean#L23) | §23 |
+| [`Flat.WalkISA.Live.off`](../frontier/WalkLive.lean#L24) | §23 |
+| [`Flat.WalkISA.Live.bounded`](../frontier/WalkLive.lean#L25) | §23 |
+| [`Flat.WalkISA.Safe`](../frontier/WalkLive.lean#L27) | §23 |
+| [`Flat.WalkISA.Safe.trans`](../frontier/WalkLive.lean#L29-L30) · [statement](../frontier/WalkLive.lean#L29) · [proof](../frontier/WalkLive.lean#L30) | §23 |
+| [`Flat.WalkISA.Away.safe`](../frontier/WalkLive.lean#L32) · [statement](../frontier/WalkLive.lean#L32) · [proof](../frontier/WalkLive.lean#L32) | §23 |
+| [`Flat.WalkISA.Live.next`](../frontier/WalkLive.lean#L34-L42) · [statement](../frontier/WalkLive.lean#L34-L36) · [proof](../frontier/WalkLive.lean#L37-L42) | §23 |
+| [`Flat.WalkISA.Live.same`](../frontier/WalkLive.lean#L44-L52) · [statement](../frontier/WalkLive.lean#L44-L46) · [proof](../frontier/WalkLive.lean#L47-L52) | [walkplacement L130](walkplacement.tex#L130) |
+| [`Flat.WalkISA.Live.dispatch`](../frontier/WalkLive.lean#L54-L60) · [statement](../frontier/WalkLive.lean#L54-L58) · [proof](../frontier/WalkLive.lean#L59-L60) | [walkplacement L97](walkplacement.tex#L97), [walkplacement L107](walkplacement.tex#L107) |
+
+### [WalkRounds](../frontier/WalkRounds.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.Link.Segment.Rounds`](../frontier/WalkRounds.lean#L7-L12) | [walkpaint L3](walkpaint.tex#L3) |
+| [`Flat.Link.Segment.Rounds.casesOn`](../frontier/WalkRounds.lean#L7-L12) | §23 |
+| [`Flat.Link.Segment.Rounds.rec`](../frontier/WalkRounds.lean#L7-L12) | §23 |
+| [`Flat.Link.Segment.Rounds.recOn`](../frontier/WalkRounds.lean#L7-L12) | §23 |
+| [`Flat.Link.Segment.Rounds.nil`](../frontier/WalkRounds.lean#L8) | §23 |
+| [`Flat.Link.Segment.Rounds.step`](../frontier/WalkRounds.lean#L9-L10) | §23 |
+| [`Flat.Link.Segment.Rounds.trans`](../frontier/WalkRounds.lean#L11-L12) | §23 |
+| [`Flat.Link.Segment.Rounds.join`](../frontier/WalkRounds.lean#L16-L22) · [statement](../frontier/WalkRounds.lean#L16-L18) · [proof](../frontier/WalkRounds.lean#L19-L22) | [walkpaint L11](walkpaint.tex#L11), [walkpaint L16](walkpaint.tex#L16) |
+| [`Flat.Link.Segment.Rounds.done`](../frontier/WalkRounds.lean#L24-L25) · [statement](../frontier/WalkRounds.lean#L24-L25) · [proof](../frontier/WalkRounds.lean#L25) | [walkpaint L11](walkpaint.tex#L11), [walkpaint L16](walkpaint.tex#L16) |
+
+### [TicketFields](../frontier/TicketFields.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.maskLength`](../frontier/TicketFields.lean#L12-L15) · [statement](../frontier/TicketFields.lean#L12) · [proof](../frontier/TicketFields.lean#L13-L15) | §23 |
+| [`Flat.TicketQuery.cutLength`](../frontier/TicketFields.lean#L17-L20) · [statement](../frontier/TicketFields.lean#L17) · [proof](../frontier/TicketFields.lean#L18-L20) | §23 |
+| [`Flat.TicketQuery.Resident.masks`](../frontier/TicketFields.lean#L22-L26) · [statement](../frontier/TicketFields.lean#L22-L23) · [proof](../frontier/TicketFields.lean#L24-L26) | §23 |
+| [`Flat.TicketQuery.Resident.cuts_plan`](../frontier/TicketFields.lean#L28-L34) · [statement](../frontier/TicketFields.lean#L28-L30) · [proof](../frontier/TicketFields.lean#L31-L34) | §23 |
+| [`Flat.TicketQuery.Resident.mask`](../frontier/TicketFields.lean#L36-L48) · [statement](../frontier/TicketFields.lean#L36-L37) · [proof](../frontier/TicketFields.lean#L38-L48) | [ticketquery L99](ticketquery.tex#L99), [ticketquery L111](ticketquery.tex#L111) |
+| [`Flat.TicketQuery.Resident.cut`](../frontier/TicketFields.lean#L50-L62) · [statement](../frontier/TicketFields.lean#L50-L51) · [proof](../frontier/TicketFields.lean#L52-L62) | [ticketquery L99](ticketquery.tex#L99), [ticketquery L111](ticketquery.tex#L111) |
+| [`Flat.TicketQuery.splitWords`](../frontier/TicketFields.lean#L64) | [ticketquery L88](ticketquery.tex#L88) |
+| [`Flat.TicketQuery.splitVal`](../frontier/TicketFields.lean#L66-L72) · [statement](../frontier/TicketFields.lean#L66-L67) · [proof](../frontier/TicketFields.lean#L68-L72) | §23 |
+| [`Flat.TicketQuery.splitLength`](../frontier/TicketFields.lean#L74-L76) · [statement](../frontier/TicketFields.lean#L74-L75) · [proof](../frontier/TicketFields.lean#L76) | §23 |
+| [`Flat.TicketQuery.rowWords`](../frontier/TicketFields.lean#L78-L79) | §23 |
+| [`Flat.TicketQuery.levelWords`](../frontier/TicketFields.lean#L81) | §23 |
+| [`Flat.TicketQuery.firstPlan`](../frontier/TicketFields.lean#L83) | §23 |
+| [`Flat.TicketQuery.splitAddr`](../frontier/TicketFields.lean#L85-L86) | [ticketquery L88](ticketquery.tex#L88) |
+| [`Flat.TicketQuery.levelLength`](../frontier/TicketFields.lean#L88-L94) · [statement](../frontier/TicketFields.lean#L88-L90) · [proof](../frontier/TicketFields.lean#L91-L94) | §23 |
+| [`Flat.TicketQuery.Resident.plan`](../frontier/TicketFields.lean#L96-L109) · [statement](../frontier/TicketFields.lean#L96-L98) · [proof](../frontier/TicketFields.lean#L99-L109) | §23 |
+| [`Flat.TicketQuery.Resident.split`](../frontier/TicketFields.lean#L111-L125) · [statement](../frontier/TicketFields.lean#L111-L114) · [proof](../frontier/TicketFields.lean#L115-L125) | [ticketquery L99](ticketquery.tex#L99), [ticketquery L111](ticketquery.tex#L111), [walkpaint L47](walkpaint.tex#L47) |
+
+### [WalkPaintRead](../frontier/WalkPaintRead.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.PaintLoop.Labels.mk`](../frontier/WalkPaintRead.lean#L20) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels`](../frontier/WalkPaintRead.lean#L20-L27) | [walkpaint L26](walkpaint.tex#L26) |
+| [`Flat.WalkISA.PaintLoop.Labels.casesOn`](../frontier/WalkPaintRead.lean#L20-L27) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels.rec`](../frontier/WalkPaintRead.lean#L20-L27) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels.recOn`](../frontier/WalkPaintRead.lean#L20-L27) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels.words`](../frontier/WalkPaintRead.lean#L21) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels.base`](../frontier/WalkPaintRead.lean#L22) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels.room`](../frontier/WalkPaintRead.lean#L23) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels.small`](../frontier/WalkPaintRead.lean#L24) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels.bits`](../frontier/WalkPaintRead.lean#L25) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels.size`](../frontier/WalkPaintRead.lean#L26) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels.one`](../frontier/WalkPaintRead.lean#L27) | §23 |
+| [`Flat.WalkISA.PaintLoop.Keep`](../frontier/WalkPaintRead.lean#L29-L30) | §23 |
+| [`Flat.WalkISA.PaintLoop.Keep.safe`](../frontier/WalkPaintRead.lean#L32) · [statement](../frontier/WalkPaintRead.lean#L32) · [proof](../frontier/WalkPaintRead.lean#L32) | §23 |
+| [`Flat.WalkISA.PaintLoop.Keep.trans`](../frontier/WalkPaintRead.lean#L34-L35) · [statement](../frontier/WalkPaintRead.lean#L34) · [proof](../frontier/WalkPaintRead.lean#L35) | §23 |
+| [`Flat.WalkISA.PaintLoop.Labels.move`](../frontier/WalkPaintRead.lean#L37-L47) · [statement](../frontier/WalkPaintRead.lean#L37-L38) · [proof](../frontier/WalkPaintRead.lean#L39-L47) | [walkpaint L52](walkpaint.tex#L52) |
+| [`Flat.WalkISA.PaintLoop.fetch`](../frontier/WalkPaintRead.lean#L49-L50) | [walkpaint L26](walkpaint.tex#L26) |
+| [`Flat.WalkISA.PaintLoop.command`](../frontier/WalkPaintRead.lean#L52-L53) | §23 |
+| [`Flat.WalkISA.PaintLoop.read`](../frontier/WalkPaintRead.lean#L55-L72) · [statement](../frontier/WalkPaintRead.lean#L55-L59) · [proof](../frontier/WalkPaintRead.lean#L60-L72) | [walkpaint L57](walkpaint.tex#L57) |
+
+### [WalkPaintLoop](../frontier/WalkPaintLoop.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.PaintLoop.body`](../frontier/WalkPaintLoop.lean#L18) | §23 |
+| [`Flat.WalkISA.PaintLoop.done`](../frontier/WalkPaintLoop.lean#L19) | §23 |
+| [`Flat.WalkISA.PaintLoop.loop`](../frontier/WalkPaintLoop.lean#L20) | §23 |
+| [`Flat.WalkISA.PaintLoop.loop_good`](../frontier/WalkPaintLoop.lean#L22-L23) · [statement](../frontier/WalkPaintLoop.lean#L22) · [proof](../frontier/WalkPaintLoop.lean#L23) | §23 |
+| [`Flat.WalkISA.PaintLoop.iteration`](../frontier/WalkPaintLoop.lean#L25-L38) · [statement](../frontier/WalkPaintLoop.lean#L25-L28) · [proof](../frontier/WalkPaintLoop.lean#L29-L38) | §23 |
+| [`Flat.WalkISA.PaintLoop.rounds`](../frontier/WalkPaintLoop.lean#L39-L54) · [statement](../frontier/WalkPaintLoop.lean#L39-L42) · [proof](../frontier/WalkPaintLoop.lean#L43-L54) | [walkpaint L36](walkpaint.tex#L36), [walkpaint L45](walkpaint.tex#L45) |
+
+### [WalkPaintData](../frontier/WalkPaintData.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.PaintLoop.labels`](../frontier/WalkPaintData.lean#L21-L52) · [statement](../frontier/WalkPaintData.lean#L21-L25) · [proof](../frontier/WalkPaintData.lean#L26-L52) | [walkpaint L36](walkpaint.tex#L36), [walkpaint L45](walkpaint.tex#L45) |
+
+### [WalkPaintCall](../frontier/WalkPaintCall.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.PaintLoop.args`](../frontier/WalkPaintCall.lean#L19) | §23 |
+| [`Flat.WalkISA.PaintLoop.transfer`](../frontier/WalkPaintCall.lean#L20) | §23 |
+| [`Flat.WalkISA.PaintLoop.transfer_good`](../frontier/WalkPaintCall.lean#L22-L23) · [statement](../frontier/WalkPaintCall.lean#L22) · [proof](../frontier/WalkPaintCall.lean#L23) | §23 |
+| [`Flat.WalkISA.PaintLoop.send`](../frontier/WalkPaintCall.lean#L25-L49) · [statement](../frontier/WalkPaintCall.lean#L25-L29) · [proof](../frontier/WalkPaintCall.lean#L30-L49) | [walkpaint L66](walkpaint.tex#L66) |
+| [`Flat.WalkISA.PaintLoop.initial`](../frontier/WalkPaintCall.lean#L51) | §23 |
+| [`Flat.WalkISA.PaintLoop.program`](../frontier/WalkPaintCall.lean#L52) | §23 |
+| [`Flat.WalkISA.PaintLoop.good`](../frontier/WalkPaintCall.lean#L54-L55) · [statement](../frontier/WalkPaintCall.lean#L54) · [proof](../frontier/WalkPaintCall.lean#L55) | §23 |
+| [`Flat.WalkISA.PaintLoop.init`](../frontier/WalkPaintCall.lean#L57-L68) · [statement](../frontier/WalkPaintCall.lean#L57-L60) · [proof](../frontier/WalkPaintCall.lean#L61-L68) | §23 |
+
+### [WalkAscendScan](../frontier/WalkAscendScan.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Ascend.Holds`](../frontier/WalkAscendScan.lean#L13-L15) | [walkascend L3](walkascend.tex#L3) |
+| [`Flat.WalkISA.Ascend.edge`](../frontier/WalkAscendScan.lean#L17) | §23 |
+| [`Flat.WalkISA.Ascend.legal`](../frontier/WalkAscendScan.lean#L19-L20) · [statement](../frontier/WalkAscendScan.lean#L19) · [proof](../frontier/WalkAscendScan.lean#L20) | §23 |
+| [`Flat.WalkISA.Ascend.left`](../frontier/WalkAscendScan.lean#L22-L25) · [statement](../frontier/WalkAscendScan.lean#L22-L23) · [proof](../frontier/WalkAscendScan.lean#L24-L25) | [walkascend L12](walkascend.tex#L12), [walkascend L19](walkascend.tex#L19) |
+| [`Flat.WalkISA.Ascend.lower`](../frontier/WalkAscendScan.lean#L27-L33) · [statement](../frontier/WalkAscendScan.lean#L27-L28) · [proof](../frontier/WalkAscendScan.lean#L29-L33) | [walkascend L12](walkascend.tex#L12), [walkascend L19](walkascend.tex#L19) |
+| [`Flat.WalkISA.Ascend.above`](../frontier/WalkAscendScan.lean#L35-L43) · [statement](../frontier/WalkAscendScan.lean#L35-L37) · [proof](../frontier/WalkAscendScan.lean#L38-L43) | [walkascend L12](walkascend.tex#L12), [walkascend L19](walkascend.tex#L19) |
+| [`Flat.WalkISA.Ascend.tickArgs`](../frontier/WalkAscendScan.lean#L45) | §23 |
+| [`Flat.WalkISA.Ascend.tick`](../frontier/WalkAscendScan.lean#L47) | §23 |
+| [`Flat.WalkISA.Ascend.scan`](../frontier/WalkAscendScan.lean#L48) | §23 |
+| [`Flat.WalkISA.Ascend.tick_good`](../frontier/WalkAscendScan.lean#L50) · [statement](../frontier/WalkAscendScan.lean#L50) · [proof](../frontier/WalkAscendScan.lean#L50) | §23 |
+| [`Flat.WalkISA.Ascend.scan_good`](../frontier/WalkAscendScan.lean#L51) · [statement](../frontier/WalkAscendScan.lean#L51) · [proof](../frontier/WalkAscendScan.lean#L51) | §23 |
+| [`Flat.WalkISA.Ascend.Kept.mk`](../frontier/WalkAscendScan.lean#L53) | §23 |
+| [`Flat.WalkISA.Ascend.Kept`](../frontier/WalkAscendScan.lean#L53-L55) | §23 |
+| [`Flat.WalkISA.Ascend.Kept.casesOn`](../frontier/WalkAscendScan.lean#L53-L55) | §23 |
+| [`Flat.WalkISA.Ascend.Kept.rec`](../frontier/WalkAscendScan.lean#L53-L55) | §23 |
+| [`Flat.WalkISA.Ascend.Kept.recOn`](../frontier/WalkAscendScan.lean#L53-L55) | §23 |
+| [`Flat.WalkISA.Ascend.Kept.mem`](../frontier/WalkAscendScan.lean#L54) | §23 |
+| [`Flat.WalkISA.Ascend.Kept.regs`](../frontier/WalkAscendScan.lean#L55) | §23 |
+| [`Flat.WalkISA.Ascend.Kept.refl`](../frontier/WalkAscendScan.lean#L57) · [statement](../frontier/WalkAscendScan.lean#L57) · [proof](../frontier/WalkAscendScan.lean#L57) | §23 |
+| [`Flat.WalkISA.Ascend.Kept.trans`](../frontier/WalkAscendScan.lean#L59-L60) · [statement](../frontier/WalkAscendScan.lean#L59) · [proof](../frontier/WalkAscendScan.lean#L60) | §23 |
+| [`Flat.WalkISA.Ascend.Kept.next`](../frontier/WalkAscendScan.lean#L62-L63) · [statement](../frontier/WalkAscendScan.lean#L62) · [proof](../frontier/WalkAscendScan.lean#L63) | §23 |
+| [`Flat.WalkISA.Ascend.assign`](../frontier/WalkAscendScan.lean#L65-L72) · [statement](../frontier/WalkAscendScan.lean#L65-L66) · [proof](../frontier/WalkAscendScan.lean#L67-L72) | §23 |
+| [`Flat.WalkISA.Ascend.kept_live`](../frontier/WalkAscendScan.lean#L74-L75) · [statement](../frontier/WalkAscendScan.lean#L74) · [proof](../frontier/WalkAscendScan.lean#L75) | §23 |
+| [`Flat.WalkISA.Ascend.run_tick`](../frontier/WalkAscendScan.lean#L77-L97) · [statement](../frontier/WalkAscendScan.lean#L77-L81) · [proof](../frontier/WalkAscendScan.lean#L82-L97) | §23 |
+| [`Flat.WalkISA.Ascend.run_scan`](../frontier/WalkAscendScan.lean#L99-L126) · [statement](../frontier/WalkAscendScan.lean#L99-L105) · [proof](../frontier/WalkAscendScan.lean#L106-L126) | [walkascend L32](walkascend.tex#L32), [walkascend L39](walkascend.tex#L39) |
+
+### [WalkAscend](../frontier/WalkAscend.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.Ascend.first`](../frontier/WalkAscend.lean#L11) | §23 |
+| [`Flat.WalkISA.Ascend.last`](../frontier/WalkAscend.lean#L12) | §23 |
+| [`Flat.WalkISA.Ascend.climb`](../frontier/WalkAscend.lean#L13) | §23 |
+| [`Flat.WalkISA.Ascend.head`](../frontier/WalkAscend.lean#L14) | §23 |
+| [`Flat.WalkISA.Ascend.ask`](../frontier/WalkAscend.lean#L16) | §23 |
+| [`Flat.WalkISA.Ascend.finish`](../frontier/WalkAscend.lean#L17-L18) | §23 |
+| [`Flat.WalkISA.Ascend.program`](../frontier/WalkAscend.lean#L20) | §23 |
+| [`Flat.WalkISA.Ascend.good`](../frontier/WalkAscend.lean#L22-L26) · [statement](../frontier/WalkAscend.lean#L22) · [proof](../frontier/WalkAscend.lean#L23-L26) | §23 |
+| [`Flat.WalkISA.Ascend.run_head`](../frontier/WalkAscend.lean#L28-L65) · [statement](../frontier/WalkAscend.lean#L28-L32) · [proof](../frontier/WalkAscend.lean#L33-L65) | [walkascend L32](walkascend.tex#L32), [walkascend L39](walkascend.tex#L39) |
+| [`Flat.WalkISA.Ascend.execute`](../frontier/WalkAscend.lean#L67-L89) · [statement](../frontier/WalkAscend.lean#L67-L72) · [proof](../frontier/WalkAscend.lean#L73-L89) | [walkascend L32](walkascend.tex#L32), [walkascend L39](walkascend.tex#L39) |
+
+### [WalkPaint](../frontier/WalkPaint.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.PaintLoop.execute`](../frontier/WalkPaint.lean#L20-L52) · [statement](../frontier/WalkPaint.lean#L20-L29) · [proof](../frontier/WalkPaint.lean#L30-L52) | [walkisanode L112](walkisanode.tex#L112), [walkpaint L36](walkpaint.tex#L36), [walkpaint L45](walkpaint.tex#L45) |
+
+### [WalkISAReadLoop](../frontier/WalkISAReadLoop.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.ReadLoop.args`](../frontier/WalkISAReadLoop.lean#L13-L15) | §23 |
+| [`Flat.WalkISA.ReadLoop.arm`](../frontier/WalkISAReadLoop.lean#L17-L18) | §23 |
+| [`Flat.WalkISA.ReadLoop.program`](../frontier/WalkISAReadLoop.lean#L20) | §23 |
+| [`Flat.WalkISA.ReadLoop.arm_good`](../frontier/WalkISAReadLoop.lean#L22-L23) · [statement](../frontier/WalkISAReadLoop.lean#L22) · [proof](../frontier/WalkISAReadLoop.lean#L23) | §23 |
+| [`Flat.WalkISA.ReadLoop.good`](../frontier/WalkISAReadLoop.lean#L25) · [statement](../frontier/WalkISAReadLoop.lean#L25) · [proof](../frontier/WalkISAReadLoop.lean#L25) | §23 |
+| [`Flat.WalkISA.ReadLoop.small`](../frontier/WalkISAReadLoop.lean#L27-L30) · [statement](../frontier/WalkISAReadLoop.lean#L27-L28) · [proof](../frontier/WalkISAReadLoop.lean#L29-L30) | §23 |
+| [`Flat.WalkISA.ReadLoop.exec`](../frontier/WalkISAReadLoop.lean#L32-L59) · [statement](../frontier/WalkISAReadLoop.lean#L32-L36) · [proof](../frontier/WalkISAReadLoop.lean#L37-L59) | [walkisaleaf L9](walkisaleaf.tex#L9), [walkisaleaf L16](walkisaleaf.tex#L16) |
+| [`Flat.WalkISA.ReadLoop.execute`](../frontier/WalkISAReadLoop.lean#L61-L79) · [statement](../frontier/WalkISAReadLoop.lean#L61-L65) · [proof](../frontier/WalkISAReadLoop.lean#L66-L79) | [walkisaleaf L9](walkisaleaf.tex#L9), [walkisaleaf L16](walkisaleaf.tex#L16) |
+
+### [TicketAddress](../frontier/TicketAddress.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.masks`](../frontier/TicketAddress.lean#L11) | §23 |
+| [`Flat.TicketQuery.cuts`](../frontier/TicketAddress.lean#L13-L15) | §23 |
+| [`Flat.TicketQuery.maskPtr`](../frontier/TicketAddress.lean#L17) | [ticketquery L131](ticketquery.tex#L131) |
+| [`Flat.TicketQuery.cutPtr`](../frontier/TicketAddress.lean#L18) | [ticketquery L132](ticketquery.tex#L132) |
+| [`Flat.TicketQuery.maskPtr_good`](../frontier/TicketAddress.lean#L20) · [statement](../frontier/TicketAddress.lean#L20) · [proof](../frontier/TicketAddress.lean#L20) | §23 |
+| [`Flat.TicketQuery.cutPtr_good`](../frontier/TicketAddress.lean#L21) · [statement](../frontier/TicketAddress.lean#L21) · [proof](../frontier/TicketAddress.lean#L21) | §23 |
+| [`Flat.TicketQuery.assigned`](../frontier/TicketAddress.lean#L23-L31) · [statement](../frontier/TicketAddress.lean#L23-L25) · [proof](../frontier/TicketAddress.lean#L26-L31) | §23 |
+| [`Flat.TicketQuery.offset_mask`](../frontier/TicketAddress.lean#L33-L45) · [statement](../frontier/TicketAddress.lean#L33-L36) · [proof](../frontier/TicketAddress.lean#L37-L45) | [ticketquery L134](ticketquery.tex#L134), [ticketquery L139](ticketquery.tex#L139) |
+| [`Flat.TicketQuery.offset_cut`](../frontier/TicketAddress.lean#L47-L63) · [statement](../frontier/TicketAddress.lean#L47-L50) · [proof](../frontier/TicketAddress.lean#L51-L63) | [ticketquery L134](ticketquery.tex#L134), [ticketquery L139](ticketquery.tex#L139) |
+
+### [WalkISALeaf](../frontier/WalkISALeaf.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.LeafLoop.select`](../frontier/WalkISALeaf.lean#L15) | §23 |
+| [`Flat.WalkISA.LeafLoop.args`](../frontier/WalkISALeaf.lean#L17-L20) | §23 |
+| [`Flat.WalkISA.LeafLoop.remove`](../frontier/WalkISALeaf.lean#L22) | §23 |
+| [`Flat.WalkISA.LeafLoop.program`](../frontier/WalkISALeaf.lean#L24) | §23 |
+| [`Flat.WalkISA.LeafLoop.good`](../frontier/WalkISALeaf.lean#L26-L28) · [statement](../frontier/WalkISALeaf.lean#L26) · [proof](../frontier/WalkISALeaf.lean#L27-L28) | §23 |
+| [`Flat.WalkISA.LeafLoop.pointer`](../frontier/WalkISALeaf.lean#L30-L44) · [statement](../frontier/WalkISALeaf.lean#L30-L34) · [proof](../frontier/WalkISALeaf.lean#L35-L44) | [walkisaleaf L29](walkisaleaf.tex#L29), [walkisaleaf L37](walkisaleaf.tex#L37) |
+| [`Flat.WalkISA.LeafLoop.setup`](../frontier/WalkISALeaf.lean#L46-L72) · [statement](../frontier/WalkISALeaf.lean#L46-L51) · [proof](../frontier/WalkISALeaf.lean#L52-L72) | [walkisaleaf L29](walkisaleaf.tex#L29), [walkisaleaf L37](walkisaleaf.tex#L37) |
+| [`Flat.WalkISA.LeafLoop.execute`](../frontier/WalkISALeaf.lean#L74-L94) · [statement](../frontier/WalkISALeaf.lean#L74-L79) · [proof](../frontier/WalkISALeaf.lean#L80-L94) | [walkisaleaf L29](walkisaleaf.tex#L29), [walkisaleaf L37](walkisaleaf.tex#L37), [walksweep L70](walksweep.tex#L70) |
+
+### [TicketTally](../frontier/TicketTally.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.Seek.extra`](../frontier/TicketTally.lean#L8-L10) | §23 |
+| [`Flat.TicketQuery.Seek.item`](../frontier/TicketTally.lean#L12-L13) | §23 |
+| [`Flat.TicketQuery.Seek.suffix`](../frontier/TicketTally.lean#L15) | §23 |
+| [`Flat.TicketQuery.Seek.initial`](../frontier/TicketTally.lean#L17) | §23 |
+| [`Flat.TicketQuery.Seek.Closed`](../frontier/TicketTally.lean#L19-L20) | §23 |
+| [`Flat.TicketQuery.Seek.initial_ok`](../frontier/TicketTally.lean#L22-L29) · [statement](../frontier/TicketTally.lean#L22-L23) · [proof](../frontier/TicketTally.lean#L24-L29) | §23 |
+| [`Flat.TicketQuery.Seek.item_gap`](../frontier/TicketTally.lean#L31-L38) · [statement](../frontier/TicketTally.lean#L31-L32) · [proof](../frontier/TicketTally.lean#L33-L38) | §23 |
+| [`Flat.TicketQuery.Seek.suffix_initial`](../frontier/TicketTally.lean#L40-L53) · [statement](../frontier/TicketTally.lean#L40-L41) · [proof](../frontier/TicketTally.lean#L42-L53) | §23 |
+| [`Flat.TicketQuery.Seek.suffix_step`](../frontier/TicketTally.lean#L55-L65) · [statement](../frontier/TicketTally.lean#L55-L56) · [proof](../frontier/TicketTally.lean#L57-L65) | §23 |
+| [`Flat.TicketQuery.Seek.suffix_bound`](../frontier/TicketTally.lean#L67-L76) · [statement](../frontier/TicketTally.lean#L67-L68) · [proof](../frontier/TicketTally.lean#L69-L76) | §23 |
+| [`Flat.TicketQuery.Seek.count_starts`](../frontier/TicketTally.lean#L78-L85) · [statement](../frontier/TicketTally.lean#L78-L80) · [proof](../frontier/TicketTally.lean#L81-L85) | §23 |
+| [`Flat.TicketQuery.Seek.count_widths`](../frontier/TicketTally.lean#L87-L106) · [statement](../frontier/TicketTally.lean#L87-L89) · [proof](../frontier/TicketTally.lean#L90-L106) | §23 |
+| [`Flat.TicketQuery.Seek.tally`](../frontier/TicketTally.lean#L108-L126) · [statement](../frontier/TicketTally.lean#L108-L109) · [proof](../frontier/TicketTally.lean#L110-L126) | §23 |
+| [`Flat.TicketQuery.Seek.zero`](../frontier/TicketTally.lean#L128-L129) · [statement](../frontier/TicketTally.lean#L128) · [proof](../frontier/TicketTally.lean#L129) | §23 |
+| [`Flat.TicketQuery.Seek.row_le`](../frontier/TicketTally.lean#L131-L134) · [statement](../frontier/TicketTally.lean#L131) · [proof](../frontier/TicketTally.lean#L132-L134) | §23 |
+| [`Flat.TicketQuery.Seek.accumulated`](../frontier/TicketTally.lean#L136-L137) · [statement](../frontier/TicketTally.lean#L136) · [proof](../frontier/TicketTally.lean#L137) | §23 |
+
+### [TicketSeekCode](../frontier/TicketSeekCode.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.Seek.program`](../frontier/TicketSeekCode.lean#L8-L19) | [ticketquery L162](ticketquery.tex#L162) |
+| [`Flat.TicketQuery.Seek.fixed`](../frontier/TicketSeekCode.lean#L21) · [statement](../frontier/TicketSeekCode.lean#L21) · [proof](../frontier/TicketSeekCode.lean#L21) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.mk`](../frontier/TicketSeekCode.lean#L23) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.mk.noConfusion`](../frontier/TicketSeekCode.lean#L23) | §23 |
+| [`Flat.TicketQuery.Seek.Cache`](../frontier/TicketSeekCode.lean#L23-L29) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.casesOn`](../frontier/TicketSeekCode.lean#L23-L29) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.noConfusion`](../frontier/TicketSeekCode.lean#L23-L29) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.rec`](../frontier/TicketSeekCode.lean#L23-L29) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.recOn`](../frontier/TicketSeekCode.lean#L23-L29) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.H`](../frontier/TicketSeekCode.lean#L24) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.L`](../frontier/TicketSeekCode.lean#L25) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.r`](../frontier/TicketSeekCode.lean#L26) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.base`](../frontier/TicketSeekCode.lean#L27) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.i`](../frontier/TicketSeekCode.lean#L28) | §23 |
+| [`Flat.TicketQuery.Seek.Cache.last`](../frontier/TicketSeekCode.lean#L29) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.mk`](../frontier/TicketSeekCode.lean#L31) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.mk.noConfusion`](../frontier/TicketSeekCode.lean#L31) | §23 |
+| [`Flat.TicketQuery.Seek.Reg`](../frontier/TicketSeekCode.lean#L31-L40) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.casesOn`](../frontier/TicketSeekCode.lean#L31-L40) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.noConfusion`](../frontier/TicketSeekCode.lean#L31-L40) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.rec`](../frontier/TicketSeekCode.lean#L31-L40) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.recOn`](../frontier/TicketSeekCode.lean#L31-L40) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.k`](../frontier/TicketSeekCode.lean#L32) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.t`](../frontier/TicketSeekCode.lean#L33) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.ptr`](../frontier/TicketSeekCode.lean#L34) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.u`](../frontier/TicketSeekCode.lean#L35) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.v`](../frontier/TicketSeekCode.lean#L36) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.rv`](../frontier/TicketSeekCode.lean#L37) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.m`](../frontier/TicketSeekCode.lean#L38) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.j`](../frontier/TicketSeekCode.lean#L39) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.tmp`](../frontier/TicketSeekCode.lean#L40) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.data`](../frontier/TicketSeekCode.lean#L42-L43) | §23 |
+| [`Flat.TicketQuery.Seek.Reg.atPC`](../frontier/TicketSeekCode.lean#L45-L46) | §23 |
+| [`Flat.TicketQuery.Seek.set_k`](../frontier/TicketSeekCode.lean#L50-L53) · [statement](../frontier/TicketSeekCode.lean#L50-L51) · [proof](../frontier/TicketSeekCode.lean#L52-L53) | §23 |
+| [`Flat.TicketQuery.Seek.set_t`](../frontier/TicketSeekCode.lean#L55-L58) · [statement](../frontier/TicketSeekCode.lean#L55-L56) · [proof](../frontier/TicketSeekCode.lean#L57-L58) | §23 |
+| [`Flat.TicketQuery.Seek.set_ptr`](../frontier/TicketSeekCode.lean#L60-L63) · [statement](../frontier/TicketSeekCode.lean#L60-L61) · [proof](../frontier/TicketSeekCode.lean#L62-L63) | §23 |
+| [`Flat.TicketQuery.Seek.set_u`](../frontier/TicketSeekCode.lean#L65-L68) · [statement](../frontier/TicketSeekCode.lean#L65-L66) · [proof](../frontier/TicketSeekCode.lean#L67-L68) | §23 |
+| [`Flat.TicketQuery.Seek.set_v`](../frontier/TicketSeekCode.lean#L70-L73) · [statement](../frontier/TicketSeekCode.lean#L70-L71) · [proof](../frontier/TicketSeekCode.lean#L72-L73) | §23 |
+| [`Flat.TicketQuery.Seek.set_rv`](../frontier/TicketSeekCode.lean#L75-L78) · [statement](../frontier/TicketSeekCode.lean#L75-L76) · [proof](../frontier/TicketSeekCode.lean#L77-L78) | §23 |
+| [`Flat.TicketQuery.Seek.set_m`](../frontier/TicketSeekCode.lean#L80-L83) · [statement](../frontier/TicketSeekCode.lean#L80-L81) · [proof](../frontier/TicketSeekCode.lean#L82-L83) | §23 |
+| [`Flat.TicketQuery.Seek.set_j`](../frontier/TicketSeekCode.lean#L85-L88) · [statement](../frontier/TicketSeekCode.lean#L85-L86) · [proof](../frontier/TicketSeekCode.lean#L87-L88) | §23 |
+| [`Flat.TicketQuery.Seek.set_tmp`](../frontier/TicketSeekCode.lean#L90-L93) · [statement](../frontier/TicketSeekCode.lean#L90-L91) · [proof](../frontier/TicketSeekCode.lean#L92-L93) | §23 |
+| [`Flat.TicketQuery.Seek.whole`](../frontier/TicketSeekCode.lean#L95-L109) · [statement](../frontier/TicketSeekCode.lean#L95-L97) · [proof](../frontier/TicketSeekCode.lean#L98-L109) | §23 |
+| [`Flat.TicketQuery.Seek.part`](../frontier/TicketSeekCode.lean#L111-L123) · [statement](../frontier/TicketSeekCode.lean#L111-L113) · [proof](../frontier/TicketSeekCode.lean#L114-L123) | §23 |
+| [`Flat.TicketQuery.Seek.none`](../frontier/TicketSeekCode.lean#L125-L133) · [statement](../frontier/TicketSeekCode.lean#L125-L127) · [proof](../frontier/TicketSeekCode.lean#L128-L133) | §23 |
+| [`Flat.TicketQuery.Seek.beginLevel`](../frontier/TicketSeekCode.lean#L135-L181) · [statement](../frontier/TicketSeekCode.lean#L135-L143) · [proof](../frontier/TicketSeekCode.lean#L144-L181) | §23 |
+| [`Flat.TicketQuery.Seek.fromZero`](../frontier/TicketSeekCode.lean#L183-L195) · [statement](../frontier/TicketSeekCode.lean#L183-L185) · [proof](../frontier/TicketSeekCode.lean#L186-L195) | §23 |
+| [`Flat.TicketQuery.Seek.fromRest`](../frontier/TicketSeekCode.lean#L197-L207) · [statement](../frontier/TicketSeekCode.lean#L197-L199) · [proof](../frontier/TicketSeekCode.lean#L200-L207) | §23 |
+| [`Flat.TicketQuery.Seek.more`](../frontier/TicketSeekCode.lean#L209-L240) · [statement](../frontier/TicketSeekCode.lean#L209-L214) · [proof](../frontier/TicketSeekCode.lean#L215-L240) | §23 |
+| [`Flat.TicketQuery.Seek.skipOne`](../frontier/TicketSeekCode.lean#L242-L250) · [statement](../frontier/TicketSeekCode.lean#L242-L244) · [proof](../frontier/TicketSeekCode.lean#L245-L250) | §23 |
+| [`Flat.TicketQuery.Seek.skipRoot`](../frontier/TicketSeekCode.lean#L252-L272) · [statement](../frontier/TicketSeekCode.lean#L252-L256) · [proof](../frontier/TicketSeekCode.lean#L257-L272) | §23 |
+| [`Flat.TicketQuery.Seek.skipOther`](../frontier/TicketSeekCode.lean#L274-L309) · [statement](../frontier/TicketSeekCode.lean#L274-L280) · [proof](../frontier/TicketSeekCode.lean#L281-L309) | §23 |
+| [`Flat.TicketQuery.Seek.increment`](../frontier/TicketSeekCode.lean#L311-L350) · [statement](../frontier/TicketSeekCode.lean#L311-L318) · [proof](../frontier/TicketSeekCode.lean#L319-L350) | §23 |
+| [`Flat.TicketQuery.Seek.advance`](../frontier/TicketSeekCode.lean#L352-L362) · [statement](../frontier/TicketSeekCode.lean#L352-L354) · [proof](../frontier/TicketSeekCode.lean#L355-L362) | §23 |
+| [`Flat.TicketQuery.Seek.close`](../frontier/TicketSeekCode.lean#L364-L372) · [statement](../frontier/TicketSeekCode.lean#L364-L366) · [proof](../frontier/TicketSeekCode.lean#L367-L372) | §23 |
+| [`Flat.TicketQuery.Seek.nextLevel`](../frontier/TicketSeekCode.lean#L374-L390) · [statement](../frontier/TicketSeekCode.lean#L374-L377) · [proof](../frontier/TicketSeekCode.lean#L378-L390) | §23 |
+| [`Flat.TicketQuery.Seek.finish`](../frontier/TicketSeekCode.lean#L392-L400) · [statement](../frontier/TicketSeekCode.lean#L392-L394) · [proof](../frontier/TicketSeekCode.lean#L395-L400) | §23 |
+
+### [TicketSeekRow](../frontier/TicketSeekRow.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.Seek.cache`](../frontier/TicketSeekRow.lean#L10-L11) | §23 |
+| [`Flat.TicketQuery.Seek.stage`](../frontier/TicketSeekRow.lean#L13-L14) | §23 |
+| [`Flat.TicketQuery.Seek.atStage`](../frontier/TicketSeekRow.lean#L16-L17) | §23 |
+| [`Flat.TicketQuery.Seek.adjust`](../frontier/TicketSeekRow.lean#L19-L39) · [statement](../frontier/TicketSeekRow.lean#L19-L22) · [proof](../frontier/TicketSeekRow.lean#L23-L39) | §23 |
+| [`Flat.TicketQuery.Seek.quota`](../frontier/TicketSeekRow.lean#L41-L42) | §23 |
+| [`Flat.TicketQuery.Seek.quota_step`](../frontier/TicketSeekRow.lean#L44-L56) · [statement](../frontier/TicketSeekRow.lean#L44-L45) · [proof](../frontier/TicketSeekRow.lean#L46-L56) | §23 |
+| [`Flat.TicketQuery.Seek.scan`](../frontier/TicketSeekRow.lean#L58-L94) · [statement](../frontier/TicketSeekRow.lean#L58-L63) · [proof](../frontier/TicketSeekRow.lean#L64-L94) | §23 |
+| [`Flat.TicketQuery.Seek.row`](../frontier/TicketSeekRow.lean#L96-L126) · [statement](../frontier/TicketSeekRow.lean#L96-L101) · [proof](../frontier/TicketSeekRow.lean#L102-L126) | §23 |
+
+### [TicketSeekRun](../frontier/TicketSeekRun.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.Seek.entry`](../frontier/TicketSeekRun.lean#L10-L11) | §23 |
+| [`Flat.TicketQuery.Seek.start`](../frontier/TicketSeekRun.lean#L13-L14) | §23 |
+| [`Flat.TicketQuery.Seek.preceding`](../frontier/TicketSeekRun.lean#L16-L47) · [statement](../frontier/TicketSeekRun.lean#L16-L20) · [proof](../frontier/TicketSeekRun.lean#L21-L47) | §23 |
+| [`Flat.TicketQuery.Seek.read`](../frontier/TicketSeekRun.lean#L49-L79) · [statement](../frontier/TicketSeekRun.lean#L49-L52) · [proof](../frontier/TicketSeekRun.lean#L53-L79) | §23 |
+
+### [TicketOffset](../frontier/TicketOffset.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.TicketQuery.Seek.lane`](../frontier/TicketOffset.lean#L16-L29) | §23 |
+| [`Flat.TicketQuery.Seek.args`](../frontier/TicketOffset.lean#L31-L35) | §23 |
+| [`Flat.TicketQuery.Seek.arg_view`](../frontier/TicketOffset.lean#L37-L47) · [statement](../frontier/TicketOffset.lean#L37-L38) · [proof](../frontier/TicketOffset.lean#L39-L47) | §23 |
+| [`Flat.TicketQuery.Seek.setup`](../frontier/TicketOffset.lean#L49-L70) · [statement](../frontier/TicketOffset.lean#L49-L51) · [proof](../frontier/TicketOffset.lean#L52-L70) | §23 |
+| [`Flat.TicketQuery.Seek.away`](../frontier/TicketOffset.lean#L72-L86) · [statement](../frontier/TicketOffset.lean#L72-L73) · [proof](../frontier/TicketOffset.lean#L74-L86) | §23 |
+| [`Flat.TicketQuery.splitPtr`](../frontier/TicketOffset.lean#L90) | [ticketquery L132](ticketquery.tex#L132) |
+| [`Flat.TicketQuery.splitPtr_good`](../frontier/TicketOffset.lean#L92) · [statement](../frontier/TicketOffset.lean#L92) · [proof](../frontier/TicketOffset.lean#L92) | §23 |
+| [`Flat.TicketQuery.offset_split`](../frontier/TicketOffset.lean#L94-L106) · [statement](../frontier/TicketOffset.lean#L94-L96) · [proof](../frontier/TicketOffset.lean#L97-L106) | [ticketquery L134](ticketquery.tex#L134), [ticketquery L139](ticketquery.tex#L139) |
+
+### [WalkOuter](../frontier/WalkOuter.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.OuterLoop.Internal`](../frontier/WalkOuter.lean#L20-L29) | §23 |
+| [`Flat.WalkISA.OuterLoop.test`](../frontier/WalkOuter.lean#L31) | §23 |
+| [`Flat.WalkISA.OuterLoop.done`](../frontier/WalkOuter.lean#L32) | §23 |
+| [`Flat.WalkISA.OuterLoop.body`](../frontier/WalkOuter.lean#L33-L34) | [walksweep L3](walksweep.tex#L3) |
+| [`Flat.WalkISA.OuterLoop.loop`](../frontier/WalkOuter.lean#L36) | [walksweep L3](walksweep.tex#L3) |
+| [`Flat.WalkISA.OuterLoop.good`](../frontier/WalkOuter.lean#L38-L39) · [statement](../frontier/WalkOuter.lean#L38) · [proof](../frontier/WalkOuter.lean#L39) | §23 |
+| [`Flat.WalkISA.OuterLoop.start`](../frontier/WalkOuter.lean#L40-L56) · [statement](../frontier/WalkOuter.lean#L40-L46) · [proof](../frontier/WalkOuter.lean#L47-L56) | [walksweep L11](walksweep.tex#L11), [walksweep L18](walksweep.tex#L18) |
+| [`Flat.WalkISA.OuterLoop.Rounds`](../frontier/WalkOuter.lean#L58-L61) | §23 |
+| [`Flat.WalkISA.OuterLoop.visit`](../frontier/WalkOuter.lean#L62-L89) · [statement](../frontier/WalkOuter.lean#L62-L64) · [proof](../frontier/WalkOuter.lean#L65-L89) | [walksweep L11](walksweep.tex#L11), [walksweep L18](walksweep.tex#L18) |
+
+### [WalkOpen](../frontier/WalkOpen.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.OuterLoop.initCursor`](../frontier/WalkOpen.lean#L20-L21) | §23 |
+| [`Flat.WalkISA.OuterLoop.assign`](../frontier/WalkOpen.lean#L23) | §23 |
+| [`Flat.WalkISA.OuterLoop.mark`](../frontier/WalkOpen.lean#L24) | §23 |
+| [`Flat.WalkISA.OuterLoop.loadTop`](../frontier/WalkOpen.lean#L25) | §23 |
+| [`Flat.WalkISA.OuterLoop.init_good`](../frontier/WalkOpen.lean#L27-L29) · [statement](../frontier/WalkOpen.lean#L27) · [proof](../frontier/WalkOpen.lean#L28-L29) | §23 |
+| [`Flat.WalkISA.OuterLoop.init`](../frontier/WalkOpen.lean#L31-L64) · [statement](../frontier/WalkOpen.lean#L31-L33) · [proof](../frontier/WalkOpen.lean#L34-L64) | [walksweep L39](walksweep.tex#L39) |
+| [`Flat.WalkISA.OuterLoop.endpoints`](../frontier/WalkOpen.lean#L66) | §23 |
+| [`Flat.WalkISA.OuterLoop.fixed`](../frontier/WalkOpen.lean#L68-L69) · [statement](../frontier/WalkOpen.lean#L68) · [proof](../frontier/WalkOpen.lean#L69) | §23 |
+| [`Flat.WalkISA.OuterLoop.endpoint`](../frontier/WalkOpen.lean#L71-L80) · [statement](../frontier/WalkOpen.lean#L71-L74) · [proof](../frontier/WalkOpen.lean#L75-L80) | [walksweep L43](walksweep.tex#L43) |
+
+### [WalkSweep](../frontier/WalkSweep.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.OuterLoop.traverse`](../frontier/WalkSweep.lean#L20-L21) | [walksweep L3](walksweep.tex#L3) |
+| [`Flat.WalkISA.OuterLoop.traverse_good`](../frontier/WalkSweep.lean#L23-L24) · [statement](../frontier/WalkSweep.lean#L23) · [proof](../frontier/WalkSweep.lean#L24) | §23 |
+| [`Flat.WalkISA.OuterLoop.sweep`](../frontier/WalkSweep.lean#L26-L41) · [statement](../frontier/WalkSweep.lean#L26) · [proof](../frontier/WalkSweep.lean#L27-L41) | [walksweep L11](walksweep.tex#L11), [walksweep L18](walksweep.tex#L18) |
+| [`Flat.WalkISA.OuterLoop.full`](../frontier/WalkSweep.lean#L43) | §23 |
+| [`Flat.WalkISA.OuterLoop.full_good`](../frontier/WalkSweep.lean#L45) · [statement](../frontier/WalkSweep.lean#L45) · [proof](../frontier/WalkSweep.lean#L45) | §23 |
+| [`Flat.WalkISA.OuterLoop.implements`](../frontier/WalkSweep.lean#L47-L48) · [statement](../frontier/WalkSweep.lean#L47) · [proof](../frontier/WalkSweep.lean#L48) | §23 |
+
+### [EndAssembly](../frontier/EndAssembly.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.EndAssembly.code`](../frontier/EndAssembly.lean#L13-L14) | [endpoint L3](endpoint.tex#L3), [guide L215](guide.tex#L215) |
+| [`Flat.EndAssembly.restoration`](../frontier/EndAssembly.lean#L17) · [statement](../frontier/EndAssembly.lean#L17) · [proof](../frontier/EndAssembly.lean#L17) | [backframe L108](backframe.tex#L108) |
+| [`Flat.EndAssembly.size`](../frontier/EndAssembly.lean#L19-L20) · [statement](../frontier/EndAssembly.lean#L19) · [proof](../frontier/EndAssembly.lean#L20) | [endpoint L49](endpoint.tex#L49) |
+| [`Flat.EndAssembly.fixed`](../frontier/EndAssembly.lean#L22-L23) · [statement](../frontier/EndAssembly.lean#L22) · [proof](../frontier/EndAssembly.lean#L23) | [endpoint L39](endpoint.tex#L39) |
+| [`Flat.EndAssembly.time`](../frontier/EndAssembly.lean#L25-L33) · [statement](../frontier/EndAssembly.lean#L25-L27) · [proof](../frontier/EndAssembly.lean#L28-L33) | [endpoint L35](endpoint.tex#L35) |
+| [`Flat.EndAssembly.solver`](../frontier/EndAssembly.lean#L34-L46) · [statement](../frontier/EndAssembly.lean#L34-L43) · [proof](../frontier/EndAssembly.lean#L44-L46) | [endpoint L35](endpoint.tex#L35) |
+
+### [EndSpec](../frontier/EndSpec.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.EndSpec.input`](../frontier/EndSpec.lean#L18-L19) | [endspec L3](endspec.tex#L3) |
+| [`Flat.EndSpec.input_eq`](../frontier/EndSpec.lean#L21-L27) · [statement](../frontier/EndSpec.lean#L21-L22) · [proof](../frontier/EndSpec.lean#L23-L27) | [endspec L13](endspec.tex#L13) |
+| [`Flat.EndSpec.marked`](../frontier/EndSpec.lean#L29-L30) | [endspec L3](endspec.tex#L3) |
+| [`Flat.EndSpec.output`](../frontier/EndSpec.lean#L32-L41) · [statement](../frontier/EndSpec.lean#L32-L34) · [proof](../frontier/EndSpec.lean#L35-L41) | [endspec L22](endspec.tex#L22), [endspec L36](endspec.tex#L36) |
+| [`Flat.EndSpec.minimum_iff`](../frontier/EndSpec.lean#L43-L71) · [statement](../frontier/EndSpec.lean#L43-L50) · [proof](../frontier/EndSpec.lean#L51-L71) | [endspec L22](endspec.tex#L22), [endspec L36](endspec.tex#L36) |
+| [`Flat.EndSpec.Raw`](../frontier/EndSpec.lean#L74-L79) | [endspec L3](endspec.tex#L3), [endspec L24](endspec.tex#L24) |
+| [`Flat.EndSpec.same`](../frontier/EndSpec.lean#L81-L88) · [statement](../frontier/EndSpec.lean#L81) · [proof](../frontier/EndSpec.lean#L82-L88) | [endspec L54](endspec.tex#L54) |
+| [`Flat.EndSpec.stopped`](../frontier/EndSpec.lean#L90-L94) · [statement](../frontier/EndSpec.lean#L90-L91) · [proof](../frontier/EndSpec.lean#L92-L94) | §23 |
+| [`Flat.EndSpec.pending`](../frontier/EndSpec.lean#L96-L105) · [statement](../frontier/EndSpec.lean#L96-L97) · [proof](../frontier/EndSpec.lean#L98-L105) | §23 |
+| [`Flat.EndSpec.Result`](../frontier/EndSpec.lean#L107-L116) | [endspec L20](endspec.tex#L20) |
+| [`Flat.EndSpec.readout`](../frontier/EndSpec.lean#L118-L121) · [statement](../frontier/EndSpec.lean#L118) · [proof](../frontier/EndSpec.lean#L119-L121) | [endspec L22](endspec.tex#L22), [endspec L36](endspec.tex#L36) |
+| [`Flat.EndSpec.Binary`](../frontier/EndSpec.lean#L125-L128) | [endspec L61](endspec.tex#L61) |
+| [`Flat.EndSpec.returned`](../frontier/EndSpec.lean#L130-L144) · [statement](../frontier/EndSpec.lean#L130-L134) · [proof](../frontier/EndSpec.lean#L135-L144) | [endspec L64](endspec.tex#L64), [endspec L75](endspec.tex#L75) |
+| [`Flat.EndSpec.binary`](../frontier/EndSpec.lean#L147-L166) · [statement](../frontier/EndSpec.lean#L147-L151) · [proof](../frontier/EndSpec.lean#L152-L166) | [endspec L64](endspec.tex#L64), [endspec L75](endspec.tex#L75) |
+| [`Flat.EndSpec.Exact`](../frontier/EndSpec.lean#L170-L185) | [endpoint L7](endpoint.tex#L7), [guide L171](guide.tex#L171) |
+| [`Flat.EndSpec.exact_bits`](../frontier/EndSpec.lean#L187-L199) · [statement](../frontier/EndSpec.lean#L187-L189) · [proof](../frontier/EndSpec.lean#L190-L199) | [endpoint L30](endpoint.tex#L30), [endspec L64](endspec.tex#L64), [endspec L75](endspec.tex#L75) |
+
+### [WalkISANodeBase](../frontier/WalkISANodeBase.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.NodeLoop.Preserved`](../frontier/WalkISANodeBase.lean#L18-L19) | §23 |
+| [`Flat.WalkISA.NodeLoop.Preserved.safe`](../frontier/WalkISANodeBase.lean#L21) · [statement](../frontier/WalkISANodeBase.lean#L21) · [proof](../frontier/WalkISANodeBase.lean#L21) | §23 |
+| [`Flat.WalkISA.NodeLoop.Preserved.trans`](../frontier/WalkISANodeBase.lean#L23-L24) · [statement](../frontier/WalkISANodeBase.lean#L23) · [proof](../frontier/WalkISANodeBase.lean#L24) | §23 |
+| [`Flat.WalkISA.NodeLoop.Preserved.ofAway`](../frontier/WalkISANodeBase.lean#L26-L27) · [statement](../frontier/WalkISANodeBase.lean#L26) · [proof](../frontier/WalkISANodeBase.lean#L26-L27) | §23 |
+| [`Flat.WalkISA.NodeLoop.Preserved.query`](../frontier/WalkISANodeBase.lean#L29-L30) · [statement](../frontier/WalkISANodeBase.lean#L29) · [proof](../frontier/WalkISANodeBase.lean#L30) | §23 |
+| [`Flat.WalkISA.NodeLoop.Preserved.refl`](../frontier/WalkISANodeBase.lean#L32) · [statement](../frontier/WalkISANodeBase.lean#L32) · [proof](../frontier/WalkISANodeBase.lean#L32) | §23 |
+| [`Flat.WalkISA.NodeLoop.fixed`](../frontier/WalkISANodeBase.lean#L34-L40) · [statement](../frontier/WalkISANodeBase.lean#L34-L35) · [proof](../frontier/WalkISANodeBase.lean#L36-L40) | §23 |
+| [`Flat.WalkISA.NodeLoop.lift`](../frontier/WalkISANodeBase.lean#L42-L46) · [statement](../frontier/WalkISANodeBase.lean#L42-L45) · [proof](../frontier/WalkISANodeBase.lean#L46) | §23 |
+| [`Flat.WalkISA.NodeLoop.word`](../frontier/WalkISANodeBase.lean#L48-L51) · [statement](../frontier/WalkISANodeBase.lean#L48-L49) · [proof](../frontier/WalkISANodeBase.lean#L50-L51) | §23 |
+| [`Flat.WalkISA.NodeLoop.rank`](../frontier/WalkISANodeBase.lean#L53-L55) · [statement](../frontier/WalkISANodeBase.lean#L53-L54) · [proof](../frontier/WalkISANodeBase.lean#L55) | §23 |
+| [`Flat.WalkISA.NodeLoop.invoke`](../frontier/WalkISANodeBase.lean#L57) | §23 |
+| [`Flat.WalkISA.NodeLoop.invoke_good`](../frontier/WalkISANodeBase.lean#L59-L60) · [statement](../frontier/WalkISANodeBase.lean#L59) · [proof](../frontier/WalkISANodeBase.lean#L60) | §23 |
+| [`Flat.WalkISA.NodeLoop.invoke_run`](../frontier/WalkISANodeBase.lean#L62-L71) · [statement](../frontier/WalkISANodeBase.lean#L62-L68) · [proof](../frontier/WalkISANodeBase.lean#L69-L71) | §23 |
+| [`Flat.WalkISA.NodeLoop.blank`](../frontier/WalkISANodeBase.lean#L73) | §23 |
+| [`Flat.WalkISA.NodeLoop.blank_run`](../frontier/WalkISANodeBase.lean#L76-L83) · [statement](../frontier/WalkISANodeBase.lean#L76-L79) · [proof](../frontier/WalkISANodeBase.lean#L80-L83) | §23 |
+
+### [WalkISANodeThin](../frontier/WalkISANodeThin.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.NodeLoop.advance`](../frontier/WalkISANodeThin.lean#L16) | §23 |
+| [`Flat.WalkISA.NodeLoop.thinArgs`](../frontier/WalkISANodeThin.lean#L17-L18) | §23 |
+| [`Flat.WalkISA.NodeLoop.next`](../frontier/WalkISANodeThin.lean#L20-L21) | §23 |
+| [`Flat.WalkISA.NodeLoop.next_good`](../frontier/WalkISANodeThin.lean#L23-L25) · [statement](../frontier/WalkISANodeThin.lean#L23) · [proof](../frontier/WalkISANodeThin.lean#L24-L25) | §23 |
+| [`Flat.WalkISA.NodeLoop.query_run`](../frontier/WalkISANodeThin.lean#L27-L44) · [statement](../frontier/WalkISANodeThin.lean#L27-L31) · [proof](../frontier/WalkISANodeThin.lean#L32-L44) | §23 |
+| [`Flat.WalkISA.NodeLoop.digit_run`](../frontier/WalkISANodeThin.lean#L47-L79) · [statement](../frontier/WalkISANodeThin.lean#L47-L52) · [proof](../frontier/WalkISANodeThin.lean#L53-L79) | [walkisanode L28](walkisanode.tex#L28) |
+| [`Flat.WalkISA.NodeLoop.next_run`](../frontier/WalkISANodeThin.lean#L81-L96) · [statement](../frontier/WalkISANodeThin.lean#L81-L85) · [proof](../frontier/WalkISANodeThin.lean#L86-L96) | [walkisanode L15](walkisanode.tex#L15), [walkisanode L23](walkisanode.tex#L23) |
+
+### [WalkISANodeNest](../frontier/WalkISANodeNest.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.NodeLoop.inc`](../frontier/WalkISANodeNest.lean#L16) | §23 |
+| [`Flat.WalkISA.NodeLoop.body`](../frontier/WalkISANodeNest.lean#L18) | §23 |
+| [`Flat.WalkISA.NodeLoop.nest`](../frontier/WalkISANodeNest.lean#L19) | §23 |
+| [`Flat.WalkISA.NodeLoop.nest_good`](../frontier/WalkISANodeNest.lean#L21-L22) · [statement](../frontier/WalkISANodeNest.lean#L21) · [proof](../frontier/WalkISANodeNest.lean#L22) | §23 |
+| [`Flat.WalkISA.NodeLoop.Lap`](../frontier/WalkISANodeNest.lean#L24-L26) | §23 |
+| [`Flat.WalkISA.NodeLoop.Lap.next`](../frontier/WalkISANodeNest.lean#L28-L41) · [statement](../frontier/WalkISANodeNest.lean#L28-L29) · [proof](../frontier/WalkISANodeNest.lean#L30-L41) | §23 |
+| [`Flat.WalkISA.NodeLoop.Stable`](../frontier/WalkISANodeNest.lean#L43-L44) | §23 |
+| [`Flat.WalkISA.NodeLoop.Stable.safe`](../frontier/WalkISANodeNest.lean#L46) · [statement](../frontier/WalkISANodeNest.lean#L46) · [proof](../frontier/WalkISANodeNest.lean#L46) | §23 |
+| [`Flat.WalkISA.NodeLoop.Stable.trans`](../frontier/WalkISANodeNest.lean#L48-L49) · [statement](../frontier/WalkISANodeNest.lean#L48) · [proof](../frontier/WalkISANodeNest.lean#L49) | §23 |
+| [`Flat.WalkISA.NodeLoop.increment`](../frontier/WalkISANodeNest.lean#L51-L66) · [statement](../frontier/WalkISANodeNest.lean#L51-L54) · [proof](../frontier/WalkISANodeNest.lean#L55-L66) | §23 |
+| [`Flat.WalkISA.NodeLoop.Preserved.stable`](../frontier/WalkISANodeNest.lean#L69-L70) · [statement](../frontier/WalkISANodeNest.lean#L69) · [proof](../frontier/WalkISANodeNest.lean#L70) | §23 |
+| [`Flat.WalkISA.NodeLoop.laps`](../frontier/WalkISANodeNest.lean#L72-L92) · [statement](../frontier/WalkISANodeNest.lean#L72-L76) · [proof](../frontier/WalkISANodeNest.lean#L77-L92) | [walkisanode L44](walkisanode.tex#L44) |
+| [`Flat.WalkISA.NodeLoop.nest_run`](../frontier/WalkISANodeNest.lean#L94-L104) · [statement](../frontier/WalkISANodeNest.lean#L94-L98) · [proof](../frontier/WalkISANodeNest.lean#L99-L104) | [walkisanode L15](walkisanode.tex#L15), [walkisanode L23](walkisanode.tex#L23) |
+
+### [WalkISANodeRead](../frontier/WalkISANodeRead.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.NodeLoop.blockArgs`](../frontier/WalkISANodeRead.lean#L16) | §23 |
+| [`Flat.WalkISA.NodeLoop.read`](../frontier/WalkISANodeRead.lean#L18) | §23 |
+| [`Flat.WalkISA.NodeLoop.read_good`](../frontier/WalkISANodeRead.lean#L20-L21) · [statement](../frontier/WalkISANodeRead.lean#L20) · [proof](../frontier/WalkISANodeRead.lean#L21) | §23 |
+| [`Flat.WalkISA.NodeLoop.read_run`](../frontier/WalkISANodeRead.lean#L24-L50) · [statement](../frontier/WalkISANodeRead.lean#L24-L29) · [proof](../frontier/WalkISANodeRead.lean#L30-L50) | §23 |
+| [`Flat.WalkISA.NodeLoop.active`](../frontier/WalkISANodeRead.lean#L52) | §23 |
+| [`Flat.WalkISA.NodeLoop.active_good`](../frontier/WalkISANodeRead.lean#L54-L55) · [statement](../frontier/WalkISANodeRead.lean#L54) · [proof](../frontier/WalkISANodeRead.lean#L55) | §23 |
+| [`Flat.WalkISA.NodeLoop.active_run`](../frontier/WalkISANodeRead.lean#L57-L70) · [statement](../frontier/WalkISANodeRead.lean#L57-L60) · [proof](../frontier/WalkISANodeRead.lean#L61-L70) | §23 |
+
+### [WalkISANodeArgs](../frontier/WalkISANodeArgs.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.NodeLoop.Mainly`](../frontier/WalkISANodeArgs.lean#L18-L19) | §23 |
+| [`Flat.WalkISA.NodeLoop.Mainly.safe`](../frontier/WalkISANodeArgs.lean#L21) · [statement](../frontier/WalkISANodeArgs.lean#L21) · [proof](../frontier/WalkISANodeArgs.lean#L21) | §23 |
+| [`Flat.WalkISA.NodeLoop.Mainly.trans`](../frontier/WalkISANodeArgs.lean#L23-L24) · [statement](../frontier/WalkISANodeArgs.lean#L23) · [proof](../frontier/WalkISANodeArgs.lean#L24) | §23 |
+| [`Flat.WalkISA.NodeLoop.Preserved.main`](../frontier/WalkISANodeArgs.lean#L26-L27) · [statement](../frontier/WalkISANodeArgs.lean#L26) · [proof](../frontier/WalkISANodeArgs.lean#L27) | §23 |
+| [`Flat.WalkISA.NodeLoop.source`](../frontier/WalkISANodeArgs.lean#L29) | §23 |
+| [`Flat.WalkISA.NodeLoop.addr`](../frontier/WalkISANodeArgs.lean#L30) | §23 |
+| [`Flat.WalkISA.NodeLoop.save`](../frontier/WalkISANodeArgs.lean#L31) | §23 |
+| [`Flat.WalkISA.NodeLoop.address`](../frontier/WalkISANodeArgs.lean#L33) | §23 |
+| [`Flat.WalkISA.NodeLoop.info`](../frontier/WalkISANodeArgs.lean#L34) | §23 |
+| [`Flat.WalkISA.NodeLoop.info_good`](../frontier/WalkISANodeArgs.lean#L36-L38) · [statement](../frontier/WalkISANodeArgs.lean#L36) · [proof](../frontier/WalkISANodeArgs.lean#L37-L38) | §23 |
+| [`Flat.WalkISA.NodeLoop.address_run`](../frontier/WalkISANodeArgs.lean#L40-L66) · [statement](../frontier/WalkISANodeArgs.lean#L40-L45) · [proof](../frontier/WalkISANodeArgs.lean#L46-L66) | §23 |
+| [`Flat.WalkISA.NodeLoop.info_run`](../frontier/WalkISANodeArgs.lean#L68-L92) · [statement](../frontier/WalkISANodeArgs.lean#L68-L74) · [proof](../frontier/WalkISANodeArgs.lean#L75-L92) | [walkisanode L73](walkisanode.tex#L73) |
+
+### [WalkISANodePick](../frontier/WalkISANodePick.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.NodeLoop.choiceArgs`](../frontier/WalkISANodePick.lean#L17) | §23 |
+| [`Flat.WalkISA.NodeLoop.gate`](../frontier/WalkISANodePick.lean#L19) | §23 |
+| [`Flat.WalkISA.NodeLoop.select`](../frontier/WalkISANodePick.lean#L21) | §23 |
+| [`Flat.WalkISA.NodeLoop.select_good`](../frontier/WalkISANodePick.lean#L23-L24) · [statement](../frontier/WalkISANodePick.lean#L23) · [proof](../frontier/WalkISANodePick.lean#L24) | §23 |
+| [`Flat.WalkISA.NodeLoop.split_digit`](../frontier/WalkISANodePick.lean#L26-L32) · [statement](../frontier/WalkISANodePick.lean#L26-L29) · [proof](../frontier/WalkISANodePick.lean#L30-L32) | [walkisanode L78](walkisanode.tex#L78) |
+| [`Flat.WalkISA.NodeLoop.gate_run`](../frontier/WalkISANodePick.lean#L34-L62) · [statement](../frontier/WalkISANodePick.lean#L34-L40) · [proof](../frontier/WalkISANodePick.lean#L41-L62) | §23 |
+| [`Flat.WalkISA.NodeLoop.select_run`](../frontier/WalkISANodePick.lean#L64-L79) · [statement](../frontier/WalkISANodePick.lean#L64-L70) · [proof](../frontier/WalkISANodePick.lean#L71-L79) | [walkisanode L53](walkisanode.tex#L53), [walkisanode L61](walkisanode.tex#L61) |
+
+### [WalkISANode](../frontier/WalkISANode.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.WalkISA.NodeLoop.lower`](../frontier/WalkISANode.lean#L20) | §23 |
+| [`Flat.WalkISA.NodeLoop.prepare`](../frontier/WalkISANode.lean#L21) | §23 |
+| [`Flat.WalkISA.NodeLoop.choose`](../frontier/WalkISANode.lean#L22) | §23 |
+| [`Flat.WalkISA.NodeLoop.program`](../frontier/WalkISANode.lean#L23) | [walkisanode L3](walkisanode.tex#L3) |
+| [`Flat.WalkISA.NodeLoop.good`](../frontier/WalkISANode.lean#L25-L27) · [statement](../frontier/WalkISANode.lean#L25) · [proof](../frontier/WalkISANode.lean#L26-L27) | [walkisanode L89](walkisanode.tex#L89), [walkisanode L101](walkisanode.tex#L101) |
+| [`Flat.WalkISA.NodeLoop.Beyond`](../frontier/WalkISANode.lean#L29-L30) | §23 |
+| [`Flat.WalkISA.NodeLoop.Beyond.safe`](../frontier/WalkISANode.lean#L32) · [statement](../frontier/WalkISANode.lean#L32) · [proof](../frontier/WalkISANode.lean#L32) | §23 |
+| [`Flat.WalkISA.NodeLoop.prepare_run`](../frontier/WalkISANode.lean#L34-L55) · [statement](../frontier/WalkISANode.lean#L34-L39) · [proof](../frontier/WalkISANode.lean#L40-L55) | [walkisanode L107](walkisanode.tex#L107) |
+| [`Flat.WalkISA.NodeLoop.choose_run`](../frontier/WalkISANode.lean#L57-L77) · [statement](../frontier/WalkISANode.lean#L57-L63) · [proof](../frontier/WalkISANode.lean#L64-L77) | [walkisanode L53](walkisanode.tex#L53), [walkisanode L61](walkisanode.tex#L61) |
+| [`Flat.WalkISA.NodeLoop.execute`](../frontier/WalkISANode.lean#L79-L99) · [statement](../frontier/WalkISANode.lean#L79-L86) · [proof](../frontier/WalkISANode.lean#L87-L99) | [walkisanode L89](walkisanode.tex#L89), [walkisanode L101](walkisanode.tex#L101), [walksweep L71](walksweep.tex#L71) |
+
+### [EndPoint](../frontier/EndPoint.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.EndPoint.program`](../frontier/EndPoint.lean#L12) | [endpoint L3](endpoint.tex#L3) |
+| [`Flat.EndPoint.internal`](../frontier/EndPoint.lean#L14-L16) · [statement](../frontier/EndPoint.lean#L14) · [proof](../frontier/EndPoint.lean#L15-L16) | [endpoint L28](endpoint.tex#L28) |
+| [`Flat.EndPoint.fixed`](../frontier/EndPoint.lean#L18) · [statement](../frontier/EndPoint.lean#L18) · [proof](../frontier/EndPoint.lean#L18) | [endpoint L10](endpoint.tex#L10), [endpoint L25](endpoint.tex#L25) |
+| [`Flat.EndPoint.worker`](../frontier/EndPoint.lean#L20-L22) · [statement](../frontier/EndPoint.lean#L20-L21) · [proof](../frontier/EndPoint.lean#L22) | [endpoint L27](endpoint.tex#L27), [walksweep L47](walksweep.tex#L47), [walksweep L55](walksweep.tex#L55) |
+| [`Flat.EndPoint.width`](../frontier/EndPoint.lean#L24-L27) · [statement](../frontier/EndPoint.lean#L24-L25) · [proof](../frontier/EndPoint.lean#L26-L27) | [endpoint L37](endpoint.tex#L37) |
+| [`Flat.EndPoint.solver`](../frontier/EndPoint.lean#L29-L32) · [statement](../frontier/EndPoint.lean#L29-L31) · [proof](../frontier/EndPoint.lean#L32) | [endpoint L30](endpoint.tex#L30) |
+| [`Flat.EndPoint.dfvs`](../frontier/EndPoint.lean#L35-L41) · [statement](../frontier/EndPoint.lean#L35-L38) · [proof](../frontier/EndPoint.lean#L39-L41) | [endpoint L10](endpoint.tex#L10), [endpoint L25](endpoint.tex#L25), [guide L20](guide.tex#L20), [guide L170](guide.tex#L170) |
+
+### [EndWidth](../frontier/EndWidth.lean)
+
+| Lean declaration | Manuscript |
+|---|---|
+| [`Flat.EndPoint.call_size`](../frontier/EndWidth.lean#L9-L13) · [statement](../frontier/EndWidth.lean#L9-L10) · [proof](../frontier/EndWidth.lean#L11-L13) | [endpoint L46](endpoint.tex#L46) |
+| [`Flat.EndPoint.join_size`](../frontier/EndWidth.lean#L15) · [statement](../frontier/EndWidth.lean#L15) · [proof](../frontier/EndWidth.lean#L15) | §23 |
+| [`Flat.EndPoint.branch_size`](../frontier/EndWidth.lean#L16-L17) · [statement](../frontier/EndWidth.lean#L16-L17) · [proof](../frontier/EndWidth.lean#L17) | §23 |
+| [`Flat.EndPoint.loop_size`](../frontier/EndWidth.lean#L18-L19) · [statement](../frontier/EndWidth.lean#L18-L19) · [proof](../frontier/EndWidth.lean#L19) | §23 |
+| [`Flat.EndPoint.linked_size`](../frontier/EndWidth.lean#L21-L26) · [statement](../frontier/EndWidth.lean#L21-L23) · [proof](../frontier/EndWidth.lean#L24-L26) | §23 |
+| [`Flat.EndPoint.selector_size`](../frontier/EndWidth.lean#L30-L33) · [statement](../frontier/EndWidth.lean#L30) · [proof](../frontier/EndWidth.lean#L31-L33) | [endpoint L46](endpoint.tex#L46) |
+| [`Flat.EndPoint.size`](../frontier/EndWidth.lean#L37-L51) · [statement](../frontier/EndWidth.lean#L37) · [proof](../frontier/EndWidth.lean#L38-L51) | [endpoint L10](endpoint.tex#L10), [endpoint L25](endpoint.tex#L25) |
+| [`Flat.EndPoint.widen`](../frontier/EndWidth.lean#L54-L64) · [statement](../frontier/EndWidth.lean#L54-L57) · [proof](../frontier/EndWidth.lean#L58-L64) | [endpoint L53](endpoint.tex#L53), [endpoint L59](endpoint.tex#L59) |
+| [`Flat.EndPoint.nonempty`](../frontier/EndWidth.lean#L66-L73) · [statement](../frontier/EndWidth.lean#L66-L69) · [proof](../frontier/EndWidth.lean#L70-L73) | [endpoint L53](endpoint.tex#L53), [endpoint L59](endpoint.tex#L59) |
+
+## [24. A binomial search on the word RAM](search.tex)
 
 ### [RamRelax](../DFVS/RamRelax.lean)
 

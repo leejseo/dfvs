@@ -21,6 +21,9 @@ No following ticket changes those cells.
 \begin{proof}
 \leanproof{Flat.TicketSearch.attempt,Flat.TicketSearch.loop,Flat.TicketSearch.execute}
 The number of forbidden vertices is at most $n\le q$.
+Choose the traversal with the interval order proved in
+Section~\ref{sec:walkorder}. We retain this order for the
+later instruction proof (\lean{Flat.WalkISA.physicalAttempt}).
 By \lean{Flat.WalkState.start}, the initial banks represent
 the pair $(\varnothing,W)$. The traversal preserves $W$
 and leaves its deletion set at $20q$. This is precisely

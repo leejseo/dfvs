@@ -1,0 +1,63 @@
+\subsection{Linking restoration to the enumerator}\label{sec:ticketback}
+
+\leandef{Flat.TicketBack.block,Flat.TicketBack.Aligned,Flat.TicketBack.Journey}
+The 64-register restoration segment has a designated
+halt at its ticket call site. Fix a segment $G$ for
+one proposal and place the enumerator of
+Section~\ref{sec:ticketpatch} immediately after the
+translated restoration segment and its dispatch
+instructions. The call convention stores the global
+bound $K$ in register 51 at each transfer. Continue
+to use $t=\max\{w+2,4(K+1)+3\}$ and $D=2^{t+1}$.
+
+\begin{proposition}[Eliminating the restoration call site]
+\leanstatement{Flat.TicketBack.execute,Flat.TicketBack.block_size,Flat.TicketBack.block_good}
+For a restoration segment of length $m$, the linked
+segment has $2m+1376+\card{G}$ instructions. If both
+input segments are deterministic and do not read the
+word width, the same holds for the linked segment.
+A restoration trace of charge $n$ with $h+b\le K$
+at every call gives a trace of charge at most $32n+2$
+at width $t+2$. Its only external actions are the
+individual proposal checks. On return its first 64
+registers and memory below $D$ agree with the specified
+restoration output. The memory from $D$ onwards is
+again available as $t$-bit scratch storage.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.TicketBack.execute,Flat.TicketBack.block_size,Flat.TicketBack.block_good}
+Initialize the translation base in register 64 to
+zero. An instruction at source position $i$ begins
+at position $1+2i$ relative to the segment. In an
+ordinary stretch the translation takes two instructions
+per source step. It gives the required memory view
+below $2^{w+1}$. Addresses from there to $D$ are
+untouched by either execution, and all locations
+from $D$ onwards retain their scratch contents
+(\lean{Flat.TicketBack.Placed.code}).
+
+At the designated halt the translated pair copies
+the local halt value to a temporary register and
+jumps to the enumerator setup. Copy 51 into 64.
+The trial request occupies the first 48 registers
+and the 16 suspended registers remain in place.
+Apply the preceding trace theorem. The only change
+in this prefix is the answer bit written to 31.
+In particular, the projection onto the trial registers
+is exactly the specified reply. Clear 64 and jump
+to the translated position following the original
+halt. The returned graph memory is word bounded,
+and the enumerator returns the scratch area in the
+form required by the next call.
+
+These steps give the induction for a single call.
+For concatenation, the final alignment and bounds
+of the first part are the initial hypotheses of
+the second part. The five transfer instructions at
+a call are covered by increasing the factor 25 to
+32, since a ticket charge is positive. The two
+remaining instructions are the initial base assignment
+and a jump over the enumerator at ordinary exit.
+The length follows by adding the translated block,
+the enumerator and these fixed instructions.
+\end{proof}

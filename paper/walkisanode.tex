@@ -1,0 +1,118 @@
+\subsection{Executing an internal visit}\label{sec:walkisanode}
+
+\leandef{Flat.WalkISA.NodeLoop.program}
+Consider a level-$(i+1)$ interval $[a,c]$ of a live ticket.
+Let $P$ be the address of the first ticket digit in register 67.
+On entry, registers 288 through 291 contain $i+1,c,0,a$.
+The program reads the block, selects and colors its vertices,
+then leaves a direct cursor $(i,c)$. We give instruction counts
+in the 296-register program, including the calls into the graph
+window. In this subsection a charge refers to the specified
+list of graph operations, before the dispatch overhead of
+Section~\ref{sec:walkplacement}.
+
+\begin{lemma}[The nested choices]
+\leanstatement{Flat.WalkISA.NodeLoop.next_run,Flat.WalkISA.NodeLoop.nest_run}
+With register 288 set to $i$ and 292 to zero, the nested
+choice loop realizes the first $i$ thinning operations.
+For total charge $r$ it takes at most
+$221i(h+1)+2r+1$ instructions. It preserves the live ticket,
+registers below 168 and registers from 288 onwards except 292.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.NodeLoop.next_run,Flat.WalkISA.NodeLoop.nest_run}
+Use register 292 as counter $j$. The head test exits if
+$j=i$. Otherwise $j<i<\ell$, so $j$ is a valid mask index.
+Form $j+1$ in register 260 and run the anchor query to obtain
+the required cardinality in 280. The rank is at $P+j$.
+The proof of \lean{Flat.WalkISA.NodeLoop.digit_run} uses the
+stored digit array both to bound this address and to identify
+the word loaded from it. Pass zero, the cardinality, the rank
+and zero to the graph operation. The cardinality is at most
+$h$, and the bound on a mask digit places the rank within
+the graph width. Comparing 292 with register 64, which still
+holds zero, chooses the original forbidden set on the first
+iteration and the preceding subset thereafter.
+
+The two assignments for the anchor query and the query
+itself take at most $2+100(h+1)$ instructions. The branch,
+the five instructions preparing the arguments, and the
+dispatch give a combined bound, including the query, of
+$217(h+1)+2r_j$ for a thinning of charge $r_j$.
+Incrementing the counter takes two instructions. The head test
+and the jump back add two more. In
+\lean{Flat.WalkISA.NodeLoop.laps} we induct on the number
+of completed iterations. Split off the last operation and
+use its exact starting graph memory at the end of the shorter
+run. All the control words stated in the lemma are unchanged,
+and $j+1\le i\le h$ keeps the increment in range. The final
+successful head test adds one instruction, also when $i=0$.
+\end{proof}
+
+\begin{lemma}[Selecting the vertices]
+\leanstatement{Flat.WalkISA.NodeLoop.select_run,Flat.WalkISA.NodeLoop.choose_run}
+With level $i$, start $a$ and counter zero, the program
+for the nested choices, intersection and selection realizes
+their graph operations at total instruction cost at most
+$500(i+2)(h+1)+2r$ for charge $r$. On return, register 293
+points to the rank of this split and 294 contains its width.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.NodeLoop.select_run,Flat.WalkISA.NodeLoop.choose_run}
+After the nested loop compare the level in register 288
+with zero. This selects the intersection with the forbidden
+set if $i=0$ and with the bank at $7q$ otherwise.
+With charge $r_1$ this costs at most $114+2r_1$.
+
+Copy $(i,a)$ to registers 260 and 261. Find the address of
+the split record and save it from register 277 in 293.
+Run the interval query with the same pair, obtaining the
+budget $D$ in 279 and width $s$ in 280. Save $s$ in 294
+and set 295 to one. These steps, including both queries,
+cost at most $5+200(h+1)$ instructions
+(\lean{Flat.WalkISA.NodeLoop.info_run}).
+If $a=1$, dispatch the operation that copies the entire
+intersection. Otherwise load the word at the saved address
+and pass $(D,s,j,0)$, where $j$ is this word. Indeed, the
+first word of the split record equals the rank of the
+indexed split (\lean{Flat.WalkISA.NodeLoop.split_digit}).
+The profile bounds give $D\le b$, $s\le h$, and the ticket
+bound on $j+1$ suffices for the rank.
+
+Both alternatives leave 293 and 294 intact. They cost at
+most $114+2r_2$ for charge $r_2$, giving at most
+$319(h+1)+2r_2$ including the two queries. Add the intersection
+and nested loop bounds to obtain the assertion.
+\end{proof}
+
+\begin{proposition}[Internal visit]
+\leanstatement{Flat.WalkISA.NodeLoop.good,Flat.WalkISA.NodeLoop.execute}
+The internal visit uses a fixed segment without random
+instructions or width tests. For graph operations of charge
+$r$ at level $i+1$ its instruction count is at most
+\[
+  3000\bigl((i+2)(h+1)+r\bigr).
+\]
+It realizes the prescribed final graph memory, preserves
+the ticket and registers below 168, and leaves the direct
+cursor $(i,c)$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.WalkISA.NodeLoop.good,Flat.WalkISA.NodeLoop.execute}
+Split the operation list into the read, selection and
+coloring parts of charges $r_0,r_1,r_2$. The read uses the
+same root test as in Section~\ref{sec:walkisaleaf}.
+Decrement 288 and set 292 to zero. Together with the read
+this takes at most $117+2r_0$ instructions
+(\lean{Flat.WalkISA.NodeLoop.prepare_run}). Apply the
+selection lemma with the resulting graph memory. The
+saved rank pointer and width are precisely the inputs to
+the label scan, since the labels follow the rank in the
+ticket record. The right endpoint, direction bit and
+start are unchanged. Thus \lean{Flat.WalkISA.PaintLoop.execute}
+applies with the same $i,a,c$, costing at most
+$1500((i+2)(h+1)+r_2)$ and producing the required cursor.
+Add the three bounds and use $r_0+r_1+r_2=r$.
+The fixed instruction property follows by composition
+of the branch, loop and call segments.
+\end{proof}

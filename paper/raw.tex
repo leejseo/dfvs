@@ -1,7 +1,7 @@
 \subsection{From the unsorted list to the final mask}\label{sec:raw}
 
 In this input format we keep the original scale $Q=n+m+1$
-even after removing repetitions. Only the controller uses
+even after removing repetitions. In this intermediate execution only the controller uses
 the smaller count $\ell$ to size its stack.
 
 \begin{lemma}[Starting the two computations]
@@ -36,7 +36,7 @@ For every list of $m$ arcs on $n$ vertices and every budget
 $k$, the controller and data path just described have the same
 events. The final flag and the data at $7Q$ give a minimum
 feedback vertex set of size at most $k$ or report that none
-exists. At most $256Q^2$ data addresses are available.
+exists. The lower graph memory has at most $256Q^2$ addresses.
 With the calling convention of Theorem~\ref{thm:joint},
 the mixed charge is at most $2^{k\logstar k+270(k+1)}Q$.
 \end{theorem}

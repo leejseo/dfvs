@@ -14,6 +14,7 @@ import RowTotal
 import LinkRawSplit
 import LinkAnswer
 import LinkEnumeration
+import EndWidth
 import Guarantees
 
 /-! Location data for the manuscript. Use the elaborated environment for the
@@ -99,7 +100,37 @@ run_cmd liftCoreM do
            `LinkSelect, `LinkExtract, `LinkTerminals, `LinkReserve, `LinkSelector,
            `LinkAnswer, `LinkCarry, `LinkVisits, `LinkCycle, `LinkRaise,
            `LinkReset, `LinkVisit, `LinkIterate, `LinkKeys, `LinkInitial,
-           `LinkEnumeration].contains mod
+           `LinkEnumeration,
+           `LinkStage, `LinkArchive, `LinkPoolEnd, `ResidentISA, `ResidentISAFrame,
+           `ResidentISAGuard, `ResidentISATrial, `ResidentISAGate, `ResidentISACut, `ResidentISAPool,
+           `ResidentISARun, `ResidentISASolve, `WalkISAGate, `WalkISAFrame, `WalkISAState,
+           `WalkISAThin, `WalkISAShade, `WalkISAJobs, `WalkISARead, `WalkISABatch,
+           `WalkISACut, `WalkISANest, `WalkISAExpand, `WalkISAChoose, `WalkISAColor,
+           `WalkISARoute, `WalkISAPlan, `WalkISAMotion, `WalkISAChildren, `WalkISAArchive,
+           `WalkISAPivot, `WalkISACheck, `TicketFee, `WalkISACert, `WalkISATraversal,
+           `RecMove, `RecData, `RecArchive, `RecChild, `RecHeader,
+           `RecSpawn, `RecNext, `RecJoin, `RecPlan, `RecProgram,
+           `RecDispatch, `RecContinue, `RecVisits, `RecRun, `RecRoot,
+           `TicketPatch, `TicketWindow, `RecCallback, `RecLocal, `RecClean,
+           `RecWide, `RecLift, `RecInit, `RecStart, `RecSolve,
+           `TicketAccess, `TicketBridge, `TicketInit, `TicketService, `BackRegisters,
+           `BackTrace, `TicketBackCode, `TicketWitness, `TicketClean, `TicketBack,
+           `BackCompression, `BackCursor, `BackBank, `BackInsert, `BackScatter,
+           `BackDelivery, `BackApply, `BackFrame, `BackLimit, `BackLoop,
+           `BackMove, `BackWalk, `BackUnwind, `BackRewind, `BackBudget,
+           `BackTries, `BackReturn, `BackSetup, `BackAPI, `RecAttachSetup,
+           `TicketFinish, `RecAttachTrace, `RecAttach, `BackClear, `BackList,
+           `BackSeed, `BackHeader, `BackDescent, `BackArchive, `BackSolve,
+           `WalkISATicket, `WalkISAPlacement, `WalkISAScrub, `WalkISAPort, `WalkISACall,
+           `WalkWork, `WalkVote, `WalkWorker, `TicketQueryCore, `TicketQueryRun,
+           `TicketQueryArgs, `TicketQuery, `TicketLocate, `TicketStored, `WalkRepeat,
+           `WalkParts, `WalkLive, `WalkRounds, `TicketFields, `WalkPaintRead,
+           `WalkPaintLoop, `WalkPaintData, `WalkPaintCall, `WalkAscendScan, `WalkAscend,
+           `WalkPaint, `WalkISAReadLoop, `TicketAddress, `WalkISALeaf, `TicketTally,
+           `TicketSeekCode, `TicketSeekRow, `TicketSeekRun, `TicketOffset, `WalkOuter,
+           `WalkOpen, `WalkSweep, `EndAssembly, `EndSpec, `WalkISANodeBase,
+           `WalkISANodeThin, `WalkISANodeNest, `WalkISANodeRead, `WalkISANodeArgs, `WalkISANodePick,
+           `WalkISANode, `EndPoint, `EndWidth].contains mod
     if (`DFVS).isPrefixOf mod || extra then
       let path := (if extra then "frontier/" else "") ++ mod.toString.replace "." "/" ++ ".lean"
       let lines := ((← IO.FS.readFile path).splitOn "\n").toArray

@@ -1,0 +1,61 @@
+\subsection{Keeping one memory history for each tested ticket}\label{sec:walkcert}
+
+\leandef{Flat.WalkISA.Proposed,Flat.WalkISA.schedule,Flat.WalkISA.cert}
+A ticket has two descriptions so far. Its requests specify the
+masks and cuts to compute. Its interval order specifies where to
+find the arguments. We need both descriptions for the same
+list $A$ of graph operations. Prepend initialization to $A$
+and append the transfer of the deletion mask to base zero.
+Write $J$ for the sum of the operation charges of this longer
+list and $V_X$ for the verification charge for the proposal $X$.
+
+\begin{lemma}[The operations of a tested ticket]
+\leanstatement{Flat.WalkISA.physicalAttempt,Flat.WalkISA.attempt,Flat.WalkISA.supplies}
+Take a ticket $r$ with $h$ forbidden vertices and budget $b$
+in the setting of Section~\ref{sec:ticketsearch}. Write
+$F=F(\mathrm{none},r)$ for its fee. The test can use one
+sequence of graph memories for both descriptions. Its final
+memory agrees with the proposal test, and
+\[
+                      J+200V_X\le 200F.
+\]
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.physicalAttempt,Flat.WalkISA.attempt,Flat.WalkISA.supplies}
+Choose the list from \lean{Flat.WalkISA.planned_route}.
+Clear the deletion mask, copy the forbidden mask and apply
+\lean{Flat.WalkISA.execute} to the request derivation of
+this list. The resulting graph operations end in the same
+memory as that derivation. The saved forbidden mask survives
+the traversal and the final transfer, so we can apply the
+verification lemma directly. The transfer changes only the
+first mask. Verification leaves this mask intact on success
+and keeps the graph and forbidden mask for the next ticket.
+
+Combining the charges of initialization and transfer
+(\lean{Flat.WalkISA.end_le}) with the traversal and verification
+bounds gives the inequality. The ticket fee includes both
+of these endpoints. The existence statement holds for every
+ready input memory, so it applies after any earlier failed
+test. We retain the operations, the interval order and the
+bound together in \lean{Flat.TicketSearch.Attempt.certified}.
+\end{proof}
+
+\begin{lemma}[Stopping at an operation boundary]
+\leanstatement{Flat.WalkISA.Steps.parts,Flat.WalkISA.Steps.single,Flat.WalkISA.Steps.empty}
+A derivation for $A_1A_2$ splits at a memory $P$ into
+derivations for $A_1$ and $A_2$ whose charges add to the
+original charge. One operation gives its own execution
+guarantee. An empty list leaves the memory unchanged at
+cost zero.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.Steps.parts,Flat.WalkISA.Steps.single,Flat.WalkISA.Steps.empty}
+Flatten the derivation to successive single operations using
+\lean{Flat.WalkISA.Line.append}. Read the first $|A_1|$
+links, retaining each intermediate memory and adding each
+charge once. Reassemble both pieces using
+\lean{Flat.WalkISA.Line.steps}. The empty and singleton
+claims follow by inspecting the first two constructors of
+the flattened derivation.
+\end{proof}

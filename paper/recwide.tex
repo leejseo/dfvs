@@ -1,0 +1,121 @@
+\subsection{Substituting a restoration program}\label{sec:recwide}
+
+We now place the recursive controller and a worker in one physical
+program. The controller uses registers 296 through 343, with its
+register $i$ at $296+i$. Register 344 holds the clamped root budget
+$b=\min(k,n)$. The worker may use registers 0 through 295. Write
+\[
+         K=2b+1,\qquad t=\max\{w+2,4(K+1)+3\}.
+\]
+The physical width is $t+2$. In memory, the first $2^w$ words hold
+the low graph and recursion frames. The next $2^w$ words form a
+graph workspace for the worker. Its digit memory begins at
+$2^{t+1}$. The representation \lean{Flat.RecRAM.Image} uses
+\lean{Flat.TicketPatch.joint} to describe these arrays.
+The graph workspace has $w$-bit contents and the digit memory has
+$t$-bit contents. Both may contain data from earlier calls.
+
+\begin{lemma}[Locality of the controller]
+\leanstatement{Flat.RecRAM.checked,Flat.RecRAM.tidy,Flat.RecRAM.Placed.lift}
+Take the 48-register controller with a one-instruction placeholder
+at offset 8600 and with a halt at offset 8602. At each ordinary
+instruction, the address of every load or store fits width $w$
+under the register invariant below. An ordinary run from such a
+state lifts to the enlarged machine in the same number of steps
+and preserves the two workspaces.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RecRAM.checked,Flat.RecRAM.tidy,Flat.RecRAM.Placed.lift}
+The offset parameter $2\cdot 2^w$ in register 33 prevents us from
+assuming a uniform $w$-bit bound on every register. Instead, require
+all memory words of the logical controller and every register except
+25 and 33 to fit $w$ bits. Require register 25 to fit as well on
+the following inclusive intervals of local program counters.
+\[
+\begin{gathered}
+ [989,992],\quad [1030,1031],\quad [6165,6168],\\
+ {[6206,6207]},\quad [8051,8077],\quad [8257,8283].
+\end{gathered}
+\]
+These are the ranges where the controller reuses register 25 and
+copies its contents into a register required to be small.
+
+The Boolean check \lean{Flat.RecRAM.validCode} traverses the whole
+instruction list. It requires every address operand and every
+value operand of a store to be small at its instruction. For a
+copy into a register required to be small at the next instruction,
+the source must be small at the current instruction. A jump or
+branch into a range that requires register 25 to be small must start
+where that register is already small. Fall-through satisfies the
+same condition unless the instruction defines register 25. Lean
+checks the resulting closed Boolean expression by kernel reduction.
+
+To see why the check suffices, induct on the instruction run. A
+successful constant or arithmetic operation at logical width $w$
+produces a small result. A load returns a small word from the low
+memory, and a store writes a small word at a low address. Thus the
+register invariant holds again, including at both destinations of
+a conditional branch. Moreover, joining the logical memory with
+the two workspaces commutes with each instruction. In particular
+the stored address is strictly below the start of the first
+workspace. Finally lift to the larger width and rename registers
+and branch targets. The program does not read its width, and
+register renaming takes no extra steps.
+\end{proof}
+
+\begin{definition}[Restoration interface]
+\leandef{Flat.RecRAM.Callback}
+A worker with factor $c$ receives the current graph, merged mask,
+and entry parameters at a restoration site of local budget at most
+$b$. For each specified restoration execution it must realize the
+corresponding low output memory, update only the success bit among
+the controller registers, preserve the root budget, and return
+workspaces satisfying the stated word bounds. It has at most
+$c$ times the restoration charge for this execution. The interface
+allows any initial workspace contents satisfying the bounds.
+\end{definition}
+
+\begin{theorem}[Substitution at the unique call site]
+\leanstatement{Flat.RecRAM.substitute,Flat.RecRAM.packed_trace,Flat.RecRAM.packed_solver}
+For a fixed worker of length $L$ satisfying this interface, the
+resulting program of $8912+L$ instructions, starting from the
+standard raw input, halts with the correct status in register 337
+and the minimum answer on success in the bank at $7q$. Including
+the halt, its time is at most
+\[
+                (c+2)2^{k\logstar k+272(k+1)}q .
+\]
+Its width is at most $2\lfloor\log_2 q\rfloor+8b+13$. The same
+conclusion about the answer and charge holds for a trace with
+open subcalls when the worker satisfies \lean{Flat.RecRAM.Implements}
+for that trace relation.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.RecRAM.substitute,Flat.RecRAM.packed_trace,Flat.RecRAM.packed_solver}
+After the 267-instruction prefix, clear the 40 registers outside
+the eight entry parameters. The remaining parameters other than
+register 33 fit $w$ bits. The next instruction copies the clamped
+budget into register 344. This gives the initial image and the
+locality invariant. The physical prefix takes at most $158q$
+steps by \lean{Flat.RecRAM.start}. The controller begins at
+instruction 308 and the worker at instruction 8911.
+
+Induct on the recursive trace. Ordinary sequences lift by the
+locality lemma. At the restoration site the placeholder is
+translated to a jump to the worker. Use the interface with the
+current image, then jump back to the instruction immediately after
+the placeholder. Only the success bit changes in the controller,
+so the register invariant holds at the continuation. The two jumps
+and the worker use at most $c+2$ times the charge of the visit,
+which is positive. Concatenation adds these estimates and threads
+the actual resulting memories through subsequent visits.
+
+The return branch at the root reaches the halt at instruction 8910.
+All answer addresses lie in the low memory. Thus the image gives
+the same answer as the recursive trace, and the input prefix,
+recursive bound and final halt fit the displayed estimate. Expanding
+$t+2$ gives the width bound. For an open worker the proof uses just
+closure under ordinary runs, concatenation and the stated worker
+transition. For a closed worker these are all instruction runs, so
+the proof gives the value and elapsed time of the standard interpreter.
+\end{proof}

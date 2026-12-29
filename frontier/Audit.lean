@@ -13,6 +13,7 @@ import RowTotal
 import LinkRawSplit
 import LinkAnswer
 import LinkEnumeration
+import EndWidth
 import Lean
 
 /-! Check the local proofs and the dependency slice used to define the machine. -/
@@ -85,14 +86,44 @@ run_cmd liftCoreM do
            `LinkSelect, `LinkExtract, `LinkTerminals, `LinkReserve, `LinkSelector,
            `LinkAnswer, `LinkCarry, `LinkVisits, `LinkCycle, `LinkRaise,
            `LinkReset, `LinkVisit, `LinkIterate, `LinkKeys, `LinkInitial,
-           `LinkEnumeration].contains mod then
+           `LinkEnumeration,
+           `LinkStage, `LinkArchive, `LinkPoolEnd, `ResidentISA, `ResidentISAFrame,
+           `ResidentISAGuard, `ResidentISATrial, `ResidentISAGate, `ResidentISACut, `ResidentISAPool,
+           `ResidentISARun, `ResidentISASolve, `WalkISAGate, `WalkISAFrame, `WalkISAState,
+           `WalkISAThin, `WalkISAShade, `WalkISAJobs, `WalkISARead, `WalkISABatch,
+           `WalkISACut, `WalkISANest, `WalkISAExpand, `WalkISAChoose, `WalkISAColor,
+           `WalkISARoute, `WalkISAPlan, `WalkISAMotion, `WalkISAChildren, `WalkISAArchive,
+           `WalkISAPivot, `WalkISACheck, `TicketFee, `WalkISACert, `WalkISATraversal,
+           `RecMove, `RecData, `RecArchive, `RecChild, `RecHeader,
+           `RecSpawn, `RecNext, `RecJoin, `RecPlan, `RecProgram,
+           `RecDispatch, `RecContinue, `RecVisits, `RecRun, `RecRoot,
+           `TicketPatch, `TicketWindow, `RecCallback, `RecLocal, `RecClean,
+           `RecWide, `RecLift, `RecInit, `RecStart, `RecSolve,
+           `TicketAccess, `TicketBridge, `TicketInit, `TicketService, `BackRegisters,
+           `BackTrace, `TicketBackCode, `TicketWitness, `TicketClean, `TicketBack,
+           `BackCompression, `BackCursor, `BackBank, `BackInsert, `BackScatter,
+           `BackDelivery, `BackApply, `BackFrame, `BackLimit, `BackLoop,
+           `BackMove, `BackWalk, `BackUnwind, `BackRewind, `BackBudget,
+           `BackTries, `BackReturn, `BackSetup, `BackAPI, `RecAttachSetup,
+           `TicketFinish, `RecAttachTrace, `RecAttach, `BackClear, `BackList,
+           `BackSeed, `BackHeader, `BackDescent, `BackArchive, `BackSolve,
+           `WalkISATicket, `WalkISAPlacement, `WalkISAScrub, `WalkISAPort, `WalkISACall,
+           `WalkWork, `WalkVote, `WalkWorker, `TicketQueryCore, `TicketQueryRun,
+           `TicketQueryArgs, `TicketQuery, `TicketLocate, `TicketStored, `WalkRepeat,
+           `WalkParts, `WalkLive, `WalkRounds, `TicketFields, `WalkPaintRead,
+           `WalkPaintLoop, `WalkPaintData, `WalkPaintCall, `WalkAscendScan, `WalkAscend,
+           `WalkPaint, `WalkISAReadLoop, `TicketAddress, `WalkISALeaf, `TicketTally,
+           `TicketSeekCode, `TicketSeekRow, `TicketSeekRun, `TicketOffset, `WalkOuter,
+           `WalkOpen, `WalkSweep, `EndAssembly, `EndSpec, `WalkISANodeBase,
+           `WalkISANodeThin, `WalkISANodeNest, `WalkISANodeRead, `WalkISANodeArgs, `WalkISANodePick,
+           `WalkISANode, `EndPoint, `EndWidth].contains mod then
       modules := modules + 1
       for name in data.constNames do
         for ax in ← collectAxioms name do
           unless permitted.contains ax do
             throwError "Unexpected axiom {ax} in {name}"
         checked := checked + 1
-  unless modules == 308 do throwError "Unexpected module count {modules}"
+  unless modules == 456 do throwError "Unexpected module count {modules}"
   logInfo m!"Checked {checked} declarations in {modules} modules"
 
 #check DFVS.Flat.verify
@@ -289,3 +320,16 @@ run_cmd liftCoreM do
 #print axioms DFVS.Flat.Raw.controller
 #check DFVS.Flat.Raw.solver
 #print axioms DFVS.Flat.Raw.solver
+#check DFVS.Flat.EndPoint.dfvs
+#print DFVS.Flat.EndSpec.Exact
+#print axioms DFVS.Flat.EndPoint.program
+#print axioms DFVS.Flat.Back.restore
+#print axioms DFVS.Flat.TicketBack.Journey.runs
+#print axioms DFVS.Flat.WalkISA.OuterLoop.sweep
+#print axioms DFVS.Flat.RecAttach.solver
+#print axioms DFVS.Flat.EndSpec.exact_bits
+#print axioms DFVS.Flat.EndPoint.fixed
+#print axioms DFVS.Flat.EndPoint.size
+#print axioms DFVS.Flat.EndPoint.widen
+#print axioms DFVS.Flat.EndPoint.nonempty
+#print axioms DFVS.Flat.EndPoint.dfvs

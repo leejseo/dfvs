@@ -1,0 +1,154 @@
+\subsection{Entering the enumerator from a trial}\label{sec:ticketpatch}
+
+\leandef{Flat.TicketPatch.localWidth,Flat.TicketPatch.joint,Flat.TicketPatch.Window}
+Let $w$ be the graph word width and let $K$ bound $h+b$
+for every trial. Set
+\[
+  t=\max\{w+2,\,4(K+1)+3\},\qquad D=2^{t+1}.
+\]
+The linked program uses $t+2$ bits. A single memory
+holds the trial below $2^w$, the isolated graph starting
+at $2^w$ and the counter storage starting at $D$.
+The graph uses its original $w$-bit indices relative
+to its base. The larger interval before $D$ leaves
+room to relocate a worker operating on $t$-bit words.
+The scheduler occupies only $t$-bit addresses relative
+to $D$. Both translated intervals fit because
+$2^w+2^t\le D$ and $D+2^t\le2^{t+2}$.
+
+\leandef{Flat.TicketPatch.block,Flat.TicketPatch.code,Flat.TicketPatch.layout}
+The segment has 296 registers. Registers 0 through 63
+belong to the caller, with 31 designated for the result.
+At entry 64 holds $K$. It subsequently holds the success
+bit, initially zero. The scheduler uses registers
+69 through 165 with address base 166 and temporary 167.
+A proposal worker has 128 scratch registers starting at 168.
+
+\begin{lemma}[Passing a live ticket to the worker]
+\leanstatement{Flat.TicketPatch.launch,Flat.TicketPatch.Window.arguments,Flat.TicketPatch.Placed.resume}
+At a visit with success bit zero, the worker receives
+the two outer words in registers 65 and 66 and the
+address of the encoded ticket in 67. A visit with bit
+one bypasses the worker. Both paths resume at the
+inner carry test.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.TicketPatch.launch,Flat.TicketPatch.Window.arguments,Flat.TicketPatch.Placed.resume}
+First use 231 assignments to set the scheduler registers
+from the trial information, retain $K$ temporarily
+and clear the worker scratch registers. Nineteen more
+instructions initialize the bit and addresses. The
+base exponent is the maximum of $w+3$ and $4(K+2)$.
+Use $x+(y-x)$ with truncated subtraction for this
+maximum. A shift gives $D$. Register 67 receives
+$D+4+16(h+1)^3$, the translated start of the digits.
+
+Replace instruction 542 by a jump to 555 and apply the
+two-instruction translation to the resulting program.
+The unlabelled steps in Section~\ref{sec:ticketmachine}
+avoid the modified instruction. During these steps the
+translation preserves the caller's registers, both
+lower memory regions, the success bit and the digit
+address. To obtain the exact final memory as a total
+function, use the translated memory view on valid
+addresses and the frame property elsewhere.
+
+At 542 the translated jump leads to a test of the
+success bit against register 35, which contains zero.
+On success jump directly to the cursor reset. Otherwise
+form addresses $D+2$ and $D+3$ and load both fields
+in six instructions. The outer encoding occupies
+exactly these cells. The digit encoding has length at
+most $16(h+1)^3$, so the whole row, including its
+exclusive end, fits. The worker's reply replaces the
+graph memory and sets the bit to the result of the
+proposal check. Restore the cursor by copying inner
+register 3 to inner register 5 and jump to the
+translated instruction 543. Thus the state after the
+return has the same scheduler projection as the
+original reset.
+\end{proof}
+
+\leandef{Flat.TicketCore.Record,Flat.TicketPatch.Loaded}
+The call also exposes the parsed data. Registers
+96, 110 and 108 hold the height, number of levels
+and minimizing offset, respectively. These come from
+registers 13, 27 and 25 of the profile program.
+All later assignments leave this part of the register
+file unchanged. Registers 80 and 81 give the width
+and deletion array bases relative to $D$. After
+parsing, the maximum row, the copy and the inner
+counter write strictly below both arrays.
+Thus level data and individual profile entries are
+available directly at the worker entry
+(\lean{Flat.TicketCore.inner_walk},
+\lean{Flat.TicketPatch.Window.arguments}).
+
+\begin{proposition}[The graph proposals of a trial]
+\leanstatement{Flat.TicketPatch.uniform,Flat.TicketPatch.time,Flat.TicketPatch.charge_le}
+Let $A$ be the segment reserved for one proposal.
+The enumerator and the code surrounding $A$ have
+$1371+\card{A}$ instructions, where $\card{A}$ denotes
+the length of $A$. For a trial with $h+b\le K$, they
+give a trace ending in the specified graph memory and
+answer bit, preserving all other caller registers
+and the trial memory. Its charge is at most 25 times
+the ticket charge of Section~\ref{sec:ticketmachine}
+and hence at most 825 times the indexed disjoint
+search time.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.TicketPatch.uniform,Flat.TicketPatch.time,Flat.TicketPatch.charge_le}
+Start the digit bank in any memory of $t$-bit words.
+The ticket chain supplies a checked attempt whenever
+the bit is zero. Induction on the scheduled walk gives
+ordinary machine runs concatenated with these attempts
+at the address of $A$. Consecutive pieces share the
+full machine state. Once the bit becomes one no further
+attempt occurs. The last two translated halt instructions
+return to a copy from register 64 to 31.
+
+For each scheduler transition before the halt charge
+at most eleven instructions outside $A$. At a full call
+these are two for the translated jump, one test, six
+argument instructions and two on return. The other
+paths are shorter. Let $C$ include the scheduler halt
+and let $B$ be the charge for the proposal checks and
+skipped visits. Including setup and return gives
+$253+11(C-1)+B$. Since $C\ge18$, this is at most
+$25(C+B)$.
+\end{proof}
+
+\leandef{Flat.TicketPatch.Supplies,Flat.TicketPatch.Worker,Flat.TicketPatch.Post}
+The worker can use registers 168 through 295 for temporary
+values. It must restore the prescribed memory and the other
+registers, except for the reply bit. We can also require a
+predicate on each ticket and the graph memories before and
+after its test.
+
+\begin{lemma}[Refining the proposal calls]
+\leanstatement{Flat.TicketPatch.verified,Flat.TicketPatch.Trip.worker}
+Suppose that, on any ready graph, each ticket admits
+a checked attempt carrying the additional predicate.
+Then one can choose the trial trace above with the
+predicate at every call. If an implementation for these
+calls takes at most $c$ times their charge, the trace
+with an added scratch reset gives an ordinary run
+from bounded input in at most $c+128$ times its charge.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.TicketPatch.verified,Flat.TicketPatch.Trip.worker}
+Induct over the ticket list. For an empty accumulator,
+choose the stronger attempt, whose output is ready
+for the rest of the list. Otherwise leave memory
+unchanged. This gives both the checked graph trace
+and a chain carrying the predicate. Apply the preceding
+construction to that chain. The implementation must
+return the prescribed memory and bit and preserve
+the other registers below 168. All registers from 168
+onwards are zero at a call. Appending 128 assignments
+of zero therefore restores the exact required state.
+Each attempt costs at least one in the trace. Thus
+the extra cost fits the stated factor, and boundedness
+propagates at each concatenation.
+\end{proof}

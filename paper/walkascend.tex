@@ -1,0 +1,59 @@
+\subsection{Finding the next interval from a right endpoint}\label{sec:walkascend}
+
+\leandef{Flat.WalkISA.Ascend.Holds}
+The cursor for a visit is stored in registers 288 through 290.
+A direct entry has level $i$ in 288, right endpoint $c$ in 289,
+and zero in 290. A search entry has $c$ in 289 and one in 290.
+The level is then unknown. The following test avoids an explicit
+stack of ancestors. For $1\le c\le H$, let $E_j(c)$ be the right
+endpoint of the level-$j$ interval containing $c$.
+
+\begin{lemma}
+\leanstatement{Flat.WalkISA.Ascend.left,Flat.WalkISA.Ascend.lower,Flat.WalkISA.Ascend.above}
+Suppose the next interval starts at $a$ and ends at $c$ at level
+$i$. Then the locator on $(i,c)$ returns $a$, and $E_j(c)=c$
+for every $j\le i$. At a search entry one has $i<\ell$ and
+$E_{i+1}(c)>c$, where $\ell$ is the root level.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.Ascend.left,Flat.WalkISA.Ascend.lower,Flat.WalkISA.Ascend.above}
+The level-$i$ interval containing $c$ is unique. The start $a$
+also occurs at every finer level. Hence the finer interval
+containing $c$ cannot begin before $a$, as it would then end
+before $a$. By nesting, its right endpoint is at most $c$, and
+containment gives the reverse inequality. For a search entry
+the cursor invariant supplies a level-$(i+1)$ interval whose
+left endpoint is at most $c$ and whose right endpoint is strictly
+greater. Uniqueness identifies it with the interval returned by
+the locator at that level.
+\end{proof}
+
+\begin{proposition}
+\leanstatement{Flat.WalkISA.Ascend.run_scan,Flat.WalkISA.Ascend.run_head,Flat.WalkISA.Ascend.execute}
+Given a valid cursor for this visit and a resident profile, the
+ascent program returns $(i,c,0,a)$ in registers 288 through 291
+within $220(i+1)(h+1)$ steps. Memory and all registers outside
+260 through 291 are unchanged.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.WalkISA.Ascend.run_scan,Flat.WalkISA.Ascend.run_head,Flat.WalkISA.Ascend.execute}
+The program compares 290 with the zero flag in 64. It skips the
+search for a direct entry. Otherwise set the probe level to zero
+in 260 and copy $c$ to 261 and 277. While the value in 277 is at
+most $c$, increment 260 and call the locator on registers 260
+and 261. It leaves its right endpoint in 277 and preserves the
+two arguments. By the lemma the first strict increase occurs at
+probe $i+1$. In particular every queried level is legal.
+Subtract one from the probe level into 288 and clear 290.
+
+Each probe uses two setup instructions, at most $100(h+1)$ steps
+in the locator, and two loop instructions. Induction on the number
+of remaining probes gives at most $104(i+1)(h+1)+1$ steps for this
+loop, including the exit test. The full search with its outer
+branch uses at most $104(i+1)(h+1)+10$. A final locator call on
+$(i,c)$, with two input copies and one copy of its left endpoint
+to 291, costs at most $100(h+1)+3$ more. These bounds imply the
+claim. All calls read the same profile, since the locator changes
+only registers 264 through 285 and the intervening assignments
+stay within the indicated range.
+\end{proof}

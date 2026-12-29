@@ -29,15 +29,20 @@ theorem single (act : Stage w i M N x) (j k : ℕ) (z : Reg 76) (r : Reg 7) :
     refine ⟨y,r,n+2,?_,.pass (go.trans (return_outer N h b i j k y r))⟩
     change n+2 ≤ 1+(78+ProfileCopy.cost x+0)
     omega
-  | @visit _ _ _ p hit run held tr =>
+  | @visit _ _ _ p hit run held rows tr =>
     obtain ⟨y,n,le,go,he⟩ := prepare run j k z r
     obtain ⟨a,init,loop⟩ := tr
     rw [onExit,hit] at go
     let K := (TicketSupply.supply p).val
     let U := Fin.append (frame h b i j k) y
     let d := TicketLoop.data i h
-    have setup := open_counter _ h b i j k K.length y r (he p hit) init
-    obtain ⟨_,work⟩ := inner_walk U hit loop held
+    have setup := open_counter _ h b i j k K.length y r (he p hit).1 init
+    have lim : d+K.length ≤ top i h := by
+      unfold K
+      rw [TicketSupply.supply_val]
+      exact Nat.add_le_add_left (TicketDigits.cells_le p) _
+    obtain ⟨_,_,work⟩ := inner_walk U hit loop held rows lim
+      (he p hit).2.1 (he p hit).2.2.1 (he p hit).2.2.2 rfl rfl
     have close := close_counter (w := w) (d := d) (e := d+K.length) (δ := d-(i+4)) U N a
     let endregs := (Mixed.regs N d (d+K.length) (d-(i+4)) d a).regs
     have endrun := close.trans (return_outer N h b i j k y endregs)

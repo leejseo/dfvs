@@ -1,5 +1,5 @@
 \clearpage
-\section{Data storage throughout the recursion}\label{sec:slots}
+\section{From recursive data storage to one program}\label{sec:slots}
 
 At a fork we need the parent graph again after both children have
 returned. We also need the left answer after the right child has
@@ -10,6 +10,11 @@ Section~\ref{sec:recursion}. The two computations follow the same sequence of co
 We first use the padded input with distinct arcs from
 Section~\ref{sec:initcontrol}. Sections~\ref{sec:dedup} and
 \ref{sec:raw} handle an unsorted list with repetitions.
+Theorem~\ref{thm:raw} gives the resulting mixed charge.
+We then place the arrays and the stack in one memory, supply
+the registers at each call and implement the traversal of
+each ticket. Theorem~\ref{thm:endpoint} counts all instructions
+of the resulting fixed program.
 
 \leandef{Flat.Slots.width,Flat.Slots.stride,Flat.Slots.Snapshot}
 Let $Q$ be one plus the sum of the root vertex and arc counts.
@@ -156,3 +161,25 @@ we write $q$ for $Q$ and $n,m$ for the current vertex and arc counts.
 \input{schedule}
 \input{dedup}
 \input{raw}
+\input{backarchive}
+\input{backframe}
+\input{ticketpatch}
+\input{ticketback}
+\input{ticketquery}
+\input{residentisa}
+\input{walkisagraph}
+\input{walkisacheck}
+\input{walkorder}
+\input{walkcert}
+\input{walkplacement}
+\input{walkascend}
+\input{walkisaleaf}
+\input{walkpaint}
+\input{walkisanode}
+\input{walksweep}
+\input{recops}
+\input{recrun}
+\input{recwide}
+\input{recattach}
+\input{endspec}
+\input{endpoint}

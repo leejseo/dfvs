@@ -103,7 +103,7 @@ inductive Walk (w : ℕ) (stepW : S → Branch h b → S → Prop) :
   | call {s z : State R} {u v : S} {x : Outer h b} {p : Profile h b} {a : p.Ticket}
       (pc : s.pc = worker) (digits : Held 0 s.data.mem x) (hit : (parser x).val = some p)
       (row : Block.HoldsList (TicketLoop.data 0 h) ((TicketDigits.layout p).encode a) s.data.mem)
-      (work : stepW u ⟨p,a⟩ v) (go : Next w program s z) :
+      (profile : TicketCore.Record 0 s.data p) (work : stepW u ⟨p,a⟩ v) (go : Next w program s z) :
       Walk w stepW s z u [⟨p,a⟩] v 1
   | seq {s z y : State R} {u v r : S} {A B : List (Branch h b)} {t k : ℕ}
       (a : Walk w stepW s z u A v t) (c : Walk w stepW z y v B r k) :
@@ -115,7 +115,7 @@ theorem Walk.runs (tr : Walk w stepW s z u L v t) : Runs w program s z t := by
     induction go with
     | refl => exact .refl _
     | tail _ _ _ _ edge ih => exact .tail _ _ _ _ ih (closed edge).2
-  | call _ _ _ _ _ go => exact .single go
+  | call _ _ _ _ _ _ go => exact .single go
   | seq _ _ ih it => exact ih.trans it
 
 theorem attach (tr : TicketCore.Walk w 0 h b s z L t) (ch : Chain stepW u L v) :
@@ -124,8 +124,8 @@ theorem attach (tr : TicketCore.Walk w 0 h b s z L t) (ch : Chain stepW u L v) :
   | pass go =>
     cases ch
     exact .pass (lift_run embed (exit := fun i => .halt i) (place false) go)
-  | call pc held hit row go =>
-    refine .call ?_ held hit row ch.single ?_
+  | call pc held hit row record go =>
+    refine .call ?_ held hit row record ch.single ?_
     · change 16+_ = _
       rw [pc]
       rfl

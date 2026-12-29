@@ -1,0 +1,131 @@
+\subsection{Calling graph operations with a live ticket}\label{sec:walkplacement}
+
+\leandef{Flat.WalkISA.registers,Flat.WalkISA.kept,Flat.WalkISA.Frame}
+We place the 108-register graph operations inside the
+296-register program of Section~\ref{sec:ticketpatch}.
+Write $w$ for the graph word width and set
+\[
+ t=\max\{w+2,4(K+1)+3\},\qquad
+ G=2^w,\qquad D=2^{t+1}.
+\]
+The caller uses $t+2$ bits. A graph operation runs at
+width $t$ relative to base $G$. Its register image is
+168 through 275. Registers 276 and 277 serve as the
+address base and temporary word for the translation.
+The low registers 0 through 167 and the traversal
+registers 278 through 295 are reserved across such calls.
+
+Write $J(T,M,U)$ for the joint memory with the trial
+in $[0,G)$, the graph memory $M$ relative to $G$ in
+$[G,D)$ and the scheduler memory $U$ relative to $D$
+from there on. The invariant \lean{Flat.WalkISA.Frame}
+specifies this memory and the caller's graph header.
+It also requires graph volume at most $q$, $h,b\le q$,
+$h+b\le K$, and $t$-bit words in $M$.
+
+\begin{lemma}[The graph window]
+\leanstatement{Flat.WalkISA.jointRoom,Flat.WalkISA.localCell,Flat.WalkISA.joint_return}
+A translated graph run from a bounded source state
+with memory $M$ takes $J(T,M,U)$ to $J(T,N,U)$
+if the source run ends with memory $N$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.jointRoom,Flat.WalkISA.localCell,Flat.WalkISA.joint_return}
+Since $G+2^t\le D$, every address $j<2^t$ of the
+source corresponds to $G+j$ in the graph region.
+The translation reads the source word there and
+returns the final word $N(j)$ there. It also preserves
+the words below $G$ and from $G+2^t$ onwards.
+The latter range includes the scheduler and a possibly
+nonempty portion of the graph region. In that portion
+the source index is at least $2^t$. A bounded source
+run cannot write there, so $M$ and $N$ agree on these
+indices. This gives the equality on the entire memory.
+\end{proof}
+
+\leandef{Flat.WalkISA.fresh,Flat.WalkISA.assign,Flat.WalkISA.DataAt}
+The four parameters of an operation are its depth,
+size, rank and additional argument. The caller places
+them in registers 269 through 272. We require each of
+the four words to fit in $t$ bits
+(\lean{Flat.WalkISA.Small}). The other working registers
+can still contain results of earlier operations at the
+larger width.
+
+\begin{lemma}[Preparing a bounded entry]
+\leanstatement{Flat.WalkISA.fresh_run,Flat.WalkISA.enter,Flat.WalkISA.bounded}
+Under the frame and parameter conditions, 106
+assignments produce the translated view of a bounded
+108-register entry. They preserve memory and the
+reserved registers.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.fresh_run,Flat.WalkISA.enter,Flat.WalkISA.bounded}
+First clear registers 168 through 261. Induction on
+the list of destinations shows that exactly the listed
+registers are set to zero and all others retain their
+values. The list is the translated image of the first
+94 source registers.
+
+Twelve further assignments translate the header and
+initialize the remaining registers. In source order,
+registers 94 through 100 receive $q$, the numbers of
+vertices and arcs, $w$, $2G$, $h$ and $b$. To form
+$2G$ load two and multiply it by the caller's copy of
+$G$ in register 34. The same copy sets the translation
+base in register 276. The four parameters are already
+in the image of 101 through 104. The last three source
+registers receive zero. This accounts for the whole
+source register file.
+
+The graph volume bound gives both list lengths at most
+$q$, which fits by \lean{Flat.NetMasks.room}. Also $w$
+and $2G$ fit since $t\ge w+2$. Thus each register holds
+a $t$-bit word, and the preceding lemma supplies the
+required memory view.
+\end{proof}
+
+\leandef{Flat.WalkISA.call,Flat.WalkISA.dispatch,Flat.WalkISA.Live}
+In addition to the frame, the invariant for the traversal
+records the resident ticket of Section~\ref{sec:ticketquery},
+the zero success bit in register 64, $D$ in register 166,
+and boundedness at width $t+2$. The graph memory can change
+between calls. The ticket digits and the two profile rows
+must remain in place.
+
+\begin{proposition}[A graph operation in the traversal]
+\leanstatement{Flat.WalkISA.call_run,Flat.WalkISA.dispatch_run,Flat.WalkISA.Live.dispatch}
+Suppose a graph operation has a run from $M$ to $N$
+of charge $n$ in the sense of \lean{Flat.WalkISA.Acts}.
+On a live entry with its four parameters in place and
+fitting in $t$ bits, the corresponding dispatch segment
+executes in at most $108+2n$ steps. The exit is live
+with graph memory $N$, and all reserved registers are
+unchanged.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.WalkISA.call_run,Flat.WalkISA.dispatch_run,Flat.WalkISA.Live.dispatch}
+The lower bound on the source width for these operations
+is $\max\{w+2,4(h+b+1)+3\}$. It is at most $t$ because
+$h+b\le K$. Apply the operation guarantee to the entry
+just constructed. Append a halt returning source register
+106. The charge $n$ includes this halt. Translate the
+result using two instructions per source step, with one
+extra jump on entry and one copy on return. Including
+the 106 assignments proves the time bound.
+
+The construction permits a general output register and
+transfers any proved property of register 106 to it.
+Dispatch chooses register 277. This lies outside the
+reserved set, so the argument transfers and return leave
+that set unchanged. The graph window lemma gives the
+new joint memory, and boundedness of the source run
+gives the word bound on $N$. The preserved header
+therefore gives the new frame. All words from $D$
+onwards and the low registers are unchanged, preserving
+the ticket and the zero success bit. Boundedness of
+the translated run completes the invariant. The same
+argument applies between calls to any bounded execution
+preserving memory and registers 0 through 167
+(\lean{Flat.WalkISA.Live.same}).
+\end{proof}

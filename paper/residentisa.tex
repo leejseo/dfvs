@@ -1,0 +1,97 @@
+\subsection{Linked terminal and separator requests}\label{sec:residentisa}
+
+\leandef{Flat.ResidentISA.initial,Flat.ResidentISA.program}
+We now include the isolation and restoration of the active graph.
+Both programs use 108 registers. Registers 94 through 98 contain
+$Q,n,m,w_0,2\cdot2^{w_0}$, where $w_0$ is as in
+Section~\ref{sec:linkpath}. Registers 99 through 104 contain
+$h,b,D,s,j,p$. The first four are used only in a terminal
+request, the last only in a separator request. The standalone
+initialization sets all remaining registers to zero. In both
+cases use the source masks of Section~\ref{sec:maskload} and
+the graph at $8Q$.
+
+\begin{lemma}[Installing a request]
+\leanstatement{Flat.ResidentISA.archive_run,Flat.ResidentISA.restore_run}
+Given the stored isolation and restoration calls for $C$, the
+linked segments reproduce their exact memories. The first passes
+the new number of arcs to the caller in register 105. Together
+the segments cost at most
+\[
+ 188+4\bigl(I+3n\bigr),
+\]
+where $I$ is \lean{Flat.CutStage.cost} for the original graph
+and $C$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.ResidentISA.archive_run,Flat.ResidentISA.restore_run}
+Copy $C$ from $20Q$ to zero and save the $2m$ arc words
+at $10Q$. The isolation filter writes the surviving pairs
+at $12Q$ in order. It returns the first free address, say $e$.
+The difference $e-12Q$ is twice the new arc count.
+Use this interval for the copy back to $8Q+2n$, and pass
+the quotient by two to the next call. The restoration
+copy uses the saved original length.
+
+Use \lean{Flat.LinkStage.archive_run} and
+\lean{Flat.LinkStage.cost_eq}. Put $J=12m+2$ for the last copy. Before the outer call
+expansion the first segment takes at most
+$56+2(I+3n-J)$ instructions and the last takes $14+2J$.
+Each expansion replaces a cost $t$ by $24+2t$. The count
+includes the assignments computing the interval endpoints
+and both jumps associated with each call. The original
+parameters in registers 94 through 104 survive.
+\end{proof}
+
+\begin{theorem}[Resident requests]
+\leanstatement{Flat.ResidentISA.solveGate,Flat.ResidentISA.solveCut}
+Suppose $w\ge w_0+2$ and the active memory satisfies the
+$w_0$ bound. For a separator request assume $p\le Q$ and
+$j<2^w$. For a terminal request assume $h,b\le Q$, $D,s<2^w$
+and $w\ge\max\{2(h+b)+1,1+\lfloor\log_2(j+1)\rfloor\}$.
+The corresponding fixed program returns the mask of
+\lean{Indexed.Data.chooseCut} or \lean{Indexed.Data.traceChoice}
+at zero, restores the active graph and preserves the interval
+$[14Q,42Q^2)$. The whole memory again satisfies the $w_0$
+bound. Including its halt, the program uses at most 2580 times
+the indexed time of the corresponding request.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.ResidentISA.solveGate,Flat.ResidentISA.solveCut}
+For the separator, install the isolated graph and enter the
+path controller with its new arc count, depth $2p$ and
+ticket $j$. Test its return flag. A failed path clears the
+bank at $A+6Q$ and copies it to zero. A successful path forms
+the boundary of the returned side at $A$ and copies that
+boundary to zero. Restore the graph and halt with one.
+
+In \lean{Flat.ResidentISA.cut_run}, suppose the path and finish allowances of the stored cut are
+$H$ and $G$. The path call costs at most $20+40H$ and the
+finalization at most $125+4G$. Together with installation,
+restoration and two instructions to return one, the total
+is at most
+\[
+ 335+4(I+3n)+40H+4G .
+\]
+Since $H\ge9$, this is bounded by $86(I+3n+H+G)$.
+The charge comparison in \lean{Flat.CutControl.cut_fee}
+and the factor 30 for a stored cut give the stated bound.
+
+For a terminal request (\lean{Flat.ResidentISA.gate_run})
+use the scan of
+Section~\ref{sec:gateguard} first. Its linked cost is at most
+$19+2(8n+8)$. On rejection clear the answer as for an absent
+cut. The additional cost through this branch is at most
+$123+4(15n+4)$. On acceptance compute $D+s$, now known to
+be at most $h+b\le2Q$. Install the isolated graph and call
+the selector of Section~\ref{sec:linkwitness} with this budget.
+The given width suffices for its rank and radix.
+If $J$ denotes \lean{Flat.GateMachine.cost} on the isolated
+graph, this branch takes at most
+$201+4(I+3n)+86J$, including restoration.
+In both cases add two instructions to return one. The resulting
+bound is at most 86 times the sum of the stored terminal charge and
+its three-instruction guard allowance. Applying \lean{Flat.GateGuard.charge_le} gives the
+claim. The exact memory assertions at each return allow us
+to use the original frame proofs, including at unused keys.
+\end{proof}

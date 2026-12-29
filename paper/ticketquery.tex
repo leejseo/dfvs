@@ -1,0 +1,174 @@
+\subsection{Reading the current ticket}\label{sec:ticketquery}
+
+\leandef{Flat.TicketQuery.Record,Flat.TicketQuery.Resident,Flat.TicketQuery.Live}
+A proposal uses the profile arrays in a different order
+from the order in which the scheduler filled them.
+We describe fixed instruction sequences that answer
+individual queries. Write $H,\ell,r$ for the height,
+the root level and the offset, and $D_i$ for the period
+of level $i$. As in Section~\ref{sec:rowcontrol}, write
+$c_i$ for the sum of the widths at layers congruent to
+$r$ modulo $D_i$. Let $B$ be the start of the ticket
+digits in register 67.
+
+The queries take their level in register 260 and
+their layer in 261 when needed. Each query changes
+only registers 264 through 285 and takes at most
+$100(h+1)$ instructions. The invariant
+\lean{Flat.TicketQuery.Resident} records the profile
+arrays, the exact ticket encoding and bounds on their
+addresses at the current word width. It follows at
+worker entry from \lean{Flat.TicketQuery.resident}.
+It persists across changes to graph memory below
+the scheduler base when registers 0 through 166 are
+preserved (\lean{Flat.TicketQuery.Resident.frame}).
+In particular the same digits can be consulted after
+a graph operation.
+
+The first two calls share \lean{Flat.TicketQuery.query}.
+The third uses \lean{Flat.TicketQuery.locator}.
+\begin{lemma}[Interval and anchor queries]
+\leanstatement{Flat.TicketQuery.anchor_query,Flat.TicketQuery.interval_query,Flat.TicketQuery.locate_query}
+For $0\le i\le\ell$ the anchor query returns $c_i$.
+At a layer $1\le j\le H$ the location query returns
+both ends of its level-$i$ interval.
+For $i<\ell$ and a start $a$ at level $i+1$, the
+interval query returns the last layer, the sum of
+the deletion counts and the sum of the selected
+level-$i$ widths in that interval.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.TicketQuery.anchor_query,Flat.TicketQuery.interval_query,Flat.TicketQuery.locate_query}
+In the row controller of Section~\ref{sec:rowcontrol},
+replace the request instructions at positions 18, 60
+and 62 by halts. Append a loop starting with the tower
+value one. After $i$ shifts it squares the tower value
+and reduces $r$ modulo $D_i$. To count anchors, enter
+the width scan at position 8 with layer and sum zero.
+To read an interval, compute the next period and residue
+as well and enter position 38 with layer cursor $a-1$.
+Both executions avoid all request positions until
+their final state. The intervening instructions are
+unchanged, so the proofs of the two scans apply up
+to the halt. The last layer and two sums occur in the
+original registers 13, 15 and 16, translated to 277,
+279 and 280.
+
+For the location query use the period and residue
+left by the count. Put $u=r\bmod D_i$ below the root
+and $u=1$ at the root. Set
+\[
+ E=j+D_i-\bigl((j+D_i-u)\bmod D_i\bigr).
+\]
+The program returns $\max(1,E-D_i)$ in 279 and
+$\min(H,E-1)$ in 277. Below the root, $E$ is the first
+integer strictly larger than $j$ with the prescribed
+residue. Successive such integers are exactly $D_i$
+apart. Thus the preceding one gives the start unless
+it is less than one, and the next one gives the first
+excluded layer unless the interval ends at $H$.
+At the root $D_i\ge H$, so $E=D_i+1$ and the answer
+is $[1,H]$. For the arithmetic bound use
+$j+D_i\le 2^{2h+1}$, by \lean{RamTicket.period_bound}.
+The choice of $u$ uses the bit
+$1-(\ell-i)$ with truncated subtraction.
+
+The two scans take at most $4i+16H+13$ source steps
+before the halt (\lean{Flat.TicketQuery.count},
+\lean{Flat.TicketQuery.interval}). The call has 20
+argument instructions, two instructions per source
+step including the halt, and two for entry and return.
+Since $i,H\le h$, this costs at most $50(h+1)$.
+The location query adds 16 arithmetic instructions.
+The calls use address offset zero and read only the
+input arrays. The return frame preserves the memory
+and the registers outside the stated range.
+\end{proof}
+
+\leandef{Flat.TicketQuery.Held,Flat.TicketQuery.splitWords,Flat.TicketQuery.splitAddr}
+Write $m=\max(0,\ell-1)$ and let $S_i$ denote the set
+of starts at level $i+1$. For $a\in S_i$ let $s_{i,a}$
+be the selected width in the interval at $a$.
+The number of words for all starts up to $j$ in row
+$i$ is
+\[
+ R_i(j)=\sum_{\substack{a\in S_i\\a\le j}}(1+s_{i,a}).
+\]
+
+\begin{lemma}[Addresses in the digit block]
+\leanstatement{Flat.TicketQuery.Resident.mask,Flat.TicketQuery.Resident.cut,Flat.TicketQuery.Resident.split}
+Mask $i$, for $0\le i<m$, is at $B+i$.
+Cut $j$, for $1\le j\le H$, is at $B+m+j-1$.
+For $i<\ell$ and $a\in S_i$ the split rank is at
+\[
+ B+m+H+\sum_{k<i}R_k(H)+R_i(a-1).
+\]
+The next $s_{i,a}$ words are the labels in index
+order. Each listed block, including its exclusive
+end address, fits the word width.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.TicketQuery.Resident.mask,Flat.TicketQuery.Resident.cut,Flat.TicketQuery.Resident.split}
+A product concatenates the two encodings. In a table
+the first cell contributes its own encoding and
+the rest of the table is encoded recursively.
+Induction gives the concatenation in increasing key
+order. For a specified key the length of the preceding
+part is therefore the sum of the lengths at all smaller
+keys. Splitting a block at this position preserves the
+address bounds for both parts.
+
+The two initial tables have one word per key, with
+indices starting at zero and one respectively. The
+plan table uses increasing levels, then increasing
+starts. A split consists of its rank and a table
+on the finite ordinal of size $s_{i,a}$. The latter
+has one word per index. These lengths give the
+formula, including a rank word for the first interval
+even when it has just one possible rank.
+\end{proof}
+
+The three address routines are \lean{Flat.TicketQuery.maskPtr},
+\lean{Flat.TicketQuery.cutPtr} and \lean{Flat.TicketQuery.splitPtr}.
+\begin{proposition}[Computing the addresses]
+\leanstatement{Flat.TicketQuery.offset_mask,Flat.TicketQuery.offset_cut,Flat.TicketQuery.offset_split}
+The three address queries return the addresses above
+in register 277 within the stated $100(h+1)$ bound.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.TicketQuery.offset_mask,Flat.TicketQuery.offset_cut,Flat.TicketQuery.offset_split}
+One addition suffices for a mask address. Five
+instructions suffice for the cut address. To find a
+split, start at $B+m+H$. Process complete rows
+$k<i$, then just the part of row $i$ preceding $a$.
+The layer limit $J$ is $H$ in a complete row and
+$a-1$ in the last row. If $J=0$, return immediately.
+
+Otherwise the intervals starting at or before $J$
+partition $[1,J]$. Add one for the start at 1.
+Among the layers $j\le J$ visit only those congruent
+to $r$ modulo $D_k$, beginning at the least positive
+one and adding $D_k$ at each iteration. Add $w_j$
+at each visit. Also add one if $j>1$, $k+1<\ell$
+and $j\equiv r\bmod D_{k+1}$. Every remaining start
+satisfies these tests and lies on the progression
+because $D_k$ divides $D_{k+1}$. Thus each rank and
+label preceding the desired split contributes once.
+Every partial pointer is bounded by the final address.
+The increment of the layer cursor fits by the same
+period estimate used for the location query.
+
+The 32-instruction source program
+\lean{Flat.TicketQuery.Seek.program} spends at most
+13 steps per visited layer. Each such layer has
+positive width, so the row visits at most $c_k$
+layers. Including setup and the level transition costs
+at most $16+13c_k$ steps for a complete row and
+$13+13c_i$ for the last row before the halt.
+By \lean{sum_anchor_le}, the sum of the counts below
+the root is at most $2h$. Hence the program reaches
+the halt in at most $42h+13$ steps. Including the
+halt, its translation and the 22 instructions for
+arguments, entry and return gives at most $84h+50$
+instructions. Only the specified registers can change.
+\end{proof}

@@ -1,0 +1,119 @@
+\subsection{Recursive control with one restoration site}\label{sec:recrun}
+
+Every recursive descent returns to the same code. The frame's
+stage word selects the action to take. Table entries below are
+instruction offsets from the start of the recursive controller.
+Write $L$ for the length reserved for the restoration worker.
+\[
+\begin{array}{r|l}
+0 & \text{test depth and vertex count}\\
+3 & \text{prepare and run the split}\\
+7839 & \text{test split status, save the parent, enter the left child}\\
+8105,\ 8107 & \text{report success or failure}\\
+8109 & \text{test for the root, then pop}\\
+8143 & \text{test stage and reply}\\
+8147 & \text{save the first reply and enter the right child}\\
+8311 & \text{restore the parent and merge}\\
+8600 & \text{invoke restoration}\\
+8600+L & \text{jump back to the return test}
+\end{array}
+\]
+The list lengths and placements are verified in
+\lean{Flat.RecRAM.assembly_length} and \lean{Flat.RecRAM.sites}.
+
+We first use a trace relation \lean{Flat.RecRAM.Visits}.
+It concatenates ordinary instruction sequences and visits to the
+single restoration site. In the version with a raw input prefix it
+also admits the initial sequence of width $W$. Ordinary recursive
+steps are proved at width $w$ and lift to $W$ because the code
+does not inspect the width. Each visit includes the entry registers,
+the mask at $7q$, an execution in the sense of
+\lean{Flat.Budgets.Execution}, and the resulting memory. It costs
+\lean{Flat.Budgets.charge}. Only register 41 changes among the
+controller registers. It receives the success bit, and on success
+the answer lies at $7q$. The visit must preserve $[14q,42q^2)$.
+This relation specifies what must be proved about the restoration
+segment when linking it into the caller.
+
+\begin{theorem}[An arbitrary recursive entry]
+\leanstatement{Flat.RecRAM.execute,Flat.RecRAM.fork,Flat.RecRAM.join}
+Suppose the entry data represent a valid indexed task with budget
+$k_d\le b\le q$, volume at most $q$ and
+\[
+                  14q\le j,\qquad j+14q f\le42q^2 .
+\]
+The trace reaches the return test with exactly the indexed answer
+and preserves $[14q,j)$. Its total charge is at most $240$ times
+the indexed search time. Every restoration visit has local budget
+at most $b$.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.RecRAM.execute,Flat.RecRAM.fork,Flat.RecRAM.join}
+Induct on $f$, allowing arbitrary earlier frames. If $f=0$ the
+controller reports failure in four instructions. Otherwise an empty
+graph returns success in five. An empty graph has no live keys,
+so the success bit represents the empty mask without any writes.
+In every other case the first three instructions lead to the split.
+A failed split takes three more instructions to report failure.
+
+For a successful split, the entry with pointer $j+14q$ and depth
+$f-1$ has exactly the same upper bound on the last occupied address.
+Restriction preserves validity and cannot increase the volume.
+The child budget is at most $k_d$ by
+\lean{Indexed.Data.split_budget}. Thus the induction hypothesis
+applies to both entries. During each child call the interval
+$[14q,j+14q)$ is preserved. In particular both returns can use
+the saved header and the appropriate child diagonal.
+
+The root test on each child return fails since $j+14q>14q$.
+The first pop reads stage zero and leads to the second child.
+The second pop reads one or two. Stage one or a zero second
+reply gives failure. Otherwise both masks are present, so the
+merge and the restoration visit produce exactly the indexed join
+by \lean{Flat.Merge.join_eq}. Returning to the parent now requires
+only the jump to offset 8109. This proves the answer and memory
+invariants.
+
+Let $T$ and $J$ denote the indexed split and join times. Outside the
+two recursive calls, the four consecutive charges are bounded by
+\[
+  32+240T,\qquad 162+140D,\qquad
+  136+75D,\qquad 199+170D+48J .
+\]
+The last bound includes the jump after the restoration visit.
+By \lean{Indexed.RecControl.task_spec} the indexed time outside
+the children is $5+T+I_A+I_B+J$, where $I_A,I_B$ are the two
+restriction times. Each is at least $2D$ by \lean{Flat.Slots.cheap}.
+Multiplying by 240 covers the displayed sum. The leaf cases follow
+from the same decomposition, and the child estimates add by induction.
+\end{proof}
+
+\begin{corollary}[Raw input and the restoration trace]
+\leanstatement{Flat.RecRAM.solver,Flat.RecRAM.program_size}
+For any fixed restoration segment of length $L$ without randomness
+or width reads, the 48-register program has $8869+L$ instructions.
+Starting from the raw input, the trace and final halt give a minimum
+feedback vertex set within budget or report infeasibility. Their
+joint charge is at most
+\[
+                        2^{k\logstar k+272(k+1)}q .
+\]
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.RecRAM.solver,Flat.RecRAM.program_size}
+Use the graph preparation code through instruction 257. Then nine
+instructions put the entry parameters in registers 26 through 33.
+The fuel is $n+\ell+\min(k,n)+1$, with $\ell$ the number of distinct
+arcs. It is at most $2q$, hence the initial pointer $14q$ satisfies
+the required capacity inequality. The recursive code starts at 267.
+At the root return the pointer equals $14q$, and three instructions
+reach the final halt. Including that halt and the prefix costs at
+most $117q+4$ in addition to the recursive estimate.
+
+The answer is read at the original vertex keys in bank $7q$ if
+register 41 is one. Duplicate removal preserves the edge relation.
+The minimum assertion follows from \lean{Flat.Raw.minimum}, since
+the mask is the indexed answer for this relation. The total charge
+is at most four times \lean{Flat.Raw.total}, whose bound has
+coefficient 270 in the linear term of the exponent.
+\end{proof}

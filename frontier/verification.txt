@@ -1,5 +1,5 @@
 Build completed successfully (1194 jobs).
-Checked 18622 declarations in 308 modules
+Checked 22926 declarations in 456 modules
 DFVS.Flat.verify {n w : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) (z : Vector ℕ n)
   (hf : Cslib.WordRAM.InputFits w (DFVS.Flat.encode es k z)) :
   DFVS.Flat.Checks w 0 (Cslib.WordRAM.Data.init (DFVS.Flat.encode es k z))
@@ -300,6 +300,43 @@ DFVS.Flat.Raw.solver {n : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) :
                                 DFVS.Flat.Raw.total m hx k ≤ 2 ^ (k * DFVS.logStar k + 270 * (k + 1)) * q ∧
                                   2 ^ DFVS.Flat.Slots.width q ≤ 256 * (q * q)
 'DFVS.Flat.Raw.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFVS.Flat.EndPoint.dfvs {n : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) :
+  have q := n + es.length + 1;
+  DFVS.Flat.EndSpec.Exact DFVS.Flat.EndPoint.program es k (max (2 * q.log2 + 12) (8 * min k n + 13))
+    (2 ^ (k * DFVS.logStar k + 303 * (k + 1)) * q)
+def DFVS.Flat.EndSpec.Exact : {n : ℕ} →
+  Cslib.WordRAM.Program Cslib.WordRAM.Basis.standard 345 → List (Fin n × Fin n) → ℕ → ℕ → ℕ → Prop :=
+fun {n} P es k w t =>
+  have q := n + es.length + 1;
+  have s := Cslib.WordRAM.State.init (DFVS.Flat.EndSpec.input es k);
+  have G := fun a b => (a, b) ∈ es;
+  Cslib.WordRAM.InputFits w (DFVS.Flat.EndSpec.input es k) ∧
+    Cslib.WordRAM.Fits w (7 * q + n) ∧
+      ∃ z u,
+        have X := {v | z.mem (7 * q + ↑v) = 1};
+        Cslib.WordRAM.Runs w P s { pc := 8910, data := z } u ∧
+          Cslib.WordRAM.step w P { pc := 8910, data := z } = Cslib.WordRAM.Outcome.halt (z.regs 337) ∧
+            Cslib.WordRAM.run w P t s = some (z.regs 337, u + 1) ∧
+              (∀ r ≤ u, Cslib.WordRAM.run w P r s = none) ∧
+                Cslib.WordRAM.Data.Bounded w z ∧
+                  u + 1 ≤ t ∧
+                    (z.regs 337 = 0 ∨ z.regs 337 = 1) ∧
+                      (z.regs 337 = 0 ↔ ∀ (Y : Finset (Fin n)), DFVS.FVS G Y → k < Y.card) ∧
+                        (z.regs 337 = 1 ↔ ∃ Y, Y.card ≤ k ∧ DFVS.FVS G Y) ∧
+                          (z.regs 337 = 1 →
+                            (∀ (v : Fin n), z.mem (7 * q + ↑v) = 0 ∨ z.mem (7 * q + ↑v) = 1) ∧
+                              X.card ≤ k ∧ DFVS.FVS G X ∧ ∀ (Y : Finset (Fin n)), DFVS.FVS G Y → X.card ≤ Y.card)
+'DFVS.Flat.EndPoint.program' depends on axioms: [propext, Quot.sound]
+'DFVS.Flat.Back.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.TicketBack.Journey.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.WalkISA.OuterLoop.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.RecAttach.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.EndSpec.exact_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.EndPoint.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.EndPoint.size' depends on axioms: [propext, Quot.sound]
+'DFVS.Flat.EndPoint.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.EndPoint.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.EndPoint.dfvs' depends on axioms: [propext, Classical.choice, Quot.sound]
 Word-RAM control passed three terminal cases, a nested fork script and 65 pairs of child restrictions.
 Word-RAM copy passed 872 disjoint four-bit placements and the cursor boundary test.
 Word-RAM deduplication, graph packing and controller setup passed 260 input runs.
@@ -451,6 +488,107 @@ replaying ThinNest
 replaying WalkBranch
 replaying WalkSelect
 replaying WalkRun
+replaying LinkPorts
+replaying LinkDriver
+replaying LinkRows
+replaying LinkPass
+replaying LinkPivot
+replaying PivotReply
+replaying SplitPivot
+replaying LinkZero
+replaying LinkReply
+replaying LinkSplit
+replaying MedianPair
+replaying LinkBanks
+replaying LinkMasks
+replaying LinkWires
+replaying LinkNet
+replaying LinkFlow
+replaying LinkForward
+replaying LinkOut
+replaying LinkBack
+replaying LinkGuard
+replaying LinkTables
+replaying LinkPathNet
+replaying LinkPathSweep
+replaying LinkPathMasks
+replaying CutControl
+replaying LinkPathQuery
+replaying ResidualEdges
+replaying ResidualRows
+replaying ResidualPass
+replaying Residual
+replaying LinkRanks
+replaying MedianRead
+replaying MedianFill
+replaying MedianScan
+replaying NetMedian
+replaying LinkResidual
+replaying LinkEvents
+replaying RootQuery
+replaying LinkQuery
+replaying LinkMedian
+replaying RegionBanks
+replaying Regions
+replaying LinkGate
+replaying LinkPathInspect
+replaying CutDrive
+replaying CutSide
+replaying LinkPathEntry
+replaying LinkPathFee
+replaying LinkPathDrive
+replaying CutBridge
+replaying LinkPathRun
+replaying LinkProjectCopy
+replaying LinkProjectFlow
+replaying LinkProjectBuild
+replaying LinkProjectReach
+replaying LinkProject
+replaying LinkChoice
+replaying LinkWitness
+replaying LinkSelectCall
+replaying LinkSelect
+replaying LinkExtract
+replaying LinkTerminals
+replaying LinkReserve
+replaying LinkSelector
+replaying LinkAnswer
+replaying LinkStage
+replaying LinkArchive
+replaying LinkPoolEnd
+replaying GateGuard
+replaying ResidentISA
+replaying ResidentISAFrame
+replaying ResidentISAGuard
+replaying ResidentISATrial
+replaying ResidentISAGate
+replaying ResidentISACut
+replaying ResidentISAPool
+replaying ResidentISARun
+replaying ResidentISASolve
+replaying WalkISAGate
+replaying WalkISAFrame
+replaying WalkISAState
+replaying WalkISAThin
+replaying WalkISAShade
+replaying WalkISAJobs
+replaying WalkISARead
+replaying WalkISABatch
+replaying WalkISACut
+replaying WalkISANest
+replaying WalkISAExpand
+replaying WalkISAChoose
+replaying WalkISAColor
+replaying WalkISARoute
+replaying WalkISAPlan
+replaying WalkISAMotion
+replaying WalkISAChildren
+replaying WalkISAArchive
+replaying WalkISAPivot
+replaying WalkISACheck
+replaying TicketFee
+replaying WalkISACert
+replaying WalkISATraversal
 replaying TicketSearch
 replaying WorkTransfer
 replaying LinkTransfer
@@ -501,7 +639,6 @@ replaying TicketBoot
 replaying TicketMachine
 replaying TicketTotal
 replaying GuessWork
-replaying LinkChoice
 replaying LinkTrial
 replaying LinkCheck
 replaying LinkSend
@@ -513,26 +650,12 @@ replaying LinkPause
 replaying LinkService
 replaying LinkExecute
 replaying Guesses
-replaying PivotReply
-replaying SplitPivot
 replaying Restoration
 replaying Accumulator
 replaying Ascent
 replaying Budgets
 replaying Rounds
-replaying RegionBanks
-replaying Regions
 replaying RegionRounds
-replaying ResidualEdges
-replaying ResidualRows
-replaying ResidualPass
-replaying Residual
-replaying MedianRead
-replaying MedianFill
-replaying MedianScan
-replaying MedianPair
-replaying NetMedian
-replaying RootQuery
 replaying QueryRounds
 replaying Timeline
 replaying Visit
@@ -543,41 +666,14 @@ replaying Joint
 replaying Dedup
 replaying Raw
 replaying LinkWork
-replaying CutControl
-replaying CutDrive
-replaying CutSide
-replaying CutBridge
 replaying LinkInput
 replaying LinkScale
 replaying LinkLaunch
 replaying LinkDispatch
-replaying LinkRows
-replaying LinkPass
-replaying LinkPivot
-replaying LinkZero
-replaying LinkReply
-replaying LinkSplit
 replaying LinkFront
-replaying LinkBanks
-replaying LinkMasks
-replaying LinkWires
-replaying LinkNet
-replaying LinkFlow
-replaying LinkForward
-replaying LinkOut
-replaying LinkBack
-replaying LinkGuard
-replaying LinkTables
-replaying LinkQuery
 replaying LinkRound
-replaying GateGuard
 replaying TicketStatic
-replaying LinkRanks
 replaying LinkSubgraph
-replaying LinkResidual
-replaying LinkEvents
-replaying LinkMedian
-replaying LinkGate
 replaying LinkRegions
 replaying LinkFilter
 replaying LinkAcyclic
@@ -591,30 +687,6 @@ replaying LinkAdvance
 replaying LinkRounds
 replaying LinkSeparator
 replaying LinkRawSplit
-replaying LinkPorts
-replaying LinkDriver
-replaying LinkPathNet
-replaying LinkPathSweep
-replaying LinkPathMasks
-replaying LinkPathQuery
-replaying LinkPathInspect
-replaying LinkPathEntry
-replaying LinkPathFee
-replaying LinkPathDrive
-replaying LinkPathRun
-replaying LinkProjectCopy
-replaying LinkProjectFlow
-replaying LinkProjectBuild
-replaying LinkProjectReach
-replaying LinkProject
-replaying LinkWitness
-replaying LinkSelectCall
-replaying LinkSelect
-replaying LinkExtract
-replaying LinkTerminals
-replaying LinkReserve
-replaying LinkSelector
-replaying LinkAnswer
 replaying LinkCarry
 replaying LinkVisits
 replaying LinkCycle
@@ -625,4 +697,117 @@ replaying LinkIterate
 replaying LinkKeys
 replaying LinkInitial
 replaying LinkEnumeration
+replaying RecMove
+replaying RecData
+replaying RecArchive
+replaying RecChild
+replaying RecHeader
+replaying RecSpawn
+replaying RecNext
+replaying RecJoin
+replaying RecPlan
+replaying RecProgram
+replaying RecDispatch
+replaying RecContinue
+replaying RecVisits
+replaying RecRun
+replaying RecRoot
+replaying TicketPatch
+replaying TicketWindow
+replaying RecCallback
+replaying RecLocal
+replaying RecClean
+replaying RecWide
+replaying RecLift
+replaying RecInit
+replaying RecStart
+replaying RecSolve
+replaying TicketAccess
+replaying TicketBridge
+replaying TicketInit
+replaying TicketService
+replaying BackRegisters
+replaying BackTrace
+replaying TicketBackCode
+replaying TicketWitness
+replaying TicketClean
+replaying TicketBack
+replaying BackCompression
+replaying BackCursor
+replaying BackBank
+replaying BackInsert
+replaying BackScatter
+replaying BackDelivery
+replaying BackApply
+replaying BackFrame
+replaying BackLimit
+replaying BackLoop
+replaying BackMove
+replaying BackWalk
+replaying BackUnwind
+replaying BackRewind
+replaying BackBudget
+replaying BackTries
+replaying BackReturn
+replaying BackSetup
+replaying BackAPI
+replaying RecAttachSetup
+replaying TicketFinish
+replaying RecAttachTrace
+replaying RecAttach
+replaying BackClear
+replaying BackList
+replaying BackSeed
+replaying BackHeader
+replaying BackDescent
+replaying BackArchive
+replaying BackSolve
+replaying WalkISATicket
+replaying WalkISAPlacement
+replaying WalkISAScrub
+replaying WalkISAPort
+replaying WalkISACall
+replaying WalkWork
+replaying WalkVote
+replaying WalkWorker
+replaying TicketQueryCore
+replaying TicketQueryRun
+replaying TicketQueryArgs
+replaying TicketQuery
+replaying TicketLocate
+replaying TicketStored
+replaying WalkRepeat
+replaying WalkParts
+replaying WalkLive
+replaying WalkRounds
+replaying TicketFields
+replaying WalkPaintRead
+replaying WalkPaintLoop
+replaying WalkPaintData
+replaying WalkPaintCall
+replaying WalkAscendScan
+replaying WalkAscend
+replaying WalkPaint
+replaying WalkISAReadLoop
+replaying TicketAddress
+replaying WalkISALeaf
+replaying TicketTally
+replaying TicketSeekCode
+replaying TicketSeekRow
+replaying TicketSeekRun
+replaying TicketOffset
+replaying WalkOuter
+replaying WalkOpen
+replaying WalkSweep
+replaying EndAssembly
+replaying EndSpec
+replaying WalkISANodeBase
+replaying WalkISANodeThin
+replaying WalkISANodeNest
+replaying WalkISANodeRead
+replaying WalkISANodeArgs
+replaying WalkISANodePick
+replaying WalkISANode
+replaying EndPoint
+replaying EndWidth
 CSLib, CSLib Frontier and DFVS Word-RAM proofs passed kernel replay

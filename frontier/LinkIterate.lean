@@ -14,13 +14,13 @@ variable {V : Type} [Fintype V] [DecidableEq V] {d : Indexed.Data V}
     {key : V → ℕ} {A B M N : Mem} {x y z : Data 48} {W : Mask V}
     {X Y : Option (Mask V)} {xs : List (Mask V)} {s u : State 7}
 
-theorem iterate (f : Block Q pc worker) (st : Live q i g j d key s x A h)
+theorem iterate {K : ℕ} (limit : (d.card W).val+j ≤ K) (f : Block Q pc worker) (st : Live q i g j d key s x A h)
     (tr : Accumulator.Trace q key d W g j s u X Y h k xs l t n) :
-    ∃ z B m, Visits key q Q (site pc) worker ⟨loc pc s.pc,x⟩ ⟨loc pc u.pc,z⟩ m ∧
+    ∃ z B m, Visits key q Q (site pc) worker K ⟨loc pc s.pc,x⟩ ⟨loc pc u.pc,z⟩ m ∧
       Live q i g j d key u z B k ∧ m ≤ 2*l+4*xs.length+n := by
   induction tr generalizing x A with
   | visit _ action _ =>
-    obtain ⟨z,B,m,a,v,le⟩ := visit f st action
+    obtain ⟨z,B,m,a,v,le⟩ := visit limit f st action
     exact ⟨z,B,m,a,v,by rw [List.length_singleton]; omega⟩
   | raise lt run =>
     obtain ⟨z,r,v⟩ := carry (b:=1) f st rfl lt rfl run

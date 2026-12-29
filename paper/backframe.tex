@@ -1,0 +1,109 @@
+\subsection{The reverse scan and its retries}\label{sec:backframe}
+
+\leandef{Flat.Back.reverse,Flat.Back.pass,Flat.Back.attempts}
+At budget $j$ register 54 holds $j$. Registers 55 and 56
+point just past the unprocessed keys and frames. Registers
+57 and 58 give the input and destination mask addresses.
+An ascent starts with these addresses set to $0,q$.
+We use registers 60 and 61 for zero and one throughout.
+
+\begin{lemma}[Inserting a key]
+\leanstatement{Flat.Back.applyFrame,Flat.Back.resumeAt,Flat.Back.compress}
+Suppose the cursor points to the key and frame to be used,
+and the ticket bound holds for the enlarged mask. One frame
+takes at most $12t$ steps if its application in the restoration
+history costs $t$. The step preserves registers 48 through 63,
+reports the result in register 47 and on success places the
+new mask at the destination.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Back.applyFrame,Flat.Back.resumeAt,Flat.Back.compress}
+Eleven assignments read the frame header and the key
+(\lean{Flat.Back.read}). If the frame starts at $a$ and its
+first word is $e$, the arc count is $(e-a-1)/2$.
+Call the insertion scan with the two mask addresses. The scan
+materializes the enlarged mask and tests its size. It takes
+twice the original scan time plus eighteen instructions
+(\lean{Flat.Back.inserting}).
+
+If the scan returns one, the destination already contains
+the answer. Otherwise run the intersection loop of
+Section~\ref{sec:linkcarry}. We use its 48 registers at the
+bottom of a 64-register file. Relocation preserves the other
+sixteen registers and translates each instruction address
+by the start of the loop (\lean{Flat.Back.run}).
+The disjoint call is at relative position 430.
+The proof of \lean{Flat.Back.lift} uses the same upper
+registers before and after the call. In particular register
+51 still gives the bound on ticket parameters.
+
+On failure there is no mask to copy. On success use the saved
+answer at $5q$ as source and register 58 as destination.
+The scatter and its branch cost at most twice the delivery
+charge plus eighteen instructions
+(\lean{Flat.Back.scatter}, \lean{Flat.Back.delivery}).
+Combining these costs with the intersection bill and
+\lean{Flat.Accumulator.charge_le} gives $12t$.
+\end{proof}
+
+\begin{lemma}[One budget]
+\leanstatement{Flat.Back.unwindLoop,Flat.Back.restart,Flat.Back.ascend}
+If $2j+1\le K$, the pass for budget $j$ takes at most
+$12t+10$ steps for an ascent of charge $t$. It returns the
+ascent bit in register 47. On success register 57 addresses
+the answer, including when the list of keys was empty.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Back.unwindLoop,Flat.Back.restart,Flat.Back.ascend}
+For $r$ frames, nine assignments set the cursors to
+$10q+r$ and $43q^2+r(2q+1)$, the two mask addresses to
+$0,q$ and the result bit to one (\lean{Flat.Back.rewind_ok}).
+Induct on the ascent, treating its suffix first. For an empty
+suffix we are at the test of register 55. If the suffix failed,
+its last branch already exited the loop, so no earlier frame
+is touched.
+
+On success a nonempty prefix gives a positive distance to
+$10q$. Decrement the two cursors by one and by the stride,
+respectively (\lean{Flat.Back.backward}). The number of
+vertices is unchanged by isolation (\lean{Flat.Back.uniform}).
+Apply the previous lemma using \lean{Flat.Back.credit}. A
+zero bit exits immediately. Otherwise copy register 58 into
+57, replace register 58 by $3q$ minus its old value, and jump
+back to the test (\lean{Flat.Back.forward}). This alternates
+the destinations $q,2q$.
+The two cursor moves and the restart cost at most seven
+steps together. The ascent charge pays for them at each used
+frame. One last test suffices at the end of a successful run.
+\end{proof}
+
+\begin{theorem}[All budgets in one restoration segment]
+\leanstatement{Flat.Back.restore,Flat.Back.tries,Flat.Back.search}
+Assume $2k+1\le K$. The restoration segment uses 64 registers.
+It produces the same lower memory as the restoration history
+and leaves the upper memory bounded by $w$ bits. Register 47
+gives the success bit, and on success the answer is at $7q$.
+Its charge is at most $64$ times \lean{Flat.Budgets.charge}.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.Back.restore,Flat.Back.tries,Flat.Back.search}
+Prepare the archive once and run the pass at zero. Induct
+over the attempted budgets, ending the trace just before the
+test of register 47. A one ends the search. A zero at budget
+$k$ also ends it. Otherwise increment 54 and jump back to the
+nine assignments of the pass (\lean{Flat.Back.retry}). The
+induction keeps the lower memory from the preceding pass and
+the actual upper memory returned by the last call. No graph
+isolation is repeated.
+
+For a history of charge $t$ the induction gives $14t+10$
+through the last pass. The final test takes at most two steps.
+On success scatter the bank indicated by register 57 to $7q$.
+On failure skip this transfer (\lean{Flat.Back.send}).
+Including that test and the transfer the bound is
+$14t+2D+30$, where $D$ is the delivery charge.
+Adding $2P+70$ for preparation gives the claimed factor
+after expanding the charges. The instruction positions are
+fixed. In the 871 positions of this segment the call to the
+ticket program is at offset 710 (\lean{Flat.EndAssembly.restoration}).
+\end{proof}

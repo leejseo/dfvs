@@ -1,0 +1,74 @@
+\subsection{Building the restoration archive once}\label{sec:backarchive}
+
+\leandef{Flat.Back.Input,Flat.Back.Setup,Flat.Back.prepare}
+We now combine the two controllers with the list scan, the
+isolation program and the intersection loop. Write $n,m$ for the
+current graph sizes and $w$ for the width of a data bank.
+Register 46 gives $m$. Registers 48 through 52 give $q,k,n,K,w$,
+where $k$ is the local budget and $K$ bounds the sum of the two
+ticket parameters. All five values survive the complete search.
+The graph starts at $8q$ in the lower bank, and the merged mask
+$F$ at $7q$. We allow arbitrary $w$-bit words in the upper bank.
+
+\begin{lemma}[The saved list and graphs]
+\leanstatement{Flat.Back.prepared,Flat.Back.archiveRun,Flat.Back.saveGraphs}
+The preparation segment realizes the three initial operations
+of restoration in the lower bank, preserves the upper bank and
+leaves the length of the extracted list in register 53. If $P$
+is the sum of the charges for clearing, listing and saving the
+graphs, the segment takes at most $2P+70$ instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Back.prepared,Flat.Back.archiveRun,Flat.Back.saveGraphs}
+Use 21 instructions to compute the ends of the vertex and
+arc lists, the stride $2q+1$, the archive base $43q^2$ and the
+other constants (\lean{Flat.Back.init}). Clear the initial
+answer bank. List the keys in $F$ at $10q$ and save the length
+(\lean{Flat.Back.clear}, \lean{Flat.Back.extract},
+\lean{Flat.Back.save}). All three operations preserve the
+computed endpoints. In particular we can still copy the arc
+list from $8q+2n$ up to $8q+2n+2m$.
+
+If the length is zero, skip the archive entirely. Otherwise
+copy the arcs after the first header word, write their end
+address in that header and call the isolation program
+(\lean{Flat.Back.seedCopy}, \lean{Flat.Back.header}).
+Every frame fits since the list has at most $n$ entries.
+The calls use the lower bank with base zero. The instruction
+simulation doubles the running time and leaves the rest of
+memory unchanged (\lean{Flat.Back.bank}). The call to isolate
+the graphs adds at most fourteen instructions to twice its
+charge. Including the branch, copy and header, the archive
+costs at most twice its charge plus 24. Adding the initialization,
+clear and list costs gives the stated bound.
+\end{proof}
+
+\leandef{Flat.Back.Trace,Flat.Back.Cursor,Flat.Back.stepFrame}
+For the next calculation leave one site for the disjoint search.
+At that site the trace records the exact return memory, the bit
+in register 31 and the ticket charge. Register 51 must contain
+$K$, and a call with $h$ forbidden vertices and budget $b$
+must satisfy $h+b\le K$. The other steps are ordinary instructions
+at width $w+1$. The following bound ensures that the same $K$
+works throughout a trial.
+
+\begin{lemma}[Room for the next ticket]
+\leanstatement{Flat.Back.credit,Flat.Back.ascent_limit,Flat.Back.insert_limit}
+After a successful partial ascent at budget $j$, the live mask
+has at most $j$ marked vertices. If $2j+1\le K$, the next
+insertion meets the ticket bound even when the intersection
+guess is empty.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Back.credit,Flat.Back.ascent_limit,Flat.Back.insert_limit}
+A successful disjoint search returns a checked proposal, hence
+one within its budget (\lean{Flat.Back.checked}). For a guess
+$I$ the guard first checks $|I|\le j$. A success adds at most
+$j-|I|$ vertices to $I$ (\lean{Flat.Back.guess}). Taking the
+first success preserves this inequality. An insertion either
+passes its own size test or uses that search. This proves the
+claim by induction starting with the empty mask. Adding the
+next vertex increases the size by at most one. Even before
+subtracting a guessed intersection the size plus $j$ is at most
+$2j+1$.
+\end{proof}

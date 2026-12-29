@@ -1,0 +1,146 @@
+\subsection{Saving a split and returning from its two children}\label{sec:recops}
+
+We use the complete split as a subroutine of the recursive search.
+Write $q=n+m+1$ for the volume of the original input, with arc
+multiplicities. Let $d$ denote a current graph with $N$ vertices and
+$M$ arcs, $D=N+M+1\le q$. The vertices may have any type. Each has
+a distinct key below $q$ inherited from the root. In particular,
+the graph records need no renumbering in a child.
+
+The active graph begins at $8q$. The first free stack frame begins
+at $j$, initially $14q$, and each frame occupies $14q$ words.
+Registers 26 through 33 at entry contain, in order,
+\[
+             k_d,\quad q,\quad N,\quad M,\quad j,\quad f,
+             \quad w,\quad 2\cdot 2^w ,
+\]
+where $k_d$ and $f$ are the current budget and remaining depth.
+The last word is a parameter of the split code. It fits the physical
+width $W=w+2$. We prove the ordinary instruction sequences first at
+width $w$, where a copy of the last parameter requires no arithmetic.
+We then lift these sequences to the physical width.
+
+\begin{lemma}[Invoking the split]
+\leanstatement{Flat.RecRAM.plan_run,Flat.RecRAM.protect_run}
+Suppose that $14q\le j$, a new frame fits below $42q^2$, the
+budget is at most $q$, and all graph memory words and $f$ fit
+width $w$. Starting with the above entry data, the planning segment
+costs at most $29+240T$, where $T$ is the indexed time of the split.
+It preserves $[14q,j)$, recovers the entry parameters and returns
+the split status in register 41. On success it supplies the child
+budget in register 40 and masks $A,B,S$ at $0,q,2q$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RecRAM.plan_run,Flat.RecRAM.protect_run}
+Before setting up the split, write $j$ and $f$ at $12q$ and $12q+1$.
+The active records end by $10q$. The split preserves the interval
+from $12q$ to the start of the pivot arrays at $43q^2$, which contains
+both saved words and every occupied frame. Ten instructions compute
+the split parameters, including the two end cursors. The split returns
+twice the vertex count and both cursors. Divide the former and the
+difference of the latter by two, read the two saved words, and set
+registers 42 and 38 to zero. This takes twelve instructions. Together
+with seven instructions for the initial save and the split bound,
+this proves the claim.
+\end{proof}
+
+The frame of a successful split has the following layout. All
+intervals are relative to $j$ and omit their upper endpoint.
+\[
+\begin{array}{c|l}
+ {[0,3q)}   & A,B,S\text{ in three consecutive banks}\\
+ {[3q,4q)}  & \text{left reply on the keys of }A\\
+ {[4q,8q)}  & \text{seven header words beginning at }4q\\
+ {[8q,10q)} & \text{parent graph}\\
+ {[10q,12q)}& \text{left graph}\\
+ {[12q,14q)}& \text{right graph}
+\end{array}
+\]
+Only nonempty graphs open frames, so $q\ge2$ and the header fits.
+It records $k_d,N,M$, the common child budget, a stage word,
+the previous child size and the current child size. The two sizes
+count vertices. Stage zero denotes a pending left child. For a
+pending right child the stage is one plus the success bit of the
+left child.
+
+\begin{lemma}[Transfers and child entry]
+\leanstatement{Flat.RecRAM.transfer_run,Flat.RecRAM.spawn_run,Flat.RecRAM.ascend}
+A transfer of the parent masks and graph to or from the frame takes
+\[
+       3(18N+20)+24(N+M)+15
+\]
+instructions. Once the masks and graph are saved, either child can
+be constructed, copied to the active area and entered with the header
+written in at most $67+56D$ further instructions. On return, popping
+the frame and recovering its registers takes 31 instructions, apart
+from the test for the root.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RecRAM.transfer_run,Flat.RecRAM.spawn_run,Flat.RecRAM.ascend}
+Each of the three mask copies follows the diagonal of the source
+graph. By \lean{Flat.RecRAM.moveMask} its linked time is $18N+20$.
+Only the destination bank is written. In particular, when copying
+back to the active area, the interval $[3q,8q)$ survives.
+The final contiguous copy of $2(N+M)$ words takes $24(N+M)+15$
+instructions by \lean{Flat.RecRAM.moveGraph}. This establishes
+the transfer formula in both directions.
+
+For child $X\in\{A,B\}$ the restriction scan reads the saved parent
+and mask and writes the child into its own frame interval. Write
+$h$ for the start of this interval, $u$ for the cursor after the
+diagonal and $v$ for the final cursor. In the original list order,
+the two lists consist exactly of the vertices in $X$ and the arcs
+with both endpoints in $X$. Hence the machine computes the two
+child sizes by $(u-h)/2$ and $(v-u)/2$. The linked scan and these
+arithmetic operations cost at most $24+32D$ by
+\lean{Flat.RecRAM.restrict_run}. The child copy to $8q$ takes at
+most $24(N+M)+15$ more steps and leaves the saved records intact.
+
+A register spill performs a store and a cursor increment for each
+header word. Induction on the register list proves that the written
+block has the specified contents and that memory outside it is
+unchanged, as in \lean{Flat.RecRAM.spill_run}. The seven stores
+and increments, setup and change of registers take 28 instructions
+by \lean{Flat.RecRAM.descend}. The new budget and sizes come from
+registers. The new frame pointer is $j+14q$ and the new fuel is
+$f-1$. On a return, subtract $14q$, add one to the fuel, read
+the seven fields and reconstruct the block addresses. The positive
+fuel at the original descent makes the increment exact.
+\end{proof}
+
+\begin{lemma}[Sibling and parent replies]
+\leanstatement{Flat.RecRAM.first_run,Flat.RecRAM.next_run,Flat.RecRAM.combine_run}
+After the split and address setup, the first child entry costs at
+most $150+140D$. After popping the frame, saving the first reply
+and entering the second child costs at most $100+75D$. If both
+replies are successful, restoring the parent and constructing the
+input mask for restoration costs at most $160+170D$ after the second
+pop and the return tests.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.RecRAM.first_run,Flat.RecRAM.next_run,Flat.RecRAM.combine_run}
+The first entry copies the parent and constructs the left graph as
+above. While the child runs, the parent requires preservation of
+$[14q,j+14q)$. Thus on the first return the saved left diagonal
+is available even if the active graph has changed. If the child
+succeeded, copy its answer from $7q$ to $j+3q$ along this diagonal.
+In either case prepare the new stage and reuse the left vertex count
+as the previous size. Construct the right child in its own interval,
+preserving the left records and any saved reply. The second child
+is visited even if the first failed.
+
+On two successes, let $x$ and $y$ be the returned masks. Restore
+the parent and its three input masks. The right answer still lies at
+$7q$. Copy $x$ and $y$ into the banks at $3q$ and $4q$ using the
+respective child diagonals. Each copy costs at most $18N+20$.
+The merge reads the left bank only on $A$ and the right bank only
+on $B$, so arbitrary inactive cells are harmless. In at most
+$48N+36$ linked steps, \lean{Flat.RecRAM.merge_run} writes
+\[
+                 S\cup\operatorname{lift}_A(x)
+                   \cup\operatorname{lift}_B(y)
+\]
+at $7q$. This is the precise input of the indexed restoration
+call. The parent graph and all earlier frames survive. Adding the
+transfer and child-entry charges gives the three bounds.
+\end{proof}

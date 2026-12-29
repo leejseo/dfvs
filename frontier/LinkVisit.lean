@@ -14,10 +14,10 @@ variable {V : Type} [Fintype V] [DecidableEq V] {d : Indexed.Data V}
     {key : V → ℕ} {A B M N : Mem} {x y z : Data 48} {I W : Mask V}
     {X Y : Option (Mask V)}
 
-theorem visit (f : Block Q pc worker)
+theorem visit {K : ℕ} (limit : (d.card W).val+j ≤ K) (f : Block Q pc worker)
     (st : Live q i g j d key (atPC 0 M (4*q) e a c r) x A h)
     (v : Accumulator.Visit q key d W g j I M N X Y h k t n) :
-    ∃ z B m, Visits key q Q (site pc) worker ⟨loc pc 0,x⟩ ⟨loc pc 1,z⟩ m ∧
+    ∃ z B m, Visits key q Q (site pc) worker K ⟨loc pc 0,x⟩ ⟨loc pc 1,z⟩ m ∧
       Live q i g j d key (atPC 1 N (4*q) e e c r) z B k ∧ m ≤ 6+n := by
   obtain ⟨y,go,live⟩ := redirect f st rfl
   have one : y.regs 39 = 1 := live.view.regs 1
@@ -36,7 +36,7 @@ theorem visit (f : Block Q pc worker)
       rw [step_branch f.skip,if_neg ne]
       rfl
     have route := p.linked live.graph live.header live.mem live.words
-    obtain ⟨u,C,o,call,hw,endCall,le⟩ := route.run f.call live.words
+    obtain ⟨u,C,o,call,hw,endCall,le⟩ := route.run f.call live.words limit
     have put : Next (width q+1) Q ⟨site pc+(trial worker).size,u⟩
         ⟨site pc+(trial worker).size+1,u.set 47 (u.regs 31)⟩ :=
       step_op (s:=⟨site pc+(trial worker).size,u⟩) f.back.cons.1 rfl

@@ -152,11 +152,13 @@ During restoration the linked transfer passes the graph to the
 disjoint search. Its separate ticket counter uses
 $4(h+b+1)+2$ bits for $h$ forbidden vertices and local budget $b$.
 The program of Section~\ref{sec:ticketmachine} obtains the
-digit maxima and enumerates all tickets. The indexed traversal
-of a ticket still supplies choice indices and color offsets.
+digit maxima and enumerates all tickets. In this intermediate execution the indexed traversal
+supplies choice indices and color offsets.
 Its cost is included in the mixed charge. The program of
 Section~\ref{sec:linkseparator} gives a separate instruction
 bound for a complete split, including its mask calculations. The receiving scans of
 Section~\ref{sec:publish} count the stores for masks passed as bits.
 The charge does not cover all register transfers, all mask
 sources or dispatch between the individual programs.
+We account for these instructions in
+Sections~\ref{sec:backarchive}--\ref{sec:endpoint}.

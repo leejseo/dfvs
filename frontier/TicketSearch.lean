@@ -1,9 +1,6 @@
-import CheckSet
-import Replies
-import TicketCredit
-import WalkRun
+import WalkISATraversal
 
-/-! # Checking the proposals in the order of the ticket program -/
+/-! # Every tested ticket has a path through the linked graph routines -/
 namespace DFVS.Flat.TicketSearch
 open Slots (Words BankAt GraphAt Reply width)
 open Induce (Mem)
@@ -12,53 +9,6 @@ open RamTicket
 
 variable {V : Type} [Fintype V] [DecidableEq V] {key : V → ℕ} {q b h : ℕ}
   {d : Indexed.Data V} {W : Mask V} {M N : Mem}
-
-structure Ready (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V) (M : Mem) : Prop where
-  words : Words (width q) M
-  graph : GraphAt M key d (8*q)
-  forbidden : BankAt M key W (14*q)
-
-def fee (d : Indexed.Data V) (W : Mask V) : Option (Mask V) → Branch h b → ℕ
-  | some _, _ => 1
-  | none, r =>
-    (prepare r.1).time + WalkRun.charge d W r +
-      WalkState.endpoints d + CheckSet.charge d (d.proposal W r) + 2
-
-theorem fee_le (hd : d.Valid) (W : Mask V) (a : Option (Mask V)) (r : Branch h b) :
-    fee d W a r ≤ 33*(d.visit W a r).time := by
-  cases a with
-  | some X => exact show 1 ≤ 33*1 by decide
-  | none =>
-    have := WalkRun.charge_le hd W r
-    have := CheckSet.lower d W (d.proposal W r) b
-    have := CheckSet.charge_le d W (d.proposal W r) b
-    simp only [fee,Indexed.Data.visit,Code.time_bind,Indexed.Data.proposal,(WalkState.update_eq d).2] at *
-    omega
-
-def bill (d : Indexed.Data V) (W : Mask V) : Option (Mask V) → List (Branch h b) → ℕ
-  | _, [] => 0
-  | a, r :: rs => fee d W a r + bill d W (d.visit W a r).val rs
-
-theorem bill_le (hd : d.Valid) (W : Mask V) (a : Option (Mask V)) (rs : List (Branch h b)) :
-    bill d W a rs ≤ 33*TicketCost.body (d.visit W) a rs := by
-  induction rs generalizing a with
-  | nil => exact Nat.zero_le _
-  | cons r rs ih =>
-    rw [bill,TicketCost.body,Nat.mul_add]
-    exact Nat.add_le_add (fee_le hd W a r) (ih _)
-
-def charge (d : Indexed.Data V) (W : Mask V) (b : ℕ) :=
-  let L := schedule (d.card W).val b
-  (d.disjoint W b).time - TicketCost.body (d.visit W) none L +
-    TicketCredit.overhead (d.card W).val b + bill d W none L
-
-theorem charge_le (hd : d.Valid) (W : Mask V) (b : ℕ) :
-    charge d W b ≤ 33*(d.disjoint W b).time := by
-  have := TicketCredit.paid (h := (d.card W).val) (b := b) (d.visit W) none
-  have := TicketCost.paid (h := (d.card W).val) (b := b) (d.visit W) none
-  have := bill_le hd W none (schedule (d.card W).val b)
-  simp only [charge,Indexed.Data.disjoint,Code.time_bind]
-  omega
 
 structure Attempt (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V) (r : Branch h b)
     (M N : Mem) : Prop where
@@ -69,16 +19,37 @@ structure Attempt (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V) 
     CheckSet.Tested q 0 (14*q) b P N key d (d.proposal W r) W
   ready : Ready q key d W N
   result : Reply N key (d.visit W none r).val 0
+  valid : d.Valid
+  names : Keys.Names key q
+  volume : d.vol ≤ q
+  budget : b ≤ q
+  vertices : h ≤ q
+  count : (d.card W).val = h
+  initial : Ready q key d W M
+  certified : WalkISA.cert q key d W r M N
+
+end DFVS.Flat.TicketSearch
+
+namespace DFVS.Flat.WalkISA
+open Cslib.WordRAM
+open Slots (Words BankAt GraphAt width)
+open Induce (Mem)
+open Indexed (Mask Code)
+open TicketSearch (Attempt Ready fee)
+open WalkCalls (ticket total)
+
+variable {V : Type} [Fintype V] [DecidableEq V] {key : V → ℕ} {q b h : ℕ}
+  {d : Indexed.Data V} {W : Mask V} {M N : Mem}
 
 set_option maxHeartbeats 800000 in
-theorem attempt (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hb : b ≤ q)
-    (hh : h ≤ q) (hs : (d.card W).val = h) (hm : Ready q key d W M) (r : Branch h b) :
+theorem physicalAttempt (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hb : b ≤ q)
+    (hh : h ≤ q) (hs : (d.card W).val = h) (hm : Ready q key d W M) (r : Branch h b) {L : List Job} (planned : Proposed d W r L) :
     ∃ N, Attempt q key d W r M N := by
   have hq : 0 < q := lt_of_lt_of_le (Nat.succ_pos _) hv
   have hqq : q ≤ q*q := Nat.le_mul_of_pos_left _ hq
   obtain ⟨B,start⟩ := WalkState.start hd hn hv hm.words hm.graph hm.forbidden
-  obtain ⟨A,go,finished⟩ := WalkRun.execute ⟨hd,hn,hv,start.words,start.graph⟩ hh hb hs
-    start.saved start.state .root (WalkCalls.ticket d W r).flow
+  obtain ⟨A,go,finished,jobs⟩ := WalkISA.execute ⟨hd,hn,hv,start.words,start.graph⟩ hh hb hs
+    start.saved start.state .root planned.1
   have saved := start.saved.frame hn.lt (finished.keep.sub le_rfl (by omega))
   obtain ⟨P,z⟩ := WalkState.finish hd hn hv finished.output.hm finished.output.hg finished.state
   have hw := saved.frame hn.lt (z.frame.keep (.inr (by omega)))
@@ -86,7 +57,16 @@ theorem attempt (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hb : 
   unfold Slots.stride at room
   obtain ⟨N,t⟩ := CheckSet.execute hd hn hv hb z.words z.graph z.result hw (by omega)
     (room.of_le (by omega))
-  refine ⟨N,⟨B,A,P,start,go,z,t⟩,⟨t.words,t.graph,hw.frame hn.lt (t.high.sub le_rfl (by omega))⟩,?_⟩
+  refine ⟨N,⟨⟨B,A,P,start,go,z,t⟩,⟨t.words,t.graph,hw.frame hn.lt (t.high.sub le_rfl (by omega))⟩,?_,hd,hn,hv,hb,hh,hs,hm,?_⟩⟩
+  swap
+  ·
+    have l := Batch.step (simple (u:=beginJob) (h:=h) (b:=b) (start_run hv hm.words start))
+    have u := Batch.step (simple (u:=endJob) (h:=h) (b:=b) (finish_run hv finished.output.hm z))
+    obtain ⟨n,f,le⟩ := (l.seq jobs).seq u
+    refine ⟨L,P,n,planned,f,t,?_⟩
+    have := end_le d
+    simp only [fee,WalkRun.charge]
+    omega
   simp only [Indexed.Data.visit,Code.val_bind]
   rw [CheckSet.agrees]
   split
@@ -94,6 +74,23 @@ theorem attempt (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hb : 
     cases eq
     exact z.result.frame hn.lt (t.low.sub le_rfl (by omega))
   · intro _ eq; cases eq
+
+end DFVS.Flat.WalkISA
+
+namespace DFVS.Flat.TicketSearch
+open Slots (Words BankAt GraphAt Reply width)
+open Induce (Mem)
+open Indexed (Mask Code)
+open RamTicket
+
+variable {V : Type} [Fintype V] [DecidableEq V] {key : V → ℕ} {q b h : ℕ}
+  {d : Indexed.Data V} {W : Mask V} {M N : Mem}
+
+theorem attempt (hd : d.Valid) (hn : Keys.Names key q) (hv : d.vol ≤ q) (hb : b ≤ q)
+    (hh : h ≤ q) (hs : (d.card W).val = h) (hm : Ready q key d W M) (r : Branch h b) :
+    ∃ N, Attempt q key d W r M N := by
+  obtain ⟨A,F⟩ := WalkISA.planned_route hd hs r
+  exact WalkISA.physicalAttempt hd hn hv hb hh hs hm r F
 
 inductive Trace (q : ℕ) (key : V → ℕ) (d : Indexed.Data V) (W : Mask V) :
     Mem → Mem → Option (Mask V) → List (Branch h b) → ℕ → Prop where

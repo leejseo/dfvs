@@ -33,19 +33,22 @@ structure Computed (w i j u v : ℕ) (M N : Mem) (x : Outer h b) : Prop where
   initial : (start M h b i j u v).data.Bounded w
   trace : ∃ s t, Runs w program (start M h b i j u v) s t ∧ s.data.mem = N ∧
     step w program s = .halt (output j (parser x).val) ∧
-    program[s.pc]? = some (.halt (if (parser x).val.isSome then 54 else 0)) ∧ t+1 ≤ cost x
+    program[s.pc]? = some (.halt (if (parser x).val.isSome then 54 else 0)) ∧ t+1 ≤ cost x ∧
+    ∀ p, (parser x).val = some p →
+      s.data.regs 13 = p.H ∧ s.data.regs 27 = levels p.H ∧ s.data.regs 25 = p.r
 
 theorem Computed.halt (tr : Computed w i j u v M N x) :
     ∃ t ≤ cost x, run w program (cost x) (start M h b i j u v) =
       some (output j (parser x).val,t) := by
-  obtain ⟨_,s,go,_,endrun,_,le⟩ := tr.trace
+  obtain ⟨_,s,go,_,endrun,_,le,_⟩ := tr.trace
   exact ⟨s+1,le,run_mono (Executes.of_runs go (Executes.halt endrun)).run_eq le⟩
 
 theorem fail (tr : ProfileParse.Parsed w i u v M N x) (hj : Fits w j)
     (bad : (parser x).val = none) : Computed w i j u v M N x := by
   refine ⟨tr.words,bounded tr hj,?_⟩
   rw [cost,bad]
-  exact reject tr j bad
+  obtain ⟨s,n,go,mem,stop,pc,le⟩ := reject tr j bad
+  exact ⟨s,n,go,mem,stop,pc,le,by simp⟩
 
 theorem prefixRun (tr : ProfileParse.Parsed w i u v M P x) (hit : (parser x).val = some p)
     (score : ProfileScore.Selected w u P p) (j : ℕ) :
@@ -98,7 +101,12 @@ theorem accept (tr : ProfileParse.Parsed w i u v M P x) (hit : (parser x).val = 
   rw [hreg] at endpc
   refine ⟨fill.words,bounded tr hj,?_⟩
   simp only [cost,hit]
-  exact ⟨_,t+1+32+k,walk,ms,halt,endpc,by change t+1+32+k+1 ≤ ProfileParse.cost h b + (48+ProfileScore.cost p.H+FuseStep.cost p); omega⟩
+  refine ⟨_,t+1+32+k,walk,ms,halt,endpc,?_,?_⟩
+  · change t+1+32+k+1 ≤ ProfileParse.cost h b + (48+ProfileScore.cost p.H+FuseStep.cost p)
+    omega
+  intro p' e
+  cases e
+  exact ⟨args 4,args 5,args 6⟩
 
 def Post (w i j u v : ℕ) (M N : Mem) (x : Outer h b) : Prop :=
   ∃ P, ProfileParse.Parsed w i u v M P x ∧

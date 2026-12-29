@@ -1,0 +1,201 @@
+\subsection{The graph operations of a ticket}\label{sec:walkisagraph}
+
+We now implement the requests of Section~\ref{sec:walkcalls}
+by fixed instruction segments. First we specify the register
+arguments of each segment and prove that consecutive calls use
+the same graph memory. Later we show how the caller obtains these
+arguments from the ticket.
+
+\leandef{Flat.WalkISA.Kind.block,Flat.WalkISA.Job,Flat.WalkISA.Input}
+An operation consists of a kind and four natural numbers,
+called depth, size, rank and argument. Unused fields are zero.
+The kind specifies one of thirteen fixed segments on 108 registers.
+Registers 94 through 98 contain the graph header
+$(q,n,m,w_0,2\cdot 2^{w_0})$, where $n,m$ are the numbers of
+vertices and arcs and $w_0=2\lfloor\log_2 q\rfloor+8$.
+Registers 99 and 100 contain $h$ and $b$. Registers 101 through
+104 contain the four fields, and 107 contains zero. The proof
+of \lean{Flat.WalkISA.Kind.good} checks every segment for the
+absence of random instructions and width tests.
+
+\leandef{Flat.WalkISA.Acts,Flat.WalkISA.Steps,Flat.WalkISA.Batch}
+The assertion that an operation takes $M$ to $N$ with charge
+$c$ quantifies over every width at least
+\[
+  \max\{w_0+2,4(h+b+1)+3\}
+\]
+and every bounded entry state with memory $M$ and the indicated
+registers. There must be a run to the end of its segment with
+memory $N$ in $t$ instructions, with $t+1\le c$. The extra unit
+pays for a return when linking the segment. For a list of
+operations we concatenate such assertions at a common memory
+and add their charges. The empty list leaves memory unchanged
+at charge zero. A batch bound permits any total charge up to
+the stated amount. The individual runs may change scratch
+registers. Preservation of the graph header and parameters
+inside a compound operation is specified separately by
+\lean{Flat.WalkISA.Run} and \lean{Flat.WalkISA.On}.
+
+\begin{lemma}[Mask operations]
+\leanstatement{Flat.WalkISA.start_run,Flat.WalkISA.update,Flat.WalkISA.finish_run}
+The initial operation establishes $(C,U)=(\varnothing,W)$.
+With $C,U,L$ in their banks and a cut $Z$ at zero, the update
+establishes $(C\cup Z,U\setminus L)$. The final operation
+copies $C$ to zero. Put
+\[
+ \begin{aligned}
+  T &=24+2(18n+19),\\
+  E &=24+2\bigl(10+9+2(6n+2)\bigr),\\
+  G_g&=24+2\bigl(34+2(6n+2+\operatorname{cost}(g,d))\bigr),
+ \end{aligned}
+\]
+where $\operatorname{cost}(g,d)$ is the cost of the mask gate
+$g$ before linking. The three segments take respectively
+$E+T$, $G_{\cup}+G_{\setminus}+2T$ and $T$ instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.start_run,Flat.WalkISA.update,Flat.WalkISA.finish_run}
+A call of the 48-register worker taking $t$ instructions
+costs $24+2t$ here and preserves registers 94 through 104
+(\lean{Flat.WalkISA.employ}). For a copy we use the scatter
+routine on the diagonal of the graph. The initial clear
+visits that diagonal and writes zero into the bank at $20q$.
+The copy from $14q$ to $21q$ initializes $U$. The copy from
+$20q$ to zero will deliver the final proposal.
+
+For a binary gate, first clear the destination on all vertex
+keys. We retain the runs of both this clear and the gate itself
+in \lean{Flat.WalkISA.Applied}. Both write only to the destination,
+so the second call still sees the two original masks and the graph.
+In the update, compute the union of the masks at $20q$ and zero
+into the workspace at $43q^2$. Then compute the difference of
+the masks at $21q$ and $22q$ into the next bank at $43q^2+q$.
+These disjoint destinations leave both input pairs intact
+until their last use. Copy the results to $20q$ and $21q$.
+The three time formulas follow from the clear, gate and copy
+runs by addition.
+\end{proof}
+
+\leandef{Flat.WalkISA.Source,Flat.WalkISA.reading,Flat.WalkISA.paint}
+At level $i$ the source of the block $L=P(a)$ is either the
+constant family $P(a)=W$ at the root or a table at
+$\sigma_i=24q+iq$. For a table we require, for each
+$1\le a\le q$, that the word at $\sigma_i+\operatorname{key}(v)$
+equal $a$ precisely when $v\in P(a)$. Reading a block copies
+$W$ or scans the table in diagonal order. Both variants write
+$L$ at $22q$, with charge at most $64+36n$
+(\lean{Flat.WalkISA.get}).
+
+\begin{lemma}[Selecting and coloring a block]
+\leanstatement{Flat.WalkISA.choose,Flat.WalkISA.prepare,Flat.WalkISA.price}
+Let a split at level $i+1$ have start $a$, width $s$ and
+budget $D$. Suppose $h=|W|$, $h,b\le q$, and the graph and
+masks are present as in Section~\ref{sec:walkcalls}. The
+operations for this split read its block and produce the
+indexed child table at $\sigma_i$. They preserve $W,C,U$
+and all higher tables. Their total charge is at most
+$200$ times the split price of \lean{Flat.WalkCalls.Node.price}.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.WalkISA.choose,Flat.WalkISA.prepare,Flat.WalkISA.price}
+Starting from $W$, perform the first $i$ nested subset
+selections. For step zero read the source at $14q$ and
+for every subsequent step read it at $7q$. The program
+copies the source to zero, extracts its list of keys and
+initializes the two subset banks before starting the counter.
+Thus the next result can replace its source at $7q$.
+A selection of prescribed size with counter cost $c$ takes
+at most $198+4c$ instructions (\lean{Flat.WalkISA.thin_run}).
+Each result has size at most $h$. Induction on the chain
+therefore gives a charge at most $200F_i$, where $F_i$ is
+\lean{Flat.ThinNest.cost} at depth $i$
+(\lean{Flat.WalkISA.shrink}). In this induction each extension
+adds at least $2+c$ to $F_i$, which covers the extra unit
+in the operation charge.
+
+Intersect the resulting mask with $U$ and copy the
+intersection to $23q$, at charge $G_{\cap}+T+1$.
+For $i=0$ this uses $W$ directly. If $a=1$, copy the intersection
+to zero. Otherwise call the resident selector with the
+four masks $W,C,L$ and the intersection, using $D,s$ and
+the split rank $j$. Write $Q$ for its gate pool charge,
+taking $Q=0$ when $a=1$. The two alternatives are covered by
+$T+1+300+86Q$ (\lean{Flat.WalkISA.gate_fee}).
+For the width check, $j+1$ fits in $4(h+b+1)$ bits by the
+ticket bound. Whenever the selector enters the enumeration
+it has checked $D+s\le h+b$. Its counter therefore fits by
+\lean{Flat.WalkISA.digits}, which also applies to each nested
+choice. This argument uses the guard before enumeration.
+
+Send each label $f(j)$, $0\le j<s$, to the address $q+j$.
+The store uses $\min(q,f(j))$ and costs at most four instructions,
+giving a total charge at most $5s$ (\lean{Flat.WalkISA.feedAll}).
+In the reverse diagonal scan the $j$th selected vertex receives
+$a+\min(q,f(j))$ if $j<s$. All other vertices receive zero.
+Since $a\ge1$, clipping cannot change an equality test against
+a label in $[1,q]$ (\lean{Flat.Shade.equal}). The scan consequently
+represents the indexed coloring. Its charge is at most $29+32n$.
+The writes to the digit array and to $\sigma_i$ avoid the state
+and the higher tables.
+
+Adding the estimates, including the block read, gives
+\[
+\begin{aligned}
+ &64+36n+200F_i+G_{\cap}+T+1\\
+ &\qquad{}+T+1+300+86Q+5s+29+32n .
+\end{aligned}
+\]
+Substitution of the copy and gate costs and $s\le h\le n$
+bounds this by $200$ times the split price.
+\end{proof}
+
+\leandef{Flat.WalkISA.Route}
+A route pairs the ordered requests with their lists of
+operations and records the source of each block. A cut
+contributes a read and a cut with its update. A split
+contributes a read, the nested choices, intersection and
+selection just described, then the label stores and the color
+scan. Its child requests use the new table. Concatenation
+retains the same parent source. Induction on the traversal
+relation supplies a route (\lean{Flat.WalkISA.route}).
+
+\begin{proposition}[Executing the graph operations]
+\leanstatement{Flat.WalkISA.execute}
+Suppose a route at level $i$ takes state $x$ to state $y$
+with request list $R$ and operation list $A$. Assume a valid
+keyed graph of volume at most $q$, graph memory bounded at
+width $w_0$, the initial state and source at their prescribed
+addresses, $W$ at $14q$, $h=|W|$ and $h,b\le q$.
+There is a common final memory for the graph trace and the
+operations in $A$. It represents $y$, retains the graph and
+preserves $[14q,20q)$ and $[\sigma_i,42q^2)$.
+The charge of $A$ is at most
+\[
+  200\sum_{u\in R}\operatorname{price}(d,u),
+\]
+where the sum uses \lean{Flat.WalkRun.price} with multiplicity.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.WalkISA.execute}
+Induct on the route, allowing the starting memory to vary.
+The empty route has cost zero. For a cut, the read supplies
+$L$ while preserving $W,C,U$. Apply the linked cut program
+and the update of the first lemma. If $Q'$ is the cut charge
+of \lean{Flat.CutLoad.charge}, the combined operation after
+the read has charge at most
+$86Q'+G_{\cup}+G_{\setminus}+2T$
+(\lean{Flat.WalkISA.remove}). In particular the cut uses
+the actual memory on which the update starts.
+The inequality \lean{Flat.WalkISA.retire_price} pays for
+the read and the update from $200$ times the corresponding
+terms of the cut price.
+
+For a split, the preceding lemma supplies the table at
+$\sigma_i$ for its children when the current level is $i+1$.
+Apply induction to the children with this table as their
+source. The preserved higher banks begin at $\sigma_{i+1}$
+for the entire split. The child and parent charges add.
+For a concatenation the first part preserves the source
+for the second, including the table in the nonroot case.
+Apply induction a second time and add the two sums.
+\end{proof}

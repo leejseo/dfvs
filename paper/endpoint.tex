@@ -1,0 +1,65 @@
+\subsection{The fixed program for vertex deletion}\label{sec:endpoint}
+
+\leandef{Flat.EndPoint.program,Flat.EndAssembly.code}
+The restoration segment of Section~\ref{sec:backframe} calls
+the ticket enumerator at offset 710. Each proposal is tested
+by the program of Section~\ref{sec:walksweep}.
+The input and output follow \lean{Flat.EndSpec.Exact}.
+
+\begin{theorem}[First halt of the standard word-RAM]\label{thm:endpoint}
+\leanstatement{Flat.EndPoint.dfvs,Flat.EndPoint.fixed,Flat.EndPoint.size}
+For every list of $m$ arcs on $n$ vertices and every budget $k$,
+put $q=n+m+1$. The program uses 100531 standard instructions,
+345 registers and $w$ bits per word. Its first halt occurs at
+position 8910 after $t$ instructions, where
+\[
+ w=\max\{2\lfloor\log_2 q\rfloor+12,\;8\min(k,n)+13\},
+ \qquad t\le2^{k\logstar k+303(k+1)}q.
+\]
+Register 337 is zero
+exactly when every feedback vertex set has size greater than
+$k$. Otherwise it is one and the $n$ words starting at $7q$
+form the characteristic vector of a minimum feedback vertex set.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.EndPoint.dfvs,Flat.EndPoint.fixed,Flat.EndPoint.size}
+Apply Section~\ref{sec:recattach} with
+\lean{Flat.Back.restore} and \lean{Flat.EndPoint.worker}.
+The latter uses \lean{Flat.EndPoint.internal} for each internal
+visit. The first halt and output assertions follow from
+\lean{Flat.EndPoint.solver} and \lean{Flat.EndSpec.exact_bits}.
+The time bound before rounding is
+$(2123(667112+128)+2)\,2^{k\logstar k+272(k+1)}q$.
+The leading factor is $1416550522<2^{31}$. Absorb it into
+the exponent by $31\le31(k+1)$
+(\lean{Flat.EndAssembly.time}, \lean{Flat.EndAssembly.solver}).
+The width follows by substituting $K=2\min(k,n)+1$
+in the common width (\lean{Flat.EndPoint.width}).
+The program contains neither a width read nor a random
+instruction (\lean{Flat.EndAssembly.fixed}).
+
+For the instruction count, the restoration segment has 871
+positions and the proposal segment has 88300. In the latter,
+a call to a graph segment of size $s$ occupies
+$94+12+2(s+1)+2$ positions, including the return.
+The selector occupies 13764 positions before the final halt
+(\lean{Flat.EndPoint.call_size}, \lean{Flat.EndPoint.selector_size}).
+Adding the sequence, loop and branch lengths gives
+$10489+2\cdot871+88300=100531$ by
+\lean{Flat.EndAssembly.size}.
+\end{proof}
+
+\begin{corollary}[Other word widths and nonempty inputs]
+\leanstatement{Flat.EndPoint.widen,Flat.EndPoint.nonempty}
+Any larger word width gives the same execution. For $n+m>0$
+the first halt occurs within
+$2^{k\logstar k+304(k+1)}(n+m)$ instructions.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.EndPoint.widen,Flat.EndPoint.nonempty}
+Since the program never reads the word width, every successful
+step at the chosen width is identical at a larger width.
+The same final instruction halts and the same memory gives
+the answer. The run to the halt excludes every earlier halt.
+For the second claim use $n+m+1\le2(n+m)$.
+\end{proof}

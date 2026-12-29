@@ -58,8 +58,9 @@ theorem prepare (tr : Prepared w i M N x) (j k : ℕ) (z : Reg 76) (r : Reg 7) :
     ∃ y t, t ≤ 77+ProfileCopy.cost x ∧
       Runs w quiet (outside (saved h b i) z r (home M i j k 0))
         (active (frame h b i j k) y r N (onExit x)) t ∧
-      (∀ p, (parser x).val = some p → y 74 = data i h+(TicketSupply.supply p).val.length) := by
-  obtain ⟨s,t,go,mem,done,pc,le⟩ := tr.trace
+      (∀ p, (parser x).val = some p → y 74 = data i h+(TicketSupply.supply p).val.length ∧
+        y 13 = p.H ∧ y 27 = levels p.H ∧ y 25 = p.r) := by
+  obtain ⟨s,t,go,mem,done,pc,le,live⟩ := tr.trace
   let a := frame h b i j k
   let emb := comp (right 76 a) (left 90 r)
   have start := begin_run M h b i j k z r tr.initial
@@ -76,7 +77,7 @@ theorem prepare (tr : Prepared w i M N x) (j k : ℕ) (z : Reg 76) (r : Reg 7) :
   rw [hit] at done pc
   have stop : ProfileCopy.program[s.pc]? = some (.halt 74) := pc
   rw [step_halt stop] at done
-  exact Outcome.halt.inj done
+  exact ⟨Outcome.halt.inj done,live p hit⟩
 
 theorem open_counter (M : Mem) (h b i j k n : ℕ) (z : Reg 76) (r : Reg 7)
     (he : z 74 = data i h+n)

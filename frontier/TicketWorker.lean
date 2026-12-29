@@ -15,6 +15,15 @@ variable {w h b i d e δ t : ℕ} {s z : State 7}
 def Held (i : ℕ) (M : Mem) (x : Outer h b) :=
   Block.HoldsList (i+2) ((outerDigits h b).encode x) M
 
+/-- The accepted profile remains available throughout the inner enumeration. -/
+structure Record (i : ℕ) (a : Data R) (p : Profile h b) : Prop where
+  height : a.regs 27 = p.H
+  levels_eq : a.regs 41 = levels p.H
+  offset : a.regs 39 = p.r
+  first : a.regs 11 = top i h
+  second : a.regs 12 = top i h+h
+  rows : ProfileParse.Rows a.mem (top i h) (top i h+h) p
+
 /-- All other segments execute with the worker position disabled. -/
 inductive Walk (w i : ℕ) (h b : ℕ) :
     State R → State R → List (Branch h b) → ℕ → Prop where
@@ -22,7 +31,7 @@ inductive Walk (w i : ℕ) (h b : ℕ) :
   | call {s t : State R} {x : Outer h b} {p : Profile h b} {u : p.Ticket}
       (pc : s.pc = worker) (digits : Held i s.data.mem x) (hit : (parser x).val = some p)
       (row : Block.HoldsList (TicketLoop.data i h) ((TicketDigits.layout p).encode u) s.data.mem)
-      (go : Next w program s t) :
+      (record : Record i s.data p) (go : Next w program s t) :
       Walk w i h b s t [⟨p,u⟩] 1
   | seq {s t u : State R} {A B : List (Branch h b)} {n k : ℕ}
       (a : Walk w i h b s t A n) (c : Walk w i h b t u B k) :
@@ -37,7 +46,7 @@ theorem Walk.runs {s t : State R} {A : List (Branch h b)} {n : ℕ}
     (tr : Walk w i h b s t A n) : Runs w program s t n := by
   induction tr with
   | pass go => exact resume go
-  | call _ _ _ _ go => exact .single go
+  | call _ _ _ _ _ go => exact .single go
   | seq _ _ ih it => exact ih.trans it
 
 theorem keep (a : Held i M x) (lo : TicketLoop.data i h ≤ d) (y : ℕ) :
@@ -48,24 +57,36 @@ theorem keep (a : Held i M x) (lo : TicketLoop.data i h ≤ d) (y : ℕ) :
   unfold TicketLoop.data at lo
   exact Function.update_of_ne (by omega) _ _
 
+theorem rowKeep (r : ProfileParse.Rows M (top i h) (top i h+h) p) (lt : d < top i h) (y : ℕ) :
+    ProfileParse.Rows (Function.update M d y) (top i h) (top i h+h) p := by
+  constructor
+  · intro k lo hi
+    rw [Function.update_of_ne (by omega),r.width _ lo hi]
+  intro k lo hi
+  rw [Function.update_of_ne (by omega),r.size _ lo hi]
+
 theorem inner_walk (a : Reg 90) (hit : (parser x).val = some p)
     (tr : Mixed.Trace w (TicketLoop.data i h) e δ (TicketDigits.layout p).encode
-      (fun M N _ => N = M) s z L t) (hx : Held i s.data.mem x) :
-    Held i z.data.mem x ∧ Walk w i h b (inside a s) (inside a z)
+      (fun M N _ => N = M) s z L t) (hx : Held i s.data.mem x)
+    (r : ProfileParse.Rows s.data.mem (top i h) (top i h+h) p)
+    (limit : e ≤ top i h) (height : a 27 = p.H) (lev : a 41 = levels p.H)
+    (off : a 39 = p.r) (first : a 11 = top i h) (second : a 12 = top i h+h) :
+    Held i z.data.mem x ∧ ProfileParse.Rows z.data.mem (top i h) (top i h+h) p ∧
+      Walk w i h b (inside a s) (inside a z)
       (L.map (fun u => (⟨p,u⟩ : Branch h b))) t := by
   induction tr with
   | visit _ row same _ go =>
     subst_vars
-    exact ⟨hx,.call rfl hx hit row (visit a rfl go)⟩
-  | dec lo _ go =>
-    exact ⟨keep hx lo _,.pass (inner_run a rfl go (.inl le_rfl))⟩
+    exact ⟨hx,r,.call rfl hx hit row ⟨height,lev,off,first,second,r⟩ (visit a rfl go)⟩
+  | dec lo hi go =>
+    exact ⟨keep hx lo _,rowKeep r (hi.trans_le limit) _,.pass (inner_run a rfl go (.inl le_rfl))⟩
   | roll lo hi go =>
-    exact ⟨keep hx lo _,.pass (inner_run a rfl go (.inr ⟨rfl,hi.ne⟩))⟩
+    exact ⟨keep hx lo _,rowKeep r (hi.trans_le limit) _,.pass (inner_run a rfl go (.inr ⟨rfl,hi.ne⟩))⟩
   | seq _ _ a b =>
-    obtain ⟨hold,go⟩ := a hx
-    obtain ⟨last,tr⟩ := b hold
+    obtain ⟨hold,mid,go⟩ := a hx r
+    obtain ⟨last,rows,tr⟩ := b hold mid
     rw [List.map_append]
-    exact ⟨last,go.seq tr⟩
+    exact ⟨last,rows,go.seq tr⟩
 
 inductive Stage (w i : ℕ) : Mem → Mem → Outer h b → Prop where
   | skip {M N : Mem} {x : Outer h b}
@@ -73,6 +94,7 @@ inductive Stage (w i : ℕ) : Mem → Mem → Outer h b → Prop where
   | visit {M P N : Mem} {x : Outer h b} {p : Profile h b}
       (hit : (parser x).val = some p) (run : Prepared w i M P x)
       (held : Held i P x)
+      (rows : ProfileParse.Rows P (top i h) (top i h+h) p)
       (tr : let d := TicketLoop.data i h
             let K := (TicketSupply.supply p).val
             let e := d+K.length
@@ -124,6 +146,14 @@ theorem stage (hw : wordBits h b ≤ w) (hf : Fits w (ParsedLoop.limit i h b+1))
       have he : ((outerDigits h b).encode x).length = 2 := rfl
       exact (copy.written.away j (.inl (by omega))).trans
         ((wr.away j (.inl (by omega))).trans (parse.frame j (.inl (by omega))))
-    exact .visit hit run held ⟨y,init,trace⟩
+    have same (l : ℕ) (hl : top i h ≤ l) : Q l = P l :=
+      (copy.written.away _ (.inr (by omega))).trans (wr.away _ (.inr (by omega)))
+    have rows : ProfileParse.Rows Q (top i h) (top i h+h) p := by
+      constructor
+      · intro a lo hi
+        exact (same _ (by omega)).trans ((parse.rows hit).width a lo hi)
+      intro a lo hi
+      exact (same _ (by omega)).trans ((parse.rows hit).size a lo hi)
+    exact .visit hit run held rows ⟨y,init,trace⟩
 
 end DFVS.Flat.TicketCore
