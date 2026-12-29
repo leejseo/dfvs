@@ -1,0 +1,86 @@
+\subsection{Vertex keys throughout the recursion}\label{sec:keys}
+
+\leandef{Flat.Keys.key,Flat.Keys.Records}
+Fix distinct root keys $a(v)$ in $[0,R)$. In a descendant, the
+current list can be much shorter than the range of its keys.
+We show that the two restrictions of Section~\ref{sec:induce} can
+use the same key range and word width at every split. Write
+$M_0=n_0+m_0+1$ for the root volume and $L_0=2(M_0-1)$ for the
+length of the root arrays in words.
+
+Let $s$ be the stack of the recursive controller and $a_s$ the key
+function on the current vertex type. On the empty stack use $a$.
+For a left frame above $s$, a vertex of the current graph is a
+parent vertex $u$ with a proof that $u\in A$. Its key is $a_s(u)$.
+For a right frame the rule is the same with $B$ in place of $A$
+(\lean{Flat.Keys.left}, \lean{Flat.Keys.right}). This recursive
+definition specifies the word already present in a record. The
+restriction program copies the word directly.
+
+\begin{lemma}[Inherited keys]\label{lem:inherited-keys}
+\leanstatement{Flat.Keys.inherited,Flat.Keys.reachable,Flat.Keys.numbered}
+At every control boundary the current keys are distinct and below
+$R$. The same holds for every suspended parent and pending right
+child. Each of these graphs has volume at most $M_0$ and its two
+arrays together have length at most $L_0$. For a root on
+$\{0,\ldots,n_0-1\}$ one may take $a(v)=v$ and $R=n_0$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Keys.inherited,Flat.Keys.reachable,Flat.Keys.numbered}
+Forgetting a membership proof is injective. Induction on the stack
+therefore preserves injectivity and the range bound. At a return
+the same keys index the answer mask. Every word in the vertex and
+arc arrays is one of these keys. The volume invariant
+\lean{Indexed.RecControl.fits} applies to the active graph, each
+parent and each saved right graph. A graph of volume $M$ occupies
+$2(M-1)$ words, which gives the length bound
+(\lean{Flat.Keys.records}).
+
+A left frame also preserves the identity of the pending right
+graph. The fork places the graph induced on $B$ in this frame.
+Steps in the left subtree preserve it, and the switch to the right
+child consumes it. Induction on the transitions gives this
+property for every pending sibling (\lean{Flat.Keys.saved}).
+The left answer placed in the replacement frame has no effect on
+the right child's keys.
+\end{proof}
+
+\begin{proposition}[Restriction at a reachable fork]
+\leanstatement{Flat.Keys.fork_arrays,Flat.Keys.run_children,Flat.Keys.numbered_width}
+At a successful split, suppose memory holds the two masks at bases
+$0$ and $R$ under the inherited keys and the current graph arrays
+at $2R$. The two restriction calls write exactly the arrays of the
+two child tasks of the controller, consecutively after the parent.
+They preserve all other cells. One width for all such calls is
+\[
+           w=\lfloor\log_2(2R+3L_0+1)\rfloor+1.
+\]
+For the original vertex numbers this is at most
+$\lfloor\log_2 M_0\rfloor+4$.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Keys.fork_arrays,Flat.Keys.run_children,Flat.Keys.numbered_width}
+The child task carries a certificate of validity. Erasing it gives
+exactly the lists produced by the indexed restriction routine
+(\lean{Flat.Keys.child_data}). Under the inherited keys, the vertex
+records are the parent's diagonal records filtered by the mask,
+and the arc records are the parent's ordered pairs filtered at
+both endpoints, in each case in the original list order
+(\lean{Flat.Keys.child_records}). Thus the first output agrees
+with the task entered above the left frame. The second agrees with
+the task entered above the right frame for every possible left
+answer, including failure.
+
+Let $L$ be the length of the current arrays. By
+Lemma~\ref{lem:inherited-keys}, $L\le L_0$. The input and both
+outputs, including the final cursor, require addresses at most
+$2R+3L\le 2R+3L_0$. The two-call result of
+Section~\ref{sec:induce} now applies with the stated width.
+It gives both instruction runs and preservation outside the
+concatenated output (\lean{Flat.Keys.Output}). For $R=n_0$ we have
+$2R+3L_0+1\le 8M_0$, proving the width estimate.
+\end{proof}
+
+This bound concerns the workspace of a pair of restriction calls.
+It assumes that the current parent arrays and marks are in the
+specified positions on entry.

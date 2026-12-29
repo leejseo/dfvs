@@ -13,10 +13,10 @@ open Finset
 
 variable {V : Type} [Fintype V] (d : Data V) (A : Mask V)
 
-private def keepVertex (v : V) : Option ↥(read A) :=
+def keepVertex (v : V) : Option ↥(read A) :=
   if h : A v then some ⟨v,(mem_read A v).mpr h⟩ else none
 
-private def keepArc (a : V × V) : Option (↥(read A) × ↥(read A)) :=
+def keepArc (a : V × V) : Option (↥(read A) × ↥(read A)) :=
   if h : A a.1 = true ∧ A a.2 = true then
     some (⟨a.1,(mem_read A _).mpr h.1⟩,⟨a.2,(mem_read A _).mpr h.2⟩)
   else none

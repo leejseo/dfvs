@@ -1,0 +1,100 @@
+\subsection{Lifting the child answers at the join}\label{sec:merge}
+
+At the second port of Section~\ref{sec:reccontrol}, a failed child
+forces failure of the join. If both children succeed, let $x$ and $y$
+be their answer masks, defined on $A$ and $B$, respectively. Write
+$\widehat x$ and $\widehat y$ for their extensions by zero to the
+parent vertices. The input to the restoration routine is the mask
+\[
+                    W=S\cup\widehat x\cup\widehat y .
+\]
+We implement the failure tests and the construction of all three
+parent masks. Restoration itself retains its indexed implementation.
+
+\leandef{Flat.Merge.entry,Flat.Merge.program,Flat.Merge.W}
+Use the inherited keys from Section~\ref{sec:induce}. Each key lies
+in $[0,R)$. Reserve eight banks of $R$ words each, with the following
+contents.
+\[
+\begin{array}{c|cccccccc}
+ \text{base}&0&R&2R&3R&4R&5R&6R&7R\\ \hline
+ \text{mask}&A&B&S&x&y&\widehat x&\widehat y&W
+\end{array}
+\]
+The parent records start at an address $i\ge 8R$. The first five
+banks contain inputs. At a key absent from the corresponding graph
+the word can be arbitrary. In particular, the caller need not zero
+the unused positions of the child answers. The last three banks
+are output space and require no initialization. The caller supplies
+the bank offsets, two success bits and the limits of the parent
+vertex array in registers.
+
+\begin{lemma}[One pass over the parent vertices]
+\leanstatement{Flat.Merge.merge,Flat.Merge.rejected,Flat.Merge.fixed}
+The program has 28 instructions and 18 registers. On failure of
+either child it returns zero within three instructions without
+accessing memory. Otherwise, on a valid parent with $n$ vertices, it
+writes $\widehat x,\widehat y,W$ and returns one within $24n+4$
+instructions. Only the three output cells at each parent key can
+change. The count includes the halt.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Merge.merge,Flat.Merge.rejected,Flat.Merge.fixed}
+Instructions 0 and 1 branch to the zero halt on a missing answer.
+When both tests pass, register 4 points to the next vertex record
+and register 5 holds $i+2n$. Each iteration compares these
+registers, loads the first word of the diagonal pair and advances
+the cursor twice. Let $a$ be the loaded key.
+
+The program reads $A$ at address $a$. A zero leaves the left
+answer register at zero. A one causes a load at $a+3R$ into the
+same register. The right test uses addresses $a+R$ and $a+4R$.
+These operations take at most four and five instructions,
+respectively (\lean{Flat.Merge.left}, \lean{Flat.Merge.right}).
+They give exactly the bits specified by \lean{Indexed.Data.promote},
+since on a valid parent \lean{Indexed.Data.materialize} writes the
+given function at every vertex (\lean{Flat.Merge.lookup}).
+
+The final eleven instructions of the iteration load $S$ at $a+2R$,
+store both promoted bits, take their bitwise union with the
+separator bit, store the result and jump to the loop test
+(\lean{Flat.Merge.store}). Bitwise or agrees with Boolean union
+on zero and one. Thus an iteration costs at most $4+4+5+11=24$
+instructions. The outputs lie below the records and above all
+inputs. Distinct parent vertices have distinct keys. Induction
+over the remaining vertex records therefore preserves every
+earlier result and leaves all other cells untouched
+(\lean{Flat.Merge.scan}). The two entry tests, final loop test
+and halt account for four more instructions.
+\end{proof}
+
+\begin{proposition}[Join charge and word size]
+\leanstatement{Flat.Merge.join_eq,Flat.Merge.failure,Flat.Merge.charge_le}
+For two successes let $T$ be the indexed cost of restoration on
+$W$. Charge $24n+4+T$ for the join, or three on failure. The result
+agrees with the indexed join and the charge is at most four times
+its cost. With $L$ words in the parent records and $i=8R$, both
+child restrictions and the merge can use width
+\[
+                   \lfloor\log_2(8R+3L+1)\rfloor+1 .
+\]
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Merge.join_eq,Flat.Merge.failure,Flat.Merge.charge_le}
+The indexed failure branch returns no answer in one step. In the
+success branch the indexed computation performs three traversals,
+each charged $2n+1$, and pays one more step for each continuation.
+The argument to restoration is exactly the materialized $W$ of
+the preceding lemma. Hence the indexed result is the result of
+this same restoration call, with total charge $6n+6+T$. Now
+$24n+4+T\le4(6n+6+T)$.
+
+The two child arrays together occupy at most $2L$ words beyond
+the parent. Even the address just after this space fits in the
+stated width (\lean{Flat.Merge.room}). All bank offsets and vertex
+cursors lie within this bound. Starting with bounded memory, each
+successful instruction preserves the word bound
+(\lean{Flat.Merge.bounded}). The merge time bound depends on $n$ alone,
+even when the current keys occupy only a small part of the root
+key space.
+\end{proof}

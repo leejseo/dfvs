@@ -28,10 +28,13 @@ SECTIONS = [
     ("19", "arrays", "RamArrayStack RamBuckets RamCertificate RamPacked"),
     ("20", "limbs", "RamLimb"),
     ("21", "flat", "Frontier Stack"),
+    ("22", "recursion", "RamRecBase RamRecSafe RamRecStorage RamRecTrace RamRecDriver RamRec Control InitControl Induce Keys Merge Store Ports"),
+    ("23", "search", "RamRelax Search Boot Trial Branch DFS Solve Guarantees"),
 ]
-EXTRA = {"Frontier", "Stack"}
+EXTRA = {p.stem for p in (ROOT / "frontier").glob("*.lean")
+         if p.stem != "Audit" and not p.stem.endswith("Tests")}
 sections = {m: (num, sec) for num, sec, ms in SECTIONS for m in ms.split()}
-if set(sections) - EXTRA != {p.stem for p in (ROOT / "DFVS").glob("*.lean")}:
+if set(sections) != EXTRA | {p.stem for p in (ROOT / "DFVS").glob("*.lean")}:
     raise SystemExit("Update the module concordance in paper/index.py")
 
 

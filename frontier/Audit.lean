@@ -1,5 +1,8 @@
 import Frontier
 import Stack
+import Control
+import Guarantees
+import Ports
 import Lean
 
 /-! Check the local proofs and the dependency slice used to define the machine. -/
@@ -11,14 +14,16 @@ run_cmd liftCoreM do
   let mut modules : Nat := 0
   let mut checked : Nat := 0
   for mod in header.moduleNames, data in header.moduleData do
-    if [`Cslib, `CslibFrontier, `Frontier, `Stack].any (·.isPrefixOf mod) then
+    if [`Cslib, `CslibFrontier].any (·.isPrefixOf mod) ||
+        [`Frontier, `Stack, `Control, `Induce, `InitControl, `Keys, `Merge, `Store, `Ports,
+           `Search, `Boot, `Trial, `Branch, `DFS, `Solve, `Guarantees].contains mod then
       modules := modules + 1
       for name in data.constNames do
         for ax in ← collectAxioms name do
           unless permitted.contains ax do
             throwError "Unexpected axiom {ax} in {name}"
         checked := checked + 1
-  unless modules == 14 do throwError "Unexpected module count {modules}"
+  unless modules == 28 do throwError "Unexpected module count {modules}"
   logInfo m!"Checked {checked} declarations in {modules} modules"
 
 #check DFVS.Flat.verify
@@ -33,3 +38,32 @@ run_cmd liftCoreM do
 #print axioms DFVS.Flat.Stack.arrays
 #print axioms DFVS.Flat.Stack.packed
 #print axioms DFVS.Flat.capped_solver
+
+#check DFVS.Flat.Control.clipped_spec
+#print axioms DFVS.Flat.Control.clipped_spec
+#print axioms DFVS.Flat.Control.Journey.boundary
+#check DFVS.Flat.Search.solve_spec
+#print axioms DFVS.Flat.Search.solve_spec
+#print axioms DFVS.Flat.Search.first_halt
+#print axioms DFVS.Flat.Search.read_halt
+#print axioms DFVS.Flat.Search.halt_table
+#print axioms DFVS.Flat.Search.bounded
+#print axioms DFVS.Flat.Search.agrees
+#print axioms DFVS.Flat.Search.binomial
+#print axioms DFVS.Flat.Search.within_deadline
+#print axioms DFVS.Flat.Induce.produce
+#print axioms DFVS.Flat.Induce.Produces.halt
+#print axioms DFVS.Flat.Induce.packed_children
+#print axioms DFVS.Flat.Induce.indexed_time
+#print axioms DFVS.Flat.Induce.bounded
+#print axioms DFVS.Flat.InitControl.run
+#print axioms DFVS.Flat.InitControl.spec
+#print axioms DFVS.Flat.InitControl.empty_graph
+#print axioms DFVS.Flat.Keys.reachable
+#print axioms DFVS.Flat.Keys.run_numbered
+#print axioms DFVS.Flat.Merge.merge
+#print axioms DFVS.Flat.Merge.failure
+#print axioms DFVS.Flat.Merge.charge_le
+#print axioms DFVS.Flat.Store.realizes
+#print axioms DFVS.Flat.Ports.all_entries
+#print axioms DFVS.Flat.Ports.clipped

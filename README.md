@@ -1,6 +1,6 @@
 # Directed feedback sets in Lean 4
 
-[Manuscript (PDF)](output/pdf/DFVS.pdf) · [Executable solver](DFVS/RamPacked.lean) · [Word-RAM verifier](frontier/Frontier.lean) · [Lean statements](DFVS/Main.lean) · [Declaration index](paper/DECLARATIONS.md) · [Verification record](verification.txt)
+[Manuscript (PDF)](output/pdf/DFVS.pdf) · [Indexed solver](DFVS/RamPacked.lean) · [Word-RAM search](frontier/Solve.lean) · [Verifier](frontier/Frontier.lean) · [Lean statements](DFVS/Main.lean) · [Declaration index](paper/DECLARATIONS.md) · [Verification record](verification.txt)
 
 We used OpenAI's GPT-Astra 6.3 to formalize our preprint [*A Nearly Single-Exponential Algorithm for Directed Feedback Vertex Set*](https://hexagonmath.org/2612.01896) in Lean 4. We also formalized the reduction to directed feedback arc set. The [manuscript](output/pdf/DFVS.pdf) follows the Lean proofs. In its right margin, click a file name or line range under **Statement**, **Proof** or **Definition** to open that part of the Lean source on GitHub.
 
@@ -69,7 +69,9 @@ For an arbitrary budget, [`Packed.capped`](DFVS/RamPacked.lean#L187-L205) replac
 
 ## Fixed Word-RAM programs
 
-Section 21 uses [CSLib Frontier's Word-RAM model](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/Defs.lean) and its [verified contiguous arrays](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/ListArray.lean). These programs count individual instructions in the standard basis.
+Sections 21–23 use [CSLib Frontier's Word-RAM model](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/Defs.lean) and its [verified contiguous arrays](https://github.com/cslib-community/cslib-frontier/blob/v4.37.0/CslibFrontier/Computability/WordRAM/ListArray.lean). We use the standard instruction set. Section 22 also counts the indexed routines called by the controller.
+
+### Certificate and stack operations
 
 The [verifier](frontier/Frontier.lean) has eight registers and 24 instructions. Its input begins with the address of the last certificate entry and the budget clipped to $n$, followed by the certificate and the original arcs. Each endpoint is encoded as the address of its label. Given entries in $[0,2n+2]$, the program checks the number of zeros and the two endpoint labels of each arc in at most
 
@@ -79,7 +81,35 @@ $$
 
 The count includes the halt and starts with the encoded input in memory. [`Flat.feasible_iff`](frontier/Frontier.lean#L431-L450) proves that a set of vertices is feasible within budget exactly when it is the zero set of some accepted certificate. [`Flat.solver`](frontier/Frontier.lean#L453-L474) proves that a successful run of `Packed.solve` supplies an accepted certificate with the fewest zeros, and that failure excludes every accepted certificate. [`Flat.capped_solver`](frontier/Frontier.lean#L477-L487) gives the same guarantees for the clipped budget. Checking one certificate establishes feasibility. Optimality follows from the search proof.
 
-The [stack operations](frontier/Stack.lean) use three registers and store one caller-supplied word per frame. Initializing the pointer from the input length and performing all pushes and pops takes $3+4c$ instructions. [`Flat.Stack.packed`](frontier/Stack.lean#L321-L340) proves that the input array remains intact and that the live labels occupy the cells immediately after it, for every prefix of the solver's stack operations. Producing a label, encoding the saved locals and transferring control on return are outside this count. The bound for the complete search remains a bound on indexed transitions.
+The [stack operations](frontier/Stack.lean) use three registers and store one caller-supplied word per frame. Initializing the pointer from the input length and performing all pushes and pops takes $3+4c$ instructions. [`Flat.Stack.packed`](frontier/Stack.lean#L321-L340) proves that the input array remains intact and that the live labels occupy the cells immediately after it, for every prefix of the solver's stack operations. Producing a label, encoding the saved locals and transferring control on return are outside this count.
+
+### Recursive calls in the indexed algorithm
+
+Section 22 replaces the functions saved on a recursive return by two kinds of frames. A frame holds either the pending right graph or the completed left answer. [The first-order controller](DFVS/RamRecBase.lean) makes the same calls and returns the same mask, including ties. [The proof](DFVS/RamRec.lean#L92-L106) recovers the exact original indexed work and bounds the live records at every event.
+
+For the following programs let the root have $n$ vertices, $m$ distinct arcs and clipped budget $b=\min(k,n)$. Write $Q=n+m+1$. Each program can use $\lfloor\log_2 Q\rfloor+5$ bits per word.
+
+| Operation | Standard instructions | What the program receives |
+| --- | --- | --- |
+| [Initialize](frontier/InitControl.lean) and [dispatch recursive calls](frontier/Control.lean) | 12 instructions followed by a 47-instruction controller. Each live frame uses six words. | A header, space for the stack and the original arc endpoints. The indexed routines supply the results of the split and join. |
+| [Construct a child](frontier/Induce.lean) | A 22-instruction program takes at most $16(v+e+1)$ steps for a parent with $v$ vertices and $e$ arcs. | The parent records and one mask. The [inherited keys](frontier/Keys.lean) preserve the parent numbering. |
+| [Combine the child answers](frontier/Merge.lean) | A 28-instruction program takes at most $24v+4$ steps on success and three on failure. | Child success bits and, on success, the two answers, the separator, the two regions and the parent records. |
+
+[The local memory layout](frontier/Store.lean) places eight mask arrays before the parent and its two children. [The bound over all calls](frontier/Ports.lean) counts the controller, the two restrictions at each successful split and the preparation of the restoration mask, including the halts. With indexed costs for computing each split and restoring a solution, the sum is at most
+
+$$16\cdot 2^{bL(b)+263(b+1)}Q.$$
+
+This is a **mixed bound**. It assumes the stated array layouts at each call. It excludes transferring the graphs and masks into position between calls. The full parameterized bound on arbitrary inputs still uses indexed transitions.
+
+### A complete search using standard instructions
+
+Section 23 gives a separate program. [Its 51 instructions](frontier/Search.lean) use 13 registers. The only input is a graph with a budget, encoded as for the verifier with the label table initially blank. The program tries increasing budgets. At each vertex it tries keeping the vertex first, then deleting it if possible. For a fixed deletion set it [raises labels](frontier/Trial.lean) on arcs that violate the rank condition. A zero label records a deletion throughout the scan, so [the return code](frontier/Branch.lean) can recover the branch from the table itself.
+
+Let $m$ count all arcs, including repetitions. Put $q=\min(k,n)$ and $W=(13m+2)(n(2n+2)+1)$. The word width is $\lfloor\log_2(n+m+1)\rfloor+2$. [The first halt](frontier/Guarantees.lean) occurs within
+
+$$4n+10+(q+1)\left((W+21n+3)\sum_{j=0}^{q}\binom{n}{j}+5\right)$$
+
+instructions. [The solver](frontier/Solve.lean) returns the table from the successful halt or reports failure. [The final memory theorem](frontier/Guarantees.lean#L140-L172) identifies every returned entry with cell $u+3$ at the halt. Its zeros give a minimum feedback vertex set within budget. The two searches agree on failure and minimum size, even when they select different sets. For $n\le kL(k)+232(k+1)$, the instruction count also satisfies the indexed deadline $2^{kL(k)+264(k+1)}(n+m+1)$. For larger graphs the binomial bound applies.
 
 ## Results in the graph-scan model
 
@@ -146,6 +176,8 @@ The check builds the library, verifies [fourteen regression proofs](Tests.lean),
 
 [IndexedTests.lean](IndexedTests.lean) runs the indexed solver, its first-halt driver and the array solver on 68 graph and budget pairs. It checks the results against independent exhaustive enumeration, including all two-vertex graphs at budgets zero through two. It tests a recursive split, cancellation of flow, nonzero initial memory, and overflow with a deliberately insufficient word width. It also checks a budget of $10^{30}$ on two vertices, 4,096 limb sums and 65 serial increments.
 
+[RecTests.lean](RecTests.lean) compares the first-order driver with the original recursion on six inputs, including a nested split and a call with two nonempty children.
+
 [ProgramAudit.py](ProgramAudit.py) inspects the generated C for the pinned Lean compiler. It checks references, recursive calls and the driver loop to catch unexpected computations in the executable definitions. This regression test follows syntactic references. It cannot resolve arbitrary dynamic calls and plays no role in the Lean proofs.
 
 [MachineTests.lean](MachineTests.lean) covers every directed graph on three vertices, including loops, and every deletion mask. It compares the search with direct cycle enumeration, tests the initial decision for budgets zero and one, and checks the verifier's output and time from nonzero scratch memory. The audit checks ten routines, including the transition functions, for independence from `Classical.choice`. The termination proof for the stream interpreter uses classical reasoning. Its [result and elapsed time](DFVS/RamMachine.lean#L257-L261) agree with `RamStream.consume`, one of the ten checked routines.
@@ -167,7 +199,15 @@ import DFVS
 
 ### Reproduce the Word-RAM proofs
 
-Run `./frontier/check.sh` from the project root. It builds the local programs, checks axiom dependencies, runs the CSLib interpreter and replays both programs and their twelve upstream modules in the Lean kernel. See [the separate verification record](frontier/verification.txt). The [tests](frontier/Tests.lean) cover 3,136 combinations of two-vertex graphs, budgets and certificate vectors, the solver's outputs, five exact verifier runtimes and the stack pointer boundary.
+Run `./frontier/check.sh` from the project root. It builds the local programs, checks axiom dependencies, runs the CSLib interpreter and replays all sixteen local modules and their twelve upstream modules in the Lean kernel. See [the separate verification record](frontier/verification.txt). The [tests](frontier/Tests.lean) cover 3,136 combinations of two-vertex graphs, budgets and certificate vectors, the solver's outputs, five exact verifier runtimes and the stack pointer boundary.
+
+[SearchTests.lean](frontier/SearchTests.lean) checks 83 inputs against an independent search that enumerates subsets and repeatedly removes sinks. It includes graphs with repeated arcs, the empty graph and budgets up to $10^{30}$. [ControlTests.lean](frontier/ControlTests.lean) exercises nested returns and 65 pairs of child restrictions. [MergeTests.lean](frontier/MergeTests.lean) checks all four combinations of child success bits, including the instruction count and preserved cells.
+
+To compare the fixed program against all 512 directed graphs on three vertices at budgets zero through three, run the longer test separately.
+
+```sh
+./frontier/env.sh lean --run frontier/SearchTests.lean --three
+```
 
 The main Lake build is independent of CSLib. The first Word-RAM build uses `curl` to fetch only the required files from [CSLib](https://github.com/leanprover/cslib/tree/563b555c8d96cd552e9943adf7bf560801c12603) and [CSLib Frontier v4.37.0](https://github.com/cslib-community/cslib-frontier/tree/f0eaf35eb76b91b54f5f62da8358e3f423a724d5). [The preparation script](frontier/prepare.py) checks SHA-256 digests and builds the modules locally under `.lake/dfvs-frontier/`. It keeps the project's Lean 4.33.1 toolchain. It omits linter and tactic imports, adjusts a mathlib import path and keeps only the required prefixes of `RelatesInSteps` and `Allocation`. The Word-RAM instruction semantics, heap and list-array proofs are unchanged.
 
@@ -188,9 +228,28 @@ import Frontier
 #check DFVS.Flat.solver
 ```
 
+To run the fixed search itself, use the same command with the following input. The second number counts instructions through the halt. Fuel and the counter belong to the Lean interpreter.
+
+```lean
+import Guarantees
+
+def trial (k : Nat) :=
+  let (ans, t) := DFVS.Flat.Search.solve (n := 1) [(0,0)] k
+  (ans.map Vector.toList, t)
+
+#eval trial 0   -- (none, 83)
+#eval trial 1   -- (some [0], 166)
+#check DFVS.Flat.Search.solve_spec
+#check DFVS.Flat.Search.halt_table
+#check DFVS.Flat.Search.agrees
+#check DFVS.Flat.Search.within_deadline
+```
+
 ## Rebuild the manuscript
 
 Run `./paper/build.sh` with Python 3.9 or later and a TeX Live installation including pdfLaTeX, New TX, graphicx, marginnote, xurl, titlesec, microtype and the AMS packages. This command also builds the Word-RAM modules and uses the same cache and offline option. [Index.lean](paper/Index.lean) reads declaration ranges from the compiled environment and uses Lean's parser to locate each theorem statement and proof. [index.py](paper/index.py) checks manuscript references and generates both the source index and the PDF hyperlinks. Intermediate files go to the ignored `tmp/pdfs/` directory. The final PDF is tracked at [output/pdf/DFVS.pdf](output/pdf/DFVS.pdf).
+
+After a build, run `python3 paper/check_pdf.py` with Poppler and MuPDF installed. It checks the file names and line ranges printed in the margin against the Lean parser output and the actual links under each row of the PDF.
 
 ## License
 

@@ -1,8 +1,9 @@
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-Build completed successfully (1187 jobs).
+Build completed successfully (1194 jobs).
 Regression proofs passed
 Entry, cycle and stream tests passed for all 512 graphs and 8 deletion masks on three vertices
 Indexed DFVS, direct-address and certificate solvers passed 68 graph-budget cases. Bucket loading, recursive splitting, residual cancellation, both stacks, a clipped budget, 4096 limb sums and 65 serial increments passed.
+Recursive control passed 6 cases, including a nested split and two nonempty children.
 Indexed solver and limb entry points reach 1219 generated definitions (239 helpers) and 12 library symbols
 18 direct recursive components, 35 including references in closures
 Generated C audit passed
@@ -43,7 +44,7 @@ DFVS.candidate_singleton_max (d : ℕ) :
 'DFVS.proposition9' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.card_candidate_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.candidate_singleton_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 7740 declarations in 130 DFVS modules
+Checked 8377 declarations in 137 DFVS modules
 DFVS.dfvs implementation checks passed (33 required, 17 excluded)
 DFVS.dfvsMulti implementation checks passed (34 required, 17 excluded)
 DFVS.dfas implementation checks passed (33 required, 17 excluded)
@@ -129,6 +130,24 @@ DFVS.Indexed.Packed.first_halt (n : ℕ) (es : List (Fin n × Fin n)) (k : ℕ) 
 'DFVS.Indexed.Limb.serial_from_scratch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Indexed.Packed.capped_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Indexed.Packed.capped_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFVS.Indexed.RecControl.solve_spec {V : Type} [DecidableEq V] (d : DFVS.Indexed.Data V) (hd : d.Valid) (k : ℕ)
+  [Fintype V] :
+  have t := DFVS.Indexed.RecControl.root d hd k;
+  DFVS.Compression.Minimum d.rel k
+      { out := Option.map DFVS.Indexed.read (DFVS.Indexed.RecControl.solve d hd k).1,
+        work := DFVS.Indexed.RecControl.work d hd k } ∧
+    DFVS.Indexed.RecControl.work d hd k ≤ 2 ^ (k * DFVS.logStar k + 263 * (k + 1)) * d.vol ∧
+      DFVS.Indexed.RecControl.prelude d + (DFVS.Indexed.RecControl.solve d hd k).2 +
+          DFVS.Indexed.RecControl.bill DFVS.Indexed.RecControl.primitive (DFVS.Indexed.RecControl.solve d hd k).2
+            (DFVS.Indexed.RecControl.start t) ≤
+        DFVS.Indexed.RecControl.work d hd k + 1
+'DFVS.Indexed.RecControl.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.RecControl.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.RecControl.root_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.RecControl.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.Relax.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.Relax.room_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Indexed.Relax.leaves_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying DFVS
 replaying DFVS.RamAddressLoad
 replaying DFVS.RamSolveJoin
@@ -148,6 +167,7 @@ replaying DFVS.RamScc
 replaying DFVS.Candidate
 replaying DFVS.RamFlowStorage
 replaying DFVS.Lift
+replaying DFVS.RamRecBase
 replaying DFVS.RamFlowWords
 replaying DFVS.RamTicketWords
 replaying DFVS.RamTicketLoop
@@ -170,7 +190,9 @@ replaying DFVS.Profile
 replaying DFVS.Reduction
 replaying DFVS.RamSides
 replaying DFVS.RamTicketProgram
+replaying DFVS.RamRecTrace
 replaying DFVS.RamWord
+replaying DFVS.RamRecSafe
 replaying DFVS.Depth
 replaying DFVS.RamPacked
 replaying DFVS.Blocks
@@ -191,6 +213,7 @@ replaying DFVS.MinCutTree
 replaying DFVS.RamLoad
 replaying DFVS.RamSolve
 replaying DFVS.RamMachine
+replaying DFVS.RamRec
 replaying DFVS.Flow
 replaying DFVS.RamSubsets
 replaying DFVS.ReachScan
@@ -233,6 +256,7 @@ replaying DFVS.Cycle
 replaying DFVS.RamData
 replaying DFVS.RamTicket
 replaying DFVS.Pool
+replaying DFVS.RamRelax
 replaying DFVS.RamTicketCode
 replaying DFVS.RamRestoreBase
 replaying DFVS.RamTicketInner
@@ -243,6 +267,7 @@ replaying DFVS.RamRegisters
 replaying DFVS.RamNetBase
 replaying DFVS.Exchange
 replaying DFVS.RamLayout
+replaying DFVS.RamRecDriver
 replaying DFVS.RamReach
 replaying DFVS.RamFlowPath
 replaying DFVS.RamFlow
@@ -250,6 +275,7 @@ replaying DFVS.RamFlowBuild
 replaying DFVS.Accounting
 replaying DFVS.RamLimb
 replaying DFVS.RamDisjoint
+replaying DFVS.RamRecStorage
 replaying DFVS.RamRestoreGuess
 replaying DFVS.RamColor
 replaying DFVS.RamPhysical

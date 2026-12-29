@@ -1,0 +1,46 @@
+\subsection{Initializing and restoring the vertex table}\label{sec:boot}
+
+\leandef{Flat.Search.input,Flat.Search.Layout}
+We use the encoding of Section~\ref{sec:flat} with $n$ blank words
+initially set to zero in place of the proposed certificate.
+For a list of $\ell$ arcs the last input address is $n+2+2\ell$.
+The same width $\lfloor\log_2(n+\ell+1)\rfloor+2$ suffices for
+the input, this address and the ceiling $B=2n+2$, since all are
+bounded by $2(n+\ell+1)$
+(\lean{Flat.Search.input_fits}, \lean{Flat.Search.bounds}).
+The table stores $c(u)$ at address $u+3$. The arc list begins at
+$n+3$, so a store to any table entry preserves the entire list
+(\lean{Flat.Search.Layout.set}).
+
+\begin{lemma}[Two passes over the table]
+\leanstatement{Flat.Search.boot,Flat.Search.reset}
+From the initial state the search reaches instruction 12 with
+all entries equal to one, limit and remaining budget zero, and
+maximum budget $\min(k,n)$, within $4n+9$ instructions.
+From instruction 26 with table $c$ and the search registers in
+their prescribed positions, the machine reaches instruction 34
+within $6n+3$ instructions. The table then has zeros on $X(c)$
+and ones elsewhere. This second pass preserves both budgets and
+the limit, and returns the cursor to address two.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Search.boot,Flat.Search.reset}
+Instructions 0 through 7 read the length and header, set the
+constants one and two, compute $B=((n+2)-2)+(n+2)$ and set the
+cursor to two (\lean{Flat.Search.start}). At instruction 8, after
+$i$ iterations, the cursor is $i+2$ and the first $i$ entries are
+ones. If $i<n$, the test, increment, store and jump cost four
+instructions and extend this prefix by one. The final test at
+$i=n$ costs one (\lean{Flat.Search.fill}).
+
+Instruction 26 sets the cursor to two. At instruction 27 with
+cursor $i+2$, the first $i$ entries have their required values
+and the remaining entries still agree with $c$. Each iteration
+tests the cursor, increments it, loads a word and tests for zero.
+A zero takes the branch back to 27. A positive word requires a
+store of one and a jump, for six instructions in all. The final
+test branches to 33, which sets the cursor to two
+(\lean{Flat.Search.restoreRanks}). The initial copy and these last two
+instructions give the additive three. In both passes the cursor
+can increase only up to $n+2$.
+\end{proof}

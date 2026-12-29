@@ -1,0 +1,113 @@
+\subsection{Starting the controller from the input}\label{sec:initcontrol}
+
+We prepend twelve instructions to the controller so that it starts
+with all registers zero. The graph has vertices $0,\ldots,n-1$ and
+an ordered list of $m$ distinct arcs. Loops are allowed. The indexed
+routines use the vertices in increasing order and the arcs in the
+given order (\lean{Flat.InitControl.graph}). Set
+\[
+          b=\min(k,n),\qquad H=n+m+b+1,\qquad D=6H .
+\]
+
+\leandef{Flat.InitControl.input,Flat.InitControl.Pairs}
+The input list consists of the three words $n,m,b$, then $D-4$
+zeros, then the two endpoint numbers of each arc in order.
+The word-RAM input convention places the length $D+2m-1$ at
+address zero. Thus addresses $1,2,3$ contain the header, addresses
+$4,\ldots,D-1$ are blank, and arc $i$, numbered from zero, occupies
+addresses $D+2i,D+2i+1$. The length and header cells become available
+to the stack after initialization. This layout uses the entire
+interval $[0,D)$ for the stack without including any arc in it.
+
+\begin{lemma}[Initialization from zero registers]
+\leanstatement{Flat.InitControl.input_fits,Flat.InitControl.boot}
+Take $w=\lfloor\log_2(n+m+1)\rfloor+5$. The input fits at width $w$.
+Starting in the standard initial state, the program reaches position
+12 with the register contents of \lean{Flat.Control.initial} for the
+root task and unchanged input memory. This takes eleven instructions
+for $n>0$ and twelve for $n=0$.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.InitControl.input_fits,Flat.InitControl.boot}
+Since $b\le n$, both $D+2m-1$ and $D+b+1$ are at most
+$16(n+m+1)<2^w$. This bounds the input length, every input word
+and the quantities required by the controller
+(\lean{Flat.InitControl.fits_control}). Counting two words per arc
+gives the length formula (\lean{Flat.InitControl.input_length}).
+
+\leandef{Flat.InitControl.setup}
+Positions 0 and 1 put one in register 1 and load $n$ into register 4.
+Position 2 skips position 3 if $n>0$. Otherwise position 3 sets
+register 5 to one. This gives the empty-graph bit. Positions 4--6
+put two in register 2, load $m$ through this address and add it to
+register 4. Positions 7--9 do the same with register 3, address
+three and the budget $b$. Position 10 adds one to register 4,
+giving $H$. Position 11 copies the zero in register 0 to register 2,
+the stack pointer. The budget remains in register 3. All partial
+sums fit, and no instruction writes to memory. These are exactly
+the root fields by \lean{Flat.InitControl.task_fuel} and
+\lean{Flat.InitControl.task_test}.
+\end{proof}
+
+\leandef{Flat.InitControl.program,Flat.InitControl.Path}
+The resulting program has 59 instructions. We add twelve to each
+jump and branch target of the original controller. In particular
+the two ports are now at 14 and 57 and the halt is at 58. A path
+concatenates instruction runs of this program and the two kinds
+of indexed register exchange at these positions. It counts the
+instructions and the indexed transitions separately.
+
+\begin{theorem}[Control from the graph header]\label{thm:initcontrol}
+\leanstatement{Flat.InitControl.run,Flat.InitControl.spec}
+From the standard initial state, the program with its two indexed
+ports realizes the event list of the recursive search. At every
+event boundary the original arc pairs are available at their input
+addresses. The final halt returns the success bit, and the indexed
+answer is a minimum feedback vertex set within budget $k$ if one
+exists. The sum of all instructions, including initialization and
+halt, and the indexed transitions at the ports is bounded by
+\[
+             18\cdot 2^{b\logstar b+263(b+1)}(n+m+1).
+\]
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.InitControl.run,Flat.InitControl.spec}
+For every instruction position $i$ of the controller, fetching at
+$12+i$ gives the instruction with its target adjusted. A taken
+branch or jump goes to the adjusted target. A fall-through advances
+from $12+i$ to $12+(i+1)$. Operations have the same effects on
+data and a halt has the same output. Induction on the instruction
+run therefore preserves its length and data
+(\lean{Flat.InitControl.relocated_step}, \lean{Flat.InitControl.relocate}).
+
+Apply this translation to each interval of an event, keeping the
+same indexed operations with the same arguments. Induction over
+the events gives a path with both counts unchanged
+(\lean{Flat.InitControl.journey}). The initialization lemma supplies
+its initial bank. For $n>0$ the first two entry tests both fall
+through, so the program reaches the first port after exactly
+thirteen instructions (\lean{Flat.InitControl.first_port}).
+For $n=0$ the empty-graph branch succeeds and the program halts
+with one after eighteen instructions, without any exchange
+(\lean{Flat.InitControl.empty_graph}).
+
+The stack bound in Theorem~\ref{thm:rec-ram} preserves all words
+from $D$ onwards. Reading each pair at its two specified addresses
+therefore gives the original endpoints at every event boundary
+(\lean{Flat.InitControl.pairs}, \lean{Flat.InitControl.preserved}).
+The indexed search supplies the minimum answer at budget $b$, and
+clipping preserves feasibility at budget $k$.
+
+The initial instructions replace the two indexed counting scans.
+Their count is at most twelve, which is at most eighteen times the
+original scan charge $2n+2m+4$. The controller and its ports cost
+at most eighteen times the remaining indexed search time. Applying
+\lean{Flat.InitControl.cost_le} and Theorem~\ref{thm:reccontrol}
+gives the stated bound.
+\end{proof}
+
+The prefix reads just the header. The proof identifies the endpoint
+words with the indexed arc list and protects them across recursive
+calls. Constructing indexed graph objects from those words and
+implementing the port operations by word-RAM instructions are
+separate tasks.

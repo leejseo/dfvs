@@ -1,5 +1,5 @@
-Build completed successfully (1187 jobs).
-Checked 1477 declarations in 14 modules
+Build completed successfully (1194 jobs).
+Checked 2742 declarations in 28 modules
 DFVS.Flat.verify {n w : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) (z : Vector ℕ n)
   (hf : Cslib.WordRAM.InputFits w (DFVS.Flat.encode es k z)) :
   DFVS.Flat.Checks w 0 (Cslib.WordRAM.Data.init (DFVS.Flat.encode es k z))
@@ -27,7 +27,84 @@ DFVS.Flat.solver {n : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) :
 'DFVS.Flat.Stack.arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.Stack.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFVS.Flat.capped_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFVS.Flat.Control.clipped_spec {V : Type} [DecidableEq V] (d : DFVS.Indexed.Data V) (hd : d.Valid) (k : ℕ) [Fintype V]
+  (M : ℕ → ℕ)
+  (hM :
+    ∀ (i : ℕ),
+      Cslib.WordRAM.Fits
+        (DFVS.Flat.Control.width (DFVS.Indexed.RecControl.root d hd (min k d.vs.length)).fuel (min k d.vs.length))
+        (M i)) :
+  have b := min k d.vs.length;
+  have t := DFVS.Indexed.RecControl.root d hd b;
+  have w := DFVS.Flat.Control.width t.fuel b;
+  have v := (DFVS.Indexed.RecControl.solve d hd b).1;
+  w ≤ (d.vs.length + d.es.length + 1).log2 + 5 ∧
+    (∃ y,
+        DFVS.Flat.Control.Journey w (DFVS.Indexed.RecControl.start t) (DFVS.Flat.Control.initial t M)
+            (DFVS.Indexed.RecControl.events t) (DFVS.Flat.Control.instructions t - 1) (DFVS.Flat.Control.external t)
+            (DFVS.Indexed.RecControl.Machine.done v) y ∧
+          Cslib.WordRAM.Data.Bounded w y.data ∧
+            y.sp = 0 ∧
+              Cslib.WordRAM.step w DFVS.Flat.Control.program { pc := 46, data := y.data } =
+                Cslib.WordRAM.Outcome.halt (DFVS.Flat.Control.flag v)) ∧
+      DFVS.Compression.Minimum d.rel k
+          { out := Option.map DFVS.Indexed.read v, work := DFVS.Flat.Control.cost d hd b } ∧
+        DFVS.Flat.Control.cost d hd b ≤ 18 * (2 ^ (b * DFVS.logStar b + 263 * (b + 1)) * d.vol)
+'DFVS.Flat.Control.clipped_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Control.Journey.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFVS.Flat.Search.solve_spec {n : ℕ} (es : List (Fin n × Fin n)) (k : ℕ) :
+  have w := DFVS.Flat.width n es.length;
+  have s := Cslib.WordRAM.State.init (DFVS.Flat.Search.input es k);
+  match DFVS.Flat.Search.solve es k with
+  | (ans, t) =>
+    have v := ans.isSome.toNat;
+    DFVS.Flat.Search.correct es k ans ∧
+      t ≤ DFVS.Flat.Search.beforeHalt n es.length k + 1 ∧
+        t ≤ DFVS.Flat.Search.cost n es.length k ∧
+          Cslib.WordRAM.Executes w DFVS.Flat.Search.code s v t ∧
+            Cslib.WordRAM.run w DFVS.Flat.Search.code (DFVS.Flat.Search.cost n es.length k) s = some (v, t)
+'DFVS.Flat.Search.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Search.first_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Search.read_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Search.halt_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Search.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Search.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Search.binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Search.within_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Induce.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Induce.Produces.halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Induce.packed_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Induce.indexed_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Induce.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.InitControl.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.InitControl.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.InitControl.empty_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Keys.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Keys.run_numbered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Merge.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Merge.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Merge.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Store.realizes' depends on axioms: [propext, Quot.sound]
+'DFVS.Flat.Ports.all_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFVS.Flat.Ports.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
 Word-RAM interpreter passed 3136 two-vertex inputs, solver certificates, five exact verifier counts and stack tests.
+Fixed search passed 64 two-vertex cases, empty and loop inputs, and 12 larger cases.
+Word-RAM control passed three terminal cases, a nested fork script and 65 pairs of child restrictions.
+Merge passed all four flag cases on sparse keys, including dirty cells, frame and exact times.
+replaying Ports
+replaying Store
+replaying Merge
+replaying Keys
+replaying InitControl
+replaying Induce
+replaying Guarantees
+replaying Solve
+replaying DFS
+replaying Branch
+replaying Trial
+replaying Boot
+replaying Search
+replaying Control
 replaying Stack
 replaying Frontier
 replaying CslibFrontier.Computability.GenericRAM.Defs

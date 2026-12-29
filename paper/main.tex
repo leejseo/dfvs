@@ -84,7 +84,10 @@ first halts within $2^{k\logstar k+264(k+1)}(n+\ell+1)$ transitions
 of the indexed machine in Sections~\ref{sec:indexed}--\ref{sec:words}.
 A second implementation returns a certificate for a successful run.
 A fixed Word-RAM program checks it in at most $7n+10\ell+8$
-instructions (Section~\ref{sec:flat}).
+instructions (Section~\ref{sec:flat}). Section~\ref{sec:recursion}
+gives the recursive control in first-order form.
+Section~\ref{sec:search} gives a separate 51-instruction word-RAM
+solver and bounds its time by counting subsets.
 
 \begingroup
 \small
@@ -213,8 +216,12 @@ Section~\ref{sec:arrays} replaces the input table by source buckets
 and returns a certificate. Section~\ref{sec:limbs} represents the
 serial counter by shorter words. In Section~\ref{sec:flat} we give
 fixed word-RAM instructions for certificate verification and for
-storing a word per live frame. The time bound for the full search
-counts indexed transitions throughout.
+storing a word per live frame. Section~\ref{sec:recursion} implements
+the recursive control, graph restrictions and lifting of answers.
+Its bound includes indexed charges for splitting and restoration.
+The program of Section~\ref{sec:search} uses only standard word-RAM
+instructions. It branches on individual vertices and has a different
+time bound.
 
 \subsection{The role of compression}
 Suppose we already know one feedback vertex set $W$. If we guess
@@ -253,6 +260,14 @@ decomposition provides the initial set $W$ at each call.
 \input{arrays}
 \input{limbs}
 \input{flat}
+\input{recursion}
+\input{reccontrol}
+\input{initcontrol}
+\input{induce}
+\input{keys}
+\input{merge}
+\input{ports}
+\input{search}
 \input{guide}
 
 \begin{thebibliography}{9}

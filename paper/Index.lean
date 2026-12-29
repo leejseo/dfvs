@@ -2,6 +2,9 @@ import DFVS
 import Lean
 import Frontier
 import Stack
+import Control
+import Ports
+import Guarantees
 
 /-! Location data for the manuscript. Use the elaborated environment for the
 declaration range and Lean's parser for the signature and proof. A local let
@@ -26,7 +29,8 @@ private def proofRange (env : Environment) (text : String) (start : Nat) : Nat �
 run_cmd liftCoreM do
   let env ← getEnv
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    let extra := mod == `Frontier || mod == `Stack
+    let extra := [`Frontier, `Stack, `Control, `Induce, `InitControl, `Keys, `Merge, `Store, `Ports,
+           `Search, `Boot, `Trial, `Branch, `DFS, `Solve, `Guarantees].contains mod
     if (`DFVS).isPrefixOf mod || extra then
       let path := (if extra then "frontier/" else "") ++ mod.toString.replace "." "/" ++ ".lean"
       let lines := ((← IO.FS.readFile path).splitOn "\n").toArray

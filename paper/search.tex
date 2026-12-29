@@ -1,0 +1,228 @@
+\clearpage
+\section{A complete search on the word RAM}\label{sec:search}
+
+We give a program that starts with the graph and budget in memory
+and runs to its first halt using only the standard instructions of
+Section~\ref{sec:flat}. We change the branching rule. At each vertex
+we first try keeping it and then, if the budget allows, deleting it.
+This gives a simple way of storing the recursion stack. One bit per
+vertex tells us which branch to take on return. We can recover that
+bit from the label of the vertex, even after using the labels to
+test for cycles.
+
+The price is the number of choices we may have to test. With a
+budget of two we may try every pair of vertices. For general $k$
+the bound involves a sum of binomial coefficients. We compare this
+bound with the time bound for the indexed algorithm at the end of
+the section.
+
+\input{relax}
+
+\subsection{The program}
+
+\leandef{Flat.Search.code,Flat.Search.regs}
+Registers 0, 1 and 12 hold the constants zero, one and two after
+initialization. Registers 2 and 6 hold the last input address and
+the last address of the vertex table. Register 3 is the cursor.
+Registers 4 and 5 are temporary, and register 11 saves the address
+of the source label during an arc test. Register 10 holds $B$.
+The three budget registers 7, 8 and 9 hold the maximum $q=\min(k,n)$,
+the current limit $d$ and the remaining budget $r$, respectively.
+
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+Positions & Operation\\
+\midrule
+0--7 & Read the header and set the constants and cursor.\\
+8--11 & Fill the vertex table with ones.\\
+12--21 & Start a scan and test successive arcs.\\
+22--25 & Reject this choice or raise a label and restart the scan.\\
+26--33 & Restore the positive entries to one and rewind.\\
+34--41 & Find the next vertex to delete or the end of the table.\\
+42--44 & Undo a deletion and recover a unit of budget.\\
+45--48 & Check the maximum and start the next round if possible.\\
+49--50 & Halt with zero at 49 or one at 50.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\leandef{Flat.Search.To}
+The list of 51 instructions is independent of the input. It uses
+neither randomness nor an instruction that reads the word width
+(\lean{Flat.Search.fixed}). To prove a time bound for a block, we
+specify a starting position and register and memory contents.
+We prove that a run of length at most $s$ reaches a state satisfying
+a given predicate. We add the bounds when the exit predicate of one
+block gives the entry conditions of the next (\lean{Flat.Search.To.bind}).
+A bound of zero suffices when the initial state already satisfies the
+predicate.
+
+\input{boot}
+
+\subsection{Scanning arcs and returning from a branch}
+
+\begin{lemma}[One choice of the deletion set]
+\leanstatement{Flat.Search.trial,Flat.Search.leaf}
+Start at position 12 with ones off $X$ and zeros on $X$.
+In at most
+\[
+                   W=(13\ell+2)(nB+1)
+\]
+instructions the machine reaches 50 with a good table for $X$ or
+reaches 26 with the same zeros. At 26 we know that $X$ is infeasible.
+A further $6n+3$ instructions then suffice to reach 34 with the
+original table and cursor two.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Search.trial,Flat.Search.leaf,Flat.Search.scan}
+At position 13, let $j$ be the number of unread arcs and $a$ the
+cursor. Then $a+2j=n+2+2\ell$, and every arc already read passes
+the test for the present labels. If $j=0$ the branch goes to 50.
+Otherwise two increments and four loads read the two addresses
+and the two labels. We pass the arc if the source label is zero
+or if the target label is smaller. The second test includes the
+case of a positive source and a zero target. With the loop test
+this takes at most nine instructions.
+
+On a violation, position 22 sends us to 26 if the target label is
+$B$. The upper-label lemma proves infeasibility. Otherwise we
+increment the target label in a register and store the result at
+the saved source address. The jump to 12 discards all previous
+tests. This path takes thirteen instructions from 13. Induction on
+the unread list now gives a bound of $13\ell+2$ per scan including
+the initial copy and the possible final test. Induction on the
+remaining potential gives at most $nB+1$ scans including the last
+one. On failure apply the second pass of Section~\ref{sec:boot}.
+\end{proof}
+
+\leandef{Flat.Search.Ready,Flat.Search.Back}
+For a set $X$ the entry state at 12 has the initial labels of $X$.
+A return at level $i$ is a state at 34 with cursor $i+2$, the
+initial labels of $X$ and the remaining budget restored to its
+entry value. Thus the position of the cursor distinguishes returns
+from different levels. No level number is needed at entry.
+
+\begin{lemma}[A subtree]
+\leanstatement{Flat.Search.traversal}
+Suppose $X\subseteq[i,n)$, $i\le n$ and $r$ fits in a word.
+From the entry state with $r$ units left, the machine reaches 50
+with a good table for a member of $\mathcal E(i,r,X)$ or returns
+at level $i$ with no feasible completion. This takes at most
+\[
+               T(i,r)=(W+6n+3+15i)L(i,r)
+\]
+instructions.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Search.traversal}
+Induct on $i$. At zero the only completion is $X$, so the preceding
+lemma applies. For the step from $i$ to $i+1$, vertex $i$ has
+label one. The same state is the entry to the first child, which
+keeps $i$. If this child fails, the cursor is $i+2$. If $r=0$,
+five instructions advance the cursor over the one and return
+(\lean{Flat.Search.exhausted}).
+
+If $r>0$, eight instructions advance the cursor, write zero for
+vertex $i$, subtract one from $r$ and enter the second child
+(\lean{Flat.Search.descend}). On return from this child the label
+of $i$ is zero. Seven instructions advance the cursor, replace
+that zero by one and add one to the remaining budget
+(\lean{Flat.Search.restore}). This is the required return from the
+parent. The partition of completions proves failure in this case
+and validates either child's success. By the recurrence for $L$,
+the extra term $15L(i+1,r)$ pays for the five instructions in the
+single-child case or the eight and seven in the two-child case
+(\lean{Flat.Search.treeTime_zero}, \lean{Flat.Search.treeTime_succ}).
+\end{proof}
+
+\paragraph{One vertex with a loop.}
+The initial label rises from one to four before the first rejection.
+Initialization takes 13 instructions. The three raises cost 14 each,
+the rejection 11 and the reset nine. With budget zero, five
+instructions skip the vertex, two reach 49 and one halts. This
+gives $13+3\cdot14+11+9+5+2+1=83$. With budget one, the five
+instructions that start the next round replace the last three.
+The second round repeats the failed test and reset, deletes the
+vertex in eight instructions and succeeds in eleven more, including
+the halt. The total is $85+3\cdot14+11+9+8+11=166$.
+
+\clearpage
+\subsection{The first halt and the minimum}
+
+\begin{theorem}[Search using thirteen registers]\label{thm:fixed-search}
+\leanstatement{Flat.Search.solve_spec,Flat.Search.binomial,Flat.Search.first_halt,Flat.Search.halt_table}
+Put $Q=n+\ell+1$, $w=\lfloor\log_2 Q\rfloor+2$ and $q=\min(k,n)$.
+On the encoded input with blank vertex table, the program first
+halts after $t$ instructions, where
+\[
+ t\le 4n+10+(q+1)
+   \left((W+21n+3)\sum_{j=0}^{q}\binom nj+5\right).
+\]
+It halts with one if there is a feedback vertex set of size at
+most $k$. The zeros of the final table then give a minimum set and
+its positive entries certify acyclicity. Otherwise it halts with
+zero. The interpreter returns exactly the table in cells $3$ through
+$n+2$ on success. All registers and memory words stay below $2^w\le4Q$.
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.Search.solve_spec,Flat.Search.binomial,Flat.Search.first_halt,Flat.Search.halt_table}
+After initialization start with $d=0$. At the start of each round
+the table contains only ones, $r=d$, and every feedback vertex set
+has size at least $d$. Apply the subtree lemma with $i=n$ and
+$X=\varnothing$. A successful choice has size at most $d$, hence
+exactly $d$. A return rules out every set of size at most $d$.
+The cursor is now $n+2$. If $d<q$, five instructions take us to
+12 with $d$ and $r$ both increased by one (\lean{Flat.Search.next_round}).
+If $d=q$, two instructions take us to 49 (\lean{Flat.Search.last_round}).
+Every set has size at most $n$, so the conclusion holds for $k$
+as well (\lean{Flat.Search.unclip}).
+
+Induct on $q-d$ and use $L(n,d)\le L(n,q)$ to bound each round by
+$T(n,q)+5$ (\lean{Flat.Search.deepen}). Add $4n+9$ instructions for
+initialization and one for the halt. Substituting the formula for
+$L$ gives the stated bound. The input fits, and each successful
+instruction preserves the word bounds (\lean{Flat.Search.bounded}).
+Since $2^{\lfloor\log_2 Q\rfloor}
+\le Q$, the address space has at most $4Q$ cells
+(\lean{Flat.Search.address_capacity}).
+
+The interpreter \lean{Flat.Search.drive} uses the same bound with
+$\min(2^n,(n+1)^q)$ in place of the sum (\lean{Flat.Search.cost_le}).
+Neither fuel nor elapsed time occupies a register. Induction along
+the run shows that the interpreter reaches the same state and counts
+the same halt (\lean{Flat.Search.drive_prefix}, \lean{Flat.Search.drive_halt}).
+At 50 it reads the table from the success predicate
+(\lean{Flat.Search.final_output}). Determinism excludes an earlier
+halt, so the fuel suffices for every halting execution. Applying the
+interpreter identity to any such run gives equality at each cell
+$u+3$ (\lean{Flat.Search.read_halt}).
+\end{proof}
+
+\begin{corollary}[Comparison with the indexed search]
+\leanstatement{Flat.Search.agrees,Flat.Search.accepted,Flat.Search.within_deadline}
+The two searches \lean{Flat.Search.solve} and
+\lean{Indexed.Packed.capped} fail on the same inputs. On success
+the sets have equal size but may differ. The verifier of
+Section~\ref{sec:flat} accepts the table from the word RAM. If
+\[
+                         n\le k\logstar k+232(k+1),
+\]
+then $t\le 2^{k\logstar k+264(k+1)}Q$.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.Search.agrees,Flat.Search.accepted,Flat.Search.within_deadline,Flat.Search.coarse}
+Each success gives a feasible set within budget and rules out a
+smaller one. Thus neither program can fail when the other succeeds,
+and the two cardinalities bound each other. The table satisfies
+the verifier's three tests on entries, zeros and arcs.
+
+Using $L(n,q)\le 2^n$, $q\le n$ and expanding $W$ gives
+\[
+ t\le 2^n\bigl(4n+10+(W+21n+8)(n+1)\bigr)
+       \le 2^n\,128(n+1)^3 Q .
+\]
+Under the displayed hypothesis, $\logstar k\le k$ gives
+$n+1\le256(k+1)^2\le2^{8+2k}$. The exponent is therefore at most
+$n+7+3(8+2k)\le k\logstar k+264(k+1)$.
+\end{proof}

@@ -1,0 +1,116 @@
+\subsection{The two operations at a recursive call}\label{sec:ports}
+
+We put the restrictions and the merge in the same address space.
+Let the root have $R$ vertices and $m_0$ arcs, and put
+$Q=R+m_0+1$. The current graph has $n$ vertices and $m$ arcs.
+Use $w=\lfloor\log_2 Q\rfloor+5$ throughout. The graph memory
+described here is separate from the controller's stack.
+
+\leandef{Flat.Store.Parent,Flat.Ports.Replies}
+Use the eight banks of Section~\ref{sec:merge} followed by the
+parent records at $8R$. On entering a child the caller retains
+the first three banks and the parent records. On two successful
+returns the first three banks and the parent records must agree
+with their saved contents. The banks at $3R$ and $4R$ must hold
+the answers at the keys of the respective child vertices.
+We impose no condition on the child records at this point.
+
+\begin{proposition}[Storage at one call]
+\leanstatement{Flat.Ports.together,Flat.Ports.all_entries}
+At every entry in the recursion, the parent records and the masks
+of any split admit a representation by words of width $w$. From
+any such representation, two invocations of the restriction program
+write the child records consecutively after the parent records.
+The saved part of memory is unchanged. For any two successful
+answers there is a memory satisfying the return conditions above.
+From every such memory the merge writes the two lifted masks and
+$W$, again preserving the saved part.
+\end{proposition}
+\begin{proof}
+\leanproof{Flat.Ports.together,Flat.Ports.all_entries,Flat.Ports.local_spec}
+By Section~\ref{sec:keys}, the inherited keys are distinct, each
+is less than $R$, and $n+m+1\le Q$. Set $L=2(n+m)$. The last
+cursor is at most $8R+3L\le14Q<2^w$ (\lean{Flat.Store.capacity}).
+For a concrete representation, place each mask bit at the key of
+its vertex, put zero in the holes and copy the parent records
+after the banks. Distinctness of the keys and completeness of the
+vertex list give the right bit at every live key
+(\lean{Flat.Store.at_key}, \lean{Flat.Store.realizes}). Every word
+is a bit or a key (\lean{Flat.Store.image_fits}).
+
+Apply the two restrictions with output starting at $8R+L$.
+Every modified address is at least $8R+L$, so the first three
+banks and the parent records survive (\lean{Flat.Store.fork}).
+The replies can be represented by changing just the two answer
+banks, using the same rule for setting bits on each child list
+(\lean{Flat.Ports.replies_exist}). For any replies satisfying the
+conditions, the saved cells still represent the same parent
+(\lean{Flat.Store.Parent.frame}). Apply the merge. Its writes
+lie in $[5R,8R)$ and therefore preserve the same cells.
+\end{proof}
+
+\clearpage
+\subsection{Counting the instructions and the indexed work}
+
+\leandef{Flat.Ports.splitPrice,Flat.Ports.joinPrice,Flat.Ports.total}
+For the next bound, count twelve instructions for initialization
+and the exact number of controller instructions, including the halt.
+At every split retain the indexed cost of computing the plan and
+charge $32(n+m+1)$ for the two restrictions on success. At every
+join use the charge of Section~\ref{sec:merge}, including the indexed
+cost of restoration when it is called.
+
+The table gives the charges at the ports for a parent with $n$
+vertices and $m$ arcs. Write $D$ for the cost of the indexed split
+and $T$ for the cost of the indexed restoration on $W$. A failed
+split does not create children. A failed child still requires a
+return through the controller.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Outcome & Instructions at the port, at most & Indexed steps\\
+\midrule
+Split fails & $0$ & $D$\\
+Split succeeds & $32(n+m+1)$ & $D$\\
+At least one child fails & $3$ & $0$\\
+Both children succeed & $24n+4$ & $T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A successful split incurs the second row at entry and one of the
+last two rows on return. The table excludes the controller's own
+instructions, counted in Section~\ref{sec:reccontrol}.
+
+\begin{theorem}[Total charge over the recursion]
+\leanstatement{Flat.Ports.root_bound,Flat.Ports.clipped}
+On the input of Section~\ref{sec:initcontrol}, put $b=\min(k,R)$.
+The answer is minimum within budget, or failure if the budget is
+insufficient. The total charge just defined is at most
+\[
+                  16\cdot 2^{b\logstar b+263(b+1)}Q .
+\]
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.Ports.root_bound,Flat.Ports.clipped,Flat.Ports.total_le}
+The answer is the one in Section~\ref{sec:initcontrol}. Write $C$
+for the original indexed control charge and $P$ for the original
+indexed charge of both kinds of port together. A restriction costs
+at most eight times its indexed charge. Attaching a proof of
+validity leaves that charge unchanged (\lean{Flat.Ports.split_le}).
+The new join charge is at most four times the old one
+(\lean{Flat.Ports.join_le}). By induction on the number of control
+events, summing these new charges costs at most $8P$
+(\lean{Flat.Ports.bill_le}).
+
+Including the root return and halt, the controller costs at most
+$16C+2$. Thus we pay at most $12+16C+2+8P\le16(C+P)+14$.
+In the indexed algorithm the two initial scans cost
+$2R+2m_0+4$, so multiplying their cost by sixteen covers the
+additive fourteen. Apply Theorem~\ref{thm:reccontrol}.
+\end{proof}
+
+This charge assumes the indicated layouts at the subroutine
+boundaries. It omits moving the graph and masks between calls.
+Computing a split and restoring a solution still use indexed
+transitions. In particular the bound does not give the number of
+standard word-RAM instructions for the full algorithm.

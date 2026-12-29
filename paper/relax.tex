@@ -1,0 +1,144 @@
+\subsection{Choosing a deletion set and constructing its labels}\label{sec:relax}
+
+Number the vertices from $0$ to $n-1$. A table $c$ of nonnegative
+integers specifies the deletion set
+\[
+                      X(c)=\{u:c(u)=0\}.
+\]
+Call $c$ feasible if $X(c)$ is a feedback vertex set. We say that $c$
+is good if every input arc $(u,v)$ satisfies
+\[
+               c(u)=0\quad\text{or}\quad c(v)=0
+                         \quad\text{or}\quad c(v)<c(u).
+\]
+Only the zeros matter for feasibility. The positive entries of a
+good table certify feasibility by decreasing along every surviving
+arc (\lean{Indexed.Relax.Good.feasible}).
+
+\paragraph{Completing a partial choice.}
+\leandef{Indexed.Relax.Above,Indexed.Relax.Ext,Indexed.Relax.Found}
+At a node of the search let $i$ be the number of undecided vertices
+and $r$ the remaining budget. The set $X$ of vertices already chosen
+for deletion lies in $[i,n)$. A completion is a set $Y$ satisfying
+\[
+       X\subseteq Y,\qquad |Y|\le |X|+r,\qquad
+                     Y\cap[i,n)\subseteq X .
+\]
+Let $\mathcal E(i,r,X)$ denote the family of completions. A search
+from this node succeeds if some member of the family is a feedback
+vertex set.
+
+\begin{lemma}[Partition by the next vertex]
+\leanstatement{Indexed.Relax.ext_succ,Indexed.Relax.ext_no,Indexed.Relax.ext_full}
+The family $\mathcal E(n,r,\varnothing)$ consists of all sets of size
+at most $r$. If $i=0$ or $r=0$ the only completion is $X$. For
+$v<n$ and $X\subseteq[v+1,n)$ we have the disjoint union
+\[
+  \mathcal E(v+1,r+1,X)
+   =\mathcal E(v,r+1,X)\ \dot\cup\
+             \mathcal E(v,r,X\cup\{v\}).
+\]
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Relax.ext_succ,Indexed.Relax.ext_no,Indexed.Relax.ext_full}
+At $i=n$ the interval is empty. At $i=0$ it contains every vertex,
+and at $r=0$ the size bound forces $Y=X$. In the remaining case
+$v\notin X$. A completion omitting $v$ satisfies the first child's
+conditions. A completion containing $v$ satisfies the second child's
+conditions since adding $v$ to $X$ increases its size by one.
+Conversely each child preserves all decisions above $v$ and has
+the same bound on $|Y|$ as the parent. The children disagree on
+membership of $v$. Both partial choices lie in $[v,n)$
+(\lean{Indexed.Relax.above_down}, \lean{Indexed.Relax.above_insert}).
+\end{proof}
+
+\leandef{Indexed.Relax.leaves}
+Write $L(i,r)$ for the number of leaves if we explore both children
+whenever the budget permits. The recurrence is
+\[
+ \begin{aligned}
+   L(0,r)&=1, & L(i+1,0)&=L(i,0),\\
+   L(i+1,r+1)&=L(i,r+1)+L(i,r).
+ \end{aligned}
+\]
+
+\begin{lemma}[Number of leaves]
+\leanstatement{Indexed.Relax.leaves_eq,Indexed.Relax.leaves_bound,Indexed.Relax.leaves_all}
+For every $i,r\ge0$,
+\[
+        1\le L(i,r)=\sum_{j=0}^r\binom ij
+            \le \min\{2^i,(i+1)^r\}.
+\]
+The count is nondecreasing in $r$ and equals $2^i$ for $r\ge i$.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Relax.leaves_eq,Indexed.Relax.leaves_bound,Indexed.Relax.leaves_all}
+The binomial sum has the stated initial values. Separate its first
+term and apply Pascal's identity to the rest to obtain the
+recurrence. The term for $j=0$ gives positivity, and all terms are
+nonnegative, proving monotonicity (\lean{Indexed.Relax.leaves_mono}).
+The full sum is $2^i$ and every term with $j>i$ vanishes.
+For the other bound use induction on $i$ simultaneously for all $r$.
+The boundary values are immediate, and
+\[
+ L(i+1,r+1)\le (i+1)^{r+1}+(i+1)^r
+              =(i+2)(i+1)^r\le(i+2)^{r+1}.
+\]
+\end{proof}
+
+\paragraph{Testing a completed choice.}
+\leandef{Indexed.Relax.labels,Indexed.Relax.Inv,Indexed.Relax.raiseAt}
+Initialize $c$ to zero on $X$ and one elsewhere. Adding $v$ to $X$
+amounts to writing zero at $v$ (\lean{Indexed.Relax.labels_insert}).
+We now describe how to find decreasing positive labels while keeping
+the zero set fixed. Put $B=2n+2$. An arc $(u,v)$ violates the test
+if $0<c(u)\le c(v)$. If $c(v)=B$, reject the choice. Otherwise
+replace $c(u)$ by $c(v)+1$, leaving every other entry unchanged.
+We call this update a relaxation.
+
+\begin{lemma}[Upper labels]
+\leanstatement{Indexed.Relax.initial,Indexed.Relax.Inv.raiseAt,Indexed.Relax.Inv.reject}
+All entries stay at most $B$. If the deletion set is feasible, there
+is a good table $d$ with the same zeros and
+$c(u)\le d(u)\le B$ at every vertex. Every relaxation preserves
+these assertions. Rejection implies that the chosen set is infeasible.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Relax.initial,Indexed.Relax.Inv.raiseAt,Indexed.Relax.Inv.reject}
+The initial entries are at most one. For a feasible choice, apply
+\lean{Indexed.Certificate.good} to the graph from
+\lean{Indexed.Buckets.load}. This graph has the same adjacency
+relation as the original list, so the inequalities also hold at
+every repeated occurrence of an arc. The resulting labels have the
+prescribed zeros and are bounded by $B$
+(\lean{Indexed.Certificate.mask_build}, \lean{Indexed.Certificate.small}).
+Each positive label is at least one, proving the initial comparison.
+
+A relaxation replaces one positive entry by another, preserving
+the deletion set and hence feasibility
+(\lean{Indexed.Relax.deletions_raiseAt}, \lean{Indexed.Relax.feasible_raiseAt}).
+If $d$ is an upper witness, its entries at both endpoints are positive.
+Consequently
+\[
+                    c(v)+1\le d(v)+1\le d(u).
+\]
+Thus the same witness works after the update. At $c(v)=B$ this
+inequality would give $d(u)>B$, so rejection is justified. Even
+without a witness the guard ensures that every new entry is at most $B$.
+\end{proof}
+
+\begin{lemma}[Number of relaxations]
+\leanstatement{Indexed.Relax.room_lt,Indexed.Relax.room_le}
+A fixed choice permits at most $nB$ relaxations. A scan with no
+violation certifies feasibility.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.Relax.room_lt,Indexed.Relax.room_le}
+The potential $nB-\sum_u c(u)$ is nonnegative by the entry bound.
+Each update strictly increases the sum, since $c(u)\le c(v)$ before
+the update. The potential therefore strictly decreases, regardless
+of which violation was chosen (\lean{Indexed.Relax.sum_lt}). A complete scan with no violation
+gives a good table. Along a surviving directed cycle its positive
+labels would strictly decrease back to the starting label, which is
+impossible. This argument includes a loop as a cycle of length one.
+\end{proof}

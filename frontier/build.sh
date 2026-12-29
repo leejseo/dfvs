@@ -1,7 +1,9 @@
 #!/bin/sh
-# Run after 'lake build'. Keep the project and upstream .oleans separate from Lake.
+# Run after 'lake build'. Compile the Word-RAM modules in dependency order.
 set -eu
 cd "$(dirname "$0")/.."
-for module in Frontier Stack; do
-  ./frontier/env.sh lean -o ".lake/dfvs-frontier/$module.olean" "frontier/$module.lean"
-done
+exec ./frontier/env.sh sh -ec '
+  for module in Frontier Stack Control Search Boot Trial Branch DFS Solve Guarantees Induce InitControl Keys Merge Store Ports; do
+    lean -R frontier -o ".lake/dfvs-frontier/$module.olean" "frontier/$module.lean"
+  done
+'

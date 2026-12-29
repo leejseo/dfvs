@@ -1,0 +1,88 @@
+\subsection{Restricting the graph at a split}\label{sec:induce}
+
+We now implement the two restrictions at the first port of
+Section~\ref{sec:reccontrol}. The caller supplies the parent arrays,
+the two masks computed by the split, and the entry registers. We
+count a separate invocation for each mask. The bounds below cover
+the restrictions, leaving the computation of the masks and the
+transfer of control to the caller.
+
+\leandef{Flat.Induce.pack,Flat.Induce.Marks,Flat.Induce.entry}
+Assign each vertex $v$ a distinct integer key $a(v)$ in $[0,R)$.
+The key is inherited by every child containing $v$
+(\lean{Flat.Induce.injective}). A vertex record consists of two
+copies of its key. An arc record consists of its two endpoint keys
+in order. The vertex records come first, followed by the arcs, each
+array in the order of its list in the indexed graph $d$. With $n$
+vertices and $m$ arcs the two arrays occupy $L=2(n+m)$ words. A mask
+at base $h$ stores its bit for $v$ at address $h+a(v)$. These
+addresses all precede the input records. Output begins at or beyond
+the end of the input, with room for $L$ words.
+
+\begin{lemma}[Stable restriction]
+\leanstatement{Flat.Induce.produce,Flat.Induce.Produces.halt,Flat.Induce.indexed_time}
+For a mask $A$, a fixed program on twelve registers produces the
+vertex and arc arrays of \lean{Indexed.Data.induce} in their exact
+order. It leaves the boundary between the two arrays and the first
+free address in registers, halts with the latter address, and changes
+no memory outside the output. Including the halt, it takes at most
+$16(n+m+1)$ instructions. This is at most eight times the indexed
+charge for the restriction.
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Induce.produce,Flat.Induce.Produces.halt,Flat.Induce.indexed_time}
+The program has 22 instructions (\lean{Flat.Induce.fixed}).
+Registers 2 and 5 are the input and output cursors. Registers 3 and
+4 hold the current and final input limits. The first limit is
+initially the end of the vertex array. For each record we load both
+keys and advance the input cursor twice. We add the mask base to the
+first key and read its mark. If it is zero, we return to the loop
+test after eight instructions. Otherwise we examine the second mark.
+A zero here returns after eleven instructions. Two ones cause two
+stores, each followed by an increment, and a jump back to the test,
+for sixteen instructions in all (\lean{Flat.Induce.record}).
+
+Induct on the unread record list. A rejected pair consumes no output
+space. A retained pair occupies exactly the next two cells, which
+cannot overlap the mask or the remaining input. The induction
+hypothesis writes the remaining output after these cells, preserving
+them and every word beyond its own output interval
+(\lean{Flat.Induce.scan}, \lean{Flat.Induce.Writes.append}).
+For a diagonal pair the two tests agree. Thus the retained vertices
+are exactly those marked, and the retained arcs have both endpoints
+marked. Induction on each indexed list identifies the resulting
+words with the lists obtained by erasing the membership proofs in
+the child (\lean{Flat.Induce.induced_vertices},
+\lean{Flat.Induce.induced_arcs}).
+
+At the first limit six instructions save the output cursor in
+register 7, switch the limit and phase, and return to the loop.
+At the second limit two tests lead to the halt. Hence the total is
+at most $16(n+m)+9$, even if either array is empty. The indexed
+routine charges $2n+1$ and $2m+1$ for its two list traversals,
+two for the continuations and one for its final return, giving the comparison.
+\end{proof}
+
+\begin{corollary}[Two children in one memory]
+\leanstatement{Flat.Induce.children,Flat.Induce.packed_children,Flat.Induce.bounded}
+Place the two masks at bases $0$ and $R$, the parent at $2R$ and
+the first child at $2R+L$. Both children fit consecutively before
+address $2R+3L$. With initially bounded memory it suffices to use
+\[
+                    w=\lfloor\log_2(2R+3L+1)\rfloor+1
+\]
+bits per word. The two invocations together use at most
+$32(n+m+1)$ instructions, independently of $R$.
+\end{corollary}
+\begin{proof}
+\leanproof{Flat.Induce.children,Flat.Induce.packed_children,Flat.Induce.bounded}
+The first invocation preserves both masks and the parent. Start
+the second output at the returned cursor and change the mask base
+to $R$. Each child uses at most $L$ words (\lean{Flat.Induce.result_le}).
+Thus the second invocation preserves the first child's arrays, and
+even the final cursor fits (\lean{Flat.Induce.room}). The entry
+registers contain only the constants zero and one, bases, cursors
+and limits within this bound. The word RAM preserves boundedness
+on each successful step. Neither invocation scans the mask array.
+Only keys in the current input are used to read marks.
+\end{proof}

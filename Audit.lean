@@ -131,3 +131,12 @@ run_cmd liftCoreM do
 #print axioms DFVS.Indexed.Limb.serial_from_scratch
 #print axioms DFVS.Indexed.Packed.capped_spec
 #print axioms DFVS.Indexed.Packed.capped_clock
+
+#check DFVS.Indexed.RecControl.solve_spec
+#print axioms DFVS.Indexed.RecControl.first
+#print axioms DFVS.Indexed.RecControl.solve_spec
+#print axioms DFVS.Indexed.RecControl.root_space
+#print axioms DFVS.Indexed.RecControl.exact_count
+#print axioms DFVS.Indexed.Relax.initial
+#print axioms DFVS.Indexed.Relax.room_lt
+#print axioms DFVS.Indexed.Relax.leaves_eq

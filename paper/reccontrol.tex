@@ -1,0 +1,167 @@
+\subsection{Word-RAM instructions for recursive control}\label{sec:reccontrol}
+
+We implement the control of the recursive search with a fixed list
+of 47 instructions on twelve registers. The program branches on
+the remaining depth allowance, the empty-graph bit, the outcome of a split,
+the stack pointer and a phase bit. In particular, no instruction
+needs the number of nodes in the search tree.
+
+\leandef{Flat.Control.program,Flat.Control.Segment}
+There are two places where the controller exchanges data with the
+indexed subroutines. We call these \emph{ports}. At position 2,
+before taking the jump, we run the indexed split. If it succeeds
+we also construct the two induced graphs. The controller receives
+a success bit and, on success, the child budget and the two
+empty-graph bits (\lean{Flat.Control.prepare}). At position 45 we
+run the indexed join and write the resulting success bit to the
+answer register (\lean{Flat.Control.answer}). Neither exchange
+changes word memory. We count instructions of the standard basis
+between exchanges and charge the indexed routines separately at
+their original transition counts.
+
+\paragraph{Stack layout.}
+\leandef{Flat.Control.Frame,Flat.Control.arena}
+For stack height $h$ the pointer $s=6h$ gives the first free word.
+A successful split saves a frame at $u=s$. Write $k$ for the
+parent budget, $f>0$ for its remaining allowance and $j$ for the common
+child budget. In increasing address order the frame contains
+\[
+                   k,\quad f-1,\quad j,\quad r,\quad q,\quad u .
+\]
+During the left call $q=0$ and $r$ says whether the right graph is
+empty. During the right call $q=1$ and $r$ says whether the left
+call succeeded. The last word identifies a slot for the typed data
+of this invocation. The slot holds the parent graph and the three
+masks $S,A,B$. It also holds the pending right graph during the left
+call and the left answer mask during the right call. A failed answer
+uses the zero mask with success bit zero. Slot numbers coincide with
+frame addresses in a separate store. The contents of this store are
+indexed objects. Only their slot numbers are words of the controller.
+
+\leandef{Flat.Control.Rep,Flat.Control.Packed}
+At an event boundary the representation requires that the registers
+and memory hold words, that $s$ is six times the stack height and
+that each live frame has the fields just described. At entry the
+registers for budget, allowance and emptiness describe the current task.
+At return and at termination the answer bit records the presence of
+a solution in the current indexed answer. At the initial entry the
+caller supplies the task registers, constants zero and one and
+zeroes in all remaining registers. Word memory may contain arbitrary
+words (\lean{Flat.Control.initial_rep}).
+
+\begin{lemma}[One control event]
+\leanstatement{Flat.Control.advance}
+Let $H,K$ be the root allowance and budget, with $6H+K+1<2^w$.
+At a represented nonterminal state satisfying the bounds of
+\lean{Indexed.RecControl.Machine.Safe}, the following instruction
+counts realize one event and preserve the representation.
+The final halt at position 46 costs one further instruction.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Event & Instructions & Indexed control charge\\
+\midrule
+Entry with zero allowance & 3 & 1\\
+Empty graph with positive allowance & 4 & 1\\
+Failed split & 6 & 2\\
+Successful split and descent to the left & 21 & 3\\
+Left return and descent to the right & 16 & 1\\
+Right return and join & 12 & 1\\
+Root return to position 46 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+\leanproof{Flat.Control.entering,Flat.Control.advance}
+Positions 0 and 1 test for zero allowance and an empty graph in that
+order. On a positive test we set the answer bit to zero or one,
+respectively, and jump to the return code at 25. Otherwise we
+reach the first port. The jump at 2 and the branch at 3 send a
+failed split to the same failure code. A successful split reaches
+position 4. The subroutine returns a child budget at most $k$.
+If the old stack has height $h$, the allowance bound gives $h+f\le H$,
+so $s+6\le6H$. Positions 4--20 copy the link, decrement the allowance,
+perform the six stores with pointer increments, move the child
+budget and the left empty bit into place and jump to entry. The
+stores leave the old frames untouched (\lean{Flat.Control.save_lower}).
+The corresponding typed slot was free (\lean{Flat.Control.arena_free}).
+
+Position 25 branches to 46 for the empty stack. Otherwise positions
+26--31 use a cursor to read the link $u=s-6$ and the phase at
+$u+4$. In phase zero, positions 32--40 set the phase to one, read
+the right empty bit before overwriting it with the left success bit,
+recover $j$ and $f-1$ and jump to entry. The slot indicated by the
+link contains the pending right graph. Replacing this object by the
+left answer preserves every lower slot. This switch keeps $s$ fixed
+even if the left call failed.
+
+In phase one, positions 41--44 read the saved left success bit,
+restore $s$ from the link and read the parent budget at $s$.
+The right success bit is still in its register. The link identifies
+the saved parent and left answer required at the join port.
+Position 45 jumps back to 25 with the new answer bit. The frame
+just removed can be overwritten by the next push at this height.
+
+For each interval the proof composes individual instruction steps
+into a run of the stated length. The bounds on the allowance, budgets
+and pointer ensure that the arithmetic succeeds. The port outputs
+satisfy the same word bounds. Each event preserves the contents
+of all cells at or above both the old and the new stack pointers.
+\end{proof}
+
+\begin{theorem}[Recursive control and total charge]\label{thm:rec-ram}
+\leanstatement{Flat.Control.controller,Flat.Control.clipped_spec}
+Let $n,m$ be the lengths of the vertex and arc lists of a valid
+indexed graph. At input budget $k$ put $b=\min(k,n)$ and
+$H=n+m+b+1$. The controller can use
+\[
+   w=\lfloor\log_2(6H+b+1)\rfloor+1
+     \le \lfloor\log_2(n+m+1)\rfloor+5 .
+\]
+Its events agree with those of the indexed recursive search at budget
+$b$. The halt instruction returns one precisely when a feedback vertex set
+of size at most $k$ exists. In that case the indexed answer gives
+a minimum such set. At every event boundary the stack uses at most
+$6H$ words. The sum of the controller instructions, the indexed
+port charges and the indexed cost of the initial counting scans
+is at most
+\[
+             18\cdot 2^{b\logstar b+263(b+1)}(n+m+1).
+\]
+\end{theorem}
+\begin{proof}
+\leanproof{Flat.Control.controller,Flat.Control.clipped_spec,Flat.Control.lower}
+Induct on the sequence of first-order events, applying the lemma
+at each step. The bounds on the next state follow from
+\lean{Indexed.RecControl.Machine.Safe.advance}. The resulting
+sequence of instruction runs and port exchanges
+(\lean{Flat.Control.Journey}) ends at position 46 with the empty
+stack and the bit of the indexed answer. Every prefix has height
+at most $H$, and memory from address $6H$ onwards retains its initial
+contents at every boundary (\lean{Flat.Control.Journey.boundary}).
+Since $b\le n$, we have $6H+b+1\le16(n+m+1)$. This gives the width
+estimate (\lean{Flat.Control.log_width}).
+
+As before, let $C$ be the sum of the indexed control charges and
+$P$ the indexed work at the two ports. For the original search time
+$t$ we have $C+P=t$ by \lean{Indexed.RecControl.exact_count}.
+Each row other than the root return costs at most sixteen times its
+control charge. The root return occurs once and the halt costs one.
+Thus the instruction count $I$ satisfies
+\[
+              I+P\le16C+2+P\le16t+2\le18t,
+\]
+since $t\ge1$ (\lean{Flat.Control.accounting}, \lean{Flat.Control.overhead}).
+Adding the original counting scans preserves the factor eighteen
+(\lean{Flat.Control.cost_le}). Apply Theorem~\ref{thm:reccontrol}
+at budget $b$. Every vertex set has size at most $n$,
+so clipping preserves feasibility and the minimum.
+\end{proof}
+
+The width and the six words per frame concern the controller.
+The graph and mask store, the initial counting scans, and the work
+of splitting, inducing and joining retain their indexed semantics.
+The theorem counts the two kinds of work together. It gives no
+instruction bound for implementing those indexed operations on the
+standard basis.

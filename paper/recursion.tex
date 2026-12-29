@@ -1,0 +1,238 @@
+\section{First-order control of the recursive search}\label{sec:recursion}
+
+We now isolate the recursion in Section~\ref{sec:indexedsearch}.
+A parent can be suspended at just two points, while waiting for its
+left child or while waiting for its right child. We use two kinds of
+stack frame to distinguish these cases. This gives a controller
+whose return addresses are finite tags. We prove that it makes the
+same calls in the same order as \lean{Indexed.Data.searchValid} and
+returns the same mask, including in the case of a tie.
+
+We distinguish a \emph{control transition} from a transition of
+the indexed program. One control transition can run the existing
+split and graph restriction routines, or the existing join routine.
+We account for the indexed time of these routines separately. This
+distinction will let us specify which parts of the algorithm the
+instructions for the controller implement.
+
+\subsection{Tasks and suspended parents}
+
+\leandef{Indexed.RecControl.Task,Indexed.RecControl.Parent}
+A task consists of a valid graph, its budget and its remaining
+depth allowance. The implementation also carries the enumeration
+and equality test for the vertex type. An answer is a deletion
+mask on that type, or failure. A successful split gives a separator
+$S$, two regions $A,B$ and a common child budget. A parent record
+holds the original task and this split.
+
+\leandef{Indexed.RecControl.Stack,Indexed.RecControl.Machine}
+The machine is entering a task, returning an answer, or halted with
+an answer. The stack below the active task has the following forms.
+\begin{itemize}
+\item The empty stack expects an answer on the root vertex set.
+\item A left frame holds the parent and the pending right task.
+It expects an answer on $A$.
+\item A right frame holds the parent and the completed left
+answer. It expects an answer on $B$.
+\end{itemize}
+In either nonempty case the stack below the frame expects an
+answer on the parent's vertex set. In Lean the current answer type
+is an index of the stack. Thus removing a frame restores the type
+needed by the suspended parent. Neither kind of frame stores a
+function telling the controller what to execute next.
+
+\leandef{Indexed.RecControl.branch,Indexed.RecControl.resume,Indexed.RecControl.tick}
+An entry first tests for zero allowance, giving failure in this
+case. Otherwise an empty vertex list gives the empty mask. On a
+nonempty list we run the split. Failure of the split gives failure
+of the task. These three cases each produce a \texttt{leaf} event
+and leave the answer in the return state. A successful split
+produces a \texttt{fork} event. We form both induced graphs, first
+on $A$ and then on $B$. Each child uses its own vertex list for
+enumeration and has allowance one less than the parent's. The
+controller saves a left frame and enters the left task.
+
+A return to a left frame gives a \texttt{right} event. The machine
+replaces the frame by a right frame and enters the saved right
+task, even if the left answer is failure. A return to a right frame
+gives a \texttt{join} event. We remove the frame and run
+\lean{Indexed.Data.join} with the original graph, the original
+budget, the split and the two answers. Its result is the parent's
+answer. A return on the empty stack gives a \texttt{halt} event.
+The halted state is fixed by subsequent transitions.
+
+\subsection{The trace and the indexed charges}
+
+\leandef{Indexed.RecControl.tree,Indexed.RecControl.Tree.events}
+Define the binary tree of a task by the entry rule. A terminal
+entry is a leaf. A successful split is an internal node with the
+two child trees in order. The allowance strictly decreases along
+each edge. For a tree $D$, its event list $E(D)$ consists of
+\texttt{leaf} for a leaf. For children $D_1,D_2$ it is the
+concatenation
+\[
+   \texttt{fork},\quad E(D_1),\quad \texttt{right},\quad
+   E(D_2),\quad \texttt{join}.
+\]
+The final \texttt{halt} is appended just once at the root.
+
+\leandef{Indexed.RecControl.control,Indexed.RecControl.primitive}
+To compare the two computations, assign the following charges
+to each control event. The last column counts the indexed
+transitions of the indicated routines on their actual arguments.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Event & Control charge & Subroutines charged\\
+\midrule
+\texttt{leaf} on zero allowance or empty list & 1 & None\\
+\texttt{leaf} on split failure & 2 & Split\\
+\texttt{fork} & 3 & Split and both restrictions\\
+\texttt{right} & 1 & None\\
+\texttt{join} & 1 & Join\\
+\texttt{halt} & 0 & None\\
+\bottomrule
+\end{tabular}
+\end{center}
+The control column allocates the costs of calls and returns in the
+original program. In particular the units for the two recursive
+calls are charged when their answers arrive. The transition to
+the halt state merely exposes the root answer.
+
+\begin{lemma}[Simulation of a task]\label{lem:rec-segment}
+\leanstatement{Indexed.RecControl.task_spec,Indexed.RecControl.subtree}
+On any compatible stack, entry to a task with tree $D$ reaches the
+return state on that same stack after the events $E(D)$. The
+answer is the value of its indexed search. The sum of the two
+charge columns is exactly the time of that search.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.RecControl.task_spec,Indexed.RecControl.subtree}
+Induct on the allowance. At a terminal entry the indexed program
+returns immediately or makes one unsuccessful split call and then
+returns. The event has the same value and pays respectively one
+unit or the split time plus two units.
+
+At a successful split both computations use the same graphs with
+the same list enumerations. Attaching the validity proofs preserves
+the lists and the number of transitions
+(\lean{Indexed.Code.certify_spec}). Apply the induction hypothesis
+to the left child above its waiting frame. Its return gives exactly
+the answer needed for the right frame. The same argument for the
+right child now gives the two arguments of the indexed join.
+Consequently the join returns the indexed answer on the original
+stack. Concatenating the two child segments and the three events
+at the parent gives $E(D)$ (\lean{Indexed.RecControl.Trip.append}).
+
+In addition to the times of the two children, the indexed program
+pays for the split, the two restrictions and the join. It also
+pays one unit for each of the five calls to the split, the two
+restrictions and the two recursive searches. The join runs in
+tail position. The three charges $3,1,1$ therefore give the exact
+remaining cost.
+\end{proof}
+
+\begin{proposition}[First halt and event count]
+\leanstatement{Indexed.RecControl.first,Indexed.RecControl.steps_forks,Indexed.RecControl.exact_count}
+If the tree has $j$ successful splits, the first halt occurs at
+control transition $s=4j+2$. Let $C$ and $P$ be the sums of
+the control and subroutine charges, and let $t$ be the indexed
+search time. Then
+\[
+                   C+P=t,\qquad s+P\le t+1.
+\]
+\end{proposition}
+\begin{proof}
+\leanproof{Indexed.RecControl.first,Indexed.RecControl.steps_forks,Indexed.RecControl.exact_count}
+A full binary tree with $j$ internal nodes has $j+1$ leaves.
+Thus $E(D)$ has length $3j+(j+1)$, also by direct induction on
+the tree. Lemma~\ref{lem:rec-segment} on the empty stack gives a
+return state at this time and the next transition halts. An earlier
+halt would persist, contradicting the return state. The additional
+event has zero charge, so the exact sum is unchanged. Every event
+before the last has control charge at least one. Hence $s-1\le C$,
+which proves the inequality.
+\end{proof}
+
+\leandef{Indexed.RecControl.drive,Indexed.RecControl.Stack.remaining}
+The driver needs no advance knowledge of the tree. It repeatedly
+tests for a halted state and otherwise takes a control transition
+and increments a counter. For its termination proof assign a
+remaining length to each stack. The empty stack has length one.
+A right frame adds one to the length below it. A left frame adds
+two and the event length of the pending right task. In a return
+state use the stack length, and on entry add the event length of
+the current task. A halted state has length zero. The event
+recursion shows that every transition before the halt decreases
+this measure by exactly one
+(\lean{Indexed.RecControl.remaining_enter},
+\lean{Indexed.RecControl.remaining_ret}). Thus the driver returns
+the indexed answer and the control count $s$
+(\lean{Indexed.RecControl.drive_eq}). The measure occurs only in
+the termination argument.
+
+\subsection{Depth and retained data}
+
+\begin{lemma}[Live parents]
+\leanstatement{Indexed.RecControl.safe,Indexed.RecControl.resident,Indexed.RecControl.root_space}
+Let a valid input have $n$ vertices, $m$ distinct arcs and budget
+$k$. Put $M=n+m+1$ and $H=M+k$. The stack has at most $H$ frames
+and each active or saved budget is at most $k$. At control
+boundaries at most $(5H+1)M$ graph and mask records are needed in
+addition to the control fields of the frames.
+\end{lemma}
+\begin{proof}
+\leanproof{Indexed.RecControl.safe,Indexed.RecControl.resident,Indexed.RecControl.root_space}
+The initial allowance is $H$. Maintain that the allowance of a
+task plus the stack height at which it runs is at most $H$.
+Save this condition for each suspended parent and for the right
+task held in each left frame. At a split both children lose one
+unit of allowance and gain one frame. Their common budget is
+at most the current budget (\lean{Indexed.RecControl.fork_bounds}).
+Changing a left frame to a right frame preserves the height.
+Removing the frame restores the parent's height. Induction on
+the run proves the two bounds.
+
+Count one record for a graph header, one per vertex or arc, and
+one entry per mask position. Each restriction filters both lists,
+so every retained graph has volume at most $M$
+(\lean{Indexed.RecControl.Task.child_vol}). A frame holds the
+parent graph and the three masks of the split, using at most $4M$
+records. Its pending right graph or returned left mask needs at
+most $M$ more. The active graph or answer needs at most $M$.
+This counts the data retained by the controller without requiring
+sharing across levels. Temporary storage inside the subroutines is
+separate.
+\end{proof}
+
+\begin{theorem}[Recursive controller]\label{thm:reccontrol}
+\leanstatement{Indexed.RecControl.solve_eq,Indexed.RecControl.solve_spec}
+On valid input the controller returns the minimum feedback vertex
+set chosen by the indexed solver if a set within budget exists,
+and failure otherwise. The two initial counting scans and the
+charges of the complete trace sum to the indexed solver time
+$W$, with
+\[
+        W\le 2^{k\logstar k+263(k+1)}M.
+\]
+Charging one unit per control transition in place of the control
+column gives a total at most $W+1$.
+\end{theorem}
+\begin{proof}
+\leanproof{Indexed.RecControl.solve_eq,Indexed.RecControl.solve_spec}
+The two scans and their calls cost $2n+2m+4$ and produce the
+lengths used to set the initial allowance
+(\lean{Indexed.RecControl.prelude_eq}). Use the vertex list itself
+as the root enumeration. The simulation gives exactly the value
+and time of the remaining search. Theorem~\ref{thm:indexed-search}
+with the disjoint routine of Theorem~\ref{thm:indexeddisjoint}
+gives the result and the bound with $2\cdot104+55=263$. The final
+estimate follows from $s+P\le t+1$.
+\end{proof}
+
+The indexed charges here include the full computations in the
+last column of the table. Counting individual RAM instructions for
+the controller requires an implementation of its events and stack
+operations. The costs of implementing the graph subroutines at the
+same instruction level must also be distinguished from their
+indexed charges.
